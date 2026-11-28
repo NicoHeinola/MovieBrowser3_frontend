@@ -131,7 +131,7 @@ const openTorrents = computed<ShowEditorTorrent[]>(() =>
 );
 
 /** The sections by key, so the template can place each one's heading next to its own form. */
-const sectionsByKey = computed(() => {
+const sectionsByKey = computed<Record<'general' | 'media' | 'entries' | 'links', ShowEditorSection>>(() => {
   const [general, media, entries, links] = sections.value;
 
   return { general: general!, media: media!, entries: entries!, links: links! };

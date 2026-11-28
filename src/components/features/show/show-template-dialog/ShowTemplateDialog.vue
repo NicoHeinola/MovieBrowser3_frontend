@@ -44,14 +44,16 @@ const fill = async (): Promise<void> => {
       <base-form v-model:is-valid="isFormValid" @submit="fill" id="show-template-form">
         <v-text-field
           v-model="url"
-          :hint="t('showEditor.template.linkHint')"
           :label="t('showEditor.template.linkLabel')"
           :rules="rules.url"
           class="required"
           prepend-inner-icon="mdi-link-variant"
           autofocus
-          persistent-hint
-        />
+        >
+          <template #prepend>
+            <v-icon icon="mdi-help-circle" v-tooltip:bottom="t('showEditor.template.linkHint')" />
+          </template>
+        </v-text-field>
       </base-form>
     </template>
 

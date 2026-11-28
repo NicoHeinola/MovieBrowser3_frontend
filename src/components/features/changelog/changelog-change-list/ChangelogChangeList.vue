@@ -42,7 +42,7 @@ const groups = computed<{ type: ChangelogChangeType; changes: ChangelogChange[] 
             <span class="text-body-medium">{{ change.text }}</span>
           </div>
           <!-- Sub-points sit one bullet width in, under the text of their parent. -->
-          <div v-for="detail in change.details" class="d-flex align-start ga-2 ms-6" :key="detail">
+          <div v-for="detail in change.details" class="d-flex align-start ga-2 ps-6" :key="detail">
             <v-icon :color="CHANGELOG_CHANGE_TYPE_STYLES[group.type].color" icon="mdi-circle-small" size="x-small" />
             <span class="text-body-medium text-medium-emphasis">{{ detail }}</span>
           </div>

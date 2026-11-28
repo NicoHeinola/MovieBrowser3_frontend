@@ -10,7 +10,7 @@ import { getRules } from './showGeneralFormRules';
 
 const show = defineModel<ShowGeneralFormData>('show', { required: true });
 
-const rules = computed(() => getRules(show.value));
+const rules = computed<ReturnType<typeof getRules>>(() => getRules(show.value));
 
 const { confirm } = useConfirmDialog();
 const { t } = useI18n();

@@ -1,3 +1,4 @@
+import type { SearchFilterOption } from '@/interfaces/search/SearchFilterOption';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
@@ -11,7 +12,7 @@ export const useNekoBtAudioLanguageOptions = () => {
   const { locale, t } = useI18n();
 
   return {
-    options: computed(() => {
+    options: computed<SearchFilterOption[]>(() => {
       const names = new Intl.DisplayNames([locale.value], { type: 'language' });
 
       return [

@@ -1,3 +1,4 @@
+import type { SearchFilterOption } from '@/interfaces/search/SearchFilterOption';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
@@ -12,7 +13,7 @@ export const useNekoBtLevelOptions = () => {
   const { t } = useI18n();
 
   return {
-    options: computed(() =>
+    options: computed<SearchFilterOption[]>(() =>
       Object.values(NekoBtLevel).map((level) => ({
         value: level,
         text: t(`torrents.level.${level}`),

@@ -159,8 +159,8 @@ watch(
                 </template>
               </v-text-field>
             </v-col>
-            <!-- Indented past the field's help icon, so the card lines up under the field it reports on. -->
             <v-col class="pt-0" cols="12" v-if="statusCard">
+              <!-- eslint-disable-next-line vue/no-restricted-class -- Indented past the help icon, under the field it reports on. -->
               <task-status-card class="ms-10" v-bind="statusCard" />
             </v-col>
             <v-col cols="12">

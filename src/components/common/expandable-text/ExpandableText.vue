@@ -13,12 +13,12 @@ const isExpanded = defineModel<boolean>({
   default: false,
 });
 
-const shouldTruncate = computed(() => {
+const shouldTruncate = computed<boolean>(() => {
   if (!props.text) return false;
   return props.text.length > props.maxChars;
 });
 
-const displayedText = computed(() => {
+const displayedText = computed<string>(() => {
   if (!props.text) return '';
   if (!shouldTruncate.value || isExpanded.value) return props.text;
   return props.text.slice(0, props.maxChars) + '...';

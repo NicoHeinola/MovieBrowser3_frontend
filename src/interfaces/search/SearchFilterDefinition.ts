@@ -1,4 +1,5 @@
 import type { ChipsFilterValue } from './ChipsFilterValue';
+import type { SearchFilterOption } from './SearchFilterOption';
 import type { SearchFilterType } from '@/enums/search/SearchFilterType';
 import type { ComputedRef, Ref } from 'vue';
 
@@ -28,7 +29,7 @@ interface ChipsFilterDefinition<TKey extends string> extends BaseFilterDefinitio
   api: { include: string; exclude: string } | ((value: ChipsFilterValue) => Record<string, string | string[]>);
   /** Composable that provides the chips. Selected values without a chip are dropped once the options have loaded. */
   useOptions: () => {
-    options: ComputedRef<{ value: string; text: string; icon?: string; color?: string }[]>;
+    options: ComputedRef<SearchFilterOption[]>;
     /** Whether the options are still loading. Leave it out for options that are known right away. */
     isPending?: Ref<boolean>;
   };
@@ -65,7 +66,7 @@ interface ChoiceFilterDefinition<TKey extends string> extends BaseFilterDefiniti
   emptyValue: string;
   /** Composable that provides the chips, the empty value's among them. */
   useOptions: () => {
-    options: ComputedRef<{ value: string; text: string; icon?: string }[]>;
+    options: ComputedRef<SearchFilterOption[]>;
   };
 }
 

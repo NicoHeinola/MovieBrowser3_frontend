@@ -29,9 +29,9 @@ const dialog = useDialog();
 const { guessLinkTag, fillMissingLinkTag } = useLinkTagGuess();
 const { t } = useI18n();
 
-const rules = computed(() => getRules({ entries: [entry.value] }));
+const rules = computed<ReturnType<typeof getRules>>(() => getRules({ entries: [entry.value] }));
 
-const entryTypeOptions = computed(() => [
+const entryTypeOptions = computed<{ title: string; value: ShowEntryType }[]>(() => [
   { title: t('showEntry.type.season'), value: ShowEntryType.Season },
   { title: t('showEntry.type.tv_special'), value: ShowEntryType.TvSpecial },
   { title: t('showEntry.type.movie'), value: ShowEntryType.Movie },

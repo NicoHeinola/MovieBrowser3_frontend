@@ -103,6 +103,7 @@ const save = async (): Promise<void> => {
 ## Dialogs
 
 - Open application dialogs with `useDialog().showDialog(...)`, through the dialog provider (`src/components/layouts/dialog-provider`), and keep dialog components compatible with it. Never mount a feature dialog inline in a page or template.
+- ESLint fails a `v-dialog` outside `base-dialog`. A full-screen page such as the banner preview keeps its own `v-dialog`, with a disable comment that says why.
 
 ## Sortable Lists
 
@@ -128,7 +129,7 @@ const save = async (): Promise<void> => {
 
 ## Component Interfaces
 
-- No named TypeScript interfaces or types inside `.vue` files. Small single-use prop or emit shapes are inline macro generics: `defineProps<{ foo: string }>()`.
+- ESLint fails a named interface or type in a `.vue` file. Small single-use prop or emit shapes are inline macro generics: `defineProps<{ foo: string }>()`.
 - Props that extend another type (a dialog's `DialogComponentProps<T>` plus its own props) get a sibling `<component>Props.ts` interface (`malSearchDialogProps.ts`), not an intersection inside `defineProps<...>`, which some editors' Vue tooling can't parse.
 - A shape reused across files, or too large to read inline, gets a sibling `.ts` file named after what it is (`navigationLinkItem.ts`, not `types.ts`).
 - State that a feature's root shares with parts several levels down, which the parts in between never use, goes through `provide` with a typed `InjectionKey` in the root's folder plus a small `inject…` helper that returns a safe default (the show editor's torrents: `showEditorDownloadsKey`, `injectShowEditorDownloads`). A prop or v-model that every level uses, such as the show draft, stays a prop.
@@ -146,7 +147,7 @@ const save = async (): Promise<void> => {
 - Reusable visual tokens go in the Vuetify theme or shared styles. Recurring defaults such as `density` live in `src/plugins/vuetify/ComponentDefaults.ts`; don't repeat them in feature components.
 - A primary button that finishes what the user is in (dialog Save, wizard Next, filter drawer results, login) is `variant="flat"`. Primary buttons that are just available on a page stay tonal, the app default. Inside `v-card-actions` and `card-action-bar` buttons default to `text`, so always set a variant there.
 - Spacing utilities (`pa-*`, `mt-*`, `ga-*`) use even steps such as 2 and 4, plus 5 (20px), which matches Vuetify's dialog and toolbar insets (`base-dialog` uses `pa-5`). ESLint blocks 1, 3, 7 and other odd steps.
-- Space siblings with a flex container and gap (`d-flex ga-2 align-center`), not margins on a child (`ml-2`, `mr-4`). Use margins only when there is no shared parent to flex.
+- Space siblings with a flex container and gap (`d-flex ga-2 align-center`). ESLint fails side margins (`ml-*`, `mr-*`, `ms-*`, `me-*`). An indent is padding (`ps-10`), a list item's prepend gap is `prepend-gap`. Where neither works, such as an alert under a field's help icon, add a disable comment that says why.
 - A button next to an input sits beside it in a `d-flex ga-2` row, not in the input's `#append` slot.
 - A full-width button at the bottom of a strongly rounded card (`rounded="xl"` or rounder, such as the show search menu) is `rounded="pill"`, so its shape follows the card's.
 - Show an image or video together with its URL field or link in `media-preview-card`.

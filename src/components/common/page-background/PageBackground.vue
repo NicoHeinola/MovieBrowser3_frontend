@@ -15,7 +15,7 @@ const props = withDefaults(
 
 const PARALLAX_SPEED = 0.75;
 
-const scrollY = ref(0);
+const scrollY = ref<number>(0);
 
 const parallaxStyle = computed<CSSProperties>(() => ({
   transform: `translate3d(0, ${scrollY.value * (1 - PARALLAX_SPEED)}px, 0)`,

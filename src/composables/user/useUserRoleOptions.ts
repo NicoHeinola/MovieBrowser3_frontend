@@ -1,3 +1,4 @@
+import type { SearchFilterOption } from '@/interfaces/search/SearchFilterOption';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
@@ -9,6 +10,8 @@ export const useUserRoleOptions = () => {
   const { t } = useI18n();
 
   return {
-    options: computed(() => [{ value: 'admin', text: t('user.admin'), icon: 'mdi-shield-crown' }]),
+    options: computed<SearchFilterOption[]>(() => [
+      { value: 'admin', text: t('user.admin'), icon: 'mdi-shield-crown' },
+    ]),
   };
 };

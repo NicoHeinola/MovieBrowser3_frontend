@@ -68,7 +68,7 @@ export const useShowEditor = (showId: Readonly<Ref<number | null>>) => {
   const isDeleting = ref<boolean>(false);
 
   const showQuery = useAPIQuery<Show>({
-    queryKey: computed(() => getEditorQueryKey(showId.value)),
+    queryKey: computed<ReturnType<typeof getEditorQueryKey>>(() => getEditorQueryKey(showId.value)),
     queryFn: () => showService.get(showId.value as number),
     enabled: computed<boolean>(() => showId.value !== null),
     // Edits start from what the backend holds now: every open of the editor fetches. Afterwards the cache is enough,

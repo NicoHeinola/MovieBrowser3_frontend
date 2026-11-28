@@ -172,12 +172,14 @@ onMounted(() => {
             <password-field
               v-model="user.password"
               :class="{ required: !user.id }"
-              :hint="user.id ? t('user.keepPasswordHint') : undefined"
               :label="t('auth.password')"
               :rules="rules.password"
               autocomplete="new-password"
-              persistent-hint
-            />
+            >
+              <template #prepend v-if="user.id">
+                <v-icon icon="mdi-help-circle" v-tooltip:bottom="t('user.keepPasswordHint')" />
+              </template>
+            </password-field>
           </v-col>
 
           <v-col cols="12" sm="6">
@@ -192,14 +194,12 @@ onMounted(() => {
           </v-col>
 
           <v-col cols="12">
-            <v-switch
-              v-model="user.is_admin"
-              :disabled="isCurrentUser"
-              :hint="isCurrentUser ? t('user.ownAdminHint') : undefined"
-              :label="t('user.admin')"
-              color="primary"
-              persistent-hint
-            />
+            <v-switch v-model="user.is_admin" :disabled="isCurrentUser" :label="t('user.admin')">
+              <!-- The switch is disabled then, which turns off hover for everything in it but this icon. -->
+              <template #prepend v-if="isCurrentUser">
+                <v-icon class="pointer-events-auto" icon="mdi-help-circle" v-tooltip:bottom="t('user.ownAdminHint')" />
+              </template>
+            </v-switch>
           </v-col>
         </v-row>
       </base-form>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { MdiIconAutocompleteItem } from './MdiIconAutocompleteItem';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
@@ -28,15 +29,6 @@ const selectedIcon = defineModel<string>({
 const search = ref<string>('');
 const allIcons = ref<string[]>([]);
 const isLoading = ref<boolean>(false);
-
-type MdiIconAutocompleteItem = {
-  title: string;
-  value: string;
-  props: {
-    prependIcon: string;
-    title: string;
-  };
-};
 
 const toIconItem = (iconName: string): MdiIconAutocompleteItem => {
   return {

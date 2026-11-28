@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { StorageLegendItem } from './StorageLegendItem';
 import type { StorageRings } from './StorageRings';
 import type { StorageShowRow } from './StorageShowRow';
 import type { Show } from '@/interfaces/api/models/Show';
@@ -46,7 +47,7 @@ const videoBytes = computed<number>(() => props.stats?.video_files_total_bytes ?
 const totalBytes = computed<number>(() => props.stats?.disk_total_bytes ?? videoBytes.value);
 
 /** The disk legend under the chart, with colors matching the outer ring. */
-const legend = computed(() =>
+const legend = computed<StorageLegendItem[]>(() =>
   (rings.value?.disk ?? []).map((slice) => ({
     kind: slice.kind,
     label: getStorageSliceLabel(slice, t),

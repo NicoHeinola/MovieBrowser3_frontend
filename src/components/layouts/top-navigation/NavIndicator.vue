@@ -9,16 +9,16 @@ const props = defineProps<{
 
 const route = useRoute();
 const indicatorEl = ref<HTMLElement | null>(null);
-const left = ref(0);
-const width = ref(0);
+const left = ref<number>(0);
+const width = ref<number>(0);
 /** Whether the initial position has been set; CSS transitions are only enabled after this. */
-const initialized = ref(false);
-const isSquishing = ref(false);
+const initialized = ref<boolean>(false);
+const isSquishing = ref<boolean>(false);
 let resizeObserver: ResizeObserver | null = null;
 
 // Sub-pages such as the show editor name the link they belong under, so it stays highlighted there.
-const activeRouteName = computed(() => String(route.meta.activeNavRouteName ?? route.name ?? ''));
-const activeIndex = computed(() => props.linkRouteNames.indexOf(activeRouteName.value));
+const activeRouteName = computed<string>(() => String(route.meta.activeNavRouteName ?? route.name ?? ''));
+const activeIndex = computed<number>(() => props.linkRouteNames.indexOf(activeRouteName.value));
 
 /**
  * Measure the active link's position relative to the container and move the indicator there.

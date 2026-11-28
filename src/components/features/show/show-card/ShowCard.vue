@@ -33,8 +33,8 @@ const emit = defineEmits<{
   (e: 'hold'): void;
 }>();
 
-const isHovered = ref(false);
-const showVideo = ref(false);
+const isHovered = ref<boolean>(false);
+const showVideo = ref<boolean>(false);
 let hoverTimeout: ReturnType<typeof setTimeout> | null = null;
 
 const longPressHandlers = useLongPress(() => emit('hold'));

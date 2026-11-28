@@ -30,5 +30,10 @@ defineExpose({ validate });
     :type="isVisible ? 'text' : 'password'"
     @click:append-inner="isVisible = !isVisible"
     ref="field"
-  />
+  >
+    <!-- Forwarded, so a caller can put a help icon in front of the field. -->
+    <template #prepend v-if="$slots.prepend">
+      <slot name="prepend" />
+    </template>
+  </v-text-field>
 </template>

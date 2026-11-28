@@ -28,7 +28,7 @@ const fileInput = useTemplateRef<ComponentPublicInstance>('fileInput');
 const dialog = useDialog();
 const editorDownloads = injectShowEditorDownloads();
 
-const rules = computed(() => getRules(null));
+const rules = computed<ReturnType<typeof getRules>>(() => getRules(null));
 
 /** Whether the episode's video comes from a torrent file that isn't in place yet. */
 const isWaitingForDownload = computed<boolean>(

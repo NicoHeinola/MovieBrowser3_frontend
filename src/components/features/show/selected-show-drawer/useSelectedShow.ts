@@ -43,7 +43,7 @@ export const useSelectedShow = (showId: Ref<number | null>, isShown: Readonly<Re
   };
 
   const showQuery = useAPIQuery<Show>({
-    queryKey: computed(() => [ShowQueryKey.SelectedShow, showId.value]),
+    queryKey: computed<[ShowQueryKey, number | null]>(() => [ShowQueryKey.SelectedShow, showId.value]),
     queryFn: () => showService.get(showId.value as number),
     enabled: computed<boolean>(() => isShown.value && showId.value !== null),
     initialData: () => findCachedShow()?.show,

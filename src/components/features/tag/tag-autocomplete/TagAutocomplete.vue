@@ -143,6 +143,11 @@ const onEnter = async (): Promise<void> => {
     v-bind="attrs"
     @keydown.enter="void onEnter()"
   >
+    <!-- Forwarded, so a caller can put a help icon in front of the field. -->
+    <template #prepend v-if="$slots.prepend">
+      <slot name="prepend" />
+    </template>
+
     <template #chip="{ props: chipProps, item }">
       <v-chip v-bind="chipProps" :prepend-icon="isPendingTag(item) ? 'mdi-plus' : undefined">
         {{ item.name }}

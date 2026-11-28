@@ -11,8 +11,8 @@ const props = withDefaults(defineProps<BaseDialogProps>(), {
 });
 
 const slots = useSlots();
-const hasTitleSlot = computed(() => !!slots.title);
-const hasActionsSlot = computed(() => !!slots.actions);
+const hasTitleSlot = computed<boolean>(() => !!slots.title);
+const hasActionsSlot = computed<boolean>(() => !!slots.actions);
 </script>
 
 <template>

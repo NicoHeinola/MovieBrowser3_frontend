@@ -1,3 +1,4 @@
+import type { SearchFilterOption } from '@/interfaces/search/SearchFilterOption';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
@@ -11,7 +12,7 @@ export const useNekoBtVideoCodecOptions = () => {
   const { t } = useI18n();
 
   return {
-    options: computed(() =>
+    options: computed<SearchFilterOption[]>(() =>
       Object.values(NekoBtVideoCodec).map((codec) => ({ value: codec, text: t(`torrents.videoCodec.${codec}`) })),
     ),
   };

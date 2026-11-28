@@ -13,7 +13,7 @@ const { t } = useI18n();
 
 const show = defineModel<ShowUiFormData>('show', { required: true });
 
-const rules = computed(() => getRules(show.value));
+const rules = computed<ReturnType<typeof getRules>>(() => getRules(show.value));
 
 const googleSearch = (searchTerm: string, size?: 'm' | 'l') => {
   const baseUrl = 'https://www.google.com/search';

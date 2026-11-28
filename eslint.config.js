@@ -27,6 +27,25 @@ const oneValueExportPerFile = [
   },
 ];
 
+/** Vue state and derived values name their type: `ref<boolean>(false)`, `computed<number>(…)`. */
+const typedVuePrimitives = [
+  {
+    selector: 'CallExpression[callee.name=/^(ref|shallowRef|reactive|computed)$/]:not([typeArguments])',
+    message: 'Give the Vue primitive its type: ref<boolean>(false), computed<number>(() => …).',
+  },
+];
+
+/** `.vue` files hold no named types, so other files can import them and editors' Vue tooling can parse them. */
+const noNamedTypesInVue = [
+  {
+    selector: 'Program > TSInterfaceDeclaration, Program > TSTypeAliasDeclaration',
+    message: 'Move the type to a sibling .ts file named after it, or write a small one inline.',
+  },
+];
+
+/** Why a field's explanation is a help icon, shared by the static and the bound `hint` rules. */
+const hintMessage = 'Explain the field with a mdi-help-circle icon in #prepend with v-tooltip:bottom, not a hint.';
+
 /** Why `v-icon` sizes must be named, shared by the static and the bound `size` rule. */
 const iconSizeMessage = 'Give v-icon a named size (x-small, small, default, large, x-large), not pixels.';
 
@@ -184,7 +203,7 @@ export default [
     files: ['src/**/*.ts'],
     ignores: ['src/**/index.ts', 'src/**/*.d.ts', 'src/**/__tests__/**'],
     rules: {
-      'no-restricted-syntax': ['error', ...oneValueExportPerFile],
+      'no-restricted-syntax': ['error', ...oneValueExportPerFile, ...typedVuePrimitives],
     },
   },
   {
@@ -193,17 +212,27 @@ export default [
     files: ['src/composables/**/*.ts', 'src/components/**/use[A-Z]*.ts', 'src/pages/**/use[A-Z]*.ts'],
     ignores: ['src/**/index.ts', 'src/**/*.d.ts', 'src/**/__tests__/**'],
     rules: {
-      'no-restricted-syntax': ['error', ...oneValueExportPerFile, ...composableNaming],
+      'no-restricted-syntax': ['error', ...oneValueExportPerFile, ...composableNaming, ...typedVuePrimitives],
     },
   },
   {
     files: ['**/*.vue'],
     rules: {
       'vue/padding-line-between-tags': 'off',
+      // The script of a `.vue` file.
+      'no-restricted-syntax': ['error', ...typedVuePrimitives, ...noNamedTypesInVue],
       // Named icon sizes scale with the font; pixel sizes don't. One rule covers `size="20"`, the other `:size="20"`.
+      // A hint pushes the buttons beside the field out of line, so fields explain themselves with a help icon.
       'vue/no-restricted-static-attribute': [
         'error',
         { key: 'size', value: String.raw`/^\d/`, element: '/^(v-icon|VIcon)$/', message: iconSizeMessage },
+        { key: 'hint', message: hintMessage },
+        { key: 'persistent-hint', message: hintMessage },
+      ],
+      'vue/no-restricted-v-bind': [
+        'error',
+        { argument: 'hint', message: hintMessage },
+        { argument: 'persistent-hint', message: hintMessage },
       ],
       'vue/no-restricted-syntax': [
         'error',
@@ -222,6 +251,8 @@ export default [
         '/^[mp][atrblsexy]?-n?(1|3|7|9|11|13|15)$/', // margin and padding, such as ma-1, px-3, mt-n7
         '/^g[acr]-(1|3|7|9|11|13|15)$/', // gap, such as ga-1, gr-3
         '/^text-(h[1-6]|subtitle-[12]|body-[12]|caption|overline|button)$/', // MD2 typography, such as text-caption
+        // Siblings get their space from a flex parent with a gap. An indent is padding.
+        String.raw`/^m[lrse]-n?\d+$/`, // side margins, such as ml-2, me-4
       ],
       'vue/max-len': [
         'error',
@@ -232,6 +263,17 @@ export default [
           ignoreHTMLTextContents: false,
           ignoreUrls: true,
         },
+      ],
+    },
+  },
+  {
+    // Every dialog shares base-dialog's title bar, padding and action bar.
+    files: ['**/*.vue'],
+    ignores: ['src/components/common/base-dialog/**'],
+    rules: {
+      'vue/no-restricted-html-elements': [
+        'error',
+        { element: ['v-dialog', 'VDialog'], message: 'Wrap the dialog content in base-dialog.' },
       ],
     },
   },

@@ -37,6 +37,7 @@ const latestShowsQuery = useAPIQuery<Show[]>({
 </script>
 
 <template>
+  <!-- eslint-disable-next-line vue/no-restricted-html-elements -- A full-screen page, without base-dialog's card. -->
   <v-dialog :model-value="props.modelValue" fullscreen @update:model-value="props.close()">
     <v-sheet class="position-relative overflow-hidden h-100" color="background">
       <!-- Same size as on the home page, where the banner also starts at the top edge, behind the navigation. -->

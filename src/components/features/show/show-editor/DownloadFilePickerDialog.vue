@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { DownloadFilePickerDialogProps } from './downloadFilePickerDialogProps';
+import type { DownloadFilePickerDialogProps, DownloadFilePickerSource } from './downloadFilePickerDialogProps';
 import type { DownloadFile } from '@/interfaces/api/models/DownloadFile';
 import type { DownloadFileTreeNode } from '@/utils/download/getDownloadFileTree';
 
@@ -19,7 +19,9 @@ const isDialogVisible = defineModel<boolean>({ required: true });
 /** The torrent whose files show, the first one at the start. */
 const sourceId = ref<number | undefined>(props.sources[0]?.download.id);
 
-const source = computed(() => props.sources.find((item) => item.download.id === sourceId.value) ?? props.sources[0]);
+const source = computed<DownloadFilePickerSource | undefined>(
+  () => props.sources.find((item) => item.download.id === sourceId.value) ?? props.sources[0],
+);
 
 /** The shown torrent's files still free to pick. */
 const files = computed<DownloadFile[]>(() => source.value?.availableFiles ?? []);

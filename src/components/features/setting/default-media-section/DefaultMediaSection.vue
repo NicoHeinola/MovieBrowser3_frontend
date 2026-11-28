@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { DefaultMediaKind } from './DefaultMediaKind';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
@@ -28,7 +29,7 @@ const settingStore = useSettingStore();
 const { t } = useI18n();
 
 /** What differs between the videos and the backgrounds. */
-const media = computed(() =>
+const media = computed<DefaultMediaKind>(() =>
   props.isVideo
     ? {
         icon: 'mdi-youtube',

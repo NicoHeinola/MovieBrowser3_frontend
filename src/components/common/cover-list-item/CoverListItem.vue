@@ -17,11 +17,11 @@ defineSlots<{
 </script>
 
 <template>
-  <v-list-item :subtitle="props.subtitle" :title="props.title">
+  <v-list-item :prepend-gap="16" :subtitle="props.subtitle" :title="props.title">
     <template #prepend>
-      <v-img :src="props.imageUrl" class="me-4" height="52" rounded="sm" width="36" cover v-if="props.imageUrl" />
+      <v-img :src="props.imageUrl" height="52" rounded="sm" width="36" cover v-if="props.imageUrl" />
       <v-sheet
-        class="d-flex align-center justify-center me-4"
+        class="d-flex align-center justify-center"
         color="surface-variant"
         height="52"
         rounded="sm"

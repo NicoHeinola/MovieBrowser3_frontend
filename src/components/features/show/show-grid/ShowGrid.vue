@@ -26,17 +26,17 @@ const selectedShow = defineModel<Show | null>('selectedShow', {
   default: null,
 });
 
-const effectiveCols = computed(() => {
+const effectiveCols = computed<number>(() => {
   if (props.shows.length === 0) return 1;
   return Math.min(props.cols ?? Infinity, props.shows.length);
 });
 
-const showsToShow = computed(() => {
+const showsToShow = computed<Show[]>(() => {
   const count = effectiveCols.value * props.rows;
   return props.shows.slice(0, count);
 });
 
-const bannerCardContainerWidth = computed(() => {
+const bannerCardContainerWidth = computed<string>(() => {
   const basePadding = 40;
   // Match cardWidth but as a number for calculation
   const baseCardSize = parseCssNumeric(props.cardWidth, 300);

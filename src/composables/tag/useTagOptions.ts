@@ -1,6 +1,7 @@
 import type { TagType } from '@/enums/tag/TagType';
 import type { Tag } from '@/interfaces/api/models/Tag';
 import type { PaginatedResponse } from '@/interfaces/api/responses/PaginatedResponse';
+import type { SearchFilterOption } from '@/interfaces/search/SearchFilterOption';
 import { computed } from 'vue';
 
 import { useAPIQuery } from '@/composables/api/useAPIQuery';
@@ -25,7 +26,7 @@ export const useTagOptions = (type: TagType) => {
   });
 
   return {
-    options: computed<{ value: string; text: string }[]>(() =>
+    options: computed<SearchFilterOption[]>(() =>
       (tagsQuery.data.value?.data ?? []).map((tag) => ({
         value: String(tag.id),
         text: tag.taggables_count === undefined ? tag.name : `${tag.name} (${tag.taggables_count})`,

@@ -19,13 +19,14 @@ const emit = defineEmits<{
     <v-list-item
       v-for="row in props.rows"
       :active="highlightedShowId === row.show.id"
+      :prepend-gap="16"
       @click="emit('click:show', row.show)"
       @mouseenter="highlightedShowId = row.show.id"
       @mouseleave="highlightedShowId = null"
       :key="row.show.id"
     >
       <template #prepend>
-        <v-img :src="row.show.card_image_url" class="me-4" height="44" rounded="sm" width="30" cover />
+        <v-img :src="row.show.card_image_url" height="44" rounded="sm" width="30" cover />
       </template>
 
       <div class="d-flex flex-column ga-2">

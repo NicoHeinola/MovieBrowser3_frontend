@@ -68,7 +68,7 @@ const folderFailedMessage = computed<string | null>(() =>
           </template>
         </v-text-field>
 
-        <div class="d-flex flex-wrap ga-2 mt-4 ms-10" v-if="!isTurnedOn">
+        <div class="d-flex flex-wrap ga-2 mt-4 ps-10" v-if="!isTurnedOn">
           <v-chip prepend-icon="mdi-lightbulb-outline" @click="request.url = DEFAULT_URL">{{ DEFAULT_URL }}</v-chip>
         </div>
       </v-col>
@@ -98,6 +98,7 @@ const folderFailedMessage = computed<string | null>(() =>
       </v-col>
 
       <v-col class="pt-0" cols="12" v-if="connectionFailedMessage">
+        <!-- eslint-disable-next-line vue/no-restricted-class -- Indented past the help icon, under the field it reports on. -->
         <v-alert class="ms-10" type="error">{{ connectionFailedMessage }}</v-alert>
       </v-col>
 
@@ -113,7 +114,7 @@ const folderFailedMessage = computed<string | null>(() =>
           </template>
         </v-text-field>
 
-        <div class="d-flex flex-wrap ga-2 mt-4 ms-10" v-if="isTurnedOn && props.folderSuggestions?.length">
+        <div class="d-flex flex-wrap ga-2 mt-4 ps-10" v-if="isTurnedOn && props.folderSuggestions?.length">
           <v-chip
             v-for="suggestion in props.folderSuggestions"
             :color="suggestion === request.downloadPath.trim() ? 'link' : undefined"
@@ -127,6 +128,7 @@ const folderFailedMessage = computed<string | null>(() =>
       </v-col>
 
       <v-col class="pt-0" cols="12" v-if="folderFailedMessage">
+        <!-- eslint-disable-next-line vue/no-restricted-class -- Indented past the help icon, under the field it reports on. -->
         <v-alert class="ms-10" type="error">{{ folderFailedMessage }}</v-alert>
       </v-col>
     </v-row>

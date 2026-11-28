@@ -54,7 +54,7 @@ const isCountedPage = <TItem>(
 export const usePaginatedSearch = <TItem, TFilters>(options: PaginatedSearchOptions<TItem, TFilters>) => {
   const searchInput = ref<string>('');
   const searchTerm = ref<string>('');
-  const filters = ref(options.createEmptyFilters()) as Ref<TFilters>;
+  const filters = ref<TFilters>(options.createEmptyFilters()) as Ref<TFilters>;
   const sort = ref<string>(options.defaultSort);
   const page = ref<number>(1);
   const isSearchPending = ref<boolean>(false);

@@ -1,3 +1,4 @@
+import type { SearchFilterOption } from '@/interfaces/search/SearchFilterOption';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
@@ -13,7 +14,7 @@ export const useShowWatchStatusOptions = () => {
   const { options } = useEntryWatchStatusOptions();
 
   return {
-    options: computed(() => [
+    options: computed<SearchFilterOption[]>(() => [
       ...options.value,
       {
         value: MIXED_WATCH_STATUS.value,

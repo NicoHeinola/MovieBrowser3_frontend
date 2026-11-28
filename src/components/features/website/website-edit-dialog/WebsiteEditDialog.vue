@@ -47,7 +47,7 @@ const { createPendingTags } = useCreatePendingTags();
 const { t } = useI18n();
 const rules = getRules();
 
-const iconKindOptions = computed(() => [
+const iconKindOptions = computed<{ value: WebsiteIconKind; label: string; icon: string }[]>(() => [
   { value: WebsiteIconKind.Favicon, label: t('website.iconFavicon'), icon: 'mdi-web' },
   { value: WebsiteIconKind.Mdi, label: t('website.iconIcon'), icon: 'mdi-emoticon-outline' },
   { value: WebsiteIconKind.Image, label: t('website.iconImage'), icon: 'mdi-image-outline' },
@@ -213,24 +213,25 @@ onMounted(() => {
           </v-col>
 
           <v-col cols="12">
-            <v-switch
-              v-model="website.is_favorite"
-              :hint="t('website.favoriteHint')"
-              :label="t('website.favorite')"
-              persistent-hint
-            />
+            <v-switch v-model="website.is_favorite" :label="t('website.favorite')">
+              <template #prepend>
+                <v-icon icon="mdi-help-circle" v-tooltip:bottom="t('website.favoriteHint')" />
+              </template>
+            </v-switch>
           </v-col>
 
           <v-col cols="12">
             <tag-autocomplete
               v-model="website.tags"
-              :hint="t('website.tagsHint')"
               :label="t('website.tagsLabel')"
               :rules="rules.tags"
               :type="TagType.Website"
               multiple
-              persistent-hint
-            />
+            >
+              <template #prepend>
+                <v-icon icon="mdi-help-circle" v-tooltip:bottom="t('website.tagsHint')" />
+              </template>
+            </tag-autocomplete>
           </v-col>
 
           <v-col class="d-flex align-center ga-4" cols="12">

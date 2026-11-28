@@ -28,7 +28,7 @@ export const saveItems = async <T>(items: T[], options: SaveItemsOptions<T>): Pr
 ## Declarations
 
 - Every function is a `const` arrow function, never a `function` declaration: helpers, methods and store actions alike.
-- Type state, variables and derived values explicitly, with generics on Vue primitives: `ref<boolean>(false)`, `computed<number>(() => items.value.length)`, `reactive<T>({...})`.
+- Type state, variables and derived values explicitly. ESLint fails a `ref`, `shallowRef`, `reactive` or `computed` without a type argument: write `ref<boolean>(false)`, `computed<number>(…)`.
 - No `.ts` extensions in imports. Nothing enforces this: the tsconfig allows them, so watch for it.
 
 ## Comments

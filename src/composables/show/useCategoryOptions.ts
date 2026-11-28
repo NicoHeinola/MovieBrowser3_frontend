@@ -1,5 +1,6 @@
 import type { Category } from '@/interfaces/api/models/Category';
 import type { PaginatedResponse } from '@/interfaces/api/responses/PaginatedResponse';
+import type { SearchFilterOption } from '@/interfaces/search/SearchFilterOption';
 import { computed } from 'vue';
 
 import { useAPIQuery } from '@/composables/api/useAPIQuery';
@@ -23,7 +24,7 @@ export const useCategoryOptions = () => {
   });
 
   return {
-    options: computed(() =>
+    options: computed<SearchFilterOption[]>(() =>
       (categoriesQuery.data.value?.data ?? []).map((category) => ({
         value: category.value,
         text: category.name,

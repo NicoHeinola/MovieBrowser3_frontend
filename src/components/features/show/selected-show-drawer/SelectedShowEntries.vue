@@ -271,23 +271,25 @@ watch([() => props.show?.id, () => props.isShown], () => {
           class="max-width-button text-truncate justify-start"
           @click="watchEpisode(episode)"
         >
-          <span class="text-truncate">
-            {{ getEpisodeName(episode) }}
-          </span>
-          <v-spacer />
-          <missing-video-file-chip class="ml-2" v-if="isEpisodeVideoMissing(episode)" />
-          <template v-if="episodeProgress && episode.id === show?.watch_progress?.episode_id">
-            <span class="text-label-small">{{ episodeProgress.label }}</span>
-            <v-progress-linear
-              :model-value="episodeProgress.percent ?? 0"
-              height="3"
-              location="bottom"
-              absolute
-              v-if="episodeProgress.percent !== null"
-            />
-          </template>
-          <span class="text-label-small text-medium-emphasis" v-else-if="episode.video_duration_seconds">
-            {{ formatDuration(episode.video_duration_seconds) }}
+          <!-- The name takes the free width, so the chip and the time sit at the end. -->
+          <span class="d-flex align-center ga-2 flex-grow-1 overflow-hidden">
+            <span class="text-truncate flex-grow-1">
+              {{ getEpisodeName(episode) }}
+            </span>
+            <missing-video-file-chip v-if="isEpisodeVideoMissing(episode)" />
+            <template v-if="episodeProgress && episode.id === show?.watch_progress?.episode_id">
+              <span class="text-label-small">{{ episodeProgress.label }}</span>
+              <v-progress-linear
+                :model-value="episodeProgress.percent ?? 0"
+                height="3"
+                location="bottom"
+                absolute
+                v-if="episodeProgress.percent !== null"
+              />
+            </template>
+            <span class="text-label-small text-medium-emphasis" v-else-if="episode.video_duration_seconds">
+              {{ formatDuration(episode.video_duration_seconds) }}
+            </span>
           </span>
         </v-btn>
       </template>

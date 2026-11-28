@@ -1,3 +1,4 @@
+import type { SearchFilterOption } from '@/interfaces/search/SearchFilterOption';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { WatchStatus } from '@/enums/show/WatchStatus';
@@ -11,7 +12,7 @@ export const useEntryWatchStatusOptions = () => {
   const { t } = useI18n();
 
   return {
-    options: computed(() =>
+    options: computed<SearchFilterOption[]>(() =>
       Object.values(WatchStatus).map((status) => ({
         value: status,
         text: t(`showEntry.watchStatus.${status}`),

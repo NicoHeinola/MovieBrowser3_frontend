@@ -32,7 +32,7 @@ const search = ref<string>('');
 const debouncedSearch = refDebounced(search, 300);
 
 const showsQuery = useAPIQuery<PaginatedResponse<Show>>({
-  queryKey: computed(() => [ShowQueryKey.ShowAutocomplete, debouncedSearch.value.trim()]),
+  queryKey: computed<[ShowQueryKey, string]>(() => [ShowQueryKey.ShowAutocomplete, debouncedSearch.value.trim()]),
   queryFn: async () => {
     const searchTerm = debouncedSearch.value.trim();
 
