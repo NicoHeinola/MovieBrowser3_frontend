@@ -34,7 +34,7 @@ describe('useDownloadCancel', () => {
     vi.resetAllMocks();
     queryClient = new QueryClient();
     queryClient.setQueryData([DownloadQueryKey.AdminDownloads], []);
-    queryClient.setQueryData([DownloadQueryKey.ShowEditorDownload], {});
+    queryClient.setQueryData([DownloadQueryKey.ShowEditorDownloads], {});
     queryClient.setQueryData([ShowQueryKey.AdminShowEditor], {});
   });
 
@@ -46,7 +46,7 @@ describe('useDownloadCancel', () => {
     expect(isCancelled).toBe(true);
     expect(snackbar.showSuccessSnackbar).toHaveBeenCalledWith('download.cancelled');
     expect(isInvalidated(DownloadQueryKey.AdminDownloads)).toBe(true);
-    expect(isInvalidated(DownloadQueryKey.ShowEditorDownload)).toBe(false);
+    expect(isInvalidated(DownloadQueryKey.ShowEditorDownloads)).toBe(false);
     expect(isInvalidated(ShowQueryKey.AdminShowEditor)).toBe(true);
   });
 

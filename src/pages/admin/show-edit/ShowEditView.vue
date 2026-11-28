@@ -17,7 +17,7 @@ import {
 } from '@/components/features/show/show-editor';
 import { ShowTemplateDialog } from '@/components/features/show/show-template-dialog';
 import { useDialog } from '@/components/layouts/dialog-provider';
-import { useAPIQueries } from '@/composables/api/useAPIQueries';
+import { useAPIQuery } from '@/composables/api/useAPIQuery';
 import { useConfirmDialog } from '@/composables/dialog/useConfirmDialog';
 import { useDownloadCancel } from '@/composables/download/useDownloadCancel';
 import { useShowEditor } from '@/composables/show/useShowEditor';
@@ -88,18 +88,31 @@ const downloadIds = computed<number[]>(() => {
   return [...new Set([...linkedIds, ...waitedIds])].toSorted((a, b) => b - a);
 });
 
-const downloadQueries = useAPIQueries<Download>(() =>
-  downloadIds.value.map((id) => ({
-    queryKey: [DownloadQueryKey.ShowEditorDownload, id],
-    queryFn: async () => await downloadService.get(id),
-    // Follow each while it moves: a magnet's file list comes from peers first, then files download and import
-    refetchInterval: (query) =>
-      getPollInterval(query.state, (download) => isDownloadActive(download.status), DOWNLOAD_POLL_INTERVAL_MS),
-    staleTime: 0,
-  })),
-);
+const downloadsQuery = useAPIQuery<Download[]>({
+  queryKey: [DownloadQueryKey.ShowEditorDownloads, downloadIds],
+  queryFn: async () => await downloadService.list({ filter: { id: downloadIds.value }, include: 'files' }),
+  // Without ids the backend would list every download
+  enabled: () => downloadIds.value.length > 0,
+  // Follow them while any moves: a magnet's file list comes from peers first, then files download and import
+  refetchInterval: (query) =>
+    getPollInterval(
+      query.state,
+      (downloads) => downloads.some((download) => isDownloadActive(download.status)),
+      DOWNLOAD_POLL_INTERVAL_MS,
+    ),
+  // Adding or cancelling a torrent changes the ids: keep the others on screen until the new list arrives
+  placeholderData: (previousData) => previousData,
+  staleTime: 0,
+});
 
-const downloads = computed<Download[]>(() => downloadQueries.value.flatMap((query) => query.data ?? []));
+const downloads = computed<Download[]>(() => {
+  // The disabled query keeps its last list as placeholder data, so the last cancelled torrent would stay
+  if (downloadIds.value.length === 0) {
+    return [];
+  }
+
+  return downloadsQuery.data.value ?? [];
+});
 
 const { isChecking: isCheckingVideoFiles, checkShow } = useShowVideoFileCheck();
 
@@ -142,8 +155,8 @@ const saveShow = async (): Promise<void> => {
   }
 
   // A download's status follows its picks, which the save just sent
-  for (const downloadQuery of downloadQueries.value) {
-    void downloadQuery.refetch();
+  if (downloadIds.value.length > 0) {
+    void downloadsQuery.refetch();
   }
 
   // The downloads stay in the URL, so more of their files can still be picked

@@ -27,7 +27,7 @@ describe('useDownloadRetry', () => {
   beforeEach(() => {
     vi.resetAllMocks();
     queryClient = new QueryClient();
-    queryClient.setQueryData([DownloadQueryKey.ShowEditorDownload], {});
+    queryClient.setQueryData([DownloadQueryKey.ShowEditorDownloads], {});
     queryClient.setQueryData([ShowQueryKey.AdminShowEditor], {});
   });
 
@@ -36,7 +36,7 @@ describe('useDownloadRetry', () => {
 
     expect(downloadService.retry).toHaveBeenCalledWith(7);
     expect(snackbar.showSuccessSnackbar).toHaveBeenCalledWith('started');
-    expect(isInvalidated(DownloadQueryKey.ShowEditorDownload)).toBe(true);
+    expect(isInvalidated(DownloadQueryKey.ShowEditorDownloads)).toBe(true);
     expect(isInvalidated(ShowQueryKey.AdminShowEditor)).toBe(false);
   });
 
@@ -48,6 +48,6 @@ describe('useDownloadRetry', () => {
 
     expect(snackbar.showAPIErrorSnackbar).toHaveBeenCalledWith(failure);
     expect(snackbar.showSuccessSnackbar).not.toHaveBeenCalled();
-    expect(isInvalidated(DownloadQueryKey.ShowEditorDownload)).toBe(false);
+    expect(isInvalidated(DownloadQueryKey.ShowEditorDownloads)).toBe(false);
   });
 });

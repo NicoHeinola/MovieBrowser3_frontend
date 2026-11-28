@@ -1,14 +1,16 @@
 import type { Download } from '@/interfaces/api/models/Download';
 import type { CreateDownloadRequest } from '@/interfaces/api/requests/CreateDownloadRequest';
+import type { ListDownloadsRequest } from '@/interfaces/api/requests/ListDownloadsRequest';
 
 import { apiClient } from '@/plugins/api/apiClient';
 
 /**
- * Lists every download, newest first, with its progress as qBittorrent reports it now.
+ * Lists the downloads, newest first, with their progress as qBittorrent reports it now.
+ * @param query - Which downloads, and whether with their files. Without it, every download without files.
  * @returns The downloads.
  */
-const list = async (): Promise<Download[]> => {
-  const response = await apiClient.get<Download[]>('downloads');
+const list = async (query?: ListDownloadsRequest): Promise<Download[]> => {
+  const response = await apiClient.get<Download[]>('downloads', { params: query });
 
   return response.data;
 };
@@ -21,17 +23,6 @@ const list = async (): Promise<Download[]> => {
 const create = async (request: CreateDownloadRequest): Promise<Download> => {
   // qBittorrent reads a `.torrent` link first, which can take a few seconds
   const response = await apiClient.post<Download>('downloads', request, { timeout: 30_000 });
-
-  return response.data;
-};
-
-/**
- * Reads a download with its files and progress as qBittorrent reports them now.
- * @param id - The download's id.
- * @returns The download.
- */
-const get = async (id: number): Promise<Download> => {
-  const response = await apiClient.get<Download>(`downloads/${id}`);
 
   return response.data;
 };
@@ -59,7 +50,6 @@ const retry = async (id: number): Promise<void> => {
 export const downloadService = {
   list,
   create,
-  get,
   remove,
   retry,
 };

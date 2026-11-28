@@ -45,18 +45,20 @@ describe('downloadService', () => {
     expect(apiClient.post).toHaveBeenCalledWith('downloads', request, { timeout: 30_000 });
   });
 
-  it('reads a download', async () => {
-    vi.mocked(apiClient.get).mockResolvedValueOnce({ data: download });
-
-    await expect(downloadService.get(4)).resolves.toEqual(download);
-    expect(apiClient.get).toHaveBeenCalledWith('downloads/4');
-  });
-
   it('lists the downloads', async () => {
     vi.mocked(apiClient.get).mockResolvedValueOnce({ data: [download] });
 
     await expect(downloadService.list()).resolves.toEqual([download]);
-    expect(apiClient.get).toHaveBeenCalledWith('downloads');
+    expect(apiClient.get).toHaveBeenCalledWith('downloads', { params: undefined });
+  });
+
+  it('lists only the given downloads, with their files', async () => {
+    const query = { filter: { id: [3, 4] }, include: 'files' as const };
+
+    vi.mocked(apiClient.get).mockResolvedValueOnce({ data: [download] });
+
+    await expect(downloadService.list(query)).resolves.toEqual([download]);
+    expect(apiClient.get).toHaveBeenCalledWith('downloads', { params: query });
   });
 
   it('cancels a download, removing its waiting episodes only when asked', async () => {
