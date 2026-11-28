@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import type { NekoBtBadge as NekoBtBadgeStyle } from '@/interfaces/nekobt/NekoBtBadge';
+import type { NekoBtBadge as NekoBtBadgeStyle } from './NekoBtBadge';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { CollapsibleSection } from '@/components/common/collapsible-section';
-import { NEKOBT_BADGE_STYLES } from '@/data/nekobt/nekoBtBadgeStyles';
 import { NekoBtLevel } from '@/enums/nekobt/NekoBtLevel';
 import { NekoBtVideoCodec } from '@/enums/nekobt/NekoBtVideoCodec';
 import { NekoBtVideoSource } from '@/enums/nekobt/NekoBtVideoSource';
 import NekoBtBadge from './NekoBtBadge.vue';
+import { NEKOBT_BADGE_STYLES } from './nekoBtBadgeStyles';
 
 /** A one-time lookup, so it starts closed and stays out of the way. */
 const isOpen = ref<boolean>(false);

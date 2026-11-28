@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { NekoBtBadge } from '@/interfaces/nekobt/NekoBtBadge';
+import type { NekoBtBadge } from './NekoBtBadge';
 import { useI18n } from 'vue-i18n';
 
 const props = defineProps<{

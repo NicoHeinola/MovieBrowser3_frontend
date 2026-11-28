@@ -6,12 +6,12 @@ import { useI18n } from 'vue-i18n';
 import { useBackgroundRun } from '@/composables/background-run/useBackgroundRun';
 import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
 import { useVideoFileCheckReport } from '@/composables/video-file-check/useVideoFileCheckReport';
-import { VideoFileCheckQueryKey } from '@/enums/query/videoFileCheckQueryKey';
 import { videoFileCheckService } from '@/services/video-file/videoFileCheckService';
 import { getApiErrorDetailMessage } from '@/utils/api/getApiErrorDetailMessage';
 import { getBackgroundRunProgress } from '@/utils/background-run/getBackgroundRunProgress';
 import { getVideoFileProblemsText } from '@/utils/show/video-file/getVideoFileProblemsText';
 import { formatDateTime } from '@/utils/time/formatDateTime';
+import { VideoFileCheckQueryKey } from './videoFileCheckQueryKey';
 
 /** How often the status is read while a check runs. */
 const POLL_INTERVAL_MS = 3000;

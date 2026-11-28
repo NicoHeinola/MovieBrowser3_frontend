@@ -8,8 +8,8 @@ import { MediaPlaceholder } from '@/components/common/media-placeholder';
 import { formatFileSize } from '@/utils/file/formatFileSize';
 import { getPrimaryTitle } from '@/utils/show/getPrimaryTitle';
 import { getShowVideoBytes } from '@/utils/show/video-file/getShowVideoBytes';
-import { getShowVideoSeconds } from '@/utils/show/video-file/getShowVideoSeconds';
 import { formatRuntime } from '@/utils/time/formatRuntime';
+import { getShowVideoSeconds } from './getShowVideoSeconds';
 
 const props = defineProps<{
   /** The show being edited; the hero follows its unsaved changes as a live preview. */

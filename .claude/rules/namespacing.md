@@ -20,12 +20,17 @@ paths:
 
 - Every new file under `src/` goes in a namespace folder for one logical unit, never straight into `src/components`, `src/pages`, `src/utils`, `src/plugins` or `src/services`. Reuse a namespace when the file belongs to it; start a new one for an unrelated job.
 - Component and page folders are kebab-case (`show-grid`, `top-navigation`). The primary component is PascalCase and matches the folder (`ShowGrid.vue`). No `types.ts`, `helpers.ts`, `utils.ts` or `common.ts`.
-- A part that only one component folder uses goes in that folder as a private sibling: a `.vue` file (a dialog's tab panels, form sections, a dialog only it opens) or a type. It gets no subfolder and no `index.ts`, and is imported by relative path (`import NekoBtTable from './NekoBtTable.vue'`). It gets its own namespace once a second component folder imports it.
+- A file that has one owner lives in its owner's folder. The owner is the one component folder or the one page that uses it. This holds for parts (`.vue`) and for the files of the global layers' domain folders: composables, helpers, types, enums, data lists and query keys. For example, `nyaa-search` holds its search composable, filter definitions, mirrors list, settings type and URL helpers.
+- A page, layout or `App.vue` that mounts the owner doesn't count as a second owner when it uses the file from its `.vue` files, or for types only. A page's own composable or helper that takes the file's code does count, so the file stays shared. Otherwise that page code would load the owner's components through its barrel.
+- Such a private sibling gets no subfolder and no `index.ts`, and the owner imports it by relative path (`import NekoBtTable from './NekoBtTable.vue'`). It moves out once a second owner uses it: a component to its own namespace, any other file to its global layer.
+- A file that several owners use lives in its global layer (`src/utils`, `src/data`, `src/interfaces`, `src/composables` or `src/enums`), in a domain folder (`show`, `website`). So does a file that only a store, a global composable or `App.vue` uses. Files in a helper folder (`env`, `sortable`, `pointer`) stay global even with one owner, because any part of the app could use them. Services, stores and `src/interfaces/api` keep their own layers.
 - A feature namespace that only pages, layouts, `App.vue`, common components or `src/composables` use stays: they put features together. One that only another feature uses moves into it.
-- `src/__tests__/filePlacement.test.ts` checks this and names the folder to move each part to. It fails for:
+- `src/__tests__/filePlacement.test.ts` checks this and names the folder to move each file to. It fails for:
   - a common namespace with fewer than two users (`confirm-dialog` and `shared-tooltip` are app-wide and stay);
   - a feature namespace with no user, or with one user that is another feature;
-  - an interface outside `api/` with one user, unless that user is in `src/data` or `src/interfaces`.
+  - a file in a domain folder of a global layer, or a query key, that has one owner;
+  - a file in a feature or page folder, other than a component, barrel or props type, that a second owner uses. The few files that describe their component, such as the latest shows panel's column count, are listed in `PUBLIC_FEATURE_FILES`;
+  - a folder of a global layer that is in neither `DOMAIN_FOLDERS` nor `HELPER_FOLDERS`. A new folder goes in one of the two lists.
 
 ## Layer Boundaries
 
@@ -46,6 +51,8 @@ Dependencies point one way. ESLint (`layerBoundaries` in `eslint.config.js`) fai
 
 A type that a lower layer needs lives in `src/interfaces`, not in the component or composable that first used it.
 
+Helpers that live with their owner stay pure, like `src/utils`. The `local/no-stateful-import-in-helper` rule (`eslint/rules/noStatefulImportInHelper.js`) fails a helper in a component or page folder that imports a component, a `use*` file, a store, a service, the router or a page. Type imports are fine. Composables, barrels and `*SearchFilterDefinitions.ts` are not helpers.
+
 ## Barrels (`index.ts`)
 
 - A component namespace under `src/components/common`, `features` or `layouts` that is used outside its folder has an `index.ts`. It is the folder's public surface: it exports exactly what code outside the folder imports, such as the component, its props types, a composable or a type. Everything else in the folder is private.
@@ -56,10 +63,10 @@ A type that a lower layer needs lives in `src/interfaces`, not in the component 
 
 ## Enums
 
-- Shared enums live in a folder under `src/enums` named for their concern, one enum per file, named after it (`settingQueryKey.ts`).
+- One enum per file, named after it. A shared enum lives in a folder under `src/enums` named for its concern (`src/enums/show/WatchStatus.ts`).
 
 ## Static Data
 
-- Content that ships with the frontend instead of coming from the backend lives in `src/data/<domain>/`, one exported constant per file (`src/data/changelog/changelogEntries.ts`). Shared configuration lists count too: sort options and search filter definitions (`src/data/show/showSortOptions.ts`). Data holds no Vue code; a definition that needs some references a composable.
+- Content that ships with the frontend instead of coming from the backend is data: one exported constant per file. It lives with its owner, or in `src/data/<domain>/` when several owners use it (`src/data/changelog/changelogEntries.ts`). Configuration lists count too: sort options and search filter definitions (`nyaa-search/nyaaSortOptions.ts`, `src/data/show/showSortOptions.ts`). Data holds no Vue code; a definition that needs some references a composable.
 - A list that changes without code changes, such as the nyaa mirrors, comes from a `VITE_*` key read with `getEnvArray` (`src/utils/env`), listed in `.env.example` and `.env.production`. Tests get the production value through `test.env` in `vite.config.mts`.
-- Type it with interfaces in `src/interfaces/<domain>/`, not `src/interfaces/api`, and cover its invariants (order, uniqueness, formats) in an adjacent `__tests__` file.
+- Type it with an interface next to it, or in `src/interfaces/<domain>/` when several owners use the type, never in `src/interfaces/api`. Cover its invariants (order, uniqueness, formats) in an adjacent `__tests__` file.

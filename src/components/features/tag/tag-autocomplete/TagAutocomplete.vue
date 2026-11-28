@@ -1,8 +1,8 @@
 <script setup lang="ts">
+import type { TagSearchState } from './getTagSearchState';
 import type { TagType } from '@/enums/tag/TagType';
 import type { Tag } from '@/interfaces/api/models/Tag';
 import type { PaginatedResponse } from '@/interfaces/api/responses/PaginatedResponse';
-import type { TagSearchState } from '@/utils/tag/getTagSearchState';
 
 import { computed, nextTick, ref, useAttrs } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -10,8 +10,8 @@ import { useAPIQuery } from '@/composables/api/useAPIQuery';
 import { TagQueryKey } from '@/enums/query/tagQueryKey';
 import { tagService } from '@/services/tag/tagService';
 import { createPendingTag } from '@/utils/tag/createPendingTag';
-import { getTagSearchState } from '@/utils/tag/getTagSearchState';
 import { isPendingTag } from '@/utils/tag/isPendingTag';
+import { getTagSearchState } from './getTagSearchState';
 
 defineOptions({
   inheritAttrs: false,

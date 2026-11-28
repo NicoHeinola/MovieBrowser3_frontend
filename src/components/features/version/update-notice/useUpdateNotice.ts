@@ -1,11 +1,11 @@
-import type { AvailableUpdate } from '@/utils/version/AvailableUpdate';
+import type { AvailableUpdate } from './AvailableUpdate';
 import { useQuery } from '@tanstack/vue-query';
 import { computed } from 'vue';
 
-import { AppVersionQueryKey } from '@/enums/query/appVersionQueryKey';
 import { appVersionService } from '@/services/version/appVersionService';
 import { useAuthStore } from '@/stores/auth/useAuthStore';
-import { getAvailableUpdate } from '@/utils/version/getAvailableUpdate';
+import { AppVersionQueryKey } from './appVersionQueryKey';
+import { getAvailableUpdate } from './getAvailableUpdate';
 
 /**
  * Checks once per page load (and after an admin logs in) for a newer MovieBrowser3 release.

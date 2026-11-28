@@ -7,9 +7,8 @@ import { useI18n } from 'vue-i18n';
 import { BaseDialog } from '@/components/common/base-dialog';
 import { BaseForm } from '@/components/common/base-form';
 import { useDownloadCreate } from '@/composables/download/useDownloadCreate';
-import { getMagnetName } from '@/utils/download/getMagnetName';
-
 import { getRules } from './addTorrentDialogRules';
+import { getMagnetName } from './getMagnetName';
 
 const FORM_ID = 'add-torrent-form';
 

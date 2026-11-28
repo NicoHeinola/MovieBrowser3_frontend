@@ -2,7 +2,7 @@ import type { Tag } from '@/interfaces/api/models/Tag';
 import { i18n } from '@/plugins/i18n';
 import { maxLengthRule } from '@/rules/maxLengthRule';
 import { requiredRule } from '@/rules/requiredRule';
-import { isTagNameTaken } from '@/utils/tag/isTagNameTaken';
+import { isTagNameTaken } from './isTagNameTaken';
 
 /**
  * Builds the tag form rules, mirroring the backend limits and its unique names.

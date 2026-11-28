@@ -15,8 +15,8 @@ import { showService } from '@/services/show/showService';
 import { deepClone } from '@/utils/clone/deepClone';
 import { getChangedObject } from '@/utils/object/hasObjectChanged';
 import { getQueryKeyFilter } from '@/utils/query/getQueryKeyFilter';
-import { createEmptyShow } from '@/utils/show/createEmptyShow';
-import { getShowFromTemplate } from '@/utils/show/template/getShowFromTemplate';
+import { createEmptyShow } from './createEmptyShow';
+import { getShowFromTemplate } from './getShowFromTemplate';
 import { useShowDraftSave } from './useShowDraftSave';
 
 /**

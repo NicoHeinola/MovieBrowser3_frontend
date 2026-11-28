@@ -18,9 +18,9 @@ import { websiteService } from '@/services/website/websiteService';
 import { getChangedObject } from '@/utils/object/hasObjectChanged';
 import { getWebsiteDisplayName } from '@/utils/website/getWebsiteDisplayName';
 import { getWebsiteIconKind } from '@/utils/website/getWebsiteIconKind';
-import { getAutofilledWebsiteTitle } from '@/utils/website/url/getAutofilledWebsiteTitle';
-import { normalizeWebsiteUrl } from '@/utils/website/url/normalizeWebsiteUrl';
 import { WebsiteIcon } from '../website-icon';
+import { getAutofilledWebsiteTitle } from './getAutofilledWebsiteTitle';
+import { normalizeWebsiteUrl } from './normalizeWebsiteUrl';
 import { getRules } from './websiteEditDialogRules';
 
 const props = defineProps<DialogComponentProps<boolean>>();

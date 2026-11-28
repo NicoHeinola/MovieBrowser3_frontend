@@ -14,7 +14,7 @@ import { ShowEntryType } from '@/enums/show/ShowEntryType';
 import { TagType } from '@/enums/tag/TagType';
 import { urlRule } from '@/rules/urlRule';
 import { getUnsavedRowKey } from '@/utils/sortable/getUnsavedRowKey';
-import { getWebsiteHostname } from '@/utils/website/url/getWebsiteHostname';
+import { getWebsiteHostname } from '@/utils/website/getWebsiteHostname';
 import FormItemList from './FormItemList.vue';
 import { getRules } from './showEntriesFormRules';
 

@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import type { DownloadFilePickerDialogProps, DownloadFilePickerSource } from './downloadFilePickerDialogProps';
+import type { DownloadFileTreeNode } from './getDownloadFileTree';
 import type { DownloadFile } from '@/interfaces/api/models/DownloadFile';
-import type { DownloadFileTreeNode } from '@/utils/download/getDownloadFileTree';
 
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { BaseDialog } from '@/components/common/base-dialog';
-import { getDownloadFileName } from '@/utils/download/getDownloadFileName';
-import { getDownloadFileTree } from '@/utils/download/getDownloadFileTree';
 import { formatFileSize } from '@/utils/file/formatFileSize';
-import { isEpisodeVideoFile } from '@/utils/show/video-file/isEpisodeVideoFile';
+import { getDownloadFileName } from './getDownloadFileName';
+import { getDownloadFileTree } from './getDownloadFileTree';
+import { isEpisodeVideoFile } from './isEpisodeVideoFile';
 
 const props = defineProps<DownloadFilePickerDialogProps>();
 

@@ -3,7 +3,7 @@ import { computed } from 'vue';
 
 import { WebsiteIconKind } from '@/enums/website/WebsiteIconKind';
 import { getWebsiteIconKind } from '@/utils/website/getWebsiteIconKind';
-import { getWebsiteFaviconUrl } from '@/utils/website/url/getWebsiteFaviconUrl';
+import { getWebsiteFaviconUrl } from './getWebsiteFaviconUrl';
 
 const props = withDefaults(
   defineProps<{

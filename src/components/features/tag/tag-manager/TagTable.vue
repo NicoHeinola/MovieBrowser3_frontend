@@ -7,7 +7,7 @@ import { useI18n } from 'vue-i18n';
 import { useConfirmDialog } from '@/composables/dialog/useConfirmDialog';
 import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
 import { useDataTableSort } from '@/composables/table/useDataTableSort';
-import { isTagNameTaken } from '@/utils/tag/isTagNameTaken';
+import { isTagNameTaken } from './isTagNameTaken';
 
 const props = defineProps<{
   /** The current page of tags, searched, sorted and paged by the backend; the parent's pagination picks the page. */

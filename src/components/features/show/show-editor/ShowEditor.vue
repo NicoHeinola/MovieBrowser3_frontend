@@ -15,9 +15,9 @@ import { DownloadProgress } from '@/components/features/download/download-progre
 import { useScrollSpy } from '@/composables/scroll/useScrollSpy';
 import { DownloadStatus } from '@/enums/download/DownloadStatus';
 import { getDownloadRate } from '@/utils/download/getDownloadRate';
-import { getPickedDownloadFileIndexes } from '@/utils/download/getPickedDownloadFileIndexes';
 import { hasDownloadProgress } from '@/utils/download/hasDownloadProgress';
 import { isDownloadCompleted } from '@/utils/download/isDownloadCompleted';
+import { getPickedDownloadFileIndexes } from './getPickedDownloadFileIndexes';
 import { showEditorDownloadsKey } from './showEditorDownloadsKey';
 import ShowEditorSectionNav from './ShowEditorSectionNav.vue';
 import ShowEntriesFormPart from './ShowEntriesFormPart.vue';

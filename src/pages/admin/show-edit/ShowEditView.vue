@@ -15,20 +15,19 @@ import {
   ShowEditorSaveBar,
   ShowEditorSkeleton,
 } from '@/components/features/show/show-editor';
-import { ShowTemplateDialog } from '@/components/features/show/show-template-dialog';
+import { ShowTemplateDialog, useShowTemplate } from '@/components/features/show/show-template-dialog';
 import { useDialog } from '@/components/layouts/dialog-provider';
 import { useAPIQuery } from '@/composables/api/useAPIQuery';
 import { useConfirmDialog } from '@/composables/dialog/useConfirmDialog';
 import { useDownloadCancel } from '@/composables/download/useDownloadCancel';
-import { useShowTemplate } from '@/composables/show/useShowTemplate';
 import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
 import { DownloadQueryKey } from '@/enums/query/downloadQueryKey';
 import { downloadService } from '@/services/download/downloadService';
-import { getUnfinishedDownloadIds } from '@/utils/download/getUnfinishedDownloadIds';
 import { isDownloadActive } from '@/utils/download/isDownloadActive';
 import { getPollInterval } from '@/utils/query/getPollInterval';
 import { getQueryString } from '@/utils/route/getQueryString';
 import { getQueryStrings } from '@/utils/route/getQueryStrings';
+import { getUnfinishedDownloadIds } from './getUnfinishedDownloadIds';
 import { useShowEditor } from './useShowEditor';
 import { useShowVideoFileCheck } from './useShowVideoFileCheck';
 

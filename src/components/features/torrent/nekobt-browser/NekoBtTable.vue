@@ -9,9 +9,9 @@ import { useDialog } from '@/components/layouts/dialog-provider';
 import { useCopyText } from '@/composables/clipboard/useCopyText';
 import { useDataTableSort } from '@/composables/table/useDataTableSort';
 import { formatFileSize } from '@/utils/file/formatFileSize';
-import { getNekoBtBadges } from '@/utils/nekobt/getNekoBtBadges';
 import { formatDateTime } from '@/utils/time/formatDateTime';
 import DownloadIntoShowDialog from './DownloadIntoShowDialog.vue';
+import { getNekoBtBadges } from './getNekoBtBadges';
 import NekoBtBadge from './NekoBtBadge.vue';
 import NekoBtLanguageFlags from './NekoBtLanguageFlags.vue';
 

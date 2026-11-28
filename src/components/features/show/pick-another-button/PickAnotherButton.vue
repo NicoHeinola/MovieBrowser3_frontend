@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
 import { SurpriseButton } from '@/components/features/show/surprise-button';
-import { useSurpriseShow } from '@/composables/show/useSurpriseShow';
 import { useShowDrawerStore } from '@/stores/show/useShowDrawerStore';
+import { useSurpriseShow } from './useSurpriseShow';
 
 const showDrawerStore = useShowDrawerStore();
 const { t } = useI18n();

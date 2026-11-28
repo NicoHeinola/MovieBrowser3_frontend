@@ -7,8 +7,8 @@ import { useI18n } from 'vue-i18n';
 import { TitledSection } from '@/components/common/titled-section';
 import { useAPIQuery } from '@/composables/api/useAPIQuery';
 import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
-import { BackupQueryKey } from '@/enums/query/backupQueryKey';
 import { backupService } from '@/services/backup/backupService';
+import { BackupQueryKey } from './backupQueryKey';
 import BackupTable from './BackupTable.vue';
 
 const isBackingUp = ref<boolean>(false);

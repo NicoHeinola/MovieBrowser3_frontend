@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import type { ShowEditorEpisodeProgress } from './ShowEditorEpisodeProgress';
 import type { ShowSaveWork } from './useShowSaveTimeLeft';
-import type { ShowEditorEpisodeProgress } from '@/interfaces/show/ShowEditorEpisodeProgress';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { formatFileSizeRatio } from '@/utils/file/formatFileSizeRatio';

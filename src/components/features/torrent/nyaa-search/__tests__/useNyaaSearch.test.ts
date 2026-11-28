@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, effectScope } from 'vue';
 import { createMemoryHistory, createRouter } from 'vue-router';
 
-import { nyaaMirrors } from '@/data/nyaa/nyaaMirrors';
+import { nyaaMirrors } from '../nyaaMirrors';
 import { useNyaaSearch } from '../useNyaaSearch';
 
 const scopes: EffectScope[] = [];

@@ -14,8 +14,8 @@ import { DownloadQueryKey } from '@/enums/query/downloadQueryKey';
 import { downloadService } from '@/services/download/downloadService';
 import { isDownloadActive } from '@/utils/download/isDownloadActive';
 import { isDownloadCompleted } from '@/utils/download/isDownloadCompleted';
-import { isDownloadRetryable } from '@/utils/download/isDownloadRetryable';
 import { getPollInterval } from '@/utils/query/getPollInterval';
+import { isDownloadRetryable } from './isDownloadRetryable';
 
 /** How often the list is read again while a download moves, so its progress does too. */
 const POLL_INTERVAL_MS = 3000;

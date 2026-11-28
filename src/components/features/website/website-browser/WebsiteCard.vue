@@ -7,7 +7,7 @@ import { useI18n } from 'vue-i18n';
 import { ExpandableText } from '@/components/common/expandable-text';
 import { useCopyText } from '@/composables/clipboard/useCopyText';
 import { getWebsiteDisplayName } from '@/utils/website/getWebsiteDisplayName';
-import { getWebsiteHostname } from '@/utils/website/url/getWebsiteHostname';
+import { getWebsiteHostname } from '@/utils/website/getWebsiteHostname';
 import { WebsiteIcon } from '../website-icon';
 
 const props = defineProps<{

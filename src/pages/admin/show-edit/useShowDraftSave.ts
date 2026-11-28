@@ -1,6 +1,6 @@
+import type { ShowEditorEpisodeProgress } from '@/components/features/show/show-editor';
 import type { Episode } from '@/interfaces/api/models/Episode';
 import type { Show } from '@/interfaces/api/models/Show';
-import type { ShowEditorEpisodeProgress } from '@/interfaces/show/ShowEditorEpisodeProgress';
 import type { UnwrapRef } from 'vue';
 
 import { ref } from 'vue';
@@ -13,12 +13,12 @@ import { showEpisodeService } from '@/services/show/showEpisodeService';
 import { showLinkService } from '@/services/show/showLinkService';
 import { showService } from '@/services/show/showService';
 import { showTitleService } from '@/services/show/showTitleService';
-import { getDownloadPicks } from '@/utils/download/getDownloadPicks';
 import { getChangedObject } from '@/utils/object/hasObjectChanged';
 import { deleteRemovedItems } from '@/utils/sync/deleteRemovedItems';
 import { getSyncPlan } from '@/utils/sync/getSyncPlan';
 import { saveItems } from '@/utils/sync/saveItems';
 import { syncItems } from '@/utils/sync/syncItems';
+import { getDownloadPicks } from './getDownloadPicks';
 
 /** A show as a ref unwraps it; the sync helpers take its nested lists, but not the plain interfaces. */
 type ShowDraft = UnwrapRef<Show>;

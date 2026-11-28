@@ -24,11 +24,64 @@ const APP_WIDE_COMMON_NAMESPACES = new Set<string>([
   '/src/components/common/shared-tooltip',
 ]);
 
-/** Composables that any component could use, even when only one does today. */
-const SHARED_COMPOSABLES = new Set<string>([
-  '/src/composables/pointer/useDragScroll.ts',
-  '/src/composables/pointer/useLongPress.ts',
-  '/src/composables/scroll/useScrollSpy.ts',
+/**
+ * Files in a feature folder that other features may use, because they describe that folder's component. Props types,
+ * barrels and components are always public and need no entry.
+ */
+const PUBLIC_FEATURE_FILES = new Set<string>([
+  // How many shows the panel lays out. The banner preview fetches that many shows for it.
+  '/src/components/features/show/latest-shows-panel/latestShowsMaxCols.ts',
+]);
+
+/** The global layers whose domain folders get sliced: a file with one owner moves to that owner. */
+const GLOBAL_LAYERS = new Set<string>(['utils', 'data', 'interfaces', 'composables', 'enums']);
+
+/**
+ * Folders in the global layers that belong to one domain of the app. A file in one of them that only one owner uses
+ * moves to that owner: a component folder or a page.
+ */
+const DOMAIN_FOLDERS = new Set<string>([
+  'changelog',
+  'cli',
+  'download',
+  'locale',
+  'nekobt',
+  'setting',
+  'setup',
+  'show',
+  'tag',
+  'video-base-folder-move',
+  'video-file-check',
+  'website',
+]);
+
+/** Folders in the global layers that hold helpers any part of the app could use. They stay global. */
+const HELPER_FOLDERS = new Set<string>([
+  'api',
+  'background-run',
+  'clipboard',
+  'clone',
+  'css',
+  'dialog',
+  'env',
+  'file',
+  'filter',
+  'media',
+  'object',
+  'pointer',
+  'query',
+  'route',
+  'router',
+  'scroll',
+  'search',
+  'snackbar',
+  'sortable',
+  'sync',
+  'tab',
+  'table',
+  'time',
+  'vue',
+  'youtube',
 ]);
 
 /** Folders that hold component namespaces, either straight or in domain folders (`features/show/show-card`). */
@@ -112,6 +165,8 @@ interface Import {
   target: string;
   /** The imported names: `default` for a default import, `*` for a namespace or lazy import. */
   names: string[];
+  /** Whether the import takes types only, which hold no code and load nothing. */
+  isTypeOnly: boolean;
 }
 
 /**
@@ -139,6 +194,26 @@ const getImportedNames = (clause: string): string[] => {
 };
 
 /**
+ * Tells whether an import clause takes types only: `type { A }`, or `{ type A, type B }`.
+ * @param clause - The text between `import` and `from`, empty for a lazy import.
+ * @returns Whether the clause takes types only.
+ */
+const isTypeOnlyClause = (clause: string): boolean => {
+  if (/^\s*type\s/.test(clause)) {
+    return true;
+  }
+
+  const braces = /^\s*\{([^}]*)\}\s*$/.exec(clause);
+  const parts =
+    braces?.[1]
+      ?.split(',')
+      .map((part) => part.trim())
+      .filter((part) => part !== '') ?? [];
+
+  return parts.length > 0 && parts.every((part) => part.startsWith('type '));
+};
+
+/**
  * Finds every import of a module in `src`: `import … from`, `export … from` and lazy `import('…')`.
  * @param from - The importing module's path.
  * @param source - Its source.
@@ -151,6 +226,7 @@ const getImports = (from: string, source: string): Import[] =>
       target: resolveImport(from, match[2] ?? match[3] ?? ''),
       // A lazy import has no clause and takes the whole module.
       names: match[3] === undefined ? getImportedNames(match[1] ?? '') : ['*'],
+      isTypeOnly: isTypeOnlyClause(match[1] ?? ''),
     }))
     .filter((found): found is Import => found.target !== null);
 
@@ -179,6 +255,139 @@ for (const { from, target } of appImports) {
  * @returns Whether it is a namespace below `common`, `features` or `layouts`.
  */
 const isNamespace = (unit: string): boolean => COMPONENT_GROUPS.some((group) => unit.startsWith(group));
+
+/**
+ * Splits a path into its layer and the folder below it: `/src/utils/show/x.ts` gives `utils` and `show`.
+ * @param path - A `/src/...` path.
+ * @returns The layer and the folder, empty when the path has none.
+ */
+const getLayerFolder = (path: string): { layer: string; folder: string } => {
+  const [layer = '', folder = ''] = path.split('/').slice(2, 4);
+
+  return { layer, folder };
+};
+
+/**
+ * Tells whether a file sits in a domain folder of a global layer, so it moves to its owner when it has one.
+ * Query key files in a global layer count too, in any folder: a key that one feature uses belongs to that feature.
+ * @param path - The file's `/src/...` path.
+ * @returns Whether the file is a domain file.
+ */
+const isDomainFile = (path: string): boolean => {
+  const { layer, folder } = getLayerFolder(path);
+
+  if (!GLOBAL_LAYERS.has(layer) || (layer === 'interfaces' && folder === 'api')) {
+    return false;
+  }
+
+  return path.endsWith('QueryKey.ts') || DOMAIN_FOLDERS.has(folder);
+};
+
+/**
+ * Reads which file each name of a barrel comes from.
+ * @param barrel - The barrel's path.
+ * @returns The file of each exported name.
+ */
+const getBarrelFiles = (barrel: string): Map<string, string> => {
+  const files = new Map<string, string>();
+
+  for (const match of (sources[barrel] ?? '').matchAll(
+    /\bexport\s+(?:type\s+)?\{([^}]*)\}\s*from\s*['"]([^'"]+)['"]/g,
+  )) {
+    const file = resolveImport(barrel, match[2] ?? '');
+
+    for (const part of (match[1] ?? '')
+      .split(',')
+      .map((name) => name.trim())
+      .filter((name) => name !== '')) {
+      if (file !== null) {
+        files.set(part.split(/\s+as\s+/).pop() ?? part, file);
+      }
+    }
+  }
+
+  return files;
+};
+
+/** One use of a file from outside its unit. Barrel imports count for the file each name comes from. */
+interface FileUse {
+  /** The importing module. */
+  from: string;
+  /** Whether the use takes types only. */
+  isTypeOnly: boolean;
+}
+
+/** The uses of each file from outside its unit, keyed by the file's path. */
+const usesByFile = new Map<string, FileUse[]>();
+
+for (const { from, target, names, isTypeOnly } of appImports) {
+  if (getUnit(from) === getUnit(target)) {
+    continue;
+  }
+
+  // A barrel import uses the files behind the names it takes. A `*` import uses the barrel as a whole.
+  const barrelFiles = target.endsWith('/index.ts') && isNamespace(getUnit(target)) ? getBarrelFiles(target) : null;
+  const files =
+    barrelFiles === null || names.includes('*')
+      ? [target]
+      : names.map((name) => barrelFiles.get(name)).filter((file): file is string => file !== undefined);
+
+  for (const file of files) {
+    usesByFile.set(file, [...(usesByFile.get(file) ?? []), { from, isTypeOnly }]);
+  }
+}
+
+/**
+ * Tells whether a unit only mounts a namespace when it uses a file of it: a page, a layout or `App.vue` that renders
+ * the namespace, and uses the file from its `.vue` files or for types only. A page's own composable or helper that
+ * takes the file's code makes the page a second owner instead, so the file stays shared.
+ * @param namespace - The namespace that owns the file.
+ * @param unit - The unit that uses the file.
+ * @param uses - The unit's uses of the file.
+ * @returns Whether the unit only mounts the namespace.
+ */
+const isOnlyMountedBy = (namespace: string, unit: string, uses: FileUse[]): boolean => {
+  const isMounter =
+    unit.startsWith('/src/pages/') || unit.startsWith('/src/components/layouts/') || unit === '/src/App.vue';
+
+  return (
+    isMounter &&
+    getNamespaceUsers(namespace).includes(unit) &&
+    uses.every(({ from, isTypeOnly }) => isTypeOnly || from.endsWith('.vue'))
+  );
+};
+
+/**
+ * Finds the one owner of a file from its uses.
+ * @param path - The file's path.
+ * @returns A page that is the only user, or a component namespace that every other user only mounts. Otherwise null.
+ */
+const getOwner = (path: string): string | null => {
+  const uses = usesByFile.get(path) ?? [];
+  const users = [...new Set<string>(uses.map(({ from }) => getUnit(from)))];
+  const [onlyUser] = users;
+
+  if (users.length === 1 && onlyUser !== undefined && (isNamespace(onlyUser) || onlyUser.startsWith('/src/pages/'))) {
+    return onlyUser;
+  }
+
+  // Several users: one namespace owns the file when every other user only mounts it, such as a show editor's page.
+  const owners = users.filter(
+    (candidate) =>
+      isNamespace(candidate) &&
+      users.every(
+        (user) =>
+          user === candidate ||
+          isOnlyMountedBy(
+            candidate,
+            user,
+            uses.filter(({ from }) => getUnit(from) === user),
+          ),
+      ),
+  );
+
+  return owners.length === 1 ? (owners[0] ?? null) : null;
+};
 
 /**
  * Reads the names a barrel exports.
@@ -321,35 +530,65 @@ describe('single-use parts', () => {
 
     expect(misplaced).toEqual([]);
   });
+});
 
-  it('keeps interfaces that only one module uses next to it', () => {
-    // Interfaces that other interfaces or static data use stay: data types live in src/interfaces.
+describe('vertical slices', () => {
+  it('sorts every folder of the global layers into domain or helper folders', () => {
+    // A new folder needs one decision: does a file with one owner move to it, or stay global?
+    const unsorted = [...paths]
+      .map((path) => getLayerFolder(path))
+      .filter(({ layer, folder }) => GLOBAL_LAYERS.has(layer) && !(layer === 'interfaces' && folder === 'api'))
+      .map(({ layer, folder }) => `/src/${layer}/${folder}`)
+      .filter((folder, index, folderList) => folderList.indexOf(folder) === index)
+      .filter((folder) => {
+        const name = folder.split('/').pop() ?? '';
+
+        return DOMAIN_FOLDERS.has(name) === HELPER_FOLDERS.has(name);
+      })
+      .map((folder) =>
+        folder.endsWith('.ts')
+          ? `${folder}: move the file into a domain or helper folder of its layer.`
+          : `${folder}: add its name to DOMAIN_FOLDERS or HELPER_FOLDERS.`,
+      );
+
+    expect(unsorted).toEqual([]);
+  });
+
+  it('keeps a domain file with one owner in that owner', () => {
     const misplaced = [...paths]
-      .filter((path) => path.startsWith('/src/interfaces/') && !path.startsWith('/src/interfaces/api/'))
-      .map((path) => ({ path, users: [...(usersByPath.get(path) ?? [])] }))
-      .filter(
-        ({ users }) =>
-          users.length === 1 && !users[0]?.startsWith('/src/interfaces/') && !users[0]?.startsWith('/src/data/'),
-      )
-      .map(({ path, users }) => describeMove(path, users[0] ?? ''));
+      .filter((path) => isDomainFile(path))
+      .flatMap((path) => {
+        const owner = getOwner(path);
+
+        return owner === null ? [] : [`${path}: only ${owner} uses it. Move it into ${owner}.`];
+      });
 
     expect(misplaced).toEqual([]);
   });
 
-  it('keeps composables that only one component or page uses next to it', () => {
-    const misplaced = [...paths]
-      .filter((path) => path.startsWith('/src/composables/') && !SHARED_COMPOSABLES.has(path))
-      // `use<X>Options` composables feed the filter definitions in src/data.
-      .filter((path) => !/\/use\w+Options\.ts$/.test(path))
-      .map((path) => ({ path, users: [...(usersByPath.get(path) ?? [])] }))
-      // App.vue's composables stay, because nothing sits straight in src/. Another composable of the same folder
-      // makes it a support file of that folder.
-      .filter(
-        ({ path, users }) =>
-          users.length === 1 && users[0] !== '/src/App.vue' && getFolder(users[0] ?? '') !== getFolder(path),
-      )
-      .map(({ path, users }) => describeMove(path, users[0] ?? ''));
+  it('moves a file out of its owner once another owner uses it', () => {
+    // Components, barrels and props types are a folder's public surface. Every other file there belongs to the owner.
+    const shared = [...paths]
+      .filter((path) => path.startsWith('/src/components/features/') || path.startsWith('/src/pages/'))
+      .filter((path) => !/(?:\.vue|\/index\.ts|Props\.ts)$/.test(path))
+      .filter((path) => !PUBLIC_FEATURE_FILES.has(path))
+      .flatMap((path) => {
+        const owner = getUnit(path);
+        const uses = usesByFile.get(path) ?? [];
+        const otherOwners = [...new Set<string>(uses.map(({ from }) => getUnit(from)))].filter(
+          (user) =>
+            !isOnlyMountedBy(
+              owner,
+              user,
+              uses.filter(({ from }) => getUnit(from) === user),
+            ),
+        );
 
-    expect(misplaced).toEqual([]);
+        return otherOwners.length === 0
+          ? []
+          : [`${path}: ${otherOwners.join(', ')} use it too. Move it to its global layer.`];
+      });
+
+    expect(shared).toEqual([]);
   });
 });

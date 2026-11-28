@@ -1,4 +1,4 @@
-import type { ShowEditorEpisodeProgress } from '@/interfaces/show/ShowEditorEpisodeProgress';
+import type { ShowEditorEpisodeProgress } from '../ShowEditorEpisodeProgress';
 
 import { mount } from '@vue/test-utils';
 import { afterEach, describe, expect, it, vi } from 'vitest';

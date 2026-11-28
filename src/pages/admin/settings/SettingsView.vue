@@ -11,8 +11,8 @@ import { VideoFileCheck } from '@/components/features/setting/video-file-check';
 import { VideoSettings } from '@/components/features/setting/video-settings';
 import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
 import { useStoredTab } from '@/composables/tab/useStoredTab';
-import { SettingsTab } from '@/enums/setting/SettingsTab';
 import { useSettingStore } from '@/stores/setting/useSettingStore';
+import { SettingsTab } from './SettingsTab';
 
 const { showAPIErrorSnackbar } = useCommonSnackbar();
 const settingStore = useSettingStore();

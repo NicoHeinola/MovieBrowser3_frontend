@@ -5,7 +5,7 @@ paths:
   - 'src/pages/**/*.vue'
   - 'src/pages/**/*.ts'
   - 'src/composables/**/*.ts'
-  - 'src/enums/query/**/*.ts'
+  - 'src/**/*QueryKey.ts'
   - 'src/utils/query/**/*.ts'
 ---
 
@@ -13,7 +13,8 @@ paths:
 
 ## Query Keys
 
-- Query keys are string enums in `src/enums/query/<domain>QueryKey.ts`. Give each call site its own member, even when two call sites fetch the same endpoint.
+- Query keys are string enums in `<domain>QueryKey.ts`. A key enum that one owner uses lives with that owner (`nekobt-browser/nekoBtQueryKey.ts`); a shared one lives in `src/enums/query`. Give each call site its own member, even when two call sites fetch the same endpoint.
+- Every value is unique across the app, because two keys with one value share a cache entry. `src/__tests__/queryKeys.test.ts` checks it.
 - A shared component or composable that lists one of several kinds adds the kind as the next key part, so each kind keeps its own cache entry: `[TagQueryKey.TagAutocomplete, type]`. `usePaginatedSearch` takes such a key too.
 
 ```ts

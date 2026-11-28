@@ -52,7 +52,7 @@ vi.mock('@/composables/dialog/useConfirmDialog', () => ({ useConfirmDialog: () =
 vi.mock('@/composables/snackbar/useCommonSnackbar', () => ({
   useCommonSnackbar: () => ({ showSuccessSnackbar, showWarningSnackbar }),
 }));
-vi.mock('@/composables/show/useShowTemplate', () => ({
+vi.mock('@/components/features/show/show-template-dialog/useShowTemplate', () => ({
   useShowTemplate: () => ({ isLoading: ref<boolean>(false), loadTemplate }),
 }));
 vi.mock('@/components/layouts/dialog-provider', () => ({ useDialog: () => ({ showDialog }) }));

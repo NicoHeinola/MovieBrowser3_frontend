@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 
-import { languageFlagCountries } from '@/data/torrent/languageFlagCountries';
+import { languageFlagCountries } from './languageFlagCountries';
 import 'flag-icons/css/flag-icons.min.css';
 
 const props = defineProps<{

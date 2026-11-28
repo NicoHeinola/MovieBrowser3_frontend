@@ -27,7 +27,7 @@ Reference slice: **categories**. Before writing anything, read the files it touc
 
 ## 4. Query Key
 
-- Add a string enum `enums/query/<name>QueryKey.ts`, or extend the existing one for the domain. Each call site gets its own member.
+- Add a string enum `<name>QueryKey.ts`, or extend the existing one for the domain. It starts next to its first owner, and moves to `enums/query` once several owners use it. Each call site gets its own member.
 
 ## 5. UI
 

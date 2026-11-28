@@ -5,10 +5,10 @@ import { useI18n } from 'vue-i18n';
 import { SearchFilterDrawer } from '@/components/common/filter-drawer';
 import { FloatingPagination } from '@/components/common/floating-pagination';
 import { SearchToolbar } from '@/components/common/search-toolbar';
-import { nekoBtSearchFilterDefinitions } from '@/data/nekobt/nekoBtSearchFilterDefinitions';
-import { NEKOBT_URL } from '@/data/nekobt/nekoBtUrl';
 import NekoBtBadgeHelp from './NekoBtBadgeHelp.vue';
+import { nekoBtSearchFilterDefinitions } from './nekoBtSearchFilterDefinitions';
 import NekoBtTable from './NekoBtTable.vue';
+import { NEKOBT_URL } from './nekoBtUrl';
 import { useNekoBtTorrentSearch } from './useNekoBtTorrentSearch';
 
 const isFilterDrawerVisible = ref<boolean>(false);

@@ -1,18 +1,18 @@
-import type { NyaaMirror } from '@/interfaces/nyaa/NyaaMirror';
-import type { NyaaSearchFilters } from '@/interfaces/nyaa/NyaaSearchFilters';
-import type { NyaaSearchSettings } from '@/interfaces/nyaa/NyaaSearchSettings';
+import type { NyaaMirror } from './NyaaMirror';
+import type { NyaaSearchFilters } from './NyaaSearchFilters';
+import type { NyaaSearchSettings } from './NyaaSearchSettings';
 
 import { useLocalStorage, watchDebounced } from '@vueuse/core';
 import { computed, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
-import { nyaaMirrors } from '@/data/nyaa/nyaaMirrors';
-import { nyaaSearchFilterDefinitions } from '@/data/nyaa/nyaaSearchFilterDefinitions';
-import { nyaaSortOptions } from '@/data/nyaa/nyaaSortOptions';
 import { createSearchFilters } from '@/utils/filter/createSearchFilters';
-import { getNyaaSearchUrl } from '@/utils/nyaa/getNyaaSearchUrl';
-import { getValidNyaaSearchSettings } from '@/utils/nyaa/getValidNyaaSearchSettings';
 import { getQueryString } from '@/utils/route/getQueryString';
+import { getNyaaSearchUrl } from './getNyaaSearchUrl';
+import { getValidNyaaSearchSettings } from './getValidNyaaSearchSettings';
+import { nyaaMirrors } from './nyaaMirrors';
+import { nyaaSearchFilterDefinitions } from './nyaaSearchFilterDefinitions';
+import { nyaaSortOptions } from './nyaaSortOptions';
 
 /**
  * The nyaa tab's search. nyaa can't be searched from the app, so instead of listing results it opens the search on a

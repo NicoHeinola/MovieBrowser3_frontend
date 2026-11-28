@@ -7,7 +7,7 @@ import { ChangelogDialog } from '@/components/features/changelog/changelog-dialo
 import { useDialog } from '@/components/layouts/dialog-provider';
 import { changelogEntries } from '@/data/changelog/changelogEntries';
 import { getReleasedChangelogEntries } from '@/utils/changelog/getReleasedChangelogEntries';
-import { getUnseenChangelogEntries } from '@/utils/changelog/getUnseenChangelogEntries';
+import { getUnseenChangelogEntries } from './getUnseenChangelogEntries';
 
 /** Most updates the dialog lists at once; "All updates" covers the rest. */
 const MAX_SHOWN_ENTRIES = 3;

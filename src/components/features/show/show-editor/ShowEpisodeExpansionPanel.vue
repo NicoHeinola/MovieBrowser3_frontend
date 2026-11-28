@@ -9,12 +9,12 @@ import { useI18n } from 'vue-i18n';
 import { DownloadStatusChip } from '@/components/features/download/download-status-chip';
 import { MissingVideoFileChip } from '@/components/features/show/missing-video-file-chip';
 import { useDialog } from '@/components/layouts/dialog-provider';
-import { getDownloadFileName } from '@/utils/download/getDownloadFileName';
-import { getDownloadFileStatus } from '@/utils/download/getDownloadFileStatus';
 import { formatFileSize } from '@/utils/file/formatFileSize';
 import { isEpisodeVideoMissing } from '@/utils/show/video-file/isEpisodeVideoMissing';
 import { formatDuration } from '@/utils/time/formatDuration';
 import DownloadFilePickerDialog from './DownloadFilePickerDialog.vue';
+import { getDownloadFileName } from './getDownloadFileName';
+import { getDownloadFileStatus } from './getDownloadFileStatus';
 import { injectShowEditorDownloads } from './injectShowEditorDownloads';
 import { getRules } from './showEntriesFormRules';
 

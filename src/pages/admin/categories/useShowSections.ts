@@ -8,9 +8,9 @@ import { useI18n } from 'vue-i18n';
 import { useAPIQuery } from '@/composables/api/useAPIQuery';
 import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
 import { ShowQueryKey } from '@/enums/query/showQueryKey';
-import { ShowSectionQueryKey } from '@/enums/query/showSectionQueryKey';
 import { showSectionService } from '@/services/show/showSectionService';
 import { deepClone } from '@/utils/clone/deepClone';
+import { ShowSectionQueryKey } from './showSectionQueryKey';
 
 /** The home page's category sections as the admin edits them, from `useShowSections`. */
 export interface ShowSections {

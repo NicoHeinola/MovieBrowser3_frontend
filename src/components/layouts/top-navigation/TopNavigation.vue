@@ -8,12 +8,11 @@ import { useRoute, useRouter } from 'vue-router';
 
 import { ChangelogVersionLink } from '@/components/features/changelog/changelog-version-link';
 import { LanguageMenu } from '@/components/features/locale/language-menu';
-import { PickAnotherButton } from '@/components/features/show/pick-another-button';
+import { PickAnotherButton, useSurpriseShow } from '@/components/features/show/pick-another-button';
 import { ShowSearchMenu } from '@/components/features/show/show-search-menu';
 import { SurpriseButton } from '@/components/features/show/surprise-button';
 import { UpdateNotice } from '@/components/features/version/update-notice';
 import { useConfirmDialog } from '@/composables/dialog/useConfirmDialog';
-import { useSurpriseShow } from '@/composables/show/useSurpriseShow';
 import { useAuthStore } from '@/stores/auth/useAuthStore';
 import { useShowDrawerStore } from '@/stores/show/useShowDrawerStore';
 import NavLinks from './NavLinks.vue';

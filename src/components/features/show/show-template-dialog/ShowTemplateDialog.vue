@@ -5,8 +5,8 @@ import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { BaseDialog } from '@/components/common/base-dialog';
 import { BaseForm } from '@/components/common/base-form';
-import { useShowTemplate } from '@/composables/show/useShowTemplate';
 import { getRules } from './showTemplateDialogRules';
+import { useShowTemplate } from './useShowTemplate';
 
 const props = defineProps<ShowTemplateDialogProps>();
 

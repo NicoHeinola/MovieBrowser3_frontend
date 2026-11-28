@@ -4,7 +4,7 @@ import type { ChangelogChange } from '@/interfaces/changelog/ChangelogChange';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { ChangelogChangeType } from '@/enums/changelog/ChangelogChangeType';
-import { CHANGELOG_CHANGE_TYPE_STYLES } from '@/utils/changelog/changelogChangeTypeStyles';
+import { CHANGELOG_CHANGE_TYPE_STYLES } from './changelogChangeTypeStyles';
 
 const props = defineProps<{
   /** The changes of one update. */

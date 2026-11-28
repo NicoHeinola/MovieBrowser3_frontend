@@ -4,6 +4,7 @@ import vuetify from 'eslint-config-vuetify';
 import pluginVue from 'eslint-plugin-vue';
 
 import { noRelativeLayerExit } from './eslint/rules/noRelativeLayerExit.js';
+import { noStatefulImportInHelper } from './eslint/rules/noStatefulImportInHelper.js';
 
 /** Matches an export of a value (constant, function, class, enum); type and interface exports don't count. */
 const valueDeclaration = 'VariableDeclaration|FunctionDeclaration|ClassDeclaration|TSEnumDeclaration';
@@ -54,16 +55,19 @@ const composableNaming = [
   {
     selector: 'ExportNamedDeclaration > FunctionDeclaration[id.name!=/^use[A-Z]/]',
     message:
-      'An exported function in a composable file must be a composable named useX. Move other helpers to src/utils.',
+      'An exported function in a composable file must be a composable named useX. Move helpers to files of their own.',
   },
   {
     selector:
       'ExportNamedDeclaration > VariableDeclaration > VariableDeclarator[id.name!=/^use[A-Z]/]' +
       '[init.type=/^(ArrowFunctionExpression|FunctionExpression)$/]',
     message:
-      'An exported function in a composable file must be a composable named useX. Move other helpers to src/utils.',
+      'An exported function in a composable file must be a composable named useX. Move helpers to files of their own.',
   },
 ];
+
+/** The layers a pure helper must not import: `src/utils`, and helpers that live with their owner. */
+const statefulLayers = ['components', 'composables', 'pages', 'router', 'services', 'stores'];
 
 /**
  * The layers each layer must not import, so dependencies point one way: pages and components on top, then
@@ -94,7 +98,7 @@ const layerBoundaries = [
   },
   {
     files: ['src/utils/**'],
-    forbidden: ['components', 'composables', 'pages', 'router', 'services', 'stores'],
+    forbidden: statefulLayers,
     message: 'Utilities are plain helpers. Move shared types to src/interfaces and logic that needs state up a layer.',
   },
   {
@@ -135,13 +139,40 @@ const layerBoundaries = [
   },
 }));
 
+/** This repo's own rules. Flat config allows one object per plugin name, so every block shares this one. */
+const localPlugin = {
+  rules: {
+    'no-relative-layer-exit': noRelativeLayerExit,
+    'no-stateful-import-in-helper': noStatefulImportInHelper,
+  },
+};
+
 /** Runs `noRelativeLayerExit` on all source files. Tests may import anything, so it skips them. */
 const layerFolderImports = {
   files: ['src/**'],
   ignores: ['src/**/__tests__/**'],
-  plugins: { local: { rules: { 'no-relative-layer-exit': noRelativeLayerExit } } },
+  plugins: { local: localPlugin },
   rules: { 'local/no-relative-layer-exit': 'error' },
 };
+
+/**
+ * Keeps the helpers in component and page folders pure, as the `layerBoundaries` keep `src/utils` pure. Composables
+ * and barrels are not helpers. Filter definitions may reference their `use<X>Options` composables, as in `src/data`.
+ */
+const pureHelpers = [
+  {
+    files: ['src/components/**/*.ts', 'src/pages/**/*.ts'],
+    ignores: ['src/**/__tests__/**', 'src/**/use[A-Z]*.ts', 'src/**/index.ts'],
+    plugins: { local: localPlugin },
+    rules: { 'local/no-stateful-import-in-helper': ['error', { layers: statefulLayers }] },
+  },
+  {
+    files: ['src/components/**/*SearchFilterDefinitions.ts', 'src/pages/**/*SearchFilterDefinitions.ts'],
+    rules: {
+      'local/no-stateful-import-in-helper': ['error', { layers: statefulLayers, allowed: String.raw`/use\w+Options$` }],
+    },
+  },
+];
 
 export default [
   ...(await vuetify()),
@@ -195,6 +226,8 @@ export default [
           code: 120,
           ignoreComments: true,
           ignoreUrls: true,
+          // Prettier never breaks an import path, and a file deep in a feature folder has a long one.
+          ignorePattern: String.raw`^import\s.+\sfrom\s'[^']+';$`,
         },
       ],
     },
@@ -279,4 +312,5 @@ export default [
   },
   ...layerBoundaries,
   layerFolderImports,
+  ...pureHelpers,
 ];

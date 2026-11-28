@@ -10,8 +10,8 @@ import { CoverListItem } from '@/components/common/cover-list-item';
 import { SearchResultList } from '@/components/common/search-result-list';
 import { useAPIQuery } from '@/composables/api/useAPIQuery';
 import { useDebouncedSearch } from '@/composables/search/useDebouncedSearch';
-import { MalQueryKey } from '@/enums/query/malQueryKey';
 import { malAnimeService } from '@/services/mal/malAnimeService';
+import { MalQueryKey } from './malQueryKey';
 
 const props = defineProps<MalSearchDialogProps>();
 
