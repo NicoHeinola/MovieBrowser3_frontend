@@ -22,7 +22,7 @@ paths:
 - Component and page folders are kebab-case (`show-grid`, `top-navigation`). The primary component is PascalCase and matches the folder (`ShowGrid.vue`). No `types.ts`, `helpers.ts`, `utils.ts` or `common.ts`.
 - A part that only one component folder uses goes in that folder as a private sibling: a `.vue` file (a dialog's tab panels, form sections, a dialog only it opens) or a type. It gets no subfolder and no `index.ts`, and is imported by relative path (`import NekoBtTable from './NekoBtTable.vue'`). It gets its own namespace once a second component folder imports it.
 - A feature namespace that only pages, layouts, `App.vue`, common components or `src/composables` use stays: they put features together. One that only another feature uses moves into it.
-- `src/__tests__/singleUseParts.test.ts` checks this and names the folder to move each part to. It fails for:
+- `src/__tests__/filePlacement.test.ts` checks this and names the folder to move each part to. It fails for:
   - a common namespace with fewer than two users (`confirm-dialog` and `shared-tooltip` are app-wide and stay);
   - a feature namespace with no user, or with one user that is another feature;
   - an interface outside `api/` with one user, unless that user is in `src/data` or `src/interfaces`.
@@ -48,8 +48,10 @@ A type that a lower layer needs lives in `src/interfaces`, not in the component 
 
 ## Barrels (`index.ts`)
 
-- A component namespace under `src/components/common`, `features` or `layouts` that is used outside its folder has an `index.ts`. It re-exports the primary component and closely related public types only. Imports from outside go through the folder, never the `.vue` file. Create or update the `index.ts` in the same change as the namespace.
-- Utilities, enums, services and composables get no barrels: import each file directly. Code outside a composables folder imports one `useX` file at a time, so a barrel would only alias them, and barrels inside one layer invite import cycles.
+- A component namespace under `src/components/common`, `features` or `layouts` that is used outside its folder has an `index.ts`. It is the folder's public surface: it exports exactly what code outside the folder imports, such as the component, its props types, a composable or a type. Everything else in the folder is private.
+- Code outside the folder imports through the barrel, never a file inside it. Files inside the folder import each other by relative path, never through their own barrel. Create or update the `index.ts` in the same change.
+- `src/__tests__/filePlacement.test.ts` fails for a barrel export that nothing outside imports, for an import that skips a barrel, and for a file that imports its own barrel.
+- Utilities, enums, services and composables in their global folders get no barrels: import each file directly. Barrels inside one layer invite import cycles.
 - Anywhere else, add a barrel only for a deliberate public surface that several namespaces import.
 
 ## Enums

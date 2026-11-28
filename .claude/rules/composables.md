@@ -11,7 +11,7 @@ paths:
 
 - A composable that only one component folder or page folder uses sits in that folder, with its test in the folder's `__tests__` (`selected-show-drawer/useSelectedShow.ts`, `pages/admin/show-edit/useShowEditor.ts`).
 - `src/composables/<domain>` holds the rest: composables that several folders use, the `use<X>Options` composables of the filter definitions, generic helpers that any component could use (`useScrollSpy`, `useLongPress`, `useDragScroll`) and the ones `App.vue` uses.
-- `src/__tests__/singleUseParts.test.ts` fails for a composable in `src/composables` with one user, and names the folder to move it to.
+- `src/__tests__/filePlacement.test.ts` fails for a composable in `src/composables` with one user, and names the folder to move it to.
 
 ## Files
 

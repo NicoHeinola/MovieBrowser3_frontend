@@ -7,6 +7,13 @@ const sources = import.meta.glob<string>(['/src/**/*.ts', '/src/**/*.vue', '!**/
   eager: true,
 });
 
+/** The source of every test. Tests may reach into other namespaces, but never through their own barrel. */
+const testSources = import.meta.glob<string>(['/src/**/__tests__/**/*.ts'], {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+
 const paths = new Set<string>(Object.keys(sources));
 
 /** Common namespaces that every page reaches through something else, or that a rule tells every list to use. */
@@ -97,23 +104,95 @@ const resolveImport = (from: string, specifier: string): string | null => {
   return [base, `${base}.ts`, `${base}.vue`, `${base}/index.ts`].find((candidate) => paths.has(candidate)) ?? null;
 };
 
+/** One import of a module in `src`. */
+interface Import {
+  /** The importing module. */
+  from: string;
+  /** The imported module. */
+  target: string;
+  /** The imported names: `default` for a default import, `*` for a namespace or lazy import. */
+  names: string[];
+}
+
+/**
+ * Reads the names an import clause takes, such as `{ a, type B as C }` or `D`.
+ * @param clause - The text between `import` and `from`.
+ * @returns The imported names, as the target exports them.
+ */
+const getImportedNames = (clause: string): string[] => {
+  const braces = /\{([^}]*)\}/.exec(clause);
+  const names =
+    braces?.[1]
+      ?.split(',')
+      .map((part) => part.trim().replace(/^type\s+/, ''))
+      .filter((part) => part !== '')
+      .map((part) => part.split(/\s+as\s+/, 1)[0] ?? part) ?? [];
+
+  // `* as x` takes every export. A name in front of the braces or alone is the default export.
+  if (clause.includes('*')) {
+    names.push('*');
+  } else if (/^\s*(?:type\s+)?[\w$]+\s*(?:,|$)/.test(clause)) {
+    names.push('default');
+  }
+
+  return names;
+};
+
+/**
+ * Finds every import of a module in `src`: `import … from`, `export … from` and lazy `import('…')`.
+ * @param from - The importing module's path.
+ * @param source - Its source.
+ * @returns The imports.
+ */
+const getImports = (from: string, source: string): Import[] =>
+  [...source.matchAll(/\b(?:import|export)\s([^;]*?)\bfrom\s*['"]([^'"]+)['"]|\bimport\(\s*['"]([^'"]+)['"]\s*\)/g)]
+    .map((match) => ({
+      from,
+      target: resolveImport(from, match[2] ?? match[3] ?? ''),
+      // A lazy import has no clause and takes the whole module.
+      names: match[3] === undefined ? getImportedNames(match[1] ?? '') : ['*'],
+    }))
+    .filter((found): found is Import => found.target !== null);
+
+/** Every import that the app makes. */
+const appImports = Object.entries(sources).flatMap(([path, source]) => getImports(path, source));
+
+/** Every import that a test makes. */
+const testImports = Object.entries(testSources).flatMap(([path, source]) => getImports(path, source));
+
 /** The units that import each module, keyed by its path. A unit that imports itself doesn't count. */
 const usersByPath = new Map<string, Set<string>>();
 
-for (const [path, source] of Object.entries(sources)) {
-  // `import … from`, `export … from` and lazy `import('…')`.
-  for (const match of source.matchAll(/\bfrom\s+['"]([^'"]+)['"]|\bimport\(\s*['"]([^'"]+)['"]\s*\)/g)) {
-    const target = resolveImport(path, match[1] ?? match[2] ?? '');
-
-    if (target === null || getUnit(target) === getUnit(path)) {
-      continue;
-    }
-
-    const users = usersByPath.get(target) ?? new Set<string>();
-    users.add(getUnit(path));
-    usersByPath.set(target, users);
+for (const { from, target } of appImports) {
+  if (getUnit(target) === getUnit(from)) {
+    continue;
   }
+
+  const users = usersByPath.get(target) ?? new Set<string>();
+  users.add(getUnit(from));
+  usersByPath.set(target, users);
 }
+
+/**
+ * Tells whether a unit is a component namespace.
+ * @param unit - A unit from `getUnit`.
+ * @returns Whether it is a namespace below `common`, `features` or `layouts`.
+ */
+const isNamespace = (unit: string): boolean => COMPONENT_GROUPS.some((group) => unit.startsWith(group));
+
+/**
+ * Reads the names a barrel exports.
+ * @param source - The barrel's source.
+ * @returns The exported names, as outside code imports them.
+ */
+const getBarrelExports = (source: string): string[] =>
+  [...source.matchAll(/\bexport\s+(?:type\s+)?\{([^}]*)\}/g)].flatMap((match) =>
+    (match[1] ?? '')
+      .split(',')
+      .map((part) => part.trim())
+      .filter((part) => part !== '')
+      .map((part) => part.split(/\s+as\s+/).pop() ?? part),
+  );
 
 /**
  * Collects the units that import any module of a namespace.
@@ -169,6 +248,46 @@ const describeNamespace = (namespace: string, users: string[]): string => {
 
   return describeMove(namespace, user);
 };
+
+describe('barrels', () => {
+  it('exports only what code outside the folder imports', () => {
+    const unused = [...paths]
+      .filter((path) => path.endsWith('/index.ts') && isNamespace(getUnit(path)))
+      .flatMap((barrel) => {
+        // The names that outside code takes from this barrel. A `*` import takes all of them.
+        const imported = new Set<string>(
+          appImports
+            .filter(({ from, target }) => target === barrel && getUnit(from) !== getUnit(barrel))
+            .flatMap(({ names }) => names),
+        );
+
+        return getBarrelExports(sources[barrel] ?? '')
+          .filter((name) => !imported.has(name) && !imported.has('*'))
+          .map((name) => `${barrel}: nothing outside the folder imports ${name}. Remove it from the barrel.`);
+      });
+
+    expect(unused).toEqual([]);
+  });
+
+  it('is the only way into a component folder from outside', () => {
+    const bypasses = appImports
+      .filter(({ from, target }) => isNamespace(getUnit(target)) && getUnit(from) !== getUnit(target))
+      .filter(({ target }) => !target.endsWith('/index.ts'))
+      .map(({ from, target }) => `${from}: imports ${target}. Import it from ${getUnit(target)} instead.`);
+
+    expect(bypasses).toEqual([]);
+  });
+
+  it('is never imported from inside its own folder', () => {
+    // Inside a folder, files import each other by relative path. Through the barrel, they would import themselves.
+    const ownImports = [...appImports, ...testImports]
+      .filter(({ target }) => target.endsWith('/index.ts') && isNamespace(getUnit(target)))
+      .filter(({ from, target }) => getUnit(from) === getUnit(target))
+      .map(({ from, target }) => `${from}: imports its own barrel ${target}. Import the file by its path instead.`);
+
+    expect(ownImports).toEqual([]);
+  });
+});
 
 describe('single-use parts', () => {
   it('finds component namespaces only straight below a group or a domain folder', () => {
