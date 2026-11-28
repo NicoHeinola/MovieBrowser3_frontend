@@ -151,6 +151,7 @@ const save = async (): Promise<void> => {
 - A full-width button at the bottom of a strongly rounded card (`rounded="xl"` or rounder, such as the show search menu) is `rounded="pill"`, so its shape follows the card's.
 - Show an image or video together with its URL field or link in `media-preview-card`.
 - Empty and info `v-alert`s shrink to their content with `class="flex-0-1"`; never let them stretch across the row. Empty results ("nothing matches") are such an alert, also inside lists and dialogs, never a disabled `v-list-item`.
+- Hover hints on elements that repeat in a table or long list go in a `data-hint` attribute inside one `shared-tooltip`, not a `v-tooltip` on each element. Every `v-tooltip` mounts a component, and a page of them makes the page slow to open (the nekoBT table, #100).
 - A field's explanation is a `mdi-help-circle` icon in its `#prepend` slot with `v-tooltip:bottom` (the settings page), not a persistent `hint`, which pushes the buttons beside the field out of line.
 - A success snackbar is one short sentence. Anything the user should act on (genres without a category) goes in its own `showWarningSnackbar`.
 - A common component does one thing: to group or place several, add a container component (`floating-container` around `floating-action-button`s) instead of a slot on one of them.

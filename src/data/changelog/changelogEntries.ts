@@ -55,6 +55,10 @@ export const changelogEntries: ChangelogEntry[] = [
       },
       {
         type: ChangelogChangeType.Fixed,
+        text: 'The Torrents page opens and changes pages without lagging.',
+      },
+      {
+        type: ChangelogChangeType.Fixed,
         text: 'Importing many downloads no longer holds up watch progress, new downloads and checks.',
       },
       {
