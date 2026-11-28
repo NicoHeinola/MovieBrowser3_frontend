@@ -125,8 +125,8 @@ const openUrl = (url: string): void => {
       />
     </v-col>
     <v-col class="d-flex ga-2 align-center" cols="12">
-      <span class="text-title-small">{{ t('show.entryLinks') }}</span>
-      <v-icon icon="mdi-help-circle" size="small" v-tooltip:bottom="t('show.entryLinksHint')" />
+      <v-icon icon="mdi-help-circle" v-tooltip:bottom="t('show.entryLinksHint')" />
+      <span>{{ t('show.entryLinks') }}</span>
     </v-col>
     <v-col cols="12">
       <form-item-list :has-items="(entry.links?.length ?? 0) > 0">
