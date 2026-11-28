@@ -15,7 +15,7 @@ import { TagType } from '@/enums/tag/TagType';
 import { urlRule } from '@/rules/urlRule';
 import { getUnsavedRowKey } from '@/utils/sortable/getUnsavedRowKey';
 import { getWebsiteHostname } from '@/utils/website/getWebsiteHostname';
-import FormItemList from './FormItemList.vue';
+import FormItemList from '../FormItemList.vue';
 import { getRules } from './showEntriesFormRules';
 
 const { showTitle = '' } = defineProps<{

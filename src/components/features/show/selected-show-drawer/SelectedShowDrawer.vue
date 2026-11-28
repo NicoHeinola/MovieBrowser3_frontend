@@ -5,8 +5,8 @@ import { useDisplay } from 'vuetify';
 import { SectionContainer } from '@/components/common/section-container';
 import { useShowDrawerStore } from '@/stores/show/useShowDrawerStore';
 import { useVideoAudioStore } from '@/stores/video/useVideoAudioStore';
+import SelectedShowEntries from './entries/SelectedShowEntries.vue';
 import RelatedShowsPanel from './RelatedShowsPanel.vue';
-import SelectedShowEntries from './SelectedShowEntries.vue';
 import SelectedShowHero from './SelectedShowHero.vue';
 import { useSelectedShow } from './useSelectedShow';
 

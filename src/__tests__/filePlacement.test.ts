@@ -33,6 +33,23 @@ const PUBLIC_FEATURE_FILES = new Set<string>([
   '/src/components/features/show/latest-shows-panel/latestShowsMaxCols.ts',
 ]);
 
+/** Subfolder names that sort files by kind instead of by part. They would rebuild the global layers inside a folder. */
+const KIND_FOLDER_NAMES = new Set<string>([
+  'common',
+  'components',
+  'composables',
+  'constants',
+  'data',
+  'enums',
+  'helpers',
+  'interfaces',
+  'lib',
+  'parts',
+  'shared',
+  'types',
+  'utils',
+]);
+
 /** The global layers whose domain folders get sliced: a file with one owner moves to that owner. */
 const GLOBAL_LAYERS = new Set<string>(['utils', 'data', 'interfaces', 'composables', 'enums']);
 
@@ -248,6 +265,17 @@ for (const { from, target } of appImports) {
   users.add(getUnit(from));
   usersByPath.set(target, users);
 }
+
+/**
+ * Names a namespace's primary component: the folder name in PascalCase, such as `ShowEditor` for `show-editor`.
+ * @param namespace - The namespace folder.
+ * @returns The component name, without `.vue`.
+ */
+const getPrimaryComponentName = (namespace: string): string =>
+  (namespace.split('/').pop() ?? '')
+    .split('-')
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join('');
 
 /**
  * Tells whether a unit is a component namespace.
@@ -499,14 +527,39 @@ describe('barrels', () => {
 });
 
 describe('single-use parts', () => {
-  it('finds component namespaces only straight below a group or a domain folder', () => {
-    // Domain folders hold only folders, so every module sits straight in its namespace. A module in a domain folder
-    // would turn the domain folder into one namespace, and the other checks would miss imports inside it.
-    const nested = [...paths]
-      .filter((path) => COMPONENT_GROUPS.some((group) => path.startsWith(group)))
-      .filter((path) => path.slice(getUnit(path).length + 1).includes('/'));
+  it('finds every component namespace by its barrel or primary component', () => {
+    // Domain folders hold only folders. A module straight in a domain folder would turn it into one namespace, and its
+    // namespaces into subfolders, so the other checks would miss the imports between them.
+    const unnamed = [...new Set<string>([...paths].map((path) => getUnit(path)))]
+      .filter((unit) => isNamespace(unit))
+      .filter((unit) => !paths.has(`${unit}/index.ts`) && !paths.has(`${unit}/${getPrimaryComponentName(unit)}.vue`))
+      .map((unit) => `${unit}: holds files but has no index.ts or ${getPrimaryComponentName(unit)}.vue.`);
 
-    expect(nested).toEqual([]);
+    expect(unnamed).toEqual([]);
+  });
+
+  it('groups the parts of a component in one level of subfolders named after the part', () => {
+    const badFolders = [...paths]
+      .filter((path) => isNamespace(getUnit(path)))
+      .flatMap((path) => {
+        const [subfolder, ...rest] = path.slice(getUnit(path).length + 1).split('/');
+
+        if (rest.length === 0 || subfolder === undefined) {
+          return [];
+        }
+
+        if (rest.length > 1) {
+          return [`${path}: subfolders go one level deep. Move it up into ${getUnit(path)}/${subfolder}.`];
+        }
+
+        if (KIND_FOLDER_NAMES.has(subfolder)) {
+          return [`${path}: ${subfolder}/ names a kind of file. Name the subfolder after the part, such as entries/.`];
+        }
+
+        return rest[0] === 'index.ts' ? [`${path}: a subfolder is private and has no barrel.`] : [];
+      });
+
+    expect(badFolders).toEqual([]);
   });
 
   it('keeps common namespaces that fewer than two others use next to their user', () => {

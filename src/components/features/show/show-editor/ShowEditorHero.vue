@@ -9,7 +9,7 @@ import { formatFileSize } from '@/utils/file/formatFileSize';
 import { getPrimaryTitle } from '@/utils/show/getPrimaryTitle';
 import { getShowVideoBytes } from '@/utils/show/video-file/getShowVideoBytes';
 import { formatRuntime } from '@/utils/time/formatRuntime';
-import { getShowVideoSeconds } from './getShowVideoSeconds';
+import { getShowVideoSeconds } from './video-files/getShowVideoSeconds';
 
 const props = defineProps<{
   /** The show being edited; the hero follows its unsaved changes as a live preview. */

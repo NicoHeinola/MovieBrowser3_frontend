@@ -7,7 +7,7 @@ import { computed, ref, useTemplateRef } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { formatFileSize } from '@/utils/file/formatFileSize';
 import { getEntryVideoBytes } from '@/utils/show/video-file/getEntryVideoBytes';
-import { isEpisodeVideoFile } from './isEpisodeVideoFile';
+import { isEpisodeVideoFile } from '../video-files/isEpisodeVideoFile';
 import ShowEntryEpisodesFormPart from './ShowEntryEpisodesFormPart.vue';
 import ShowEntryGeneralFormPart from './ShowEntryGeneralFormPart.vue';
 

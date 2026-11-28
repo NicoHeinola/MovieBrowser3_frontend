@@ -1,13 +1,13 @@
-import type { NekoBtSearchFilters } from './NekoBtSearchFilters';
+import type { NekoBtSearchFilters } from './filters/NekoBtSearchFilters';
 import type { NekoBtTorrent } from '@/interfaces/api/models/NekoBtTorrent';
 
 import { usePaginatedSearch } from '@/composables/search/usePaginatedSearch';
 import { nekoBtTorrentService } from '@/services/nekobt/nekoBtTorrentService';
 import { createSearchFilters } from '@/utils/filter/createSearchFilters';
-import { NekoBtAudioLanguage } from './NekoBtAudioLanguage';
+import { NekoBtAudioLanguage } from './filters/NekoBtAudioLanguage';
+import { nekoBtSearchFilterDefinitions } from './filters/nekoBtSearchFilterDefinitions';
 import { NEKOBT_MAX_PAGE } from './nekoBtMaxPage';
 import { NekoBtQueryKey } from './nekoBtQueryKey';
-import { nekoBtSearchFilterDefinitions } from './nekoBtSearchFilterDefinitions';
 import { nekoBtSortValues } from './nekoBtSortValues';
 
 /**

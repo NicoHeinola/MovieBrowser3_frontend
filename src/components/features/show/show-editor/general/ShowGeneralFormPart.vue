@@ -5,7 +5,7 @@ import { useI18n } from 'vue-i18n';
 import { CategoryAutocomplete } from '@/components/features/category-autocomplete';
 import { useConfirmDialog } from '@/composables/dialog/useConfirmDialog';
 import { getPrimaryTitle } from '@/utils/show/getPrimaryTitle';
-import FormItemList from './FormItemList.vue';
+import FormItemList from '../FormItemList.vue';
 import { getRules } from './showGeneralFormRules';
 
 const show = defineModel<ShowGeneralFormData>('show', { required: true });

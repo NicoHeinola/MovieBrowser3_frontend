@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ShowEditorDownloads, ShowEditorTorrent } from './ShowEditorDownloads';
+import type { ShowEditorDownloads, ShowEditorTorrent } from './downloads/ShowEditorDownloads';
 import type { ShowEditorSection } from './ShowEditorSection';
 import type { Download } from '@/interfaces/api/models/Download';
 import type { Show } from '@/interfaces/api/models/Show';
@@ -17,13 +17,13 @@ import { DownloadStatus } from '@/enums/download/DownloadStatus';
 import { getDownloadRate } from '@/utils/download/getDownloadRate';
 import { hasDownloadProgress } from '@/utils/download/hasDownloadProgress';
 import { isDownloadCompleted } from '@/utils/download/isDownloadCompleted';
-import { getPickedDownloadFileIndexes } from './getPickedDownloadFileIndexes';
-import { showEditorDownloadsKey } from './showEditorDownloadsKey';
+import { getPickedDownloadFileIndexes } from './downloads/getPickedDownloadFileIndexes';
+import { showEditorDownloadsKey } from './downloads/showEditorDownloadsKey';
+import ShowEntriesFormPart from './entries/ShowEntriesFormPart.vue';
+import ShowGeneralFormPart from './general/ShowGeneralFormPart.vue';
+import ShowLinksFormPart from './links/ShowLinksFormPart.vue';
+import ShowUiFormPart from './media/ShowUiFormPart.vue';
 import ShowEditorSectionNav from './ShowEditorSectionNav.vue';
-import ShowEntriesFormPart from './ShowEntriesFormPart.vue';
-import ShowGeneralFormPart from './ShowGeneralFormPart.vue';
-import ShowLinksFormPart from './ShowLinksFormPart.vue';
-import ShowUiFormPart from './ShowUiFormPart.vue';
 
 /**
  * Where the sticky table of contents and a section picked from it stop, in pixels from the top of the window: below

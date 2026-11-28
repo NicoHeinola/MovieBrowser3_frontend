@@ -5,7 +5,7 @@ import { useI18n } from 'vue-i18n';
 import { useConfirmDialog } from '@/composables/dialog/useConfirmDialog';
 import { ShowLinkType } from '@/enums/show/ShowLinkType';
 import { getPrimaryTitle } from '@/utils/show/getPrimaryTitle';
-import FormItemList from './FormItemList.vue';
+import FormItemList from '../FormItemList.vue';
 import ShowAutocomplete from './ShowAutocomplete.vue';
 import { getRules } from './showLinksFormRules';
 import ShowLinkTypeSelect from './ShowLinkTypeSelect.vue';

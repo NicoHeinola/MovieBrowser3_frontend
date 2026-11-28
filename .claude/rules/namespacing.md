@@ -22,7 +22,8 @@ paths:
 - Component and page folders are kebab-case (`show-grid`, `top-navigation`). The primary component is PascalCase and matches the folder (`ShowGrid.vue`). No `types.ts`, `helpers.ts`, `utils.ts` or `common.ts`.
 - A file that has one owner lives in its owner's folder. The owner is the one component folder or the one page that uses it. This holds for parts (`.vue`) and for the files of the global layers' domain folders: composables, helpers, types, enums, data lists and query keys. For example, `nyaa-search` holds its search composable, filter definitions, mirrors list, settings type and URL helpers.
 - A page, layout or `App.vue` that mounts the owner doesn't count as a second owner when it uses the file from its `.vue` files, or for types only. A page's own composable or helper that takes the file's code does count, so the file stays shared. Otherwise that page code would load the owner's components through its barrel.
-- Such a private sibling gets no subfolder and no `index.ts`, and the owner imports it by relative path (`import NekoBtTable from './NekoBtTable.vue'`). It moves out once a second owner uses it: a component to its own namespace, any other file to its global layer.
+- Such a private sibling gets no `index.ts`, and the owner imports it by relative path (`import NekoBtTable from './table/NekoBtTable.vue'`). It moves out once a second owner uses it: a component to its own namespace, any other file to its global layer.
+- Once a part of a component has about three files of its own, they go in a kebab-case subfolder named after the part, with its own `__tests__`: `show-editor/entries/`, `nekobt-browser/filters/`. Subfolders go one level deep and have no `index.ts`. A subfolder never names a kind of file (`types/`, `utils/`, `components/`), because that would rebuild the global layers inside one folder. The main component, the `index.ts` and the files that several parts share stay at the top.
 - A file that several owners use lives in its global layer (`src/utils`, `src/data`, `src/interfaces`, `src/composables` or `src/enums`), in a domain folder (`show`, `website`). So does a file that only a store, a global composable or `App.vue` uses. Files in a helper folder (`env`, `sortable`, `pointer`) stay global even with one owner, because any part of the app could use them. Services, stores and `src/interfaces/api` keep their own layers.
 - A feature namespace that only pages, layouts, `App.vue`, common components or `src/composables` use stays: they put features together. One that only another feature uses moves into it.
 - `src/__tests__/filePlacement.test.ts` checks this and names the folder to move each file to. It fails for:
@@ -30,7 +31,9 @@ paths:
   - a feature namespace with no user, or with one user that is another feature;
   - a file in a domain folder of a global layer, or a query key, that has one owner;
   - a file in a feature or page folder, other than a component, barrel or props type, that a second owner uses. The few files that describe their component, such as the latest shows panel's column count, are listed in `PUBLIC_FEATURE_FILES`;
-  - a folder of a global layer that is in neither `DOMAIN_FOLDERS` nor `HELPER_FOLDERS`. A new folder goes in one of the two lists.
+  - a folder of a global layer that is in neither `DOMAIN_FOLDERS` nor `HELPER_FOLDERS`. A new folder goes in one of the two lists;
+  - a component namespace without an `index.ts` or primary component, which is how a stray file in a domain folder shows up;
+  - a subfolder two levels deep, named after a kind of file, or with an `index.ts`.
 
 ## Layer Boundaries
 

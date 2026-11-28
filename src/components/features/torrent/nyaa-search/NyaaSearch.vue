@@ -5,8 +5,8 @@ import { useI18n } from 'vue-i18n';
 import { SearchFilterDrawer } from '@/components/common/filter-drawer';
 import { SearchToolbar } from '@/components/common/search-toolbar';
 import { SplitButton } from '@/components/common/split-button';
+import { nyaaSearchFilterDefinitions } from './filters/nyaaSearchFilterDefinitions';
 import { nyaaMirrors } from './nyaaMirrors';
-import { nyaaSearchFilterDefinitions } from './nyaaSearchFilterDefinitions';
 import { nyaaSortOptions } from './nyaaSortOptions';
 import { useNyaaSearch } from './useNyaaSearch';
 

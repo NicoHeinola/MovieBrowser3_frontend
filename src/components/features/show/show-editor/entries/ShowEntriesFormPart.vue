@@ -11,7 +11,7 @@ import { ShowEntryType } from '@/enums/show/ShowEntryType';
 import { getPrimaryTitle } from '@/utils/show/getPrimaryTitle';
 import { getUnsavedRowKey } from '@/utils/sortable/getUnsavedRowKey';
 import { renumberItems } from '@/utils/sortable/renumberItems';
-import FormItemList from './FormItemList.vue';
+import FormItemList from '../FormItemList.vue';
 import ShowEntryExpansionPanel from './ShowEntryExpansionPanel.vue';
 
 const show = defineModel<ShowEntriesFormData>('show', { required: true });

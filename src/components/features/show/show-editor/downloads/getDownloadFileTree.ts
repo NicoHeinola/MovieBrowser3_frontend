@@ -1,6 +1,6 @@
 import type { DownloadFile } from '@/interfaces/api/models/DownloadFile';
 
-import { compareNamesNaturally } from './compareNamesNaturally';
+import { compareNamesNaturally } from '../compareNamesNaturally';
 
 /** One row of a torrent's file tree: a folder with its rows inside, or a file. */
 export interface DownloadFileTreeNode {

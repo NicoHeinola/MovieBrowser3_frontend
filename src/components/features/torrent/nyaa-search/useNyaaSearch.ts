@@ -1,5 +1,5 @@
+import type { NyaaSearchFilters } from './filters/NyaaSearchFilters';
 import type { NyaaMirror } from './NyaaMirror';
-import type { NyaaSearchFilters } from './NyaaSearchFilters';
 import type { NyaaSearchSettings } from './NyaaSearchSettings';
 
 import { useLocalStorage, watchDebounced } from '@vueuse/core';
@@ -8,10 +8,10 @@ import { useRoute, useRouter } from 'vue-router';
 
 import { createSearchFilters } from '@/utils/filter/createSearchFilters';
 import { getQueryString } from '@/utils/route/getQueryString';
+import { nyaaSearchFilterDefinitions } from './filters/nyaaSearchFilterDefinitions';
 import { getNyaaSearchUrl } from './getNyaaSearchUrl';
 import { getValidNyaaSearchSettings } from './getValidNyaaSearchSettings';
 import { nyaaMirrors } from './nyaaMirrors';
-import { nyaaSearchFilterDefinitions } from './nyaaSearchFilterDefinitions';
 import { nyaaSortOptions } from './nyaaSortOptions';
 
 /**

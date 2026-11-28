@@ -1,4 +1,4 @@
-export type { EntryWithEpisodeDownloads } from './EntryWithEpisodeDownloads';
+export type { EntryWithEpisodeDownloads } from './downloads/EntryWithEpisodeDownloads';
 export { default as ShowEditor } from './ShowEditor.vue';
 export type { ShowEditorEpisodeProgress } from './ShowEditorEpisodeProgress';
 export { default as ShowEditorHero } from './ShowEditorHero.vue';

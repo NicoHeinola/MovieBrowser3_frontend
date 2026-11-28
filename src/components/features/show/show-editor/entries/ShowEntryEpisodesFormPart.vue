@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { DownloadFilePickerInput, PickedDownloadFiles } from './downloadFilePickerDialogProps';
+import type { DownloadFilePickerInput, PickedDownloadFiles } from '../downloads/downloadFilePickerDialogProps';
 import type { EpisodeFormData } from './EpisodeFormData';
 import type { ShowEntryFormData } from './ShowEntryFormData';
 import { computed, ref, useTemplateRef } from 'vue';
@@ -11,14 +11,14 @@ import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
 import { useSortableItems } from '@/composables/sortable/useSortableItems';
 import { getUnsavedRowKey } from '@/utils/sortable/getUnsavedRowKey';
 import { renumberItems } from '@/utils/sortable/renumberItems';
-import DownloadFilePickerDialog from './DownloadFilePickerDialog.vue';
-import { episodeVideoFileExtensions } from './episodeVideoFileExtensions';
-import FormItemList from './FormItemList.vue';
-import { getDownloadFileName } from './getDownloadFileName';
-import { getEpisodeNameFromFilename } from './getEpisodeNameFromFilename';
-import { injectShowEditorDownloads } from './injectShowEditorDownloads';
+import DownloadFilePickerDialog from '../downloads/DownloadFilePickerDialog.vue';
+import { getDownloadFileName } from '../downloads/getDownloadFileName';
+import { injectShowEditorDownloads } from '../downloads/injectShowEditorDownloads';
+import FormItemList from '../FormItemList.vue';
+import { episodeVideoFileExtensions } from '../video-files/episodeVideoFileExtensions';
+import { getEpisodeNameFromFilename } from '../video-files/getEpisodeNameFromFilename';
+import { sortFilesByName } from '../video-files/sortFilesByName';
 import ShowEpisodeExpansionPanel from './ShowEpisodeExpansionPanel.vue';
-import { sortFilesByName } from './sortFilesByName';
 
 const entry = defineModel<ShowEntryFormData>('entry', { required: true });
 

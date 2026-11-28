@@ -8,9 +8,9 @@ import { useI18n } from 'vue-i18n';
 
 import { BaseDialog } from '@/components/common/base-dialog';
 import { formatFileSize } from '@/utils/file/formatFileSize';
+import { isEpisodeVideoFile } from '../video-files/isEpisodeVideoFile';
 import { getDownloadFileName } from './getDownloadFileName';
 import { getDownloadFileTree } from './getDownloadFileTree';
-import { isEpisodeVideoFile } from './isEpisodeVideoFile';
 
 const props = defineProps<DownloadFilePickerDialogProps>();
 

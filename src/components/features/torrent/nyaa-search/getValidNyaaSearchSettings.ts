@@ -1,9 +1,9 @@
 import type { NyaaSearchSettings } from './NyaaSearchSettings';
 
-import { nyaaCategories } from './nyaaCategories';
+import { nyaaCategories } from './filters/nyaaCategories';
+import { nyaaTrustFilters } from './filters/nyaaTrustFilters';
 import { nyaaMirrors } from './nyaaMirrors';
 import { nyaaSortOptions } from './nyaaSortOptions';
-import { nyaaTrustFilters } from './nyaaTrustFilters';
 
 /**
  * Picks a stored value when it is one of the allowed ones.

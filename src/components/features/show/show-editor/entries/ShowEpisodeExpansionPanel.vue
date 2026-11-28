@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { DownloadFilePickerInput, PickedDownloadFiles } from './downloadFilePickerDialogProps';
+import type { DownloadFilePickerInput, PickedDownloadFiles } from '../downloads/downloadFilePickerDialogProps';
 import type { EpisodeFormData } from './EpisodeFormData';
 import type { DownloadStatus } from '@/enums/download/DownloadStatus';
 import type { ComponentPublicInstance } from 'vue';
@@ -12,10 +12,10 @@ import { useDialog } from '@/components/layouts/dialog-provider';
 import { formatFileSize } from '@/utils/file/formatFileSize';
 import { isEpisodeVideoMissing } from '@/utils/show/video-file/isEpisodeVideoMissing';
 import { formatDuration } from '@/utils/time/formatDuration';
-import DownloadFilePickerDialog from './DownloadFilePickerDialog.vue';
-import { getDownloadFileName } from './getDownloadFileName';
-import { getDownloadFileStatus } from './getDownloadFileStatus';
-import { injectShowEditorDownloads } from './injectShowEditorDownloads';
+import DownloadFilePickerDialog from '../downloads/DownloadFilePickerDialog.vue';
+import { getDownloadFileName } from '../downloads/getDownloadFileName';
+import { getDownloadFileStatus } from '../downloads/getDownloadFileStatus';
+import { injectShowEditorDownloads } from '../downloads/injectShowEditorDownloads';
 import { getRules } from './showEntriesFormRules';
 
 const { t, locale } = useI18n();

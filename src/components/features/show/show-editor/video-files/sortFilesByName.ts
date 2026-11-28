@@ -1,4 +1,4 @@
-import { compareNamesNaturally } from './compareNamesNaturally';
+import { compareNamesNaturally } from '../compareNamesNaturally';
 
 /**
  * Sort files by name in natural order, so `Episode 2` comes before `Episode 10`.

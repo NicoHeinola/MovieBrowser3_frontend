@@ -10,9 +10,9 @@ import { useCopyText } from '@/composables/clipboard/useCopyText';
 import { useDataTableSort } from '@/composables/table/useDataTableSort';
 import { formatFileSize } from '@/utils/file/formatFileSize';
 import { formatDateTime } from '@/utils/time/formatDateTime';
-import DownloadIntoShowDialog from './DownloadIntoShowDialog.vue';
-import { getNekoBtBadges } from './getNekoBtBadges';
-import NekoBtBadge from './NekoBtBadge.vue';
+import { getNekoBtBadges } from '../badges/getNekoBtBadges';
+import NekoBtBadge from '../badges/NekoBtBadge.vue';
+import DownloadIntoShowDialog from '../download-dialog/DownloadIntoShowDialog.vue';
 import NekoBtLanguageFlags from './NekoBtLanguageFlags.vue';
 
 const props = defineProps<{

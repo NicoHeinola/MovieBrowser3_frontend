@@ -39,6 +39,12 @@ ruleTester.run('no-stateful-import-in-helper', noStatefulImportInHelper, {
   valid: [
     // Its own private files, and other helpers, data, types and enums.
     helperCase("import { normalizeWebsiteUrl } from './normalizeWebsiteUrl';"),
+    // A helper in a part subfolder reaching a file of another part of the same component folder.
+    {
+      code: "import { isEpisodeVideoFile } from '../video-files/isEpisodeVideoFile';",
+      filename: path.join(srcDir, 'components/features/show/show-editor/downloads/getDownloadFileTree.ts'),
+      options,
+    },
     helperCase("import { formatFileSize } from '@/utils/file/formatFileSize';"),
     helperCase("import { i18n } from '@/plugins/i18n';"),
     helperCase("import { NekoBtLevel } from '@/enums/nekobt/NekoBtLevel';"),

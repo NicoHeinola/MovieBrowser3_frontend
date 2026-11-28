@@ -1,5 +1,5 @@
-import type { EpisodeFormData } from '../EpisodeFormData';
-import type { ShowEntryFormData } from '../ShowEntryFormData';
+import type { EpisodeFormData } from '../entries/EpisodeFormData';
+import type { ShowEntryFormData } from '../entries/ShowEntryFormData';
 
 import { shallowMount } from '@vue/test-utils';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -9,9 +9,9 @@ import { createVuetify } from 'vuetify';
 
 import { useSortableItems } from '@/composables/sortable/useSortableItems';
 import { deepClone } from '@/utils/clone/deepClone';
-import ShowEntriesFormPart from '../ShowEntriesFormPart.vue';
-import ShowEntryEpisodesFormPart from '../ShowEntryEpisodesFormPart.vue';
-import ShowEntryExpansionPanel from '../ShowEntryExpansionPanel.vue';
+import ShowEntriesFormPart from '../entries/ShowEntriesFormPart.vue';
+import ShowEntryEpisodesFormPart from '../entries/ShowEntryEpisodesFormPart.vue';
+import ShowEntryExpansionPanel from '../entries/ShowEntryExpansionPanel.vue';
 
 vi.mock('@/composables/sortable/useSortableItems', () => ({
   useSortableItems: vi.fn(() => []),
