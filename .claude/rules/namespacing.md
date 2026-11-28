@@ -20,7 +20,12 @@ paths:
 
 - Every new file under `src/` goes in a namespace folder for one logical unit, never straight into `src/components`, `src/pages`, `src/utils`, `src/plugins` or `src/services`. Reuse a namespace when the file belongs to it; start a new one for an unrelated job.
 - Component and page folders are kebab-case (`show-grid`, `top-navigation`). The primary component is PascalCase and matches the folder (`ShowGrid.vue`). No `types.ts`, `helpers.ts`, `utils.ts` or `common.ts`.
-- A component folder may hold private sibling `.vue` files that only its primary component uses (a dialog's tab panels, form sections). They get no folder of their own, are imported by relative path and are not exported. One that gets reused elsewhere moves to its own namespace.
+- A part that only one component folder uses goes in that folder as a private sibling: a `.vue` file (a dialog's tab panels, form sections, a dialog only it opens) or a type. It gets no subfolder and no `index.ts`, and is imported by relative path (`import NekoBtTable from './NekoBtTable.vue'`). It gets its own namespace once a second component folder imports it.
+- A feature namespace that only pages, layouts, `App.vue`, common components or `src/composables` use stays: they put features together. One that only another feature uses moves into it.
+- `src/__tests__/singleUseParts.test.ts` checks this and names the folder to move each part to. It fails for:
+  - a common namespace with fewer than two users (`confirm-dialog` and `shared-tooltip` are app-wide and stay);
+  - a feature namespace with no user, or with one user that is another feature;
+  - an interface outside `api/` with one user, unless that user is in `src/data` or `src/interfaces`.
 
 ## Layer Boundaries
 

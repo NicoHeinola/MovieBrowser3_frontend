@@ -8,11 +8,11 @@ import { FloatingPagination } from '@/components/common/floating-pagination';
 import { ResultCount } from '@/components/common/result-count';
 import { SearchToolbar } from '@/components/common/search-toolbar';
 import { useWebsiteEditDialog } from '@/composables/website/useWebsiteEditDialog';
-import { useWebsiteFavoriteToggle } from '@/composables/website/useWebsiteFavoriteToggle';
-import { useWebsiteSearch } from '@/composables/website/useWebsiteSearch';
 import { websiteSearchFilterDefinitions } from '@/data/website/websiteSearchFilterDefinitions';
 import { websiteSortOptions } from '@/data/website/websiteSortOptions';
-import { WebsiteCard } from '../website-card';
+import { useWebsiteFavoriteToggle } from './useWebsiteFavoriteToggle';
+import { useWebsiteSearch } from './useWebsiteSearch';
+import WebsiteCard from './WebsiteCard.vue';
 
 const isFilterDrawerVisible = ref<boolean>(false);
 

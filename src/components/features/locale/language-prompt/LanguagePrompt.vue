@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { onMounted } from 'vue';
 
-import { LanguageDialog } from '@/components/features/locale/language-dialog';
 import { useDialog } from '@/components/layouts/dialog-provider';
 import { useLocale } from '@/composables/locale/useLocale';
+import LanguageDialog from './LanguageDialog.vue';
 
 const dialog = useDialog();
 const { hasChosenLocale } = useLocale();

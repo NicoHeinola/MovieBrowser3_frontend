@@ -5,11 +5,11 @@ import { useI18n } from 'vue-i18n';
 import { SearchFilterDrawer } from '@/components/common/filter-drawer';
 import { FloatingPagination } from '@/components/common/floating-pagination';
 import { SearchToolbar } from '@/components/common/search-toolbar';
-import { useNekoBtTorrentSearch } from '@/composables/nekobt/useNekoBtTorrentSearch';
 import { nekoBtSearchFilterDefinitions } from '@/data/nekobt/nekoBtSearchFilterDefinitions';
 import { NEKOBT_URL } from '@/data/nekobt/nekoBtUrl';
-import { NekoBtBadgeHelp } from '../nekobt-badge-help';
-import { NekoBtTable } from '../nekobt-table';
+import NekoBtBadgeHelp from './NekoBtBadgeHelp.vue';
+import NekoBtTable from './NekoBtTable.vue';
+import { useNekoBtTorrentSearch } from './useNekoBtTorrentSearch';
 
 const isFilterDrawerVisible = ref<boolean>(false);
 

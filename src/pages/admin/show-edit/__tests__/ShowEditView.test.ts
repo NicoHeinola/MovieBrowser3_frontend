@@ -44,8 +44,8 @@ const template = {
 
 const checkShow = vi.fn();
 
-vi.mock('@/composables/show/useShowEditor', () => ({ useShowEditor: () => editor }));
-vi.mock('@/composables/video-file-check/useShowVideoFileCheck', () => ({
+vi.mock('../useShowEditor', () => ({ useShowEditor: () => editor }));
+vi.mock('../useShowVideoFileCheck', () => ({
   useShowVideoFileCheck: () => ({ isChecking: ref<boolean>(false), checkShow }),
 }));
 vi.mock('@/composables/dialog/useConfirmDialog', () => ({ useConfirmDialog: () => ({ confirm }) }));

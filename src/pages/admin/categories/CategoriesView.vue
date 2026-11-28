@@ -13,10 +13,10 @@ import { ShowSectionEditDialog } from '@/components/features/show-section-edit-d
 import { ShowSectionList } from '@/components/features/show-section-list';
 import { useDialog } from '@/components/layouts/dialog-provider';
 import { useAPIQuery } from '@/composables/api/useAPIQuery';
-import { useShowSections } from '@/composables/show/useShowSections';
 import { CategoryQueryKey } from '@/enums/query/categoryQueryKey';
 import { categoryService } from '@/services/show/categoryService';
 import { deepClone } from '@/utils/clone/deepClone';
+import { useShowSections } from './useShowSections';
 
 const dialog = useDialog();
 const { t } = useI18n();

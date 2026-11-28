@@ -4,7 +4,6 @@ import type { ShowEntriesFormData } from './ShowEntriesFormData';
 import type { ShowEntryFormData } from './ShowEntryFormData';
 import { computed, ref, useTemplateRef } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { FormItemList } from '@/components/common/form-item-list';
 import { SortableItem } from '@/components/common/sortable-item';
 import { useConfirmDialog } from '@/composables/dialog/useConfirmDialog';
 import { useSortableItems } from '@/composables/sortable/useSortableItems';
@@ -12,6 +11,7 @@ import { ShowEntryType } from '@/enums/show/ShowEntryType';
 import { getPrimaryTitle } from '@/utils/show/getPrimaryTitle';
 import { getUnsavedRowKey } from '@/utils/sortable/getUnsavedRowKey';
 import { renumberItems } from '@/utils/sortable/renumberItems';
+import FormItemList from './FormItemList.vue';
 import ShowEntryExpansionPanel from './ShowEntryExpansionPanel.vue';
 
 const show = defineModel<ShowEntriesFormData>('show', { required: true });

@@ -5,11 +5,11 @@ import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { TitledSection } from '@/components/common/titled-section';
-import { BackupTable } from '@/components/features/backup/backup-table';
 import { useAPIQuery } from '@/composables/api/useAPIQuery';
 import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
 import { BackupQueryKey } from '@/enums/query/backupQueryKey';
 import { backupService } from '@/services/backup/backupService';
+import BackupTable from './BackupTable.vue';
 
 const isBackingUp = ref<boolean>(false);
 

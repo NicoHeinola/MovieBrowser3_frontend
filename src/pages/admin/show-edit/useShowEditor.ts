@@ -7,6 +7,7 @@ import { useI18n } from 'vue-i18n';
 
 import { useAPIQuery } from '@/composables/api/useAPIQuery';
 import { useConfirmDialog } from '@/composables/dialog/useConfirmDialog';
+import { useLinkTagGuess } from '@/composables/show/useLinkTagGuess';
 import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
 import { ShowQueryKey } from '@/enums/query/showQueryKey';
 import { TagQueryKey } from '@/enums/query/tagQueryKey';
@@ -16,8 +17,6 @@ import { getChangedObject } from '@/utils/object/hasObjectChanged';
 import { getQueryKeyFilter } from '@/utils/query/getQueryKeyFilter';
 import { createEmptyShow } from '@/utils/show/createEmptyShow';
 import { getShowFromTemplate } from '@/utils/show/template/getShowFromTemplate';
-
-import { useLinkTagGuess } from './useLinkTagGuess';
 import { useShowDraftSave } from './useShowDraftSave';
 
 /**

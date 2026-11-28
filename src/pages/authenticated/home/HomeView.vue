@@ -15,7 +15,6 @@ import { TitledSection } from '@/components/common/titled-section';
 import { LATEST_SHOWS_MAX_COLS, LatestShowsPanel } from '@/components/features/show/latest-shows-panel';
 import { ShowCarousel } from '@/components/features/show/show-carousel';
 import { useAPIQuery } from '@/composables/api/useAPIQuery';
-import { useHomeBanner } from '@/composables/show/useHomeBanner';
 import { useShowPlayback } from '@/composables/show/useShowPlayback';
 import { ShowQueryKey } from '@/enums/query/showQueryKey';
 import { showSectionService } from '@/services/show/showSectionService';
@@ -25,6 +24,7 @@ import { useShowDrawerStore } from '@/stores/show/useShowDrawerStore';
 import { useVideoAudioStore } from '@/stores/video/useVideoAudioStore';
 import { WATCHED_SHOW_STATUSES } from '@/utils/show/watch-status/watchedShowStatuses';
 import { homepageSections } from './homepageSections';
+import { useHomeBanner } from './useHomeBanner';
 
 const isPlayingCardVideo = ref<boolean>(false);
 let bannerResumeTimeout: ReturnType<typeof setTimeout> | null = null;

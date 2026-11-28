@@ -13,13 +13,13 @@ import { FloatingPagination } from '@/components/common/floating-pagination';
 import { SearchToolbar } from '@/components/common/search-toolbar';
 import { useDialog } from '@/components/layouts/dialog-provider';
 import { useAPIQuery } from '@/composables/api/useAPIQuery';
-import { useTagSearch } from '@/composables/tag/useTagSearch';
 import { TagQueryKey } from '@/enums/query/tagQueryKey';
 import { tagService } from '@/services/tag/tagService';
 import { getQueryKeyFilter } from '@/utils/query/getQueryKeyFilter';
 import TagCreateDialog from './TagCreateDialog.vue';
 import TagTable from './TagTable.vue';
 import { TAG_TYPE_RELATED_QUERY_KEYS } from './tagTypeRelatedQueryKeys';
+import { useTagSearch } from './useTagSearch';
 
 const { type } = defineProps<{
   /** Which tags to list, rename, delete and add. */

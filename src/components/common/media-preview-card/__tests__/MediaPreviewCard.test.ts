@@ -8,7 +8,7 @@ import MediaPreviewCard from '../MediaPreviewCard.vue';
 const showBannerPreview = vi.fn();
 
 vi.mock('vue-i18n', () => ({ useI18n: () => ({ t: (key: string) => key }) }));
-vi.mock('@/composables/dialog/useBannerPreviewDialog', () => ({
+vi.mock('../useBannerPreviewDialog', () => ({
   useBannerPreviewDialog: () => ({ showBannerPreview }),
 }));
 

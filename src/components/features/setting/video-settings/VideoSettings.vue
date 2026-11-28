@@ -6,13 +6,12 @@ import { BaseForm } from '@/components/common/base-form';
 import { FormCard } from '@/components/common/form-card';
 import { TaskStatusCard } from '@/components/common/task-status-card';
 import { TitledSection } from '@/components/common/titled-section';
-import { VideoBaseFolderMoveConfirmDialog } from '@/components/features/setting/video-base-folder-move-confirm-dialog';
 import { useDialog } from '@/components/layouts/dialog-provider';
 import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
 import { useVideoBaseFolderMove } from '@/composables/video-base-folder-move/useVideoBaseFolderMove';
 import { SettingKey } from '@/enums/setting/SettingKey';
 import { useSettingStore } from '@/stores/setting/useSettingStore';
-
+import VideoBaseFolderMoveConfirmDialog from './VideoBaseFolderMoveConfirmDialog.vue';
 import { getRules } from './videoSettingsRules';
 
 const FORM_ID = 'video-settings-form';

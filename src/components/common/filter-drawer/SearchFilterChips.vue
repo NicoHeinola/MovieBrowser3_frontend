@@ -6,10 +6,10 @@ import type { SearchFilterDefinition } from '@/interfaces/search/SearchFilterDef
 
 import { watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { FilterChip } from '@/components/common/filter-chip';
 import { getFilterState } from '@/utils/filter/getFilterState';
 import { keepKnownFilterValues } from '@/utils/filter/keepKnownFilterValues';
 import { toggleFilterValue } from '@/utils/filter/toggleFilterValue';
+import FilterChip from './FilterChip.vue';
 
 const props = defineProps<{
   definition: Extract<SearchFilterDefinition, { type: SearchFilterType.Chips }>;

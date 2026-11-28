@@ -3,7 +3,7 @@ import type { SortOption } from '@/interfaces/search/SortOption';
 
 import { useI18n } from 'vue-i18n';
 
-import { SortMenu } from '@/components/common/sort-menu';
+import SortMenu from './SortMenu.vue';
 
 const { t } = useI18n();
 

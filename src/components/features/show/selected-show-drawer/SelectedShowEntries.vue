@@ -9,8 +9,6 @@ import { useI18n } from 'vue-i18n';
 import { CollapsibleSection } from '@/components/common/collapsible-section';
 import { SplitButton } from '@/components/common/split-button';
 import { MissingVideoFileChip } from '@/components/features/show/missing-video-file-chip';
-import { ShowEntryPicker } from '@/components/features/show/show-entry-picker';
-import { WatchStatusButton } from '@/components/features/show/watch-status-button';
 import { useShowEntryWatchStatus } from '@/composables/show/useShowEntryWatchStatus';
 import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
 import { getEpisodeName } from '@/utils/show/getEpisodeName';
@@ -20,8 +18,10 @@ import { getCombinedWatchStatus } from '@/utils/show/watch-status/getCombinedWat
 import { MIXED_WATCH_STATUS } from '@/utils/show/watch-status/mixedWatchStatus';
 import { formatDuration } from '@/utils/time/formatDuration';
 import { getWebsiteHostname } from '@/utils/website/url/getWebsiteHostname';
+import ShowEntryPicker from './ShowEntryPicker.vue';
 import { useSelectedEntry } from './useSelectedEntry';
 import { useSelectedShowPlayback } from './useSelectedShowPlayback';
+import WatchStatusButton from './WatchStatusButton.vue';
 
 const props = defineProps<{
   isShown: boolean;

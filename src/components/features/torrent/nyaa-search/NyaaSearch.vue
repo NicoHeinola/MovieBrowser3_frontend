@@ -5,10 +5,10 @@ import { useI18n } from 'vue-i18n';
 import { SearchFilterDrawer } from '@/components/common/filter-drawer';
 import { SearchToolbar } from '@/components/common/search-toolbar';
 import { SplitButton } from '@/components/common/split-button';
-import { useNyaaSearch } from '@/composables/nyaa/useNyaaSearch';
 import { nyaaMirrors } from '@/data/nyaa/nyaaMirrors';
 import { nyaaSearchFilterDefinitions } from '@/data/nyaa/nyaaSearchFilterDefinitions';
 import { nyaaSortOptions } from '@/data/nyaa/nyaaSortOptions';
+import { useNyaaSearch } from './useNyaaSearch';
 
 const isFilterDrawerVisible = ref<boolean>(false);
 

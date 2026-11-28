@@ -1,15 +1,11 @@
 <script setup lang="ts">
+import type { DownloadFilePickerInput, PickedDownloadFiles } from './downloadFilePickerDialogProps';
 import type { EpisodeFormData } from './EpisodeFormData';
-import type {
-  DownloadFilePickerInput,
-  PickedDownloadFiles,
-} from '@/components/features/download/download-file-picker-dialog';
 import type { DownloadStatus } from '@/enums/download/DownloadStatus';
 import type { ComponentPublicInstance } from 'vue';
 import { makeDroppable } from '@vue-dnd-kit/core';
 import { computed, useTemplateRef } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { DownloadFilePickerDialog } from '@/components/features/download/download-file-picker-dialog';
 import { DownloadStatusChip } from '@/components/features/download/download-status-chip';
 import { MissingVideoFileChip } from '@/components/features/show/missing-video-file-chip';
 import { useDialog } from '@/components/layouts/dialog-provider';
@@ -18,7 +14,7 @@ import { getDownloadFileStatus } from '@/utils/download/getDownloadFileStatus';
 import { formatFileSize } from '@/utils/file/formatFileSize';
 import { isEpisodeVideoMissing } from '@/utils/show/video-file/isEpisodeVideoMissing';
 import { formatDuration } from '@/utils/time/formatDuration';
-
+import DownloadFilePickerDialog from './DownloadFilePickerDialog.vue';
 import { injectShowEditorDownloads } from './injectShowEditorDownloads';
 import { getRules } from './showEntriesFormRules';
 

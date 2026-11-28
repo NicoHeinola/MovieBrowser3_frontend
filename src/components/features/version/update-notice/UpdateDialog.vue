@@ -5,9 +5,9 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { BaseDialog } from '@/components/common/base-dialog';
-import { CopyableCode } from '@/components/common/copyable-code';
 import { HeadingText } from '@/components/common/heading-text';
 import { CLI_PATH } from '@/data/cli/cliPath';
+import CopyableCode from './CopyableCode.vue';
 
 const props = defineProps<UpdateDialogProps>();
 

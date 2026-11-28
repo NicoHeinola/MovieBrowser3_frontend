@@ -30,17 +30,19 @@ const oneValueExportPerFile = [
 /** Why `v-icon` sizes must be named, shared by the static and the bound `size` rule. */
 const iconSizeMessage = 'Give v-icon a named size (x-small, small, default, large, x-large), not pixels.';
 
-/** A function exported from `src/composables` must be a `useX` composable. */
+/** A function exported from `src/composables`, or from a `use*.ts` file elsewhere, must be a `useX` composable. */
 const composableNaming = [
   {
     selector: 'ExportNamedDeclaration > FunctionDeclaration[id.name!=/^use[A-Z]/]',
-    message: 'Functions in src/composables are composables named useX. Move other helpers to src/utils.',
+    message:
+      'An exported function in a composable file must be a composable named useX. Move other helpers to src/utils.',
   },
   {
     selector:
       'ExportNamedDeclaration > VariableDeclaration > VariableDeclarator[id.name!=/^use[A-Z]/]' +
       '[init.type=/^(ArrowFunctionExpression|FunctionExpression)$/]',
-    message: 'Functions in src/composables are composables named useX. Move other helpers to src/utils.',
+    message:
+      'An exported function in a composable file must be a composable named useX. Move other helpers to src/utils.',
   },
 ];
 
@@ -187,7 +189,8 @@ export default [
   },
   {
     // Flat config replaces a rule's options instead of merging them, so this repeats the one-value-export rule.
-    files: ['src/composables/**/*.ts'],
+    // A composable that only one component or page uses sits in that folder, so its `use*.ts` file counts too.
+    files: ['src/composables/**/*.ts', 'src/components/**/use[A-Z]*.ts', 'src/pages/**/use[A-Z]*.ts'],
     ignores: ['src/**/index.ts', 'src/**/*.d.ts', 'src/**/__tests__/**'],
     rules: {
       'no-restricted-syntax': ['error', ...oneValueExportPerFile, ...composableNaming],

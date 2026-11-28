@@ -2,8 +2,8 @@ import { flushPromises, mount } from '@vue/test-utils';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createVuetify } from 'vuetify';
 
-import { AddDefaultBackgroundDialog } from '@/components/features/setting/add-default-background-dialog';
-import { AddDefaultVideoDialog } from '@/components/features/setting/add-default-video-dialog';
+import AddDefaultBackgroundDialog from '../AddDefaultBackgroundDialog.vue';
+import AddDefaultVideoDialog from '../AddDefaultVideoDialog.vue';
 import DefaultMediaSection from '../DefaultMediaSection.vue';
 
 const settingStore = {

@@ -3,13 +3,13 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { TitledSection } from '@/components/common/titled-section';
-import { AddDefaultBackgroundDialog } from '@/components/features/setting/add-default-background-dialog';
-import { AddDefaultVideoDialog } from '@/components/features/setting/add-default-video-dialog';
-import { DefaultMediaGallery } from '@/components/features/setting/default-media-gallery';
 import { useDialog } from '@/components/layouts/dialog-provider';
 import { useConfirmDialog } from '@/composables/dialog/useConfirmDialog';
 import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
 import { useSettingStore } from '@/stores/setting/useSettingStore';
+import AddDefaultBackgroundDialog from './AddDefaultBackgroundDialog.vue';
+import AddDefaultVideoDialog from './AddDefaultVideoDialog.vue';
+import DefaultMediaGallery from './DefaultMediaGallery.vue';
 
 const props = withDefaults(
   defineProps<{

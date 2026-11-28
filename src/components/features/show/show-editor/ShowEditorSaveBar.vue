@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import type { ShowSaveWork } from '@/composables/show/useShowSaveTimeLeft';
+import type { ShowSaveWork } from './useShowSaveTimeLeft';
 import type { ShowEditorEpisodeProgress } from '@/interfaces/show/ShowEditorEpisodeProgress';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useShowSaveTimeLeft } from '@/composables/show/useShowSaveTimeLeft';
 import { formatFileSizeRatio } from '@/utils/file/formatFileSizeRatio';
 import { formatDuration } from '@/utils/time/formatDuration';
+import { useShowSaveTimeLeft } from './useShowSaveTimeLeft';
 
 const props = defineProps<{
   /** Whether the show has not been created yet. */

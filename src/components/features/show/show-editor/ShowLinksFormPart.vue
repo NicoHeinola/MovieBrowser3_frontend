@@ -2,13 +2,13 @@
 import type { Show } from '@/interfaces/api/models/Show';
 import type { ShowLink } from '@/interfaces/api/models/ShowLink';
 import { useI18n } from 'vue-i18n';
-import { FormItemList } from '@/components/common/form-item-list';
-import { ShowAutocomplete } from '@/components/features/show/show-autocomplete';
-import { ShowLinkTypeSelect } from '@/components/features/show/show-link-type-select';
 import { useConfirmDialog } from '@/composables/dialog/useConfirmDialog';
 import { ShowLinkType } from '@/enums/show/ShowLinkType';
 import { getPrimaryTitle } from '@/utils/show/getPrimaryTitle';
+import FormItemList from './FormItemList.vue';
+import ShowAutocomplete from './ShowAutocomplete.vue';
 import { getRules } from './showLinksFormRules';
+import ShowLinkTypeSelect from './ShowLinkTypeSelect.vue';
 
 const props = defineProps<{
   /** Used for excluding the current show from the list of available shows. */

@@ -3,6 +3,7 @@ paths:
   - 'src/components/**/*.vue'
   - 'src/components/**/*.ts'
   - 'src/pages/**/*.vue'
+  - 'src/pages/**/*.ts'
   - 'src/composables/**/*.ts'
   - 'src/enums/query/**/*.ts'
   - 'src/utils/query/**/*.ts'

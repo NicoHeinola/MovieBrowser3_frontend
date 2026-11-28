@@ -6,9 +6,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createI18n } from 'vue-i18n';
 import { createVuetify } from 'vuetify';
 
-import { BackupTable } from '@/components/features/backup/backup-table';
 import { backupService } from '@/services/backup/backupService';
 import BackupManager from '../BackupManager.vue';
+import BackupTable from '../BackupTable.vue';
 
 const snackbar = vi.hoisted(() => ({ showAPIErrorSnackbar: vi.fn(), showSuccessSnackbar: vi.fn() }));
 

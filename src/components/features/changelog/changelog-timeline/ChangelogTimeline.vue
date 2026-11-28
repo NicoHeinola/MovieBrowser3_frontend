@@ -6,10 +6,10 @@ import { useI18n } from 'vue-i18n';
 import { useDisplay } from 'vuetify';
 
 import { HeadingText } from '@/components/common/heading-text';
-import { ReadMoreContainer } from '@/components/common/read-more-container';
 import { ChangelogChangeList } from '@/components/features/changelog/changelog-change-list';
 import { formatChangelogDate } from '@/utils/changelog/formatChangelogDate';
 import { getReleasedChangelogEntries } from '@/utils/changelog/getReleasedChangelogEntries';
+import ReadMoreContainer from './ReadMoreContainer.vue';
 
 const props = defineProps<{
   /** Every update to list, newest first. The first may be the next, unreleased version. */

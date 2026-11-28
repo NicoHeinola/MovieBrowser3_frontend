@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import type { UpdateDialogProps } from '@/components/features/version/update-dialog';
+import type { UpdateDialogProps } from './updateDialogProps';
 import { useI18n } from 'vue-i18n';
 
-import { UpdateDialog } from '@/components/features/version/update-dialog';
 import { useDialog } from '@/components/layouts/dialog-provider';
-import { useUpdateNotice } from '@/composables/version/useUpdateNotice';
+import UpdateDialog from './UpdateDialog.vue';
+import { useUpdateNotice } from './useUpdateNotice';
 
 const dialog = useDialog();
 const { update } = useUpdateNotice();

@@ -8,7 +8,7 @@ import { NEKOBT_BADGE_STYLES } from '@/data/nekobt/nekoBtBadgeStyles';
 import { NekoBtLevel } from '@/enums/nekobt/NekoBtLevel';
 import { NekoBtVideoCodec } from '@/enums/nekobt/NekoBtVideoCodec';
 import { NekoBtVideoSource } from '@/enums/nekobt/NekoBtVideoSource';
-import { NekoBtBadge } from '../nekobt-badge';
+import NekoBtBadge from './NekoBtBadge.vue';
 
 /** A one-time lookup, so it starts closed and stays out of the way. */
 const isOpen = ref<boolean>(false);

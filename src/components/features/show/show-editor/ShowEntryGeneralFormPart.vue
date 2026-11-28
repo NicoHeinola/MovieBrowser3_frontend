@@ -6,7 +6,6 @@ import type { MalAnime } from '@/interfaces/api/models/MalAnime';
 import type { Tag } from '@/interfaces/api/models/Tag';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { FormItemList } from '@/components/common/form-item-list';
 import { MalSearchDialog } from '@/components/features/mal/mal-search-dialog';
 import { TagAutocomplete } from '@/components/features/tag/tag-autocomplete';
 import { useDialog } from '@/components/layouts/dialog-provider';
@@ -16,6 +15,7 @@ import { TagType } from '@/enums/tag/TagType';
 import { urlRule } from '@/rules/urlRule';
 import { getUnsavedRowKey } from '@/utils/sortable/getUnsavedRowKey';
 import { getWebsiteHostname } from '@/utils/website/url/getWebsiteHostname';
+import FormItemList from './FormItemList.vue';
 import { getRules } from './showEntriesFormRules';
 
 const { showTitle = '' } = defineProps<{

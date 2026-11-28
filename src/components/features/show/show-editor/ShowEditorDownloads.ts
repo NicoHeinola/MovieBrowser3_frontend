@@ -1,4 +1,4 @@
-import type { DownloadFilePickerSource } from '@/components/features/download/download-file-picker-dialog';
+import type { DownloadFilePickerSource } from './downloadFilePickerDialogProps';
 
 /** A torrent the show editor follows: one opened with the editor, added in it, or one the show's episodes wait for. */
 export interface ShowEditorTorrent extends DownloadFilePickerSource {

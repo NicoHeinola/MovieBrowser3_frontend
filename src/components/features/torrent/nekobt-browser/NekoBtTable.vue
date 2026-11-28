@@ -5,14 +5,14 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { SharedTooltip } from '@/components/common/shared-tooltip';
-import { DownloadIntoShowDialog } from '@/components/features/download/download-into-show-dialog';
 import { useDialog } from '@/components/layouts/dialog-provider';
 import { useCopyText } from '@/composables/clipboard/useCopyText';
 import { useDataTableSort } from '@/composables/table/useDataTableSort';
 import { formatFileSize } from '@/utils/file/formatFileSize';
 import { getNekoBtBadges } from '@/utils/nekobt/getNekoBtBadges';
 import { formatDateTime } from '@/utils/time/formatDateTime';
-import { NekoBtBadge } from '../nekobt-badge';
+import DownloadIntoShowDialog from './DownloadIntoShowDialog.vue';
+import NekoBtBadge from './NekoBtBadge.vue';
 import NekoBtLanguageFlags from './NekoBtLanguageFlags.vue';
 
 const props = defineProps<{

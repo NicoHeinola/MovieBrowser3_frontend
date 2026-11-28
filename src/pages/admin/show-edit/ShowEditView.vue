@@ -20,10 +20,8 @@ import { useDialog } from '@/components/layouts/dialog-provider';
 import { useAPIQuery } from '@/composables/api/useAPIQuery';
 import { useConfirmDialog } from '@/composables/dialog/useConfirmDialog';
 import { useDownloadCancel } from '@/composables/download/useDownloadCancel';
-import { useShowEditor } from '@/composables/show/useShowEditor';
 import { useShowTemplate } from '@/composables/show/useShowTemplate';
 import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
-import { useShowVideoFileCheck } from '@/composables/video-file-check/useShowVideoFileCheck';
 import { DownloadQueryKey } from '@/enums/query/downloadQueryKey';
 import { downloadService } from '@/services/download/downloadService';
 import { getUnfinishedDownloadIds } from '@/utils/download/getUnfinishedDownloadIds';
@@ -31,6 +29,8 @@ import { isDownloadActive } from '@/utils/download/isDownloadActive';
 import { getPollInterval } from '@/utils/query/getPollInterval';
 import { getQueryString } from '@/utils/route/getQueryString';
 import { getQueryStrings } from '@/utils/route/getQueryStrings';
+import { useShowEditor } from './useShowEditor';
+import { useShowVideoFileCheck } from './useShowVideoFileCheck';
 
 /** How often a torrent is read again while it moves. */
 const DOWNLOAD_POLL_INTERVAL_MS = 2000;
