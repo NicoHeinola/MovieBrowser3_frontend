@@ -1,13 +1,20 @@
 <script setup lang="ts">
 import type { ShowEntryFormData } from './ShowEntryFormData';
+import type { ShowEntryLinkFormData } from './ShowEntryLinkFormData';
 import type { MalSearchDialogProps } from '@/components/features/mal/mal-search-dialog';
 import type { MalAnime } from '@/interfaces/api/models/MalAnime';
+import type { Tag } from '@/interfaces/api/models/Tag';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { FormItemList } from '@/components/common/form-item-list';
 import { MalSearchDialog } from '@/components/features/mal/mal-search-dialog';
+import { TagAutocomplete } from '@/components/features/tag/tag-autocomplete';
 import { useDialog } from '@/components/layouts/dialog-provider';
+import { useLinkTagGuess } from '@/composables/show/useLinkTagGuess';
 import { ShowEntryType } from '@/enums/show/ShowEntryType';
+import { TagType } from '@/enums/tag/TagType';
 import { urlRule } from '@/rules/urlRule';
+import { getUnsavedRowKey } from '@/utils/sortable/getUnsavedRowKey';
 import { getWebsiteHostname } from '@/utils/website/url/getWebsiteHostname';
 import { getRules } from './showEntriesFormRules';
 
@@ -19,16 +26,10 @@ const { showTitle = '' } = defineProps<{
 const entry = defineModel<ShowEntryFormData>('entry', { required: true });
 
 const dialog = useDialog();
+const { guessLinkTag, fillMissingLinkTag } = useLinkTagGuess();
 const { t } = useI18n();
 
 const rules = computed(() => getRules({ entries: [entry.value] }));
-
-/** The entry's link when it is a valid web address, so the open button never opens a half-typed one. */
-const validUrl = computed<string | null>(() => {
-  const url = (entry.value.url ?? '').trim();
-
-  return url && urlRule(url) === true ? url : null;
-});
 
 const entryTypeOptions = computed(() => [
   { title: t('showEntry.type.season'), value: ShowEntryType.Season },
@@ -37,8 +38,53 @@ const entryTypeOptions = computed(() => [
 ]);
 
 /**
- * Searches MyAnimeList, starting from the show's title, and puts the picked anime's page in the link field. The
- * entry's name stays out: MAL names seasons its own way, so "Season 2" often finds nothing.
+ * Gives a link row a key that stays the same while the user edits it.
+ * @param link - The link.
+ * @returns The backend id for a saved link, otherwise a key of its own.
+ */
+const getLinkKey = (link: ShowEntryLinkFormData): string => {
+  return link.id ? `link-${link.id}` : getUnsavedRowKey(link);
+};
+
+/**
+ * Gives a link's address when it is a valid web address, so the open button never opens a half-typed one.
+ * @param link - The link.
+ * @returns The address, or null when it isn't one yet.
+ */
+const getValidUrl = (link: ShowEntryLinkFormData): string | null => {
+  const url = link.url.trim();
+
+  return url && urlRule(url) === true ? url : null;
+};
+
+/**
+ * Lists the tags of the entry's links, pending ones too, so a guess reuses a new tag instead of making it again.
+ * @returns The tags.
+ */
+const getUsedTags = (): Tag[] => (entry.value.links ?? []).flatMap((link) => link.tags ?? []);
+
+/**
+ * Adds a link at the end of the entry's links.
+ * @param url - The link's address, empty for one the user types in.
+ * @param tag - The link's tag, or null for none.
+ * @returns Nothing.
+ */
+const addLink = (url = '', tag: Tag | null = null): void => {
+  (entry.value.links ??= []).push({ id: 0, url, tag_ids: [], tags: tag ? [tag] : [] });
+};
+
+/**
+ * Removes a link. It is gone from the backend once the show is saved.
+ * @param index - The link's place in the entry's links.
+ * @returns Nothing.
+ */
+const removeLink = (index: number): void => {
+  entry.value.links?.splice(index, 1);
+};
+
+/**
+ * Searches MyAnimeList, starting from the show's title, and adds the picked anime's page as a link with the
+ * MyAnimeList tag. The entry's name stays out: MAL names seasons its own way, so "Season 2" often finds nothing.
  * @returns Nothing.
  */
 const searchMal = async (): Promise<void> => {
@@ -48,18 +94,17 @@ const searchMal = async (): Promise<void> => {
   });
 
   if (anime) {
-    entry.value.url = anime.url;
+    addLink(anime.url, await guessLinkTag(anime.url, getUsedTags()));
   }
 };
 
 /**
- * Opens the entry's link in a new tab.
+ * Opens a link in a new tab.
+ * @param url - The link's valid address.
  * @returns Nothing.
  */
-const openUrl = (): void => {
-  if (validUrl.value) {
-    window.open(validUrl.value, '_blank', 'noopener');
-  }
+const openUrl = (url: string): void => {
+  window.open(url, '_blank', 'noopener');
 };
 </script>
 
@@ -79,23 +124,59 @@ const openUrl = (): void => {
         item-value="value"
       />
     </v-col>
+    <v-col class="d-flex ga-2 align-center" cols="12">
+      <span class="text-title-small">{{ t('show.entryLinks') }}</span>
+      <v-icon icon="mdi-help-circle" size="small" v-tooltip:bottom="t('show.entryLinksHint')" />
+    </v-col>
     <v-col cols="12">
-      <div class="d-flex ga-2 align-center">
-        <v-text-field v-model="entry.url" :label="t('show.entryUrl')" :rules="rules.url" clearable>
-          <!-- A help icon, not a hint below the field, so the buttons beside it stay level with it -->
-          <template #prepend>
-            <v-icon icon="mdi-help-circle" v-tooltip:bottom="t('show.entryUrlHint')" />
-          </template>
-        </v-text-field>
-        <v-btn icon="mdi-magnify" size="x-small" @click="void searchMal()" v-tooltip:bottom="t('mal.searchTitle')" />
-        <v-btn
-          :disabled="!validUrl"
-          icon="mdi-open-in-new"
-          size="x-small"
-          @click="openUrl"
-          v-tooltip:bottom="t('show.openEntryUrl', { site: validUrl ? getWebsiteHostname(validUrl) : '' })"
-        />
-      </div>
+      <form-item-list :has-items="(entry.links?.length ?? 0) > 0">
+        <v-row v-for="(link, index) in entry.links" align="start" :key="getLinkKey(link)">
+          <v-col cols="4">
+            <tag-autocomplete
+              :label="t('show.entryLinkTag')"
+              :model-value="link.tags ?? []"
+              :rules="rules.linkTag"
+              :type="TagType.ShowEntryLink"
+              class="required"
+              @update:model-value="link.tags = $event"
+            />
+          </v-col>
+          <v-col class="d-flex ga-2 align-center" cols="8">
+            <v-text-field
+              v-model="link.url"
+              :label="t('show.entryLinkUrl')"
+              :rules="rules.linkUrl"
+              class="required"
+              @blur="void fillMissingLinkTag(link, getUsedTags())"
+            />
+            <v-btn
+              :disabled="!getValidUrl(link)"
+              icon="mdi-open-in-new"
+              size="x-small"
+              @click="openUrl(link.url.trim())"
+              v-tooltip:bottom="
+                t('show.openEntryUrl', { site: getValidUrl(link) ? getWebsiteHostname(link.url.trim()) : '' })
+              "
+            />
+            <v-btn
+              color="error"
+              icon="mdi-trash-can"
+              size="x-small"
+              @click="removeLink(index)"
+              v-tooltip:bottom="t('show.removeEntryLink')"
+            />
+          </v-col>
+        </v-row>
+
+        <template #actions>
+          <v-btn prepend-icon="mdi-plus" size="small" variant="text" @click="addLink()">
+            {{ t('show.addEntryLink') }}
+          </v-btn>
+          <v-btn prepend-icon="mdi-magnify" size="small" variant="text" @click="void searchMal()">
+            {{ t('mal.searchTitle') }}
+          </v-btn>
+        </template>
+      </form-item-list>
     </v-col>
   </v-row>
 </template>

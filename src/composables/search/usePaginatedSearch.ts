@@ -12,8 +12,11 @@ import { usePaginatedSearchRouteSync } from './usePaginatedSearchRouteSync';
 
 /** What a paginated search needs to know about its domain. */
 export interface PaginatedSearchOptions<TItem, TFilters> {
-  /** Query key of the calling page, so each page keeps its own cache entry. */
-  queryKey: string;
+  /**
+   * Query key of the calling page, so each page keeps its own cache entry. A list adds the parts that tell its searches
+   * apart, such as `[TagQueryKey.AdminTags, TagType.Website]`.
+   */
+  queryKey: string | readonly [string, ...unknown[]];
   /** Fetches one page of results, with a total count or, for a backend that doesn't count, only a next link. */
   list: (query: ApiQueryParams) => Promise<PaginatedResponse<TItem> | UncountedPaginatedResponse<TItem>>;
   /** Creates a filter set that filters nothing. */
@@ -92,7 +95,7 @@ export const usePaginatedSearch = <TItem, TFilters>(options: PaginatedSearchOpti
   }
 
   const query = useAPIQuery<PaginatedResponse<TItem> | UncountedPaginatedResponse<TItem>>({
-    queryKey: [options.queryKey, searchTerm, filters, sort, page],
+    queryKey: [...[options.queryKey].flat(), searchTerm, filters, sort, page],
     queryFn: async () => {
       return await options.list({
         filter: options.getFilterParams(searchTerm.value, filters.value),

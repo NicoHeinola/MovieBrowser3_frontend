@@ -5,8 +5,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { WebsiteEditDialog } from '@/components/features/website/website-edit-dialog';
 import { ShowQueryKey } from '@/enums/query/showQueryKey';
+import { TagQueryKey } from '@/enums/query/tagQueryKey';
 import { WebsiteQueryKey } from '@/enums/query/websiteQueryKey';
-import { WebsiteTagQueryKey } from '@/enums/query/websiteTagQueryKey';
 import { useWebsiteEditDialog } from '../useWebsiteEditDialog';
 
 const queryClient = new QueryClient();
@@ -41,7 +41,7 @@ describe('useWebsiteEditDialog', () => {
   beforeEach(() => {
     vi.resetAllMocks();
     queryClient.clear();
-    for (const queryKey of [...Object.values(WebsiteQueryKey), ...Object.values(WebsiteTagQueryKey)]) {
+    for (const queryKey of [...Object.values(WebsiteQueryKey), ...Object.values(TagQueryKey)]) {
       queryClient.setQueryData([queryKey, 'page', 1], []);
     }
     queryClient.setQueryData([ShowQueryKey.AdminShows], []);
@@ -67,7 +67,7 @@ describe('useWebsiteEditDialog', () => {
 
     expect(showDialog).toHaveBeenCalledWith({ component: WebsiteEditDialog, props: { website } });
     expect(showDialog.mock.calls[0]?.[0].props.website).not.toBe(website);
-    expect(getInvalidatedKeys()).toEqual([...Object.values(WebsiteQueryKey), ...Object.values(WebsiteTagQueryKey)]);
+    expect(getInvalidatedKeys()).toEqual([...Object.values(WebsiteQueryKey), ...Object.values(TagQueryKey)]);
   });
 
   it('opens an empty website and leaves the caches alone when cancelled', async () => {

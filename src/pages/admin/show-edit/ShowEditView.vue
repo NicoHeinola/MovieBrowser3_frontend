@@ -204,7 +204,7 @@ const fillFromTemplate = async (template: ShowTemplate): Promise<void> => {
     return;
   }
 
-  applyTemplate(template);
+  await applyTemplate(template);
   templateUrl.value = template.source_url;
 
   showSuccessSnackbar(t('showEditor.template.filled'));

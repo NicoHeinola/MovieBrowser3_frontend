@@ -1,5 +1,5 @@
 import type { Category } from '@/interfaces/api/models/Category';
-import type { WebsiteTag } from '@/interfaces/api/models/WebsiteTag';
+import type { Tag } from '@/interfaces/api/models/Tag';
 import type { ChipsFilterValue } from '@/interfaces/search/ChipsFilterValue';
 import type { SearchFilterDefinition } from '@/interfaces/search/SearchFilterDefinition';
 import type { SearchFilterValue } from '@/interfaces/search/SearchFilterValue';
@@ -22,9 +22,10 @@ import { userSearchFilterDefinitions } from '@/data/user/userSearchFilterDefinit
 import { websiteSearchFilterDefinitions } from '@/data/website/websiteSearchFilterDefinitions';
 import { SearchFilterType } from '@/enums/search/SearchFilterType';
 import { WatchStatus } from '@/enums/show/WatchStatus';
+import { TagType } from '@/enums/tag/TagType';
 import enMessages from '@/plugins/i18n/en.json';
 import { categoryService } from '@/services/show/categoryService';
-import { websiteTagService } from '@/services/website/websiteTagService';
+import { tagService } from '@/services/tag/tagService';
 import { MIXED_WATCH_STATUS } from '@/utils/show/watch-status/mixedWatchStatus';
 import SearchFilterDrawer from '../SearchFilterDrawer.vue';
 
@@ -44,8 +45,8 @@ vi.mock('@/services/show/categoryService', () => ({
   },
 }));
 
-vi.mock('@/services/website/websiteTagService', () => ({
-  websiteTagService: {
+vi.mock('@/services/tag/tagService', () => ({
+  tagService: {
     list: vi.fn(),
   },
 }));
@@ -250,12 +251,12 @@ describe('SearchFilterDrawer', () => {
     beforeEach(() => {
       const categories = [{ id: 1, name: 'Anime', value: 'anime', icon: 'mdi-sword' }] as Category[];
       const tags = [
-        { id: 1, name: 'Docs', websites_count: 3 },
+        { id: 1, name: 'Docs', taggables_count: 3 },
         { id: 2, name: 'Tools' },
-      ] as WebsiteTag[];
+      ] as Tag[];
 
       vi.mocked(categoryService.list).mockResolvedValue({ data: categories, meta });
-      vi.mocked(websiteTagService.list).mockResolvedValue({ data: tags, meta });
+      vi.mocked(tagService.list).mockResolvedValue({ data: tags, meta });
     });
 
     it('shows the show filters and keeps only values that have a chip', async () => {
@@ -265,6 +266,7 @@ describe('SearchFilterDrawer', () => {
         category: { included: ['anime', 'deleted'], excluded: [] },
         episodeCount: { min: null, max: null },
         hasPreview: false,
+        linkTag: { included: ['2', '9'], excluded: [] },
         hasMissingVideoFile: false,
         hasLostVideoFile: false,
       });
@@ -283,6 +285,8 @@ describe('SearchFilterDrawer', () => {
         enMessages.show.maxEpisodes,
         enMessages.show.previewFilter,
         enMessages.show.onlyWithPreview,
+        enMessages.show.entryLinkTags,
+        'Docs (3)',
         enMessages.show.missingVideoFileFilter,
         enMessages.show.onlyWithLostVideoFile,
         enMessages.showEntry.watchStatus.completed,
@@ -298,6 +302,8 @@ describe('SearchFilterDrawer', () => {
       });
       expect(filters.value.entryWatchStatus).toEqual({ included: [WatchStatus.Watching], excluded: [] });
       expect(filters.value.category).toEqual({ included: ['anime'], excluded: [] });
+      expect(filters.value.linkTag).toEqual({ included: ['2'], excluded: [] });
+      expect(tagService.list).toHaveBeenCalledWith(TagType.ShowEntryLink, expect.anything());
     });
 
     it('shows the website tags with their count and keeps tags by their id', async () => {
@@ -313,14 +319,14 @@ describe('SearchFilterDrawer', () => {
     });
 
     it('shows the empty text without website tags', async () => {
-      vi.mocked(websiteTagService.list).mockResolvedValue({ data: [], meta });
+      vi.mocked(tagService.list).mockResolvedValue({ data: [], meta });
 
       const filters = ref<WebsiteSearchFilters>({ tag: { included: [], excluded: [] } });
       const wrapper = mountWith<WebsiteSearchFilters>(websiteSearchFilterDefinitions, filters);
 
       await flushPromises();
 
-      expect(wrapper.text()).toContain(enMessages.website.noTags);
+      expect(wrapper.text()).toContain(enMessages.tag.none);
     });
 
     it('shows the admin chip and keeps only its value', async () => {

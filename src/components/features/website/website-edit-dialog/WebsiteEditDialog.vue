@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { DialogComponentProps } from '@/components/layouts/dialog-provider';
 import type { Website } from '@/interfaces/api/models/Website';
-import type { WebsiteTag } from '@/interfaces/api/models/WebsiteTag';
 import type { CreateWebsiteRequest } from '@/interfaces/api/requests/CreateWebsiteRequest';
 
 import { computed, onMounted, ref } from 'vue';
@@ -9,9 +8,11 @@ import { useI18n } from 'vue-i18n';
 import { BaseDialog } from '@/components/common/base-dialog';
 import { BaseForm } from '@/components/common/base-form';
 import { MdiIconAutocomplete } from '@/components/common/mdi-icon-autocomplete';
+import { TagAutocomplete } from '@/components/features/tag/tag-autocomplete';
 import { useConfirmDialog } from '@/composables/dialog/useConfirmDialog';
 import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
-import { useCreatePendingWebsiteTags } from '@/composables/website/useCreatePendingWebsiteTags';
+import { useCreatePendingTags } from '@/composables/tag/useCreatePendingTags';
+import { TagType } from '@/enums/tag/TagType';
 import { WebsiteIconKind } from '@/enums/website/WebsiteIconKind';
 import { websiteService } from '@/services/website/websiteService';
 import { getChangedObject } from '@/utils/object/hasObjectChanged';
@@ -20,7 +21,6 @@ import { getWebsiteIconKind } from '@/utils/website/getWebsiteIconKind';
 import { getAutofilledWebsiteTitle } from '@/utils/website/url/getAutofilledWebsiteTitle';
 import { normalizeWebsiteUrl } from '@/utils/website/url/normalizeWebsiteUrl';
 import { WebsiteIcon } from '../website-icon';
-import { WebsiteTagAutocomplete } from '../website-tag-autocomplete';
 import { getRules } from './websiteEditDialogRules';
 
 const props = defineProps<DialogComponentProps<boolean>>();
@@ -30,8 +30,6 @@ const isDialogVisible = defineModel<boolean>({ required: true });
 
 const initialIconKind = getWebsiteIconKind(website.value.icon);
 
-const tagIds = ref<number[]>(website.value.tags.map((tag) => tag.id));
-const pendingTags = ref<WebsiteTag[]>([]);
 /** URL the icon preview uses. It follows the field on blur, so typing does not fetch a favicon per keystroke. */
 const previewUrl = ref<string>(normalizeWebsiteUrl(website.value.url ?? ''));
 /** Title last filled in from the URL, so a later URL change can replace it but never a title the user typed. */
@@ -45,7 +43,7 @@ const isSaving = ref<boolean>(false);
 
 const { confirm } = useConfirmDialog();
 const { showAPIErrorSnackbar, showSuccessSnackbar } = useCommonSnackbar();
-const { createPendingTags } = useCreatePendingWebsiteTags();
+const { createPendingTags } = useCreatePendingTags();
 const { t } = useI18n();
 const rules = getRules();
 
@@ -81,7 +79,7 @@ const buildRequest = (): CreateWebsiteRequest => {
     icon: resolvedIcon.value,
     description: website.value.description?.trim() || null,
     is_favorite: website.value.is_favorite,
-    tag_ids: tagIds.value.toSorted((a, b) => a - b),
+    tag_ids: website.value.tags.map((tag) => tag.id).toSorted((a, b) => a - b),
   };
 };
 
@@ -106,7 +104,7 @@ const normalizeUrlInput = (): void => {
  * @returns Nothing.
  */
 const saveWebsite = async (): Promise<void> => {
-  await createPendingTags(tagIds, pendingTags);
+  await createPendingTags(TagType.Website, [website.value.tags]);
 
   const request = buildRequest();
 
@@ -224,7 +222,15 @@ onMounted(() => {
           </v-col>
 
           <v-col cols="12">
-            <website-tag-autocomplete v-model="tagIds" v-model:pending-tags="pendingTags" :rules="rules.tags" />
+            <tag-autocomplete
+              v-model="website.tags"
+              :hint="t('website.tagsHint')"
+              :label="t('website.tagsLabel')"
+              :rules="rules.tags"
+              :type="TagType.Website"
+              multiple
+              persistent-hint
+            />
           </v-col>
 
           <v-col class="d-flex align-center ga-4" cols="12">

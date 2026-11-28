@@ -4,8 +4,8 @@ import { useQueryClient } from '@tanstack/vue-query';
 
 import { WebsiteEditDialog } from '@/components/features/website/website-edit-dialog';
 import { useDialog } from '@/components/layouts/dialog-provider';
+import { TagQueryKey } from '@/enums/query/tagQueryKey';
 import { WebsiteQueryKey } from '@/enums/query/websiteQueryKey';
-import { WebsiteTagQueryKey } from '@/enums/query/websiteTagQueryKey';
 import { deepClone } from '@/utils/clone/deepClone';
 import { getQueryKeyFilter } from '@/utils/query/getQueryKeyFilter';
 
@@ -48,7 +48,7 @@ export const useWebsiteEditDialog = () => {
 
     if (refresh) {
       // Tag names and counts follow the websites.
-      await queryClient.invalidateQueries(getQueryKeyFilter(WebsiteQueryKey, WebsiteTagQueryKey));
+      await queryClient.invalidateQueries(getQueryKeyFilter(WebsiteQueryKey, TagQueryKey));
     }
 
     return refresh ?? false;

@@ -1,4 +1,4 @@
-import type { WebsiteTag } from './WebsiteTag';
+import type { Tag } from './Tag';
 
 export interface Website {
   id: number;
@@ -8,7 +8,7 @@ export interface Website {
   description: string | null;
   /** Favorite websites are listed on the admin dashboard. */
   is_favorite: boolean;
-  tags: WebsiteTag[];
+  tags: Tag[];
   created_at: string;
   updated_at: string;
 }

@@ -27,6 +27,8 @@ export const getShowFromTemplate = (template: ShowTemplate): Show => {
     preview_url: template.preview_url,
     categories: template.categories,
     // The page the show was filled in from describes its first season, so that season links to it
-    entries: show.entries?.map((entry, index) => (index === 0 ? { ...entry, url: template.source_url } : entry)),
+    entries: show.entries?.map((entry, index) =>
+      index === 0 ? { ...entry, links: [{ id: 0, url: template.source_url, tag_ids: [], tags: [] }] } : entry,
+    ),
   } as Show;
 };

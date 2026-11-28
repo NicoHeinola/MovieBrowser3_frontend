@@ -221,10 +221,11 @@ watch([() => props.show?.id, () => props.isShown], () => {
   </v-row>
 
   <collapsible-section v-model="isEpisodesOpen" :title="t('show.episodes')">
-    <!-- The selected entry's outside page, such as its MyAnimeList page, named by its site -->
-    <template #actions v-if="selectedEntry?.url">
+    <!-- The selected entry's outside pages, such as its MyAnimeList page, each by its tag -->
+    <template #actions v-if="selectedEntry?.links?.length">
       <v-btn
-        :href="selectedEntry.url"
+        v-for="link in selectedEntry.links"
+        :href="link.url"
         append-icon="mdi-open-in-new"
         class="text-medium-emphasis"
         color="default"
@@ -232,9 +233,10 @@ watch([() => props.show?.id, () => props.isShown], () => {
         size="small"
         target="_blank"
         variant="text"
-        v-tooltip:bottom="t('show.openEntryUrl', { site: getWebsiteHostname(selectedEntry.url) })"
+        :key="link.id"
+        v-tooltip:bottom="t('show.openEntryUrl', { site: getWebsiteHostname(link.url) })"
       >
-        {{ getWebsiteHostname(selectedEntry.url) }}
+        {{ link.tags?.[0]?.name }}
       </v-btn>
     </template>
 

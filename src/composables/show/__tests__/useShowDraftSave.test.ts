@@ -1,15 +1,26 @@
 import type { Show } from '@/interfaces/api/models/Show';
+import type * as VueQuery from '@tanstack/vue-query';
 import type { UnwrapRef } from 'vue';
+import { QueryClient } from '@tanstack/vue-query';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DownloadStatus } from '@/enums/download/DownloadStatus';
 import { ShowEntryType } from '@/enums/show/ShowEntryType';
+import { TagType } from '@/enums/tag/TagType';
 import { downloadFileService } from '@/services/download/downloadFileService';
 import { showEntryService } from '@/services/show/showEntryService';
 import { showEpisodeService } from '@/services/show/showEpisodeService';
 import { showLinkService } from '@/services/show/showLinkService';
+import { tagService } from '@/services/tag/tagService';
 import { deepClone } from '@/utils/clone/deepClone';
 import { useShowDraftSave } from '../useShowDraftSave';
+
+const queryClient = new QueryClient();
+
+vi.mock('@tanstack/vue-query', async (importOriginal) => ({
+  ...(await importOriginal<typeof VueQuery>()),
+  useQueryClient: () => queryClient,
+}));
 
 vi.mock('@/services/show/showService', () => ({ showService: { create: vi.fn(), update: vi.fn() } }));
 vi.mock('@/services/show/showTitleService', () => ({
@@ -25,6 +36,9 @@ vi.mock('@/services/show/showCategoryService', () => ({
   showCategoryService: { create: vi.fn(), remove: vi.fn() },
 }));
 vi.mock('@/services/download/downloadFileService', () => ({ downloadFileService: { update: vi.fn() } }));
+vi.mock('@/services/tag/tagService', () => ({
+  tagService: { create: vi.fn() },
+}));
 vi.mock('@/services/show/showLinkService', () => ({
   showLinkService: { create: vi.fn(), update: vi.fn(), remove: vi.fn() },
 }));
@@ -85,6 +99,37 @@ const recordCalls = (): string[] => {
 describe('useShowDraftSave', () => {
   beforeEach(() => {
     vi.resetAllMocks();
+  });
+
+  it('creates each new link tag once per name before the entries, and sends the saved tag ids', async () => {
+    recordCalls();
+    const savedShow = createShow();
+    const draft = deepClone(savedShow);
+    let lastTagId = 70;
+    vi.mocked(tagService.create).mockImplementation(async ({ name }) => ({ id: ++lastTagId, name }));
+    vi.mocked(showEntryService.update).mockResolvedValue({} as never);
+
+    // Both entries get a new "Trailer" tag, typed with different case, and one link keeps a saved tag.
+    const saved = { id: 9, name: 'MAL' };
+    draft.entries![0]!.links = [
+      { id: 0, url: 'https://a.example', tag_ids: [-1], tags: [{ id: -1, name: 'Trailer' }] },
+      { id: 0, url: 'https://myanimelist.net', tag_ids: [9], tags: [saved] },
+      { id: 0, url: 'https://c.example', tag_ids: [], tags: [] },
+    ];
+    draft.entries![1]!.links = [
+      { id: 0, url: 'https://b.example', tag_ids: [-1], tags: [{ id: -1, name: 'trailer' }] },
+    ];
+    await useShowDraftSave().saveDraft(draft, savedShow);
+
+    expect(tagService.create).toHaveBeenCalledTimes(1);
+    expect(tagService.create).toHaveBeenCalledWith({ type: TagType.ShowEntryLink, name: 'Trailer' });
+    const updateCalls = vi.mocked(showEntryService.update).mock.calls;
+    const sentTagIds = updateCalls.map(([, entry]) => entry.links?.map((link) => link.tag_ids));
+    expect(sentTagIds).toEqual([[[71], [9], []], [[71]]]);
+
+    // A retry has nothing left to create
+    await useShowDraftSave().saveDraft(draft, savedShow);
+    expect(tagService.create).toHaveBeenCalledTimes(1);
   });
 
   it('moves an episode to another entry instead of deleting it, even when its old entry goes', async () => {

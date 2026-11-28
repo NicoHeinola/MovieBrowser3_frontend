@@ -9,6 +9,7 @@ import { useAPIQuery } from '@/composables/api/useAPIQuery';
 import { useConfirmDialog } from '@/composables/dialog/useConfirmDialog';
 import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
 import { ShowQueryKey } from '@/enums/query/showQueryKey';
+import { TagQueryKey } from '@/enums/query/tagQueryKey';
 import { showService } from '@/services/show/showService';
 import { deepClone } from '@/utils/clone/deepClone';
 import { getChangedObject } from '@/utils/object/hasObjectChanged';
@@ -16,6 +17,7 @@ import { getQueryKeyFilter } from '@/utils/query/getQueryKeyFilter';
 import { createEmptyShow } from '@/utils/show/createEmptyShow';
 import { getShowFromTemplate } from '@/utils/show/template/getShowFromTemplate';
 
+import { useLinkTagGuess } from './useLinkTagGuess';
 import { useShowDraftSave } from './useShowDraftSave';
 
 /**
@@ -54,6 +56,7 @@ export const useShowEditor = (showId: Readonly<Ref<number | null>>) => {
   const { showAPIErrorSnackbar, showSuccessSnackbar } = useCommonSnackbar();
   const { t } = useI18n();
   const { episodeProgress, saveDraft } = useShowDraftSave();
+  const { guessLinkTag } = useLinkTagGuess();
 
   /** The show being edited; form parts change it in place. */
   const show = ref<Show | null>(showId.value === null ? createEmptyShow() : null);
@@ -157,6 +160,8 @@ export const useShowEditor = (showId: Readonly<Ref<number | null>>) => {
         const showQueries = getQueryKeyFilter(ShowQueryKey);
         const editorQueryHash = hashKey(getEditorQueryKey(draft.id));
 
+        // New link tags and changed links change the link tags tab's names and counts
+        void queryClient.invalidateQueries(getQueryKeyFilter(TagQueryKey));
         void queryClient.invalidateQueries({
           // The editor's own query holds the reload already; invalidating it would fetch the show a second time.
           predicate: (query) => showQueries.predicate(query) && !(isReloaded && query.queryHash === editorQueryHash),
@@ -194,7 +199,7 @@ export const useShowEditor = (showId: Readonly<Ref<number | null>>) => {
       // Nothing should look like it can be saved now, so a leave guard lets the user go.
       pristineShow.value = deepClone(draft);
       queryClient.removeQueries({ queryKey: getEditorQueryKey(draft.id) });
-      void queryClient.invalidateQueries(getQueryKeyFilter(ShowQueryKey));
+      void queryClient.invalidateQueries(getQueryKeyFilter(ShowQueryKey, TagQueryKey));
 
       return true;
     } catch (error: unknown) {
@@ -236,14 +241,26 @@ export const useShowEditor = (showId: Readonly<Ref<number | null>>) => {
 
   /**
    * Starts a new show over from a show template. The pristine show stays the empty one, so the filled-in draft counts
-   * as unsaved changes until the user saves. Shows that already exist keep their draft.
+   * as unsaved changes until the user saves. Shows that already exist keep their draft. The first season's link gets
+   * the tag of its site, such as "MyAnimeList".
    * @param template - The template.
    * @returns Nothing.
    */
-  const applyTemplate = (template: ShowTemplate): void => {
-    if (showId.value === null) {
-      show.value = getShowFromTemplate(template);
+  const applyTemplate = async (template: ShowTemplate): Promise<void> => {
+    if (showId.value !== null) {
+      return;
     }
+
+    const draft = getShowFromTemplate(template);
+    const sourceLink = draft.entries?.[0]?.links?.[0];
+
+    if (sourceLink) {
+      const tag = await guessLinkTag(sourceLink.url, []);
+
+      sourceLink.tags = tag ? [tag] : [];
+    }
+
+    show.value = draft;
   };
 
   return {

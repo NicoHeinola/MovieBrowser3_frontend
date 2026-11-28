@@ -40,13 +40,13 @@ describe('websiteEditDialogRules', () => {
     expect(
       validate(
         rules.tags,
-        Array.from({ length: 50 }, (_, index) => index),
+        Array.from({ length: 50 }, (_, index) => ({ id: index, name: `tag ${index}` })),
       ),
     ).toBe(true);
     expect(
       validate(
         rules.tags,
-        Array.from({ length: 51 }, (_, index) => index),
+        Array.from({ length: 51 }, (_, index) => ({ id: index, name: `tag ${index}` })),
       ),
     ).toBe('Use at most 50 tags');
   });

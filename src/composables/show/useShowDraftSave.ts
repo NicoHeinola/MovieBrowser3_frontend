@@ -4,6 +4,8 @@ import type { ShowEditorEpisodeProgress } from '@/interfaces/show/ShowEditorEpis
 import type { UnwrapRef } from 'vue';
 
 import { ref } from 'vue';
+import { useCreatePendingTags } from '@/composables/tag/useCreatePendingTags';
+import { TagType } from '@/enums/tag/TagType';
 import { downloadFileService } from '@/services/download/downloadFileService';
 import { showCategoryService } from '@/services/show/showCategoryService';
 import { showEntryService } from '@/services/show/showEntryService';
@@ -234,6 +236,7 @@ const saveDownloadPicks = async (draft: ShowDraft, savedShow: ShowDraft | null):
  * Saves show drafts with their titles, categories, entries, episodes and links, in the order the backend needs:
  *
  * - the show first, so a new show has an id;
+ * - new link tags before the entries, whose links point to them by id;
  * - entries are created before their episodes;
  * - every upload runs before any delete, and entries are deleted last, because deleting an episode or an entry
  *   deletes video files that a moved or re-added episode may still need;
@@ -244,6 +247,26 @@ const saveDownloadPicks = async (draft: ShowDraft, savedShow: ShowDraft | null):
  */
 export const useShowDraftSave = () => {
   const episodeProgress = ref<ShowEditorEpisodeProgress | null>(null);
+
+  const { createPendingTags } = useCreatePendingTags();
+
+  /**
+   * Creates the link tags typed in as new, then gives each link the ids of its tags, which the entries send. Runs
+   * before the entries, which point to the tags by id.
+   * @param draft - The show being saved.
+   * @returns Nothing.
+   */
+  const saveLinkTags = async (draft: ShowDraft): Promise<void> => {
+    const links = (draft.entries ?? []).flatMap((entry) => entry.links ?? []);
+
+    const tagLists = links.map((link) => link.tags ?? []);
+
+    await createPendingTags(TagType.ShowEntryLink, tagLists);
+
+    for (const link of links) {
+      link.tag_ids = (link.tags ?? []).map((tag) => tag.id);
+    }
+  };
 
   /**
    * Saves a draft. `savedShow` is kept in line with each step, and created ids are written onto the draft, so calling
@@ -268,6 +291,7 @@ export const useShowDraftSave = () => {
         delete: (id) => showTitleService.remove(id),
       });
       await saveCategories(draft, savedShow);
+      await saveLinkTags(draft);
 
       const savedEntries = savedShow?.entries ?? [];
       await saveItems(draft.entries ?? [], savedEntries, {

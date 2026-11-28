@@ -3,8 +3,9 @@ import { ref, useTemplateRef } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { PageBackground } from '@/components/common/page-background';
 import { PageContainer } from '@/components/common/page-container';
+import { TagManager } from '@/components/features/tag/tag-manager';
 import { WebsiteBrowser } from '@/components/features/website/website-browser';
-import { WebsiteTagManager } from '@/components/features/website/website-tag-manager';
+import { TagType } from '@/enums/tag/TagType';
 
 const { t } = useI18n();
 
@@ -40,7 +41,7 @@ const showWebsitesWithTag = (tagId: number): void => {
       <website-browser ref="browser" />
     </div>
     <div v-show="tab === 'tags'">
-      <website-tag-manager @click:websites="showWebsitesWithTag" />
+      <tag-manager :type="TagType.Website" @click:count="showWebsitesWithTag" />
     </div>
   </page-container>
 </template>

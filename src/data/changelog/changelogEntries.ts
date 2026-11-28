@@ -14,6 +14,19 @@ export const changelogEntries: ChangelogEntry[] = [
     changes: [
       {
         type: ChangelogChangeType.Added,
+        text: 'Seasons and movies can have several links, each with a tag such as "Trailer".',
+        details: [
+          'The show editor has an "Add link" button on each season or movie.',
+          'Each link has a tag. A new link guesses it from its site, such as "MyAnimeList" for a myanimelist.net page.',
+          'Links share their tags, like websites do: pick one, or type a new one.',
+          'The Shows page has an "Entry link tags" tab to add, rename and delete them, like the Websites page.',
+          'The Shows page filters can include or leave out shows by their link tags, such as shows without a MAL link.',
+          'A click on the use count of a tag in the "Entry link tags" tab lists the shows with that tag.',
+          'The show drawer has a button for each link of the selected season or movie.',
+        ],
+      },
+      {
+        type: ChangelogChangeType.Added,
         text: 'Downloads can be checked again at any time.',
         details: [
           'A button on the Downloads page checks which files are really there, and starts what is missing.',

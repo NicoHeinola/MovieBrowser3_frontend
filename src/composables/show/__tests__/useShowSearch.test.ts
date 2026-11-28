@@ -96,6 +96,7 @@ describe('useShowSearch', () => {
       category: { included: ['anime'], excluded: ['horror'] },
       episodeCount: { min: 2, max: 24 },
       hasPreview: true,
+      linkTag: { included: ['3'], excluded: ['4'] },
       hasMissingVideoFile: true,
       hasLostVideoFile: true,
     };
@@ -111,10 +112,12 @@ describe('useShowSearch', () => {
       min_episode_count: '2',
       max_episode_count: '24',
       preview_url: 'not_null',
+      link_tags: ['3'],
+      exclude_link_tags: ['4'],
       has_missing_video_file: 'true',
       has_lost_video_file: 'true',
     });
-    expect(activeFilterCount.value).toBe(10);
+    expect(activeFilterCount.value).toBe(12);
   });
 
   it('keeps a default whole show exclusion next to an any entry filter', async () => {

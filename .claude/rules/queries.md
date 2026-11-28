@@ -13,6 +13,7 @@ paths:
 ## Query Keys
 
 - Query keys are string enums in `src/enums/query/<domain>QueryKey.ts`. Give each call site its own member, even when two call sites fetch the same endpoint.
+- A shared component or composable that lists one of several kinds adds the kind as the next key part, so each kind keeps its own cache entry: `[TagQueryKey.TagAutocomplete, type]`. `usePaginatedSearch` takes such a key too.
 
 ```ts
 export enum CategoryQueryKey {
@@ -38,7 +39,7 @@ export enum CategoryQueryKey {
 - `updateCachedObjects(data, update)` rewrites matching objects in any cache shape and keeps untouched references. Match on shape as well as id (`entries` for shows, `url` for websites), because nested objects such as tags share ids.
 
 ```ts
-await queryClient.invalidateQueries(getQueryKeyFilter(WebsiteQueryKey, WebsiteTagQueryKey));
+await queryClient.invalidateQueries(getQueryKeyFilter(WebsiteQueryKey, TagQueryKey));
 ```
 
 - Changes to one show (watch progress, watch status) patch every `getQueryKeyFilter(ShowQueryKey)` query in place instead of refetching.

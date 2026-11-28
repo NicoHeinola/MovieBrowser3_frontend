@@ -12,6 +12,7 @@ import { showEntryService } from '@/services/show/showEntryService';
 import { showEpisodeService } from '@/services/show/showEpisodeService';
 import { showService } from '@/services/show/showService';
 import { showTitleService } from '@/services/show/showTitleService';
+import { tagService } from '@/services/tag/tagService';
 import { useShowEditor } from '../useShowEditor';
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -45,6 +46,7 @@ vi.mock('@/services/show/showEpisodeService', () => ({
 vi.mock('@/services/show/showCategoryService', () => ({
   showCategoryService: { create: vi.fn(), remove: vi.fn() },
 }));
+vi.mock('@/services/tag/tagService', () => ({ tagService: { list: vi.fn() } }));
 vi.mock('@/services/show/showLinkService', () => ({
   showLinkService: { create: vi.fn(), update: vi.fn(), remove: vi.fn() },
 }));
@@ -138,7 +140,7 @@ describe('useShowEditor', () => {
     };
 
     const newShow = await setupEditor(null);
-    newShow.applyTemplate(template);
+    await newShow.applyTemplate(template);
 
     expect(newShow.show.value?.titles).toEqual([{ title: 'Saga of Tanya the Evil - the Movie -', is_primary: true }]);
     expect(newShow.show.value?.entries?.[0]?.type).toBe(ShowEntryType.Season);
@@ -146,9 +148,53 @@ describe('useShowEditor', () => {
 
     const existingShow = await setupEditor(4);
     const before = JSON.stringify(existingShow.show.value);
-    existingShow.applyTemplate(template);
+    await existingShow.applyTemplate(template);
 
     expect(JSON.stringify(existingShow.show.value)).toBe(before);
+  });
+
+  it("gives the first season's link the MAL tag when the template comes from MyAnimeList", async () => {
+    vi.mocked(tagService.list).mockResolvedValue({
+      data: [{ id: 3, name: 'MAL' }],
+      meta: { current_page: 1, last_page: 1, per_page: 0, total: 1 },
+    });
+    const template: ShowTemplate = {
+      source_url: 'https://myanimelist.net/anime/16498',
+      titles: ['Attack on Titan'],
+      description: null,
+      banner_url: null,
+      card_image_url: null,
+      preview_url: null,
+      categories: [],
+      unmatched_genres: [],
+    };
+
+    const newShow = await setupEditor(null);
+    await newShow.applyTemplate(template);
+
+    expect(newShow.show.value?.entries?.[0]?.links).toEqual([
+      { id: 0, url: 'https://myanimelist.net/anime/16498', tag_ids: [], tags: [{ id: 3, name: 'MAL' }] },
+    ]);
+  });
+
+  it("gives a nekoBT template's link a new nekoBT tag when no tag names the site", async () => {
+    vi.mocked(tagService.list).mockResolvedValue({
+      data: [{ id: 3, name: 'MAL' }],
+      meta: { current_page: 1, last_page: 1, per_page: 1, total: 1 },
+    });
+    const newShow = await setupEditor(null);
+    await newShow.applyTemplate({
+      source_url: 'https://nekobt.to/media/m134',
+      titles: [],
+      description: null,
+      banner_url: null,
+      card_image_url: null,
+      preview_url: null,
+      categories: [],
+      unmatched_genres: [],
+    });
+
+    expect(newShow.show.value?.entries?.[0]?.links?.[0]?.tags).toEqual([{ id: -1, name: 'nekoBT' }]);
   });
 
   it('loads a copy of the show and tracks changes against it', async () => {

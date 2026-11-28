@@ -28,10 +28,11 @@ defineSlots<{
     <v-col cols="12">
       <!-- The button's click bubbles here, so the whole header toggles once. -->
       <div class="d-flex ga-2 align-center justify-space-between cursor-pointer" @click="isOpen = !isOpen">
-        <section-label :title="props.title" />
-        <div class="d-flex ga-2 align-center">
+        <section-label :title="props.title" class="flex-0-0" />
+        <!-- May shrink below its buttons' width, so the buttons wrap onto more lines instead of leaving the row. -->
+        <div class="d-flex ga-2 align-center justify-end flex-1-1" style="min-width: 0">
           <!-- Stops the click here, so a header button does its own thing without toggling the section. -->
-          <div class="d-flex ga-2 align-center" @click.stop v-if="$slots.actions">
+          <div class="d-flex flex-wrap ga-2 align-center justify-end" @click.stop v-if="$slots.actions">
             <slot name="actions" />
           </div>
           <v-btn
