@@ -1,7 +1,7 @@
 import type { SettingValues } from '@/interfaces/api/models/SettingValues';
 import type { SetupChecks } from '@/interfaces/api/models/SetupChecks';
 import type { SetupCheckRequest } from '@/interfaces/api/requests/SetupCheckRequest';
-import type { DownloadClientRequest } from '@/interfaces/setting/DownloadClientRequest';
+import type { DownloadClientRequest } from '@/interfaces/download/DownloadClientRequest';
 
 import { computed, ref, watch } from 'vue';
 

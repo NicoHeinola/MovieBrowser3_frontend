@@ -26,7 +26,7 @@ vi.mock('@/stores/setting/useSettingStore', () => ({ useSettingStore: () => sett
 vi.mock('@/composables/snackbar/useCommonSnackbar', () => ({ useCommonSnackbar: () => snackbar }));
 vi.mock('@/components/layouts/dialog-provider', () => ({ useDialog: () => ({ showDialog }) }));
 
-vi.mock('@/composables/video-base-folder-move/useVideoBaseFolderMove', () => ({
+vi.mock('@/composables/video-file/useVideoBaseFolderMove', () => ({
   useVideoBaseFolderMove: () => ({
     isRunning: isMovingFolder,
     isStarting: ref(false),

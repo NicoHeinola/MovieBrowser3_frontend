@@ -6,7 +6,7 @@ import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
 import { DashboardQueryKey } from '@/enums/query/dashboardQueryKey';
 import { ShowQueryKey } from '@/enums/query/showQueryKey';
 import { getQueryKeyFilter } from '@/utils/query/getQueryKeyFilter';
-import { getVideoFileProblemsText } from '@/utils/show/video-file/getVideoFileProblemsText';
+import { getVideoFileProblemsText } from '@/utils/video-file/getVideoFileProblemsText';
 
 /**
  * What every video file check does when it ends, whether it checked one show or all of them.

@@ -6,7 +6,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
 import { createI18n } from 'vue-i18n';
 import { createVuetify } from 'vuetify';
 
-import { ShowSectionList } from '@/components/features/show-section-list';
+import { ShowSectionList } from '@/components/features/show/show-section-list';
 import { categoryService } from '@/services/show/categoryService';
 import { showSectionService } from '@/services/show/showSectionService';
 import CategoriesView from '../CategoriesView.vue';

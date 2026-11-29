@@ -4,8 +4,8 @@ import { useI18n } from 'vue-i18n';
 
 import { FormCard } from '@/components/common/form-card';
 import { TitledSection } from '@/components/common/titled-section';
-import { DownloadClientForm } from '@/components/features/setting/download-client-form';
-import { useDownloadClientSettings } from '@/composables/setting/useDownloadClientSettings';
+import { DownloadClientForm } from '@/components/features/download/download-client-form';
+import { useDownloadClientSettings } from '@/composables/download/useDownloadClientSettings';
 import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
 import { useSettingStore } from '@/stores/setting/useSettingStore';
 

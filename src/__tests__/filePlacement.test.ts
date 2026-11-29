@@ -67,8 +67,7 @@ const DOMAIN_FOLDERS = new Set<string>([
   'setup',
   'show',
   'tag',
-  'video-base-folder-move',
-  'video-file-check',
+  'video-file',
   'website',
 ]);
 

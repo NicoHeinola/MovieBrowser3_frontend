@@ -4,7 +4,7 @@ import { createPinia, setActivePinia } from 'pinia';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { nextTick } from 'vue';
 
-import { useDownloadClientSettings } from '@/composables/setting/useDownloadClientSettings';
+import { useDownloadClientSettings } from '@/composables/download/useDownloadClientSettings';
 import { SettingKey } from '@/enums/setting/SettingKey';
 import { SetupCheckCode } from '@/enums/setup/SetupCheckCode';
 import { settingService } from '@/services/setting/settingService';

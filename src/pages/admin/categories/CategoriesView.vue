@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ShowSectionFormData } from '@/components/features/show-section-edit-dialog';
+import type { ShowSectionFormData } from '@/components/features/show/show-section-edit-dialog';
 import type { Category } from '@/interfaces/api/models/Category';
 import type { ShowSection } from '@/interfaces/api/models/ShowSection';
 import type { PaginatedResponse } from '@/interfaces/api/responses/PaginatedResponse';
@@ -9,8 +9,8 @@ import { PageBackground } from '@/components/common/page-background';
 import { PageContainer } from '@/components/common/page-container';
 import { TitledSection } from '@/components/common/titled-section';
 import { CategoryEditDialog } from '@/components/features/category-edit-dialog';
-import { ShowSectionEditDialog } from '@/components/features/show-section-edit-dialog';
-import { ShowSectionList } from '@/components/features/show-section-list';
+import { ShowSectionEditDialog } from '@/components/features/show/show-section-edit-dialog';
+import { ShowSectionList } from '@/components/features/show/show-section-list';
 import { useDialog } from '@/components/layouts/dialog-provider';
 import { useAPIQuery } from '@/composables/api/useAPIQuery';
 import { CategoryQueryKey } from '@/enums/query/categoryQueryKey';

@@ -1,7 +1,7 @@
 import { ref } from 'vue';
 
 import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
-import { useVideoFileCheckReport } from '@/composables/video-file-check/useVideoFileCheckReport';
+import { useVideoFileCheckReport } from '@/composables/video-file/useVideoFileCheckReport';
 import { videoFileCheckService } from '@/services/video-file/videoFileCheckService';
 
 /**

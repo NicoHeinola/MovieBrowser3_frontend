@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { SetupCheckResult } from '@/interfaces/api/models/SetupCheckResult';
 import type { SetupChecks } from '@/interfaces/api/models/SetupChecks';
-import type { DownloadClientRequest } from '@/interfaces/setting/DownloadClientRequest';
+import type { DownloadClientRequest } from '@/interfaces/download/DownloadClientRequest';
 
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';

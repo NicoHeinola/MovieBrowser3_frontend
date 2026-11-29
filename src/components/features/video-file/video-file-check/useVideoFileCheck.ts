@@ -5,12 +5,12 @@ import { useI18n } from 'vue-i18n';
 
 import { useBackgroundRun } from '@/composables/background-run/useBackgroundRun';
 import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
-import { useVideoFileCheckReport } from '@/composables/video-file-check/useVideoFileCheckReport';
+import { useVideoFileCheckReport } from '@/composables/video-file/useVideoFileCheckReport';
 import { videoFileCheckService } from '@/services/video-file/videoFileCheckService';
 import { getApiErrorDetailMessage } from '@/utils/api/getApiErrorDetailMessage';
 import { getBackgroundRunProgress } from '@/utils/background-run/getBackgroundRunProgress';
-import { getVideoFileProblemsText } from '@/utils/show/video-file/getVideoFileProblemsText';
 import { formatDateTime } from '@/utils/time/formatDateTime';
+import { getVideoFileProblemsText } from '@/utils/video-file/getVideoFileProblemsText';
 import { VideoFileCheckQueryKey } from './videoFileCheckQueryKey';
 
 /** How often the status is read while a check runs. */

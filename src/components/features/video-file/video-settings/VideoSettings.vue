@@ -8,7 +8,7 @@ import { TaskStatusCard } from '@/components/common/task-status-card';
 import { TitledSection } from '@/components/common/titled-section';
 import { useDialog } from '@/components/layouts/dialog-provider';
 import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
-import { useVideoBaseFolderMove } from '@/composables/video-base-folder-move/useVideoBaseFolderMove';
+import { useVideoBaseFolderMove } from '@/composables/video-file/useVideoBaseFolderMove';
 import { SettingKey } from '@/enums/setting/SettingKey';
 import { useSettingStore } from '@/stores/setting/useSettingStore';
 import VideoBaseFolderMoveConfirmDialog from './VideoBaseFolderMoveConfirmDialog.vue';

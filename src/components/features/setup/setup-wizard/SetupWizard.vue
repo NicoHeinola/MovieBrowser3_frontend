@@ -7,10 +7,10 @@ import { useI18n } from 'vue-i18n';
 import { CardActionBar } from '@/components/common/card-action-bar';
 import { HeadingText } from '@/components/common/heading-text';
 import { TaskStatusCard } from '@/components/common/task-status-card';
-import { DownloadClientForm } from '@/components/features/setting/download-client-form';
-import { useDownloadClientSettings } from '@/composables/setting/useDownloadClientSettings';
+import { DownloadClientForm } from '@/components/features/download/download-client-form';
+import { useDownloadClientSettings } from '@/composables/download/useDownloadClientSettings';
 import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
-import { useVideoBaseFolderMove } from '@/composables/video-base-folder-move/useVideoBaseFolderMove';
+import { useVideoBaseFolderMove } from '@/composables/video-file/useVideoBaseFolderMove';
 import { SettingKey } from '@/enums/setting/SettingKey';
 import { useSettingStore } from '@/stores/setting/useSettingStore';
 
