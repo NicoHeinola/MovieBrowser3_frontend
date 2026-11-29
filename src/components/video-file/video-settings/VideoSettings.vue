@@ -2,11 +2,11 @@
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-import { useDialog } from '@/components/app/dialog-provider';
 import { BaseForm } from '@/components/common/base-form';
 import { FormCard } from '@/components/common/form-card';
 import { TaskStatusCard } from '@/components/common/task-status-card';
 import { TitledSection } from '@/components/common/titled-section';
+import { useDialog } from '@/composables/common/dialog/useDialog';
 import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
 import { useVideoBaseFolderMove } from '@/composables/video-file/useVideoBaseFolderMove';
 import { SettingKey } from '@/enums/setting/SettingKey';

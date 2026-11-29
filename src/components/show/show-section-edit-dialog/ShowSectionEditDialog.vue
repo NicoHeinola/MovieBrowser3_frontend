@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { ShowSectionFormData } from './ShowSectionFormData';
-import type { DialogComponentProps } from '@/components/app/dialog-provider';
+import type { DialogComponentProps } from '@/interfaces/common/dialog/DialogComponentProps';
 
 import { onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';

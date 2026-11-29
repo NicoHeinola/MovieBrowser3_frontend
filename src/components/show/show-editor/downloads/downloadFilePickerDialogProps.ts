@@ -1,6 +1,6 @@
-import type { DialogComponentProps } from '@/components/app/dialog-provider';
 import type { Download } from '@/interfaces/api/models/Download';
 import type { DownloadFile } from '@/interfaces/api/models/DownloadFile';
+import type { DialogComponentProps } from '@/interfaces/common/dialog/DialogComponentProps';
 
 /** A torrent to pick files from, with the files still free to pick. */
 export interface DownloadFilePickerSource {

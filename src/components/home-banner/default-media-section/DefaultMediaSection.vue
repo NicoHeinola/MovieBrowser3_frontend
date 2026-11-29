@@ -3,9 +3,9 @@ import type { DefaultMediaKind } from './DefaultMediaKind';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-import { useDialog } from '@/components/app/dialog-provider';
 import { TitledSection } from '@/components/common/titled-section';
 import { useConfirmDialog } from '@/composables/common/dialog/useConfirmDialog';
+import { useDialog } from '@/composables/common/dialog/useDialog';
 import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
 import { useSettingStore } from '@/stores/setting/useSettingStore';
 import AddDefaultBackgroundDialog from './AddDefaultBackgroundDialog.vue';

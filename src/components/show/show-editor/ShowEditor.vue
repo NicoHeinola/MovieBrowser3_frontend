@@ -6,7 +6,6 @@ import type { Show } from '@/interfaces/api/models/Show';
 import { computed, nextTick, provide, ref, useTemplateRef } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-import { TOP_NAVIGATION_HEIGHT } from '@/components/app/top-navigation';
 import { BaseForm } from '@/components/common/base-form';
 import { FormCard } from '@/components/common/form-card';
 import { SectionLabel } from '@/components/common/section-label';
@@ -14,6 +13,7 @@ import { TitledSection } from '@/components/common/titled-section';
 import { DownloadCard } from '@/components/download/download-card';
 import { DownloadProgress } from '@/components/download/download-progress';
 import { useScrollSpy } from '@/composables/common/scroll/useScrollSpy';
+import { TOP_NAVIGATION_HEIGHT } from '@/data/common/layout/topNavigationHeight';
 import { DownloadStatus } from '@/enums/download/DownloadStatus';
 import { getDownloadRate } from '@/utils/download/getDownloadRate';
 import { hasDownloadProgress } from '@/utils/download/hasDownloadProgress';

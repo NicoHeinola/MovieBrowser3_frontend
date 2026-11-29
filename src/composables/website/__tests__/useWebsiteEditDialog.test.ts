@@ -17,7 +17,7 @@ vi.mock('@tanstack/vue-query', async (importOriginal) => ({
   useQueryClient: () => queryClient,
 }));
 
-vi.mock('@/components/app/dialog-provider', () => ({
+vi.mock('@/composables/common/dialog/useDialog', () => ({
   useDialog: () => ({ showDialog }),
 }));
 

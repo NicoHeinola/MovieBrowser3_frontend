@@ -54,9 +54,9 @@ Dependencies point one way. ESLint (`layerBoundaries` in `eslint.config.js`) fai
 | `stores`                    | components, composables, pages, router                                                                                         |
 | `plugins`                   | components, composables, pages, router, stores (only `plugins/index.ts`, the startup wiring, may import stores and the router) |
 | `composables`, `components` | pages                                                                                                                          |
-| `<layer>/common`            | what its layer must not import, plus any domain folder of any layer, `src/components` included (see below)                     |
+| `<layer>/common`            | what its layer must not import, plus any domain folder of any layer, `src/components/app` included                             |
 
-Common code may use a few names from three parts of the `app` frame, which every page relies on: the dialog provider, the snackbar provider, and `TOP_NAVIGATION_HEIGHT` from the top navigation. `commonAppParts` in `eslint/domainFolderImports.js` lists each name and the reason for it.
+The `app` frame mounts the dialog and snackbar providers, but the tools that open dialogs and show snackbars are common: `useDialog` and `useSnackbar` live in `src/composables/common/`, their types in `src/interfaces/common/`. The same goes for `TOP_NAVIGATION_HEIGHT` in `src/data/common/layout/`. Code that more than the frame needs goes to `common/` too, so common code never imports the frame.
 
 A type that a lower layer needs lives in `src/interfaces`, not in the component or composable that first used it.
 

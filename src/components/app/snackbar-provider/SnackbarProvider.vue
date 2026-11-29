@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import type { QueuedSnackbar } from './QueuedSnackbar';
-import type { SnackbarApi } from './SnackbarApi';
-import type { SnackbarDismissReason } from './SnackbarDismissReason';
-import type { SnackbarOptions } from './SnackbarOptions';
+import type { SnackbarApi } from '@/interfaces/common/snackbar/SnackbarApi';
+import type { SnackbarDismissReason } from '@/interfaces/common/snackbar/SnackbarDismissReason';
+import type { SnackbarOptions } from '@/interfaces/common/snackbar/SnackbarOptions';
 import { provide, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-import { snackbarApiKey } from './snackbarApiKey';
+import { snackbarApiKey } from '@/composables/common/snackbar/snackbarApiKey';
 
 const { t } = useI18n();
 

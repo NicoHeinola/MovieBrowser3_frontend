@@ -102,7 +102,7 @@ const save = async (): Promise<void> => {
 
 ## Dialogs
 
-- Open application dialogs with `useDialog().showDialog(...)`, through the dialog provider (`src/components/app/dialog-provider`), and keep dialog components compatible with it. Never mount a feature dialog inline in a page or template.
+- Open application dialogs with `useDialog().showDialog(...)` (`src/composables/common/dialog/useDialog`). The dialog provider in `src/components/app/dialog-provider` mounts them, so keep dialog components compatible with it. Never mount a feature dialog inline in a page or template.
 - ESLint fails a `v-dialog` outside `base-dialog`. A full-screen page such as the banner preview keeps its own `v-dialog`, with a disable comment that says why.
 
 ## Sortable Lists

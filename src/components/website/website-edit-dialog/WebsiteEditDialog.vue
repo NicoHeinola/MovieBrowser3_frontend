@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { DialogComponentProps } from '@/components/app/dialog-provider';
 import type { Website } from '@/interfaces/api/models/Website';
 import type { CreateWebsiteRequest } from '@/interfaces/api/requests/CreateWebsiteRequest';
+import type { DialogComponentProps } from '@/interfaces/common/dialog/DialogComponentProps';
 
 import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';

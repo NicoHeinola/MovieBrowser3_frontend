@@ -13,10 +13,10 @@ import { ShowSearchMenu } from '@/components/show/show-search-menu';
 import { SurpriseButton } from '@/components/show/surprise-button';
 import { UpdateNotice } from '@/components/version/update-notice';
 import { useConfirmDialog } from '@/composables/common/dialog/useConfirmDialog';
+import { TOP_NAVIGATION_HEIGHT } from '@/data/common/layout/topNavigationHeight';
 import { useAuthStore } from '@/stores/auth/useAuthStore';
 import { useShowDrawerStore } from '@/stores/show/useShowDrawerStore';
 import NavLinks from './NavLinks.vue';
-import { TOP_NAVIGATION_HEIGHT } from './topNavigationHeight';
 import { useChangelogNotice } from './useChangelogNotice';
 
 const route = useRoute();

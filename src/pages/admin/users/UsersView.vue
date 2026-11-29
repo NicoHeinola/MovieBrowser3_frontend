@@ -4,7 +4,6 @@ import type { User } from '@/interfaces/api/models/User';
 
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useDialog } from '@/components/app/dialog-provider';
 import { SearchFilterDrawer } from '@/components/common/filter-drawer';
 import { FloatingActionButton } from '@/components/common/floating-action-button';
 import { FloatingContainer } from '@/components/common/floating-container';
@@ -15,6 +14,7 @@ import { ResultCount } from '@/components/common/result-count';
 import { SearchToolbar } from '@/components/common/search-toolbar';
 import { UserEditDialog } from '@/components/user/user-edit-dialog';
 import { UserTable } from '@/components/user/user-table';
+import { useDialog } from '@/composables/common/dialog/useDialog';
 import { userSearchFilterDefinitions } from './userSearchFilterDefinitions';
 import { userSortOptions } from './userSortOptions';
 import { useUserSearch } from './useUserSearch';

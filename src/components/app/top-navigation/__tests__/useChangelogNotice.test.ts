@@ -12,7 +12,7 @@ vi.mock('vue-router', () => ({
   useRoute: () => route,
 }));
 
-vi.mock('@/components/app/dialog-provider', () => ({
+vi.mock('@/composables/common/dialog/useDialog', () => ({
   useDialog: () => ({ showDialog }),
 }));
 

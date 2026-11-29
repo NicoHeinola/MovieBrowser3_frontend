@@ -1,6 +1,6 @@
-import type { DialogComponentProps } from '@/components/app/dialog-provider';
 import type { TagType } from '@/enums/tag/TagType';
 import type { Tag } from '@/interfaces/api/models/Tag';
+import type { DialogComponentProps } from '@/interfaces/common/dialog/DialogComponentProps';
 
 /** The props of the tag create dialog. */
 export interface TagCreateDialogProps extends DialogComponentProps<boolean> {

@@ -1,5 +1,5 @@
-import type { DialogComponentProps } from '@/components/app/dialog-provider';
 import type { ShowTemplate } from '@/interfaces/api/models/ShowTemplate';
+import type { DialogComponentProps } from '@/interfaces/common/dialog/DialogComponentProps';
 
 /** The show template dialog's props; it closes with the loaded template, or nothing when cancelled. */
 export interface ShowTemplateDialogProps extends DialogComponentProps<ShowTemplate> {

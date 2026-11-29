@@ -1,6 +1,6 @@
 import type { BannerPreviewDialogProps } from './bannerPreviewDialogProps';
 
-import { useDialog } from '@/components/app/dialog-provider';
+import { useDialog } from '@/composables/common/dialog/useDialog';
 import BannerPreviewDialog from './BannerPreviewDialog.vue';
 
 /**

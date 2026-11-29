@@ -5,7 +5,6 @@ import type { AdminShowSearchFilters } from '@/interfaces/show/AdminShowSearchFi
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
-import { useDialog } from '@/components/app/dialog-provider';
 import { SearchFilterDrawer } from '@/components/common/filter-drawer';
 import { FloatingActionButton } from '@/components/common/floating-action-button';
 import { FloatingContainer } from '@/components/common/floating-container';
@@ -13,6 +12,7 @@ import { FloatingPagination } from '@/components/common/floating-pagination';
 import { ResultCount } from '@/components/common/result-count';
 import { SearchToolbar } from '@/components/common/search-toolbar';
 import { MalSearchDialog } from '@/components/mal/mal-search-dialog';
+import { useDialog } from '@/composables/common/dialog/useDialog';
 import { useShowSearch } from '@/composables/show/useShowSearch';
 import { adminShowSearchFilterDefinitions } from '@/data/show/adminShowSearchFilterDefinitions';
 import { showSortOptions } from '@/data/show/showSortOptions';

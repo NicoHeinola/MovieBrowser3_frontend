@@ -2,7 +2,7 @@
 import type { UpdateDialogProps } from './updateDialogProps';
 import { useI18n } from 'vue-i18n';
 
-import { useDialog } from '@/components/app/dialog-provider';
+import { useDialog } from '@/composables/common/dialog/useDialog';
 import UpdateDialog from './UpdateDialog.vue';
 import { useUpdateNotice } from './useUpdateNotice';
 

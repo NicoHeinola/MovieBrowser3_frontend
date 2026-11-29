@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { DialogComponentProps } from '@/components/app/dialog-provider';
 import type { AppLocale } from '@/enums/locale/AppLocale';
+import type { DialogComponentProps } from '@/interfaces/common/dialog/DialogComponentProps';
 
 import { useI18n } from 'vue-i18n';
 import { BaseDialog } from '@/components/common/base-dialog';

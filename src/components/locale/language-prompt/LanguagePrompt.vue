@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted } from 'vue';
 
-import { useDialog } from '@/components/app/dialog-provider';
+import { useDialog } from '@/composables/common/dialog/useDialog';
 import { useLocale } from '@/composables/locale/useLocale';
 import LanguageDialog from './LanguageDialog.vue';
 

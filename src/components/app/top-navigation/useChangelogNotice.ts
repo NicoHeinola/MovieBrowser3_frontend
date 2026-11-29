@@ -3,8 +3,8 @@ import type { ChangelogDialogProps } from '@/components/changelog/changelog-dial
 import { useStorage } from '@vueuse/core';
 import { useRoute } from 'vue-router';
 
-import { useDialog } from '@/components/app/dialog-provider';
 import { ChangelogDialog } from '@/components/changelog/changelog-dialog';
+import { useDialog } from '@/composables/common/dialog/useDialog';
 import { changelogEntries } from '@/data/changelog/changelogEntries';
 import { getReleasedChangelogEntries } from '@/utils/changelog/getReleasedChangelogEntries';
 import { getUnseenChangelogEntries } from './getUnseenChangelogEntries';

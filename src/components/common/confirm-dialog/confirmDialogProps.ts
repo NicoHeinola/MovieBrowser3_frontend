@@ -1,5 +1,5 @@
-import type { DialogComponentProps } from '@/components/app/dialog-provider';
 import type { BaseDialogProps } from '@/components/common/base-dialog';
+import type { DialogComponentProps } from '@/interfaces/common/dialog/DialogComponentProps';
 
 export interface ConfirmDialogProps extends BaseDialogProps, Omit<DialogComponentProps<boolean>, 'modelValue'> {
   message: string;

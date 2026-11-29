@@ -55,7 +55,7 @@ vi.mock('@/composables/common/snackbar/useCommonSnackbar', () => ({
 vi.mock('@/components/show/show-template-dialog/useShowTemplate', () => ({
   useShowTemplate: () => ({ isLoading: ref<boolean>(false), loadTemplate }),
 }));
-vi.mock('@/components/app/dialog-provider', () => ({ useDialog: () => ({ showDialog }) }));
+vi.mock('@/composables/common/dialog/useDialog', () => ({ useDialog: () => ({ showDialog }) }));
 
 vi.mock('@/components/show/show-editor', () => ({
   ShowEditor: defineComponent({

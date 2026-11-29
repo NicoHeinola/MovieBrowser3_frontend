@@ -22,7 +22,7 @@ vi.mock('@vue-dnd-kit/core', () => ({
   makeDroppable: () => ({ isOver: { value: false }, isAccepting: { value: false } }),
 }));
 
-vi.mock('@/components/app/dialog-provider', () => ({
+vi.mock('@/composables/common/dialog/useDialog', () => ({
   useDialog: () => ({ showDialog: vi.fn() }),
 }));
 

@@ -8,7 +8,6 @@ import { storeToRefs } from 'pinia';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { VCol, VLazy, VRow } from 'vuetify/components';
-import { TOP_NAVIGATION_HEIGHT } from '@/components/app/top-navigation';
 import { HOME_BANNER_HEIGHT, MediaBanner } from '@/components/common/media-banner';
 import { PageBackground } from '@/components/common/page-background';
 import { PageContainer } from '@/components/common/page-container';
@@ -17,6 +16,7 @@ import { LATEST_SHOWS_MAX_COLS, LatestShowsPanel } from '@/components/show/lates
 import { ShowCarousel } from '@/components/show/show-carousel';
 import { useAPIQuery } from '@/composables/common/api/useAPIQuery';
 import { useShowPlayback } from '@/composables/show/useShowPlayback';
+import { TOP_NAVIGATION_HEIGHT } from '@/data/common/layout/topNavigationHeight';
 import { ShowQueryKey } from '@/enums/show/showQueryKey';
 import { showSectionService } from '@/services/show/showSectionService';
 import { showService } from '@/services/show/showService';

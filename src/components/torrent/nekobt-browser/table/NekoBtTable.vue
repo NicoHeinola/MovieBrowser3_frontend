@@ -4,9 +4,9 @@ import type { DataTableHeader } from 'vuetify';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-import { useDialog } from '@/components/app/dialog-provider';
 import { SharedTooltip } from '@/components/common/shared-tooltip';
 import { useCopyText } from '@/composables/common/clipboard/useCopyText';
+import { useDialog } from '@/composables/common/dialog/useDialog';
 import { useDataTableSort } from '@/composables/common/table/useDataTableSort';
 import { formatFileSize } from '@/utils/common/file/formatFileSize';
 import { formatDateTime } from '@/utils/common/time/formatDateTime';

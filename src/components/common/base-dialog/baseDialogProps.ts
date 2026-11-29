@@ -1,4 +1,4 @@
-import type { DialogComponentProps } from '@/components/app/dialog-provider';
+import type { DialogComponentProps } from '@/interfaces/common/dialog/DialogComponentProps';
 
 export interface BaseDialogProps extends Pick<DialogComponentProps<unknown>, 'modelValue'> {
   maxWidth?: string | number;

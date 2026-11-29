@@ -54,7 +54,7 @@ ruleTester.run('no-stateful-import-in-helper', noStatefulImportInHelper, {
     helperCase("import { computed } from 'vue';"),
     // Type imports hold no code.
     helperCase("import type { Show } from '@/stores/show/useShowStore';"),
-    helperCase("import type { DialogComponentProps } from '@/components/app/dialog-provider';"),
+    helperCase("import type { DialogComponentProps } from '@/interfaces/common/dialog/DialogComponentProps';"),
     helperCase("export type { WebsiteTitle } from './WebsiteTitle';"),
     // An export without a source.
     helperCase('export const a = 1;'),

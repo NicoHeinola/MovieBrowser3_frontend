@@ -17,7 +17,7 @@ vi.mock('@/composables/common/snackbar/useCommonSnackbar', () => ({
   useCommonSnackbar: () => snackbar,
 }));
 
-vi.mock('@/components/app/dialog-provider', () => ({
+vi.mock('@/composables/common/dialog/useDialog', () => ({
   useDialog: () => ({ showDialog: vi.fn() }),
 }));
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { UserFormData } from './UserFormData';
-import type { DialogComponentProps } from '@/components/app/dialog-provider';
 import type { UpdateUserRequest } from '@/interfaces/api/requests/UpdateUserRequest';
+import type { DialogComponentProps } from '@/interfaces/common/dialog/DialogComponentProps';
 
 import { computed, onMounted, ref, useTemplateRef, watch } from 'vue';
 import { useI18n } from 'vue-i18n';

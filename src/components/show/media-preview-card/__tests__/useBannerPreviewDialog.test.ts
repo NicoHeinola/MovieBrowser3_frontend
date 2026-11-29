@@ -5,7 +5,7 @@ import { useBannerPreviewDialog } from '../useBannerPreviewDialog';
 
 const showDialog = vi.fn();
 
-vi.mock('@/components/app/dialog-provider', () => ({ useDialog: () => ({ showDialog }) }));
+vi.mock('@/composables/common/dialog/useDialog', () => ({ useDialog: () => ({ showDialog }) }));
 
 describe('useBannerPreviewDialog', () => {
   it('opens the preview dialog with the media', async () => {

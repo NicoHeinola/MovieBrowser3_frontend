@@ -1,6 +1,6 @@
-import type { SnackbarColor } from './SnackbarColor';
-import type { SnackbarDismissReason } from './SnackbarDismissReason';
-import type { SnackbarLocation } from './SnackbarLocation';
+import type { SnackbarColor } from '@/interfaces/common/snackbar/SnackbarColor';
+import type { SnackbarDismissReason } from '@/interfaces/common/snackbar/SnackbarDismissReason';
+import type { SnackbarLocation } from '@/interfaces/common/snackbar/SnackbarLocation';
 
 export interface QueuedSnackbar {
   closable: boolean;

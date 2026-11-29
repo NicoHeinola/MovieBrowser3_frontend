@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import type { ActiveDialog } from './ActiveDialog';
-import type { DialogApi } from './DialogApi';
-import type { DialogCloseFunction } from './DialogCloseFunction';
-import type { DialogOptions } from './DialogOptions';
+import type { DialogApi } from '@/interfaces/common/dialog/DialogApi';
+import type { DialogCloseFunction } from '@/interfaces/common/dialog/DialogCloseFunction';
+import type { DialogOptions } from '@/interfaces/common/dialog/DialogOptions';
 import { markRaw, onUnmounted, provide, ref } from 'vue';
 
-import { dialogApiKey } from './dialogApiKey';
+import { dialogApiKey } from '@/composables/common/dialog/dialogApiKey';
 
 const dialogs = ref<ActiveDialog[]>([]);
 const defaultCloseDelay = 220;

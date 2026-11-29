@@ -7,12 +7,12 @@ import type { PaginatedResponse } from '@/interfaces/api/responses/PaginatedResp
 import { useQueryClient } from '@tanstack/vue-query';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useDialog } from '@/components/app/dialog-provider';
 import { FloatingActionButton } from '@/components/common/floating-action-button';
 import { FloatingContainer } from '@/components/common/floating-container';
 import { FloatingPagination } from '@/components/common/floating-pagination';
 import { SearchToolbar } from '@/components/common/search-toolbar';
 import { useAPIQuery } from '@/composables/common/api/useAPIQuery';
+import { useDialog } from '@/composables/common/dialog/useDialog';
 import { TagQueryKey } from '@/enums/tag/tagQueryKey';
 import { tagService } from '@/services/tag/tagService';
 import { getQueryKeyFilter } from '@/utils/common/query/getQueryKeyFilter';

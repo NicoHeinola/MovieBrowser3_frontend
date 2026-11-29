@@ -26,7 +26,7 @@ vi.mock('vue-i18n', async (importOriginal) => ({
 vi.mock('@/stores/setting/useSettingStore', () => ({ useSettingStore: () => settingStore }));
 vi.mock('@/composables/common/snackbar/useCommonSnackbar', () => ({ useCommonSnackbar: () => snackbar }));
 vi.mock('@/composables/common/dialog/useConfirmDialog', () => ({ useConfirmDialog: () => ({ confirm }) }));
-vi.mock('@/components/app/dialog-provider', () => ({ useDialog: () => ({ showDialog }) }));
+vi.mock('@/composables/common/dialog/useDialog', () => ({ useDialog: () => ({ showDialog }) }));
 
 /**
  * Mounts the section with its gallery stubbed, rendering the buttons of its first url.
