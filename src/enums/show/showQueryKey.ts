@@ -1,6 +1,6 @@
 export enum ShowQueryKey {
   HomeShows = 'homeShows',
-  BannerPreviewLatestShows = 'bannerPreviewLatestShows',
+  HomeBannerLatestShows = 'homeBannerLatestShows',
   ContinueWatchingShows = 'continueWatchingShows',
   SearchShows = 'searchShows',
   AdminShows = 'adminShows',

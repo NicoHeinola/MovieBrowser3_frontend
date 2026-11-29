@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
 
-import { MediaPreviewCard } from '@/components/show/media-preview-card';
+import { MediaPreviewCard } from '@/components/home-banner/media-preview-card';
 
 const props = withDefaults(
   defineProps<{

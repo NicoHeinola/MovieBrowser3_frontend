@@ -6,6 +6,12 @@
   z-index: 100;
 }
 
+// The fade at the top of the window that keeps the navigation bar readable over media. The home banner preview draws it
+// too, so the two look the same.
+.navigation-fade {
+  background: linear-gradient(to bottom, rgb(var(--v-theme-background), 0.67), transparent);
+}
+
 .glass-panel {
   background: rgb(var(--v-theme-surface), 0.5);
   backdrop-filter: blur(10px);

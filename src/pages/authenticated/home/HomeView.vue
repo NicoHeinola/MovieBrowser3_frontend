@@ -4,15 +4,13 @@ import type { HomeShowsResponse } from './HomeShowsResponse';
 import type { Show } from '@/interfaces/api/models/Show';
 import type { ShowSection } from '@/interfaces/api/models/ShowSection';
 
-import { storeToRefs } from 'pinia';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { VCol, VLazy, VRow } from 'vuetify/components';
-import { HOME_BANNER_HEIGHT, MediaBanner } from '@/components/common/media-banner';
 import { PageBackground } from '@/components/common/page-background';
 import { PageContainer } from '@/components/common/page-container';
 import { TitledSection } from '@/components/common/titled-section';
-import { LATEST_SHOWS_MAX_COLS, LatestShowsPanel } from '@/components/show/latest-shows-panel';
+import { HOME_BANNER_HEIGHT, HomeBanner } from '@/components/home-banner/home-banner';
 import { ShowCarousel } from '@/components/show/show-carousel';
 import { useAPIQuery } from '@/composables/common/api/useAPIQuery';
 import { useShowPlayback } from '@/composables/show/useShowPlayback';
@@ -22,10 +20,8 @@ import { showSectionService } from '@/services/show/showSectionService';
 import { showService } from '@/services/show/showService';
 import { useSettingStore } from '@/stores/setting/useSettingStore';
 import { useShowDrawerStore } from '@/stores/show/useShowDrawerStore';
-import { useVideoAudioStore } from '@/stores/video/useVideoAudioStore';
 import { WATCHED_SHOW_STATUSES } from '@/utils/show/watch-status/watchedShowStatuses';
 import { homepageSections } from './homepageSections';
-import { useHomeBanner } from './useHomeBanner';
 
 /**
  * How far the banner reaches past the top of the window, in pixels, on top of the navigation bar's height. It lifts
@@ -38,25 +34,14 @@ let bannerResumeTimeout: ReturnType<typeof setTimeout> | null = null;
 
 const settingStore = useSettingStore();
 const showDrawerStore = useShowDrawerStore();
-/** The volume and mute choice the user picked for previews, shared with the show drawer. */
-const { isMuted: isBannerMuted, volume: bannerVolume, hasForegroundPreview } = storeToRefs(useVideoAudioStore());
 const { playShow, startingShowId } = useShowPlayback();
-const {
-  selectedShow: selectedBannerShow,
-  isPointerOver: isPointerOverBannerCard,
-  background: bannerBackground,
-} = useHomeBanner(
-  () => settingStore.bannerDefaultBackgrounds,
-  () => showDrawerStore.isShown,
-);
 
 const { t } = useI18n();
 
 const showsQuery = useAPIQuery<HomeShowsResponse>({
   queryKey: [ShowQueryKey.HomeShows],
   queryFn: async () => {
-    const [latest, random, sections] = await Promise.all([
-      showService.list({ sort: '-created_at', page: { size: LATEST_SHOWS_MAX_COLS } }),
+    const [random, sections] = await Promise.all([
       showService.list({ filter: { exclude_watch_status: WATCHED_SHOW_STATUSES }, sort: 'random', page: { size: 20 } }),
       showSectionService.list({ sort: 'sort_order', page: { number: 0, size: 0 } }),
     ]);
@@ -72,7 +57,6 @@ const showsQuery = useAPIQuery<HomeShowsResponse>({
     );
 
     return {
-      latestShows: latest.data,
       randomShows: random.data,
       categorySections: sections.data.map((section: ShowSection) => ({
         title: section.category.name,
@@ -91,7 +75,6 @@ const showsQuery = useAPIQuery<HomeShowsResponse>({
     };
   },
   placeholderData: {
-    latestShows: [],
     randomShows: [],
     categorySections: [],
     categoryShows: {},
@@ -133,24 +116,6 @@ const isLoading = computed<boolean>(
   () => settingStore.isLoading || showsQuery.isFetching.value || continueWatchingQuery.isLoading.value,
 );
 
-/** Banner cards don't play previews; the banner itself plays the hovered show's video. */
-const latestBannerShows = computed<Show[]>(() =>
-  (showsQuery.data.value?.latestShows ?? []).map((show: Show) => ({ ...show, preview_url: null })),
-);
-
-const bannerVideo = computed<string | null>(() => {
-  if (selectedBannerShow.value) {
-    return selectedBannerShow.value?.preview_url;
-  }
-
-  const defaultVideos = settingStore.bannerDefaultVideos;
-  if (defaultVideos.length > 0) {
-    return defaultVideos[Math.floor(Math.random() * defaultVideos.length)];
-  }
-
-  return null;
-});
-
 const onPlayingVideoUpdate = (isPlaying: boolean) => {
   if (bannerResumeTimeout) {
     clearTimeout(bannerResumeTimeout);
@@ -189,27 +154,10 @@ const onPlayingVideoUpdate = (isPlaying: boolean) => {
       opacity: '0.4',
     }"
   />
-  <media-banner
-    v-model:muted="isBannerMuted"
-    v-model:volume="bannerVolume"
-    :disable-video-playback="hasForegroundPreview || isPlayingCardVideo"
-    :image-src="bannerBackground"
-    :style="{ marginTop: `-${TOP_NAVIGATION_HEIGHT + BANNER_EXTRA_LIFT}px`, height: HOME_BANNER_HEIGHT }"
-    :video-src="bannerVideo"
-    show-volume-control
-  >
-    <latest-shows-panel
-      :loading="isLoading"
-      :selected-show="selectedBannerShow"
-      :shows="latestBannerShows"
-      @click:show="(show: Show) => showDrawerStore.open(show.id)"
-      @hover:show="(isHovered: boolean) => (isPointerOverBannerCard = isHovered)"
-      @update:selected-show="
-        (show: Show | null) =>
-          (selectedBannerShow = showsQuery.data.value?.latestShows.find((s: Show) => s.id === show?.id) ?? null)
-      "
-    />
-  </media-banner>
+  <home-banner
+    :disable-video-playback="isPlayingCardVideo"
+    :style="{ marginTop: `-${TOP_NAVIGATION_HEIGHT + BANNER_EXTRA_LIFT}px` }"
+  />
 
   <page-container class="pr-0 pt-0" fluid>
     <v-row gap="48">

@@ -1,20 +1,15 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it, vi } from 'vitest';
-import { ref } from 'vue';
 import { createVuetify } from 'vuetify';
 import { VSwitch } from 'vuetify/components';
 
-import { MediaBanner } from '@/components/common/media-banner';
-import { LatestShowsPanel } from '@/components/show/latest-shows-panel';
+import { HomeBanner } from '@/components/home-banner/home-banner';
 import BannerPreviewDialog from '../BannerPreviewDialog.vue';
 
 // Only useI18n is replaced: the imports below reach the real i18n plugin, which needs the rest of the package.
 vi.mock('vue-i18n', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   useI18n: () => ({ t: (key: string) => key }),
-}));
-vi.mock('@/composables/common/api/useAPIQuery', () => ({
-  useAPIQuery: () => ({ data: ref([]), isLoading: ref(false) }),
 }));
 
 /**
@@ -28,18 +23,20 @@ const mountDialog = (close: () => void = vi.fn()) =>
     global: {
       plugins: [createVuetify()],
       stubs: {
-        LatestShowsPanel: true,
-        MediaBanner: { props: ['imageSrc', 'videoSrc'], template: '<div><slot /></div>' },
+        HomeBanner: {
+          props: { preview: Boolean, imageSrc: String, videoSrc: String, hideLatestShows: Boolean },
+          template: '<div />',
+        },
         VDialog: { template: '<div><slot /></div>' },
       },
     },
   });
 
 describe('BannerPreviewDialog', () => {
-  it('passes the media to the banner', () => {
-    const banner = mountDialog().findComponent(MediaBanner);
+  it('draws the home banner as a preview of the media', () => {
+    const banner = mountDialog().findComponent(HomeBanner);
 
-    expect(banner.props()).toMatchObject({ imageSrc: 'a.jpg', videoSrc: 'video' });
+    expect(banner.props()).toMatchObject({ preview: true, imageSrc: 'a.jpg', videoSrc: 'video' });
   });
 
   it('closes from the close button', async () => {
@@ -53,8 +50,8 @@ describe('BannerPreviewDialog', () => {
   it('starts with everything that covers the banner on the home page', () => {
     const wrapper = mountDialog();
 
-    expect(wrapper.findComponent(LatestShowsPanel).exists()).toBe(true);
-    expect(wrapper.find('.top-0.left-0').exists()).toBe(true);
+    expect(wrapper.findComponent(HomeBanner).props('hideLatestShows')).toBe(false);
+    expect(wrapper.find('.navigation-fade').exists()).toBe(true);
   });
 
   it('hides the latest shows', async () => {
@@ -62,8 +59,8 @@ describe('BannerPreviewDialog', () => {
 
     await wrapper.findAllComponents(VSwitch)[0]!.setValue(false);
 
-    expect(wrapper.findComponent(LatestShowsPanel).exists()).toBe(false);
-    expect(wrapper.find('.top-0.left-0').exists()).toBe(true);
+    expect(wrapper.findComponent(HomeBanner).props('hideLatestShows')).toBe(true);
+    expect(wrapper.find('.navigation-fade').exists()).toBe(true);
   });
 
   it('hides the navigation bar', async () => {
@@ -71,7 +68,7 @@ describe('BannerPreviewDialog', () => {
 
     await wrapper.findAllComponents(VSwitch)[1]!.setValue(false);
 
-    expect(wrapper.find('.top-0.left-0').exists()).toBe(false);
-    expect(wrapper.findComponent(LatestShowsPanel).exists()).toBe(true);
+    expect(wrapper.find('.navigation-fade').exists()).toBe(false);
+    expect(wrapper.findComponent(HomeBanner).props('hideLatestShows')).toBe(false);
   });
 });

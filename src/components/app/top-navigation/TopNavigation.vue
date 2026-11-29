@@ -76,7 +76,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <v-app-bar :height="TOP_NAVIGATION_HEIGHT" class="navigation-bar" color="transparent" flat>
+  <v-app-bar :height="TOP_NAVIGATION_HEIGHT" class="navigation-fade" color="transparent" flat>
     <!-- The side columns share the leftover width equally, so the links stay centered in both areas. -->
     <div class="d-flex align-center ga-4 w-100 px-4">
       <div class="flex-1-1-0 d-flex align-center ga-2">
@@ -136,9 +136,3 @@ onMounted(() => {
     </div>
   </v-app-bar>
 </template>
-
-<style lang="scss" scoped>
-.navigation-bar {
-  background: linear-gradient(to bottom, rgb(var(--v-theme-background), 0.67), transparent);
-}
-</style>

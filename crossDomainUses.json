@@ -1,11 +1,12 @@
 {
-  "home-banner/default-media-section": ["show/media-preview-card"],
+  "home-banner/home-banner": ["show/show-grid"],
   "setup/setup-wizard": ["download/download-client-form"],
   "show/show-browser": ["mal/mal-search-dialog"],
   "show/show-editor": [
     "download/download-card",
     "download/download-progress",
     "download/download-status-chip",
+    "home-banner/media-preview-card",
     "mal/mal-search-dialog",
     "tag/tag-autocomplete"
   ],

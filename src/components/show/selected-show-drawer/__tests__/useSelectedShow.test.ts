@@ -83,7 +83,7 @@ describe('useSelectedShow', () => {
     vi.mocked(watchProgressStreamService.subscribe).mockResolvedValue();
     authStore.token = null;
     queryClient.clear();
-    queryClient.setQueryData([ShowQueryKey.HomeShows], { latestShows: [createShow(1, createProgress(100))] });
+    queryClient.setQueryData([ShowQueryKey.HomeShows], { randomShows: [createShow(1, createProgress(100))] });
   });
 
   afterEach(() => {
@@ -103,7 +103,7 @@ describe('useSelectedShow', () => {
   it('refetches a show whose list is already stale', async () => {
     vi.mocked(showService.get).mockResolvedValue(createShow(1, createProgress(102)));
     const staleListTime = Date.now() - 120_000;
-    queryClient.setQueryData([ShowQueryKey.HomeShows], { latestShows: [createShow(1)] }, { updatedAt: staleListTime });
+    queryClient.setQueryData([ShowQueryKey.HomeShows], { randomShows: [createShow(1)] }, { updatedAt: staleListTime });
 
     const { show } = useDrawerShow(ref(1), ref(true));
     await flushPromises();

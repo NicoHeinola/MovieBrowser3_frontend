@@ -76,6 +76,10 @@ export const changelogEntries: ChangelogEntry[] = [
         text: 'The website, user and show template dialogs explain fields with a help icon, like the settings page.',
       },
       {
+        type: ChangelogChangeType.Changed,
+        text: '"Preview on home" shows the real home banner, with its volume control.',
+      },
+      {
         type: ChangelogChangeType.Fixed,
         text: 'The Torrents page opens and changes pages without lagging.',
       },

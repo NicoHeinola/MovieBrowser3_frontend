@@ -70,12 +70,4 @@ describe('HomeView', () => {
       page: { size: 20 },
     });
   });
-
-  it('keeps completed shows in the latest row', async () => {
-    await mountHome();
-
-    const latestCall = vi.mocked(showService.list).mock.calls.find(([query]) => query.sort === '-created_at');
-
-    expect(latestCall?.[0].filter).toBeUndefined();
-  });
 });

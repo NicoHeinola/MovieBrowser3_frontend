@@ -33,7 +33,7 @@ paths:
   - a common namespace with fewer than two users (`confirm-dialog` and `shared-tooltip` are app-wide and stay);
   - a feature namespace with no user, or with one user that is another feature;
   - a file in a domain folder of a global layer, or a query key, that has one owner;
-  - a file in a feature or page folder, other than a component, barrel or props type, that a second owner uses. The few files that describe their component, such as the latest shows panel's column count, are listed in `PUBLIC_FEATURE_FILES`;
+  - a file in a feature or page folder, other than a component, barrel or props type, that a second owner uses. A file that describes its component, such as a column count, may go in `PUBLIC_FEATURE_FILES` instead (none today);
   - a folder of a global layer, `src/components`, a service or a store that is not `common/` and not in `DOMAIN_FOLDERS`. A new domain goes in that list; generic code goes in `common/`. A domain in the list that no layer has a folder for fails too;
   - a component namespace without an `index.ts` or primary component, which is how a stray file in a domain folder shows up;
   - a subfolder two levels deep, named after a kind of file, or with an `index.ts`.

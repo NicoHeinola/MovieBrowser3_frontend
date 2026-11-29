@@ -20,10 +20,7 @@ const APP_WIDE_COMMON_NAMESPACES = new Set<string>([
  * Files in a feature folder that other features may use, because they describe that folder's component. Props types,
  * barrels and components are always public and need no entry.
  */
-const PUBLIC_FEATURE_FILES = new Set<string>([
-  // How many shows the panel lays out. The banner preview fetches that many shows for it.
-  '/src/components/show/latest-shows-panel/latestShowsMaxCols.ts',
-]);
+const PUBLIC_FEATURE_FILES = new Set<string>();
 
 /** Subfolder names that sort files by kind instead of by part. They would rebuild the global layers inside a folder. */
 const KIND_FOLDER_NAMES = new Set<string>([

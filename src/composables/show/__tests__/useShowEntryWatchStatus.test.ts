@@ -42,7 +42,7 @@ describe('useShowEntryWatchStatus', () => {
   });
 
   it('saves the status and patches every cached show list', async () => {
-    queryClient.setQueryData([ShowQueryKey.HomeShows], { latestShows: [createShow()] });
+    queryClient.setQueryData([ShowQueryKey.HomeShows], { randomShows: [createShow()] });
     queryClient.setQueryData([ShowQueryKey.SearchShows, 'term', 1], { data: [createShow()] });
 
     const { saveWatchStatus } = useShowEntryWatchStatus();
@@ -52,7 +52,7 @@ describe('useShowEntryWatchStatus', () => {
     expect(result).toEqual(expected);
     expect(showEntryWatchStatusService.update).toHaveBeenCalledWith(10, { status: WatchStatus.Completed });
     expect(
-      getCachedStatus([ShowQueryKey.HomeShows], (data: { latestShows: CachedShow[] }) => data.latestShows),
+      getCachedStatus([ShowQueryKey.HomeShows], (data: { randomShows: CachedShow[] }) => data.randomShows),
     ).toEqual(expected);
     expect(getCachedStatus([ShowQueryKey.SearchShows, 'term', 1], (data: { data: CachedShow[] }) => data.data)).toEqual(
       expected,

@@ -2,7 +2,7 @@ import { mount } from '@vue/test-utils';
 import { describe, expect, it, vi } from 'vitest';
 import { createVuetify } from 'vuetify';
 
-import { MediaPreviewCard } from '@/components/show/media-preview-card';
+import { MediaPreviewCard } from '@/components/home-banner/media-preview-card';
 import DefaultMediaGallery from '../DefaultMediaGallery.vue';
 
 // Only useI18n is replaced: the imports below reach the real i18n plugin, which needs the rest of the package.
