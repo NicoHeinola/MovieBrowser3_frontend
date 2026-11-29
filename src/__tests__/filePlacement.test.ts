@@ -1,20 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-/** The source of every module, keyed by its `/src/...` path. Tests don't count as users. */
-const sources = import.meta.glob<string>(['/src/**/*.ts', '/src/**/*.vue', '!**/__tests__/**', '!**/*.d.ts'], {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-});
+import { COMPONENT_FOLDERS } from '../../scripts/import-graph/componentFolders';
+import { createImportGraph } from '../../scripts/import-graph/createImportGraph';
+import { readSources } from '../../scripts/import-graph/readSources';
 
-/** The source of every test. Tests may reach into other namespaces, but never through their own barrel. */
-const testSources = import.meta.glob<string>(['/src/**/__tests__/**/*.ts'], {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-});
-
-const paths = new Set<string>(Object.keys(sources));
+/** The modules of the app and the imports between them. Tests don't count as users. */
+const { sources, paths, appImports, testImports, getUnit, isNamespace, isFeature, resolveImport } =
+  createImportGraph(readSources());
 
 /** Common namespaces that every page reaches through something else, or that a rule tells every list to use. */
 const APP_WIDE_COMMON_NAMESPACES = new Set<string>([
@@ -89,162 +81,6 @@ const DOMAIN_FOLDERS = new Set<string>([
   'website',
 ]);
 
-/** The folder that holds every component namespace, in `common/` or a domain folder (`components/show/show-card`). */
-const COMPONENTS_FOLDER = '/src/components/';
-
-/** The component folder of generic components. They know no domain. */
-const COMMON_COMPONENTS_FOLDER = '/src/components/common/';
-
-/** The component folder of the app's frame: the top navigation and the dialog and snackbar providers. */
-const APP_COMPONENTS_FOLDER = '/src/components/app/';
-
-/** Every folder that holds a module itself, not only in subfolders. */
-const folders = new Set<string>([...paths].map((path) => path.slice(0, path.lastIndexOf('/'))));
-
-/**
- * Names the folder of a path.
- * @param path - A `/src/...` path.
- * @returns The path without its last part.
- */
-const getFolder = (path: string): string => path.slice(0, path.lastIndexOf('/'));
-
-/**
- * Finds the unit a module belongs to: its component namespace or page folder, or the module itself.
- * @param path - The module's `/src/...` path.
- * @returns The namespace folder, the page folder, or the path.
- */
-const getUnit = (path: string): string => {
-  // A namespace is the first folder below `components` that holds modules itself. Domain folders hold only folders.
-  if (path.startsWith(COMPONENTS_FOLDER)) {
-    const parts = path.slice(COMPONENTS_FOLDER.length).split('/');
-
-    for (let depth = 1; depth < parts.length; depth++) {
-      const folder = COMPONENTS_FOLDER + parts.slice(0, depth).join('/');
-
-      if (folders.has(folder)) {
-        return folder;
-      }
-    }
-  }
-
-  // Pages live at `/src/pages/<access>/<name>/`.
-  if (path.startsWith('/src/pages/')) {
-    return path.split('/').slice(0, 5).join('/');
-  }
-
-  return path;
-};
-
-/**
- * Finds the module an import points at.
- * @param from - The importing module's path.
- * @param specifier - The import's specifier.
- * @returns The module's path, or `null` for packages and files outside `src`.
- */
-const resolveImport = (from: string, specifier: string): string | null => {
-  let base: string;
-
-  if (specifier.startsWith('@/')) {
-    base = `/src/${specifier.slice(2)}`;
-  } else if (specifier.startsWith('.')) {
-    // Walk `.` and `..` parts from the importing module's folder.
-    const parts = getFolder(from).split('/');
-
-    for (const part of specifier.split('/')) {
-      if (part === '..') {
-        parts.pop();
-      } else if (part !== '.') {
-        parts.push(part);
-      }
-    }
-
-    base = parts.join('/');
-  } else {
-    return null;
-  }
-
-  return [base, `${base}.ts`, `${base}.vue`, `${base}/index.ts`].find((candidate) => paths.has(candidate)) ?? null;
-};
-
-/** One import of a module in `src`. */
-interface Import {
-  /** The importing module. */
-  from: string;
-  /** The imported module. */
-  target: string;
-  /** The imported names: `default` for a default import, `*` for a namespace or lazy import. */
-  names: string[];
-  /** Whether the import takes types only, which hold no code and load nothing. */
-  isTypeOnly: boolean;
-}
-
-/**
- * Reads the names an import clause takes, such as `{ a, type B as C }` or `D`.
- * @param clause - The text between `import` and `from`.
- * @returns The imported names, as the target exports them.
- */
-const getImportedNames = (clause: string): string[] => {
-  const braces = /\{([^}]*)\}/.exec(clause);
-  const names =
-    braces?.[1]
-      ?.split(',')
-      .map((part) => part.trim().replace(/^type\s+/, ''))
-      .filter((part) => part !== '')
-      .map((part) => part.split(/\s+as\s+/, 1)[0] ?? part) ?? [];
-
-  // `* as x` takes every export. A name in front of the braces or alone is the default export.
-  if (clause.includes('*')) {
-    names.push('*');
-  } else if (/^\s*(?:type\s+)?[\w$]+\s*(?:,|$)/.test(clause)) {
-    names.push('default');
-  }
-
-  return names;
-};
-
-/**
- * Tells whether an import clause takes types only: `type { A }`, or `{ type A, type B }`.
- * @param clause - The text between `import` and `from`, empty for a lazy import.
- * @returns Whether the clause takes types only.
- */
-const isTypeOnlyClause = (clause: string): boolean => {
-  if (/^\s*type\s/.test(clause)) {
-    return true;
-  }
-
-  const braces = /^\s*\{([^}]*)\}\s*$/.exec(clause);
-  const parts =
-    braces?.[1]
-      ?.split(',')
-      .map((part) => part.trim())
-      .filter((part) => part !== '') ?? [];
-
-  return parts.length > 0 && parts.every((part) => part.startsWith('type '));
-};
-
-/**
- * Finds every import of a module in `src`: `import … from`, `export … from` and lazy `import('…')`.
- * @param from - The importing module's path.
- * @param source - Its source.
- * @returns The imports.
- */
-const getImports = (from: string, source: string): Import[] =>
-  [...source.matchAll(/\b(?:import|export)\s([^;]*?)\bfrom\s*['"]([^'"]+)['"]|\bimport\(\s*['"]([^'"]+)['"]\s*\)/g)]
-    .map((match) => ({
-      from,
-      target: resolveImport(from, match[2] ?? match[3] ?? ''),
-      // A lazy import has no clause and takes the whole module.
-      names: match[3] === undefined ? getImportedNames(match[1] ?? '') : ['*'],
-      isTypeOnly: isTypeOnlyClause(match[1] ?? ''),
-    }))
-    .filter((found): found is Import => found.target !== null);
-
-/** Every import that the app makes. */
-const appImports = Object.entries(sources).flatMap(([path, source]) => getImports(path, source));
-
-/** Every import that a test makes. */
-const testImports = Object.entries(testSources).flatMap(([path, source]) => getImports(path, source));
-
 /** The units that import each module, keyed by its path. A unit that imports itself doesn't count. */
 const usersByPath = new Map<string, Set<string>>();
 
@@ -268,22 +104,6 @@ const getPrimaryComponentName = (namespace: string): string =>
     .split('-')
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join('');
-
-/**
- * Tells whether a unit is a component namespace.
- * @param unit - A unit from `getUnit`.
- * @returns Whether it is a namespace below `src/components`.
- */
-const isNamespace = (unit: string): boolean => unit.startsWith(COMPONENTS_FOLDER) && !paths.has(unit);
-
-/**
- * Tells whether a path is in a feature: a component namespace of a domain. `common` is generic, and `app` frames the
- * pages and mounts features, so neither counts.
- * @param path - A unit or a `/src/...` path.
- * @returns Whether it is in a feature namespace.
- */
-const isFeature = (path: string): boolean =>
-  isNamespace(path) && !path.startsWith(COMMON_COMPONENTS_FOLDER) && !path.startsWith(APP_COMPONENTS_FOLDER);
 
 /**
  * Splits a path into its layer and the folder below it: `/src/utils/show/x.ts` gives `utils` and `show`.
@@ -376,7 +196,7 @@ for (const { from, target, names, isTypeOnly } of appImports) {
  * @returns Whether the unit only mounts the namespace.
  */
 const isOnlyMountedBy = (namespace: string, unit: string, uses: FileUse[]): boolean => {
-  const isMounter = unit.startsWith('/src/pages/') || unit.startsWith(APP_COMPONENTS_FOLDER) || unit === '/src/App.vue';
+  const isMounter = unit.startsWith('/src/pages/') || unit.startsWith(COMPONENT_FOLDERS.app) || unit === '/src/App.vue';
 
   return (
     isMounter &&
@@ -465,7 +285,7 @@ const getNamespaces = (folder: string): string[] =>
  * @returns The message for the failure list.
  */
 const describeMove = (part: string, user: string): string => {
-  const userFolder = paths.has(user) ? getFolder(user) : user;
+  const userFolder = paths.has(user) ? user.slice(0, user.lastIndexOf('/')) : user;
 
   return `${part}: only ${user} uses it. Move it into ${userFolder}.`;
 };
@@ -563,7 +383,7 @@ describe('single-use parts', () => {
   });
 
   it('keeps common namespaces that fewer than two others use next to their user', () => {
-    const misplaced = getNamespaces(COMMON_COMPONENTS_FOLDER)
+    const misplaced = getNamespaces(COMPONENT_FOLDERS.common)
       .filter((namespace) => !APP_WIDE_COMMON_NAMESPACES.has(namespace))
       .map((namespace) => ({ namespace, users: getNamespaceUsers(namespace) }))
       .filter(({ users }) => users.length < 2)
@@ -574,7 +394,7 @@ describe('single-use parts', () => {
 
   it('keeps feature namespaces that only one other feature uses next to it', () => {
     // Pages, the app frame, App.vue, common components and composables put features together. A feature they use stays.
-    const misplaced = getNamespaces(COMPONENTS_FOLDER)
+    const misplaced = getNamespaces(COMPONENT_FOLDERS.root)
       .filter((namespace) => isFeature(namespace))
       .map((namespace) => ({ namespace, users: getNamespaceUsers(namespace) }))
       .filter(({ users }) => users.length === 0 || (users.length === 1 && isFeature(users[0] ?? '')))

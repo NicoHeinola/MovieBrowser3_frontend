@@ -1,0 +1,14 @@
+{
+  "home-banner/default-media-section": ["show/media-preview-card"],
+  "setup/setup-wizard": ["download/download-client-form"],
+  "show/show-browser": ["mal/mal-search-dialog"],
+  "show/show-editor": [
+    "download/download-card",
+    "download/download-progress",
+    "download/download-status-chip",
+    "mal/mal-search-dialog",
+    "tag/tag-autocomplete"
+  ],
+  "torrent/nekobt-browser": ["download/download-card", "show/show-list-item"],
+  "website/website-edit-dialog": ["tag/tag-autocomplete"]
+}

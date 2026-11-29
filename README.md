@@ -22,8 +22,8 @@ In `.env`, `VITE_API_URL` points at the backend's API (`http://localhost:8765/ap
 npm run dev            # start the development server
 npm run build          # type-check and build for production
 npm run preview        # preview the production build
-npm run check          # types, lint, format and tests
-npm run fix            # fix lint and formatting issues
+npm run check          # types, lint, format, cross-domain uses and tests
+npm run fix            # update cross-domain uses, fix lint and formatting issues
 npm test               # run tests once
 npm run test:watch     # run tests in watch mode
 npm run test:coverage  # run tests with coverage

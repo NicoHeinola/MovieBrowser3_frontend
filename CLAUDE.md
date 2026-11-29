@@ -14,6 +14,7 @@ Guidance for Claude Code. File-specific rules live in `.claude/rules/` and load 
 - `npm run check:types`: `vue-tsc --build --force`
 - `npm run check:lint` / `npm run fix:lint`: ESLint (`eslint-config-vuetify`, enforces import order and Vue attribute order)
 - `npm run check:format` / `npm run fix:format`: Prettier (single quotes, semicolons, 120 cols)
+- `npm run check:usage` / `npm run fix:usage`: `crossDomainUses.json`, which feature uses a feature of another domain. `scripts/import-graph/` builds it from the same import graph as `src/__tests__/filePlacement.test.ts`.
 - `npm test`: Vitest once; `npx vitest run <path>` for a single file
 - After a small change, run the smallest relevant check: usually `npm run check:lint`, `npm test` or `npm run check:types`.
 - `npm run fix` then `npm run check`: full pass before finishing a multi-file change
