@@ -12,6 +12,7 @@ import { useDialog } from '@/components/layouts/dialog-provider';
 import { useLinkTagGuess } from '@/composables/show/useLinkTagGuess';
 import { ShowEntryType } from '@/enums/show/ShowEntryType';
 import { TagType } from '@/enums/tag/TagType';
+import { SHOW_ENTRY_REQUEST_LIMITS } from '@/interfaces/api/requests/showEntryRequestLimits';
 import { urlRule } from '@/rules/urlRule';
 import { getUnsavedRowKey } from '@/utils/sortable/getUnsavedRowKey';
 import { getWebsiteHostname } from '@/utils/website/getWebsiteHostname';
@@ -36,6 +37,9 @@ const entryTypeOptions = computed<{ title: string; value: ShowEntryType }[]>(() 
   { title: t('showEntry.type.tv_special'), value: ShowEntryType.TvSpecial },
   { title: t('showEntry.type.movie'), value: ShowEntryType.Movie },
 ]);
+
+/** Whether the entry has as many links as the backend takes, so no more can be added. */
+const isLinkLimitReached = computed<boolean>(() => (entry.value.links?.length ?? 0) >= SHOW_ENTRY_REQUEST_LIMITS.links);
 
 /**
  * Gives a link row a key that stays the same while the user edits it.
@@ -125,7 +129,10 @@ const openUrl = (url: string): void => {
       />
     </v-col>
     <v-col class="d-flex ga-2 align-center" cols="12">
-      <v-icon icon="mdi-help-circle" v-tooltip:bottom="t('show.entryLinksHint')" />
+      <v-icon
+        icon="mdi-help-circle"
+        v-tooltip:bottom="t('show.entryLinksHint', { max: SHOW_ENTRY_REQUEST_LIMITS.links })"
+      />
       <span>{{ t('show.entryLinks') }}</span>
     </v-col>
     <v-col cols="12">
@@ -169,10 +176,16 @@ const openUrl = (url: string): void => {
         </v-row>
 
         <template #actions>
-          <v-btn prepend-icon="mdi-plus" size="small" variant="text" @click="addLink()">
+          <v-btn :disabled="isLinkLimitReached" prepend-icon="mdi-plus" size="small" variant="text" @click="addLink()">
             {{ t('show.addEntryLink') }}
           </v-btn>
-          <v-btn prepend-icon="mdi-magnify" size="small" variant="text" @click="void searchMal()">
+          <v-btn
+            :disabled="isLinkLimitReached"
+            prepend-icon="mdi-magnify"
+            size="small"
+            variant="text"
+            @click="void searchMal()"
+          >
             {{ t('mal.searchTitle') }}
           </v-btn>
         </template>

@@ -162,7 +162,8 @@
     "vlcWrongBinary": "Point to vlc or vlc.exe",
     "invalidYouTubeUrl": "Enter a valid YouTube URL",
     "titleUnique": "Title must be unique",
-    "maxTags": "Use at most 50 tags",
+    "maxTags": "Use at most {max} tags",
+    "maxLength": "Use at most {max} characters",
     "invalidMagnetUrl": "Paste a magnet link, starting with magnet:?"
   },
   "auth": {
@@ -584,7 +585,7 @@
     "entryName": "Entry name",
     "entryType": "Entry type",
     "entryLinks": "Links",
-    "entryLinksHint": "Pages about this season or movie, such as its MyAnimeList page or a trailer",
+    "entryLinksHint": "Pages about this season or movie, such as its MyAnimeList page or a trailer. At most {max} links.",
     "entryLinkTag": "Tag",
     "entryLinkTags": "Entry link tags",
     "entryLinkUrl": "Link",

@@ -1,5 +1,5 @@
 import type { Tag } from '@/interfaces/api/models/Tag';
-
+import { WEBSITE_REQUEST_LIMITS } from '@/interfaces/api/requests/websiteRequestLimits';
 import { i18n } from '@/plugins/i18n';
 import { maxLengthRule } from '@/rules/maxLengthRule';
 import { requiredRule } from '@/rules/requiredRule';
@@ -12,11 +12,19 @@ import { normalizeWebsiteUrl } from './normalizeWebsiteUrl';
  */
 export const getRules = () => {
   return {
-    url: [requiredRule, (value: string) => urlRule(normalizeWebsiteUrl(value)), maxLengthRule(2048)],
-    title: [maxLengthRule(255)],
-    description: [maxLengthRule(5000)],
-    tags: [(value: Tag[]) => value.length <= 50 || i18n.global.t('rules.maxTags')],
+    url: [
+      requiredRule,
+      (value: string) => urlRule(normalizeWebsiteUrl(value)),
+      maxLengthRule(WEBSITE_REQUEST_LIMITS.url),
+    ],
+    title: [maxLengthRule(WEBSITE_REQUEST_LIMITS.title)],
+    description: [maxLengthRule(WEBSITE_REQUEST_LIMITS.description)],
+    tags: [
+      (value: Tag[]) =>
+        value.length <= WEBSITE_REQUEST_LIMITS.tag_ids ||
+        i18n.global.t('rules.maxTags', { max: WEBSITE_REQUEST_LIMITS.tag_ids }),
+    ],
     mdiIcon: [requiredRule],
-    imageUrl: [requiredRule, urlRule, maxLengthRule(255)],
+    imageUrl: [requiredRule, urlRule, maxLengthRule(WEBSITE_REQUEST_LIMITS.icon)],
   };
 };

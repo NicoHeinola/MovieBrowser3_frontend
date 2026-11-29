@@ -162,7 +162,8 @@
     "vlcWrongBinary": "Valitse vlc tai vlc.exe",
     "invalidYouTubeUrl": "Anna kelvollinen YouTube-osoite",
     "titleUnique": "Nimen on oltava yksilöllinen",
-    "maxTags": "Käytä enintään 50 tunnistetta",
+    "maxTags": "Käytä enintään {max} tunnistetta",
+    "maxLength": "Käytä enintään {max} merkkiä",
     "invalidMagnetUrl": "Liitä magnet-linkki, joka alkaa magnet:?"
   },
   "auth": {
@@ -584,7 +585,7 @@
     "entryName": "Osan nimi",
     "entryType": "Osan tyyppi",
     "entryLinks": "Linkit",
-    "entryLinksHint": "Sivuja tästä kaudesta tai elokuvasta, kuten sen MyAnimeList-sivu tai traileri",
+    "entryLinksHint": "Sivuja tästä kaudesta tai elokuvasta, kuten sen MyAnimeList-sivu tai traileri. Enintään {max} linkkiä.",
     "entryLinkTag": "Tunniste",
     "entryLinkTags": "Osien linkkien tunnisteet",
     "entryLinkUrl": "Linkki",

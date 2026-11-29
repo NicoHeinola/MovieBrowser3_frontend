@@ -1,4 +1,5 @@
 import type { Tag } from '@/interfaces/api/models/Tag';
+import { TAG_REQUEST_LIMITS } from '@/interfaces/api/requests/tagRequestLimits';
 import { i18n } from '@/plugins/i18n';
 import { maxLengthRule } from '@/rules/maxLengthRule';
 import { requiredRule } from '@/rules/requiredRule';
@@ -13,7 +14,7 @@ export const getRules = (tags: Tag[]) => {
   return {
     name: [
       (value: string) => requiredRule((value ?? '').trim()),
-      maxLengthRule(100),
+      maxLengthRule(TAG_REQUEST_LIMITS.name),
       (value: string) => !isTagNameTaken(value ?? '', tags) || i18n.global.t('tag.nameTaken', { name: value.trim() }),
     ],
   };

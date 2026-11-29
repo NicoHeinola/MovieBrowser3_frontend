@@ -39,3 +39,9 @@ export const getRules = () => {
   };
 };
 ```
+
+## Backend Limits
+
+- A limit the backend checks, such as a `max:` rule, is a constant in `src/interfaces/api/requests/<resource>RequestLimits.ts`: one `as const` object per resource, keyed by the backend field name (`SHOW_REQUEST_LIMITS.banner_url`). Rules use it, never a copied number.
+- Every field with a backend limit gets the matching rule (`maxLengthRule(SHOW_REQUEST_LIMITS.banner_url)`), so the user sees the error before saving.
+- A backend `max:` change updates the matching constant in the same ticket.

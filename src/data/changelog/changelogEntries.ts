@@ -23,6 +23,7 @@ export const changelogEntries: ChangelogEntry[] = [
           'The Shows page filters can include or leave out shows by their link tags, such as shows without a MAL link.',
           'A click on the use count of a tag in the "Entry link tags" tab lists the shows with that tag.',
           'The show drawer has a button for each link of the selected season or movie.',
+          'A season or movie can have up to 20 links.',
         ],
       },
       {
@@ -40,6 +41,10 @@ export const changelogEntries: ChangelogEntry[] = [
       {
         type: ChangelogChangeType.Added,
         text: 'The show editor shows how far its torrents have downloaded, with their speed and time left.',
+      },
+      {
+        type: ChangelogChangeType.Added,
+        text: 'The show editor shows when a title, name or web address is too long, before you save.',
       },
       {
         type: ChangelogChangeType.Changed,

@@ -1,3 +1,4 @@
+import { USER_REQUEST_LIMITS } from '@/interfaces/api/requests/userRequestLimits';
 import { i18n } from '@/plugins/i18n';
 import { maxLengthRule } from '@/rules/maxLengthRule';
 import { requiredRule } from '@/rules/requiredRule';
@@ -13,7 +14,7 @@ export const getRules = (isCreating: () => boolean, getPassword: () => string) =
   const requiredWhenCreating = (value: string) => !isCreating() || requiredRule(value);
 
   return {
-    username: [requiredRule, maxLengthRule(255)],
+    username: [requiredRule, maxLengthRule(USER_REQUEST_LIMITS.username)],
     password: [requiredWhenCreating],
     confirmPassword: [
       requiredWhenCreating,
