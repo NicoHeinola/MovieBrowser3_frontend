@@ -2,6 +2,8 @@
 import type { CSSProperties } from 'vue';
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 
+import { TOP_NAVIGATION_HEIGHT } from '@/components/layouts/top-navigation';
+
 const props = withDefaults(
   defineProps<{
     patternStyle?: CSSProperties;
@@ -36,8 +38,12 @@ onBeforeUnmount(() => {
 
 <template>
   <div
+    :style="{
+      top: `-${TOP_NAVIGATION_HEIGHT}px`,
+      height: `calc(100% + ${TOP_NAVIGATION_HEIGHT}px)`,
+    }"
     class="position-absolute overflow-hidden"
-    style="top: -64px; min-width: 100vw; height: calc(100% + 64px); pointer-events: none"
+    style="min-width: 100vw; pointer-events: none"
     v-if="props.variant !== 'none'"
   >
     <div

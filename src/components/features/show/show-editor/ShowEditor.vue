@@ -12,6 +12,7 @@ import { SectionLabel } from '@/components/common/section-label';
 import { TitledSection } from '@/components/common/titled-section';
 import { DownloadCard } from '@/components/features/download/download-card';
 import { DownloadProgress } from '@/components/features/download/download-progress';
+import { TOP_NAVIGATION_HEIGHT } from '@/components/layouts/top-navigation';
 import { useScrollSpy } from '@/composables/scroll/useScrollSpy';
 import { DownloadStatus } from '@/enums/download/DownloadStatus';
 import { getDownloadRate } from '@/utils/download/getDownloadRate';
@@ -27,9 +28,9 @@ import ShowEditorSectionNav from './ShowEditorSectionNav.vue';
 
 /**
  * Where the sticky table of contents and a section picked from it stop, in pixels from the top of the window: below
- * the fixed 64px navigation bar, with a 24px gap.
+ * the fixed navigation bar, with a 24px gap.
  */
-const STICKY_TOP = 88;
+const STICKY_TOP = TOP_NAVIGATION_HEIGHT + 24;
 
 const { downloads = [] } = defineProps<{
   /** The torrents whose files can be picked for episodes or whose progress the episodes show, newest first. */

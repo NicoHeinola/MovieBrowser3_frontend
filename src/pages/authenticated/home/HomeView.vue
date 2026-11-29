@@ -14,6 +14,7 @@ import { PageContainer } from '@/components/common/page-container';
 import { TitledSection } from '@/components/common/titled-section';
 import { LATEST_SHOWS_MAX_COLS, LatestShowsPanel } from '@/components/features/show/latest-shows-panel';
 import { ShowCarousel } from '@/components/features/show/show-carousel';
+import { TOP_NAVIGATION_HEIGHT } from '@/components/layouts/top-navigation';
 import { useAPIQuery } from '@/composables/api/useAPIQuery';
 import { useShowPlayback } from '@/composables/show/useShowPlayback';
 import { ShowQueryKey } from '@/enums/query/showQueryKey';
@@ -25,6 +26,12 @@ import { useVideoAudioStore } from '@/stores/video/useVideoAudioStore';
 import { WATCHED_SHOW_STATUSES } from '@/utils/show/watch-status/watchedShowStatuses';
 import { homepageSections } from './homepageSections';
 import { useHomeBanner } from './useHomeBanner';
+
+/**
+ * How far the banner reaches past the top of the window, in pixels, on top of the navigation bar's height. It lifts
+ * the Continue Watching row below the banner, so that the row's corner fits exactly.
+ */
+const BANNER_EXTRA_LIFT = 6;
 
 const isPlayingCardVideo = ref<boolean>(false);
 let bannerResumeTimeout: ReturnType<typeof setTimeout> | null = null;
@@ -187,7 +194,7 @@ const onPlayingVideoUpdate = (isPlaying: boolean) => {
     v-model:volume="bannerVolume"
     :disable-video-playback="hasForegroundPreview || isPlayingCardVideo"
     :image-src="bannerBackground"
-    :style="{ marginTop: '-70px', height: HOME_BANNER_HEIGHT }"
+    :style="{ marginTop: `-${TOP_NAVIGATION_HEIGHT + BANNER_EXTRA_LIFT}px`, height: HOME_BANNER_HEIGHT }"
     :video-src="bannerVideo"
     show-volume-control
   >

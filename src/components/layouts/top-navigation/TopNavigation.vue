@@ -16,6 +16,7 @@ import { useConfirmDialog } from '@/composables/dialog/useConfirmDialog';
 import { useAuthStore } from '@/stores/auth/useAuthStore';
 import { useShowDrawerStore } from '@/stores/show/useShowDrawerStore';
 import NavLinks from './NavLinks.vue';
+import { TOP_NAVIGATION_HEIGHT } from './topNavigationHeight';
 import { useChangelogNotice } from './useChangelogNotice';
 
 const route = useRoute();
@@ -75,7 +76,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <v-app-bar class="navigation-bar" color="transparent" flat>
+  <v-app-bar :height="TOP_NAVIGATION_HEIGHT" class="navigation-bar" color="transparent" flat>
     <!-- The side columns share the leftover width equally, so the links stay centered in both areas. -->
     <div class="d-flex align-center ga-4 w-100 px-4">
       <div class="flex-1-1-0 d-flex align-center ga-2">
