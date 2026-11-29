@@ -2,7 +2,7 @@
 import type { CSSProperties } from 'vue';
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 
-import { TOP_NAVIGATION_HEIGHT } from '@/components/layouts/top-navigation';
+import { TOP_NAVIGATION_HEIGHT } from '@/components/app/top-navigation';
 
 const props = withDefaults(
   defineProps<{

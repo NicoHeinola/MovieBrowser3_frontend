@@ -1,6 +1,6 @@
 ---
 paths:
-  - 'src/components/features/**/*-edit-dialog/**'
+  - 'src/components/**/*-edit-dialog/**'
   - 'src/composables/**/use*EditDialog.ts'
 ---
 

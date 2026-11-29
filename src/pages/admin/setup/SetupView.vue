@@ -7,7 +7,7 @@ import { CardActionBar } from '@/components/common/card-action-bar';
 import { HeadingText } from '@/components/common/heading-text';
 import { MovieBackground } from '@/components/common/movie-background';
 import { PageContainer } from '@/components/common/page-container';
-import { SetupWizard } from '@/components/features/setup/setup-wizard';
+import { SetupWizard } from '@/components/setup/setup-wizard';
 import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
 import { useSettingStore } from '@/stores/setting/useSettingStore';
 import { useSetupStore } from '@/stores/setup/useSetupStore';

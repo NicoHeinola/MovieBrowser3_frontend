@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
 
+import { ChangelogTimeline } from '@/components/changelog/changelog-timeline';
 import { PageBackground } from '@/components/common/page-background';
 import { PageContainer } from '@/components/common/page-container';
 import { TitledSection } from '@/components/common/titled-section';
-import { ChangelogTimeline } from '@/components/features/changelog/changelog-timeline';
 import { changelogEntries } from '@/data/changelog/changelogEntries';
 import { getVisibleChangelogEntries } from './getVisibleChangelogEntries';
 

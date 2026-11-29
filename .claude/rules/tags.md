@@ -1,6 +1,6 @@
 ---
 paths:
-  - 'src/components/features/tag/**'
+  - 'src/components/tag/**'
   - 'src/composables/tag/**'
   - 'src/utils/tag/**'
   - 'src/enums/tag/**'

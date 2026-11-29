@@ -16,8 +16,8 @@ vi.mock('@tanstack/vue-query', async (importOriginal) => ({
   useQueryClient: () => queryClient,
 }));
 vi.mock('vue-i18n', () => ({ useI18n: () => ({ t: (key: string) => key }) }));
-vi.mock('@/components/features/download/cancel-download-dialog', () => ({ CancelDownloadDialog: {} }));
-vi.mock('@/components/layouts/dialog-provider', () => ({ useDialog: () => ({ showDialog }) }));
+vi.mock('@/components/download/cancel-download-dialog', () => ({ CancelDownloadDialog: {} }));
+vi.mock('@/components/app/dialog-provider', () => ({ useDialog: () => ({ showDialog }) }));
 vi.mock('@/composables/common/snackbar/useCommonSnackbar', () => ({ useCommonSnackbar: () => snackbar }));
 
 const download = { id: 7, status: DownloadStatus.Downloading } as Download;

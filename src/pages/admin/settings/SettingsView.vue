@@ -2,13 +2,13 @@
 import { onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
 
+import { BackupManager } from '@/components/backup/backup-manager';
 import { PageBackground } from '@/components/common/page-background';
 import { PageContainer } from '@/components/common/page-container';
-import { BackupManager } from '@/components/features/backup/backup-manager';
-import { DownloadClientSettings } from '@/components/features/download/download-client-settings';
-import { DefaultMediaSection } from '@/components/features/home-banner/default-media-section';
-import { VideoFileCheck } from '@/components/features/video-file/video-file-check';
-import { VideoSettings } from '@/components/features/video-file/video-settings';
+import { DownloadClientSettings } from '@/components/download/download-client-settings';
+import { DefaultMediaSection } from '@/components/home-banner/default-media-section';
+import { VideoFileCheck } from '@/components/video-file/video-file-check';
+import { VideoSettings } from '@/components/video-file/video-settings';
 import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
 import { useStoredTab } from '@/composables/common/tab/useStoredTab';
 import { useSettingStore } from '@/stores/setting/useSettingStore';

@@ -6,7 +6,7 @@ description: Adds or extends a backend resource end-to-end in the MovieBrowser3 
 # Resource Slice
 
 Reference slice: **categories**. Before writing anything, read the files it touches so the output matches them:
-`interfaces/api/models/Category.ts`, `interfaces/api/requests/{Create,Update}CategoryRequest.ts`, `services/show/categoryService.ts`, `enums/show/categoryQueryKey.ts`, `components/features/category-edit-dialog/*`, `pages/admin/categories/CategoriesView.vue`.
+`interfaces/api/models/Category.ts`, `interfaces/api/requests/{Create,Update}CategoryRequest.ts`, `services/show/categoryService.ts`, `enums/show/categoryQueryKey.ts`, `components/show/category-edit-dialog/*`, `pages/admin/categories/CategoriesView.vue`.
 
 ## 1. Decide Ownership
 
@@ -31,7 +31,7 @@ Reference slice: **categories**. Before writing anything, read the files it touc
 
 ## 5. UI
 
-- **Edit dialog**: `components/features/<name>-edit-dialog/` with `<Name>EditDialog.vue`, `<name>EditDialogRules.ts` (`getRules()`) and `index.ts`.
+- **Edit dialog**: `components/<domain>/<name>-edit-dialog/` with `<Name>EditDialog.vue`, `<name>EditDialogRules.ts` (`getRules()`) and `index.ts`.
   - Follow the category dialog: `DialogComponentProps<boolean>`, `base-dialog` slots, `base-form`, `isSaving`, change detection and confirm-on-delete.
 - **Page**: `pages/admin/<names>/<Names>View.vue`. Read the data with `useAPIQuery` and `placeholderData: (prev) => prev`, and use a `v-skeleton-loader` while it fetches.
   - Open the dialog with `dialog.showDialog({ component, props: { entity: deepClone(x) } })` and refetch when it returns `true`.
@@ -40,7 +40,7 @@ Reference slice: **categories**. Before writing anything, read the files it touc
 ## 6. Route + Nav
 
 - Add a lazy route `admin-<names>` with `meta: { requiresAuth: true, requiresAdmin: true }` in `src/router/index.ts`.
-- Add an entry to `adminLinks` in `components/layouts/top-navigation/TopNavigation.vue` with an `mdi-*` icon.
+- Add an entry to `adminLinks` in `components/app/top-navigation/TopNavigation.vue` with an `mdi-*` icon.
 
 ## 7. Validate
 

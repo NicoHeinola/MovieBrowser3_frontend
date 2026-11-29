@@ -3,7 +3,7 @@ import type * as VueQuery from '@tanstack/vue-query';
 import { QueryClient } from '@tanstack/vue-query';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { WebsiteEditDialog } from '@/components/features/website/website-edit-dialog';
+import { WebsiteEditDialog } from '@/components/website/website-edit-dialog';
 import { ShowQueryKey } from '@/enums/show/showQueryKey';
 import { TagQueryKey } from '@/enums/tag/tagQueryKey';
 import { WebsiteQueryKey } from '@/enums/website/websiteQueryKey';
@@ -17,11 +17,11 @@ vi.mock('@tanstack/vue-query', async (importOriginal) => ({
   useQueryClient: () => queryClient,
 }));
 
-vi.mock('@/components/layouts/dialog-provider', () => ({
+vi.mock('@/components/app/dialog-provider', () => ({
   useDialog: () => ({ showDialog }),
 }));
 
-vi.mock('@/components/features/website/website-edit-dialog', () => ({
+vi.mock('@/components/website/website-edit-dialog', () => ({
   WebsiteEditDialog: { name: 'WebsiteEditDialog' },
 }));
 

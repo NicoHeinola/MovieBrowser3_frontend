@@ -1,17 +1,17 @@
 <script setup lang="ts">
-import type { ShowSectionFormData } from '@/components/features/show/show-section-edit-dialog';
+import type { ShowSectionFormData } from '@/components/show/show-section-edit-dialog';
 import type { Category } from '@/interfaces/api/models/Category';
 import type { ShowSection } from '@/interfaces/api/models/ShowSection';
 import type { PaginatedResponse } from '@/interfaces/api/responses/PaginatedResponse';
 
 import { useI18n } from 'vue-i18n';
+import { useDialog } from '@/components/app/dialog-provider';
 import { PageBackground } from '@/components/common/page-background';
 import { PageContainer } from '@/components/common/page-container';
 import { TitledSection } from '@/components/common/titled-section';
-import { CategoryEditDialog } from '@/components/features/category-edit-dialog';
-import { ShowSectionEditDialog } from '@/components/features/show/show-section-edit-dialog';
-import { ShowSectionList } from '@/components/features/show/show-section-list';
-import { useDialog } from '@/components/layouts/dialog-provider';
+import { CategoryEditDialog } from '@/components/show/category-edit-dialog';
+import { ShowSectionEditDialog } from '@/components/show/show-section-edit-dialog';
+import { ShowSectionList } from '@/components/show/show-section-list';
 import { useAPIQuery } from '@/composables/common/api/useAPIQuery';
 import { CategoryQueryKey } from '@/enums/show/categoryQueryKey';
 import { categoryService } from '@/services/show/categoryService';

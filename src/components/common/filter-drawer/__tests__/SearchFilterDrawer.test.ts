@@ -1,4 +1,4 @@
-import type { WebsiteSearchFilters } from '@/components/features/website/website-browser/WebsiteSearchFilters';
+import type { WebsiteSearchFilters } from '@/components/website/website-browser/WebsiteSearchFilters';
 import type { Category } from '@/interfaces/api/models/Category';
 import type { Tag } from '@/interfaces/api/models/Tag';
 import type { ChipsFilterValue } from '@/interfaces/common/search/ChipsFilterValue';
@@ -16,7 +16,7 @@ import { createVuetify } from 'vuetify';
 import * as components from 'vuetify/components';
 import { VApp } from 'vuetify/components';
 
-import { websiteSearchFilterDefinitions } from '@/components/features/website/website-browser/websiteSearchFilterDefinitions';
+import { websiteSearchFilterDefinitions } from '@/components/website/website-browser/websiteSearchFilterDefinitions';
 import { adminShowSearchFilterDefinitions } from '@/data/show/adminShowSearchFilterDefinitions';
 import { showSearchFilterDefinitions } from '@/data/show/showSearchFilterDefinitions';
 import { SearchFilterType } from '@/enums/common/search/SearchFilterType';

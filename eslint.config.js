@@ -3,7 +3,7 @@ import prettier from 'eslint-config-prettier';
 import vuetify from 'eslint-config-vuetify';
 import pluginVue from 'eslint-plugin-vue';
 
-import { domainFolderImport } from './eslint/domainFolderImport.js';
+import { domainFolderImports } from './eslint/domainFolderImports.js';
 import { noRelativeLayerExit } from './eslint/rules/noRelativeLayerExit.js';
 import { noStatefulImportInHelper } from './eslint/rules/noStatefulImportInHelper.js';
 
@@ -145,7 +145,7 @@ const commonRules = layerRules.flatMap(({ files, ignores, forbidden, message }) 
 
   return commonFiles.length === 0
     ? []
-    : [{ files: commonFiles, ignores, forbidden, message, extra: [domainFolderImport] }];
+    : [{ files: commonFiles, ignores, forbidden, message, extra: domainFolderImports }];
 });
 
 const layerBoundaries = [...layerRules, ...commonRules].map(

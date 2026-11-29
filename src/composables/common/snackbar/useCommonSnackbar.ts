@@ -1,10 +1,6 @@
-import type {
-  SnackbarColor,
-  SnackbarDismissReason,
-  SnackbarPresetOptions,
-} from '@/components/layouts/snackbar-provider';
+import type { SnackbarColor, SnackbarDismissReason, SnackbarPresetOptions } from '@/components/app/snackbar-provider';
 
-import { useSnackbar } from '@/components/layouts/snackbar-provider';
+import { useSnackbar } from '@/components/app/snackbar-provider';
 import { getApiErrorMessage } from '@/utils/common/api/getApiErrorMessage';
 
 export const useCommonSnackbar = () => {

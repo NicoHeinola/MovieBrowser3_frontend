@@ -1,4 +1,4 @@
-import type { EntryWithEpisodeDownloads } from '@/components/features/show/show-editor';
+import type { EntryWithEpisodeDownloads } from '@/components/show/show-editor';
 
 /** One torrent file picked for a saved episode, as the backend takes it. */
 export interface DownloadPick {

@@ -2,8 +2,8 @@ import type { Download } from '@/interfaces/api/models/Download';
 import { useQueryClient } from '@tanstack/vue-query';
 import { useI18n } from 'vue-i18n';
 
-import { CancelDownloadDialog } from '@/components/features/download/cancel-download-dialog';
-import { useDialog } from '@/components/layouts/dialog-provider';
+import { useDialog } from '@/components/app/dialog-provider';
+import { CancelDownloadDialog } from '@/components/download/cancel-download-dialog';
 import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
 import { DownloadQueryKey } from '@/enums/download/downloadQueryKey';
 import { ShowQueryKey } from '@/enums/show/showQueryKey';

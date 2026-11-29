@@ -1,16 +1,16 @@
 <script setup lang="ts">
-import type { ChangePasswordFormRequest } from '@/components/features/auth/change-password-form';
-import type { UsernameFormRequest } from '@/components/features/auth/username-form';
+import type { ChangePasswordFormRequest } from '@/components/auth/change-password-form';
+import type { UsernameFormRequest } from '@/components/auth/username-form';
 
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
+import { ChangePasswordForm } from '@/components/auth/change-password-form';
+import { UsernameForm } from '@/components/auth/username-form';
 import { FormCard } from '@/components/common/form-card';
 import { PageBackground } from '@/components/common/page-background';
 import { PageContainer } from '@/components/common/page-container';
 import { TitledSection } from '@/components/common/titled-section';
-import { ChangePasswordForm } from '@/components/features/auth/change-password-form';
-import { UsernameForm } from '@/components/features/auth/username-form';
 import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
 import { useAuthStore } from '@/stores/auth/useAuthStore';
 

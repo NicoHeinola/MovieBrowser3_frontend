@@ -3,8 +3,8 @@ import { ref, useTemplateRef } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { PageBackground } from '@/components/common/page-background';
 import { PageContainer } from '@/components/common/page-container';
-import { ShowBrowser } from '@/components/features/show/show-browser';
-import { TagManager } from '@/components/features/tag/tag-manager';
+import { ShowBrowser } from '@/components/show/show-browser';
+import { TagManager } from '@/components/tag/tag-manager';
 import { TagType } from '@/enums/tag/TagType';
 
 const { t } = useI18n();

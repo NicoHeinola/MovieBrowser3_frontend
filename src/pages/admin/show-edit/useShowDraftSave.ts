@@ -1,4 +1,4 @@
-import type { ShowEditorEpisodeProgress } from '@/components/features/show/show-editor';
+import type { ShowEditorEpisodeProgress } from '@/components/show/show-editor';
 import type { Episode } from '@/interfaces/api/models/Episode';
 import type { Show } from '@/interfaces/api/models/Show';
 import type { UnwrapRef } from 'vue';

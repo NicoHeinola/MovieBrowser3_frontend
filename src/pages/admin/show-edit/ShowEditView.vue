@@ -6,17 +6,12 @@ import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router';
 
+import { useDialog } from '@/components/app/dialog-provider';
 import { PageBackground } from '@/components/common/page-background';
 import { PageContainer } from '@/components/common/page-container';
-import { AddTorrentDialog } from '@/components/features/download/add-torrent-dialog';
-import {
-  ShowEditor,
-  ShowEditorHero,
-  ShowEditorSaveBar,
-  ShowEditorSkeleton,
-} from '@/components/features/show/show-editor';
-import { ShowTemplateDialog, useShowTemplate } from '@/components/features/show/show-template-dialog';
-import { useDialog } from '@/components/layouts/dialog-provider';
+import { AddTorrentDialog } from '@/components/download/add-torrent-dialog';
+import { ShowEditor, ShowEditorHero, ShowEditorSaveBar, ShowEditorSkeleton } from '@/components/show/show-editor';
+import { ShowTemplateDialog, useShowTemplate } from '@/components/show/show-template-dialog';
 import { useAPIQuery } from '@/composables/common/api/useAPIQuery';
 import { useConfirmDialog } from '@/composables/common/dialog/useConfirmDialog';
 import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';

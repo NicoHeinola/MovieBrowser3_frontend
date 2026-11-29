@@ -2,11 +2,11 @@
 import { DnDProvider } from '@vue-dnd-kit/core';
 import { computed, onMounted, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { LanguagePrompt } from '@/components/features/locale/language-prompt';
-import { SelectedShowDrawer } from '@/components/features/show/selected-show-drawer';
-import { DialogProvider } from '@/components/layouts/dialog-provider';
-import { SnackbarProvider } from '@/components/layouts/snackbar-provider';
-import { TopNavigation } from '@/components/layouts/top-navigation';
+import { DialogProvider } from '@/components/app/dialog-provider';
+import { SnackbarProvider } from '@/components/app/snackbar-provider';
+import { TopNavigation } from '@/components/app/top-navigation';
+import { LanguagePrompt } from '@/components/locale/language-prompt';
+import { SelectedShowDrawer } from '@/components/show/selected-show-drawer';
 import { useRouteLoading } from '@/composables/common/router/useRouteLoading';
 import { useWatchProgressStream } from '@/composables/show/useWatchProgressStream';
 

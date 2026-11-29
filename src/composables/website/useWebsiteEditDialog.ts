@@ -2,8 +2,8 @@ import type { Website } from '@/interfaces/api/models/Website';
 
 import { useQueryClient } from '@tanstack/vue-query';
 
-import { WebsiteEditDialog } from '@/components/features/website/website-edit-dialog';
-import { useDialog } from '@/components/layouts/dialog-provider';
+import { useDialog } from '@/components/app/dialog-provider';
+import { WebsiteEditDialog } from '@/components/website/website-edit-dialog';
 import { TagQueryKey } from '@/enums/tag/tagQueryKey';
 import { WebsiteQueryKey } from '@/enums/website/websiteQueryKey';
 import { deepClone } from '@/utils/common/clone/deepClone';

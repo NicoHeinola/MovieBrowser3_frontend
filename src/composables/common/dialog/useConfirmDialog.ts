@@ -1,7 +1,7 @@
 import type { ConfirmDialogProps } from '@/components/common/confirm-dialog';
 
+import { useDialog } from '@/components/app/dialog-provider';
 import { ConfirmDialog } from '@/components/common/confirm-dialog';
-import { useDialog } from '@/components/layouts/dialog-provider';
 
 export const useConfirmDialog = () => {
   const dialog = useDialog();

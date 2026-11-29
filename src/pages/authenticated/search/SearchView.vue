@@ -8,7 +8,7 @@ import { PageBackground } from '@/components/common/page-background';
 import { PageContainer } from '@/components/common/page-container';
 import { ResultCount } from '@/components/common/result-count';
 import { SearchToolbar } from '@/components/common/search-toolbar';
-import { ShowGrid, ShowGridSkeleton } from '@/components/features/show/show-grid';
+import { ShowGrid, ShowGridSkeleton } from '@/components/show/show-grid';
 import { useShowSearch } from '@/composables/show/useShowSearch';
 import { showSearchFilterDefinitions } from '@/data/show/showSearchFilterDefinitions';
 import { showSortOptions } from '@/data/show/showSortOptions';

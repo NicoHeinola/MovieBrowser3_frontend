@@ -30,7 +30,7 @@ const APP_WIDE_COMMON_NAMESPACES = new Set<string>([
  */
 const PUBLIC_FEATURE_FILES = new Set<string>([
   // How many shows the panel lays out. The banner preview fetches that many shows for it.
-  '/src/components/features/show/latest-shows-panel/latestShowsMaxCols.ts',
+  '/src/components/show/latest-shows-panel/latestShowsMaxCols.ts',
 ]);
 
 /** Subfolder names that sort files by kind instead of by part. They would rebuild the global layers inside a folder. */
@@ -53,10 +53,13 @@ const KIND_FOLDER_NAMES = new Set<string>([
 /** The global layers whose domain folders get sliced: a file with one owner moves to that owner. */
 const GLOBAL_LAYERS = new Set<string>(['utils', 'data', 'interfaces', 'composables', 'enums']);
 
-/** The layers that sort their files into `common/` and domain folders. Services and stores hold domain folders only. */
-const SORTED_LAYERS = new Set<string>([...GLOBAL_LAYERS, 'services', 'stores']);
+/** The layers that have a `common/` folder for generic code: the global layers and the components. */
+const COMMON_LAYERS = new Set<string>([...GLOBAL_LAYERS, 'components']);
 
-/** The folder of each global layer that holds generic code. It knows no domain, so its files stay global. */
+/** The common layers plus services and stores. Every folder in them is `common/` or a domain. */
+const SORTED_LAYERS = new Set<string>([...COMMON_LAYERS, 'services', 'stores']);
+
+/** The folder of each common layer that holds generic code. It knows no domain, so its files stay global. */
 const COMMON_FOLDER = 'common';
 
 /**
@@ -64,12 +67,14 @@ const COMMON_FOLDER = 'common';
  * them that only one owner uses moves to that owner: a component folder or a page.
  */
 const DOMAIN_FOLDERS = new Set<string>([
+  'app',
   'auth',
   'backup',
   'changelog',
   'cli',
   'dashboard',
   'download',
+  'home-banner',
   'locale',
   'mal',
   'nekobt',
@@ -77,6 +82,7 @@ const DOMAIN_FOLDERS = new Set<string>([
   'setup',
   'show',
   'tag',
+  'torrent',
   'user',
   'version',
   'video',
@@ -84,8 +90,14 @@ const DOMAIN_FOLDERS = new Set<string>([
   'website',
 ]);
 
-/** Folders that hold component namespaces, either straight or in domain folders (`features/show/show-card`). */
-const COMPONENT_GROUPS = ['/src/components/common/', '/src/components/features/', '/src/components/layouts/'];
+/** The folder that holds every component namespace, in `common/` or a domain folder (`components/show/show-card`). */
+const COMPONENTS_FOLDER = '/src/components/';
+
+/** The component folder of generic components. They know no domain. */
+const COMMON_COMPONENTS_FOLDER = '/src/components/common/';
+
+/** The component folder of the app's frame: the top navigation and the dialog and snackbar providers. */
+const APP_COMPONENTS_FOLDER = '/src/components/app/';
 
 /** Every folder that holds a module itself, not only in subfolders. */
 const folders = new Set<string>([...paths].map((path) => path.slice(0, path.lastIndexOf('/'))));
@@ -103,14 +115,12 @@ const getFolder = (path: string): string => path.slice(0, path.lastIndexOf('/'))
  * @returns The namespace folder, the page folder, or the path.
  */
 const getUnit = (path: string): string => {
-  const group = COMPONENT_GROUPS.find((prefix) => path.startsWith(prefix));
-
-  // A namespace is the first folder below the group that holds modules itself. Domain folders hold only folders.
-  if (group !== undefined) {
-    const parts = path.slice(group.length).split('/');
+  // A namespace is the first folder below `components` that holds modules itself. Domain folders hold only folders.
+  if (path.startsWith(COMPONENTS_FOLDER)) {
+    const parts = path.slice(COMPONENTS_FOLDER.length).split('/');
 
     for (let depth = 1; depth < parts.length; depth++) {
-      const folder = group + parts.slice(0, depth).join('/');
+      const folder = COMPONENTS_FOLDER + parts.slice(0, depth).join('/');
 
       if (folders.has(folder)) {
         return folder;
@@ -263,9 +273,18 @@ const getPrimaryComponentName = (namespace: string): string =>
 /**
  * Tells whether a unit is a component namespace.
  * @param unit - A unit from `getUnit`.
- * @returns Whether it is a namespace below `common`, `features` or `layouts`.
+ * @returns Whether it is a namespace below `src/components`.
  */
-const isNamespace = (unit: string): boolean => COMPONENT_GROUPS.some((group) => unit.startsWith(group));
+const isNamespace = (unit: string): boolean => unit.startsWith(COMPONENTS_FOLDER) && !paths.has(unit);
+
+/**
+ * Tells whether a path is in a feature: a component namespace of a domain. `common` is generic, and `app` frames the
+ * pages and mounts features, so neither counts.
+ * @param path - A unit or a `/src/...` path.
+ * @returns Whether it is in a feature namespace.
+ */
+const isFeature = (path: string): boolean =>
+  isNamespace(path) && !path.startsWith(COMMON_COMPONENTS_FOLDER) && !path.startsWith(APP_COMPONENTS_FOLDER);
 
 /**
  * Splits a path into its layer and the folder below it: `/src/utils/show/x.ts` gives `utils` and `show`.
@@ -349,17 +368,16 @@ for (const { from, target, names, isTypeOnly } of appImports) {
 }
 
 /**
- * Tells whether a unit only mounts a namespace when it uses a file of it: a page, a layout or `App.vue` that renders
- * the namespace, and uses the file from its `.vue` files or for types only. A page's own composable or helper that
- * takes the file's code makes the page a second owner instead, so the file stays shared.
+ * Tells whether a unit only mounts a namespace when it uses a file of it. The unit is a page, an `app` part or `App.vue`
+ * that renders the namespace, and it uses the file from its `.vue` files or for types only. A page's own composable or
+ * helper that takes the file's code makes the page a second owner instead, so the file stays shared.
  * @param namespace - The namespace that owns the file.
  * @param unit - The unit that uses the file.
  * @param uses - The unit's uses of the file.
  * @returns Whether the unit only mounts the namespace.
  */
 const isOnlyMountedBy = (namespace: string, unit: string, uses: FileUse[]): boolean => {
-  const isMounter =
-    unit.startsWith('/src/pages/') || unit.startsWith('/src/components/layouts/') || unit === '/src/App.vue';
+  const isMounter = unit.startsWith('/src/pages/') || unit.startsWith(APP_COMPONENTS_FOLDER) || unit === '/src/App.vue';
 
   return (
     isMounter &&
@@ -434,12 +452,12 @@ const getNamespaceUsers = (namespace: string): string[] => {
 };
 
 /**
- * Lists the namespaces of a component group.
- * @param group - The group folder, such as `/src/components/common/`.
+ * Lists the component namespaces below a folder.
+ * @param folder - A folder of `src/components`, such as `/src/components/common/`.
  * @returns The namespace folders, sorted.
  */
-const getNamespaces = (group: string): string[] =>
-  [...new Set<string>([...paths].filter((path) => path.startsWith(group)).map((path) => getUnit(path)))].toSorted();
+const getNamespaces = (folder: string): string[] =>
+  [...new Set<string>([...paths].filter((path) => path.startsWith(folder)).map((path) => getUnit(path)))].toSorted();
 
 /**
  * Names where a single-use part should go: its user's folder.
@@ -546,7 +564,7 @@ describe('single-use parts', () => {
   });
 
   it('keeps common namespaces that fewer than two others use next to their user', () => {
-    const misplaced = getNamespaces('/src/components/common/')
+    const misplaced = getNamespaces(COMMON_COMPONENTS_FOLDER)
       .filter((namespace) => !APP_WIDE_COMMON_NAMESPACES.has(namespace))
       .map((namespace) => ({ namespace, users: getNamespaceUsers(namespace) }))
       .filter(({ users }) => users.length < 2)
@@ -556,12 +574,11 @@ describe('single-use parts', () => {
   });
 
   it('keeps feature namespaces that only one other feature uses next to it', () => {
-    // Pages, layouts, App.vue, common components and composables put features together, so a feature they use stays.
-    const misplaced = getNamespaces('/src/components/features/')
+    // Pages, the app frame, App.vue, common components and composables put features together. A feature they use stays.
+    const misplaced = getNamespaces(COMPONENTS_FOLDER)
+      .filter((namespace) => isFeature(namespace))
       .map((namespace) => ({ namespace, users: getNamespaceUsers(namespace) }))
-      .filter(
-        ({ users }) => users.length === 0 || (users.length === 1 && users[0]?.startsWith('/src/components/features/')),
-      )
+      .filter(({ users }) => users.length === 0 || (users.length === 1 && isFeature(users[0] ?? '')))
       .map(({ namespace, users }) => describeNamespace(namespace, users));
 
     expect(misplaced).toEqual([]);
@@ -574,13 +591,13 @@ describe('vertical slices', () => {
     const unsorted = [...paths]
       .map((path) => getLayerFolder(path))
       .filter(({ layer, folder }) => SORTED_LAYERS.has(layer) && !(layer === 'interfaces' && folder === 'api'))
-      .filter(({ layer, folder }) => !(folder === COMMON_FOLDER && GLOBAL_LAYERS.has(layer)))
+      .filter(({ layer, folder }) => !(folder === COMMON_FOLDER && COMMON_LAYERS.has(layer)))
       .filter(({ folder }) => !DOMAIN_FOLDERS.has(folder))
       .map(({ layer, folder }) => ({ layer, folder: `/src/${layer}/${folder}` }))
       .filter(({ folder }, index, folderList) => folderList.findIndex((found) => found.folder === folder) === index)
       .map(({ layer, folder }) => {
         // Services and stores have no common/ folder, so their files always go in a domain folder.
-        const target = GLOBAL_LAYERS.has(layer) ? 'common/ or a domain folder' : 'a domain folder';
+        const target = COMMON_LAYERS.has(layer) ? 'common/ or a domain folder' : 'a domain folder';
 
         return /\.(?:ts|vue)$/.test(folder)
           ? `${folder}: move the file into ${target} of its layer.`
@@ -593,7 +610,7 @@ describe('vertical slices', () => {
   it('keeps every file in common/ in a folder that names no domain', () => {
     // Lint only sees imports. A domain's code that imports nothing of its domain would still fit in common/ otherwise.
     const misplaced = [...paths]
-      .filter((path) => GLOBAL_LAYERS.has(getLayerFolder(path).layer) && getLayerFolder(path).folder === COMMON_FOLDER)
+      .filter((path) => COMMON_LAYERS.has(getLayerFolder(path).layer) && getLayerFolder(path).folder === COMMON_FOLDER)
       .map((path) => ({ path, parts: path.split('/').slice(4) }))
       .filter(({ parts }) => parts.length < 2 || DOMAIN_FOLDERS.has(parts[0] ?? ''))
       .map(({ path, parts }) =>
@@ -634,7 +651,7 @@ describe('vertical slices', () => {
   it('moves a file out of its owner once another owner uses it', () => {
     // Components, barrels and props types are a folder's public surface. Every other file there belongs to the owner.
     const shared = [...paths]
-      .filter((path) => path.startsWith('/src/components/features/') || path.startsWith('/src/pages/'))
+      .filter((path) => isFeature(path) || path.startsWith('/src/pages/'))
       .filter((path) => !/(?:\.vue|\/index\.ts|Props\.ts)$/.test(path))
       .filter((path) => !PUBLIC_FEATURE_FILES.has(path))
       .flatMap((path) => {

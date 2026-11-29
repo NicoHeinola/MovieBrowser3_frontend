@@ -1,4 +1,4 @@
-import type { EntryWithEpisodeDownloads } from '@/components/features/show/show-editor';
+import type { EntryWithEpisodeDownloads } from '@/components/show/show-editor';
 
 /**
  * The downloads some episode of the show still waits for, so the editor can show their progress without being opened

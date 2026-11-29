@@ -22,7 +22,7 @@ ruleTester.run('no-relative-layer-exit', noRelativeLayerExit, {
     { code: "import vuetify from './vuetify';", filename: srcFile('plugins/index.ts') },
     {
       code: "import { WebsiteIcon } from '../website-icon';",
-      filename: srcFile('components/features/website/a/A.vue'),
+      filename: srcFile('components/website/a/A.vue'),
     },
     // A domain folder may reach the common folder of its layer, and common code may reach other common code.
     { code: "import { deepClone } from '../common/clone/deepClone';", filename: srcFile('utils/show/a.ts') },
@@ -69,9 +69,9 @@ ruleTester.run('no-relative-layer-exit', noRelativeLayerExit, {
       errors: [{ messageId: 'leavesLayer', data: { layer: 'utils/common', alias: '@/utils/show/getPrimaryTitle' } }],
     },
     {
-      code: "import { ShowCard } from '../../features/show/show-card';",
+      code: "import { ShowCard } from '../../show/show-card';",
       filename: srcFile('components/common/a/A.vue'),
-      output: "import { ShowCard } from '@/components/features/show/show-card';",
+      output: "import { ShowCard } from '@/components/show/show-card';",
       errors: [{ messageId: 'leavesLayer' }],
     },
     // Outside `src`, and `src` itself, have no `@/` form, so there is no fix.

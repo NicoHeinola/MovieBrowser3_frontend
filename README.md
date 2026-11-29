@@ -38,20 +38,20 @@ Production runs on your own machine. The backend repo's install script clones th
 
 ## Project Structure
 
-| Folder            | Holds                                                     |
-| ----------------- | --------------------------------------------------------- |
-| `src/pages`       | route pages, by access: `guest`, `authenticated`, `admin` |
-| `src/components`  | reusable UI (`common`), features and layouts              |
-| `src/composables` | reusable stateful logic (`useX`)                          |
-| `src/stores`      | Pinia stores for shared client state                      |
-| `src/services`    | API calls, one service per backend resource               |
-| `src/interfaces`  | TypeScript shapes; `api` holds the backend contracts      |
-| `src/enums`       | enums, including query keys                               |
-| `src/data`        | content that ships with the app, such as the changelog    |
-| `src/plugins`     | app setup: Vuetify theme, API client, query client, i18n  |
-| `src/router`      | routes and guards                                         |
-| `src/rules`       | form validation rules                                     |
-| `src/utils`       | small tested helpers                                      |
+| Folder            | Holds                                                               |
+| ----------------- | ------------------------------------------------------------------- |
+| `src/pages`       | route pages, by access: `guest`, `authenticated`, `admin`           |
+| `src/components`  | generic UI (`common`), the app frame (`app`), one folder per domain |
+| `src/composables` | reusable stateful logic (`useX`)                                    |
+| `src/stores`      | Pinia stores for shared client state                                |
+| `src/services`    | API calls, one service per backend resource                         |
+| `src/interfaces`  | TypeScript shapes; `api` holds the backend contracts                |
+| `src/enums`       | enums, including query keys                                         |
+| `src/data`        | content that ships with the app, such as the changelog              |
+| `src/plugins`     | app setup: Vuetify theme, API client, query client, i18n            |
+| `src/router`      | routes and guards                                                   |
+| `src/rules`       | form validation rules                                               |
+| `src/utils`       | small tested helpers                                                |
 
 ## AI Agent Guidance
 

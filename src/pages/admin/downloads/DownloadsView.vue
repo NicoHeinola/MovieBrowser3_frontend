@@ -5,7 +5,7 @@ import { useI18n } from 'vue-i18n';
 
 import { PageBackground } from '@/components/common/page-background';
 import { PageContainer } from '@/components/common/page-container';
-import { DownloadTable } from '@/components/features/download/download-table';
+import { DownloadTable } from '@/components/download/download-table';
 import { useAPIQuery } from '@/composables/common/api/useAPIQuery';
 import { useDownloadCancel } from '@/composables/download/useDownloadCancel';
 import { useDownloadRetry } from '@/composables/download/useDownloadRetry';

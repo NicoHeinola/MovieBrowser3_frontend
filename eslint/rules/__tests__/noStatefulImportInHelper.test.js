@@ -13,7 +13,7 @@ RuleTester.itOnly = it.only;
 const srcDir = path.resolve(import.meta.dirname, '../../../src');
 
 /** A helper inside a feature folder, as ESLint passes it to the rule. */
-const filename = path.join(srcDir, 'components/features/website/website-edit-dialog/getWebsiteTitle.ts');
+const filename = path.join(srcDir, 'components/website/website-edit-dialog/getWebsiteTitle.ts');
 
 /** The layers `eslint.config.js` passes, the same as the `src/utils` boundary. */
 const options = [{ layers: ['components', 'composables', 'pages', 'router', 'services', 'stores'] }];
@@ -42,7 +42,7 @@ ruleTester.run('no-stateful-import-in-helper', noStatefulImportInHelper, {
     // A helper in a part subfolder reaching a file of another part of the same component folder.
     {
       code: "import { isEpisodeVideoFile } from '../video-files/isEpisodeVideoFile';",
-      filename: path.join(srcDir, 'components/features/show/show-editor/downloads/getDownloadFileTree.ts'),
+      filename: path.join(srcDir, 'components/show/show-editor/downloads/getDownloadFileTree.ts'),
       options,
     },
     helperCase("import { formatFileSize } from '@/utils/common/file/formatFileSize';"),
@@ -54,7 +54,7 @@ ruleTester.run('no-stateful-import-in-helper', noStatefulImportInHelper, {
     helperCase("import { computed } from 'vue';"),
     // Type imports hold no code.
     helperCase("import type { Show } from '@/stores/show/useShowStore';"),
-    helperCase("import type { DialogComponentProps } from '@/components/layouts/dialog-provider';"),
+    helperCase("import type { DialogComponentProps } from '@/components/app/dialog-provider';"),
     helperCase("export type { WebsiteTitle } from './WebsiteTitle';"),
     // An export without a source.
     helperCase('export const a = 1;'),

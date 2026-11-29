@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { PageBackground } from '@/components/common/page-background';
 import { PageContainer } from '@/components/common/page-container';
-import { NekoBtBrowser } from '@/components/features/torrent/nekobt-browser';
-import { NyaaSearch } from '@/components/features/torrent/nyaa-search';
+import { NekoBtBrowser } from '@/components/torrent/nekobt-browser';
+import { NyaaSearch } from '@/components/torrent/nyaa-search';
 import { useStoredTab } from '@/composables/common/tab/useStoredTab';
 import { TorrentSite } from './TorrentSite';
 

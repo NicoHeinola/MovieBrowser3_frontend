@@ -1,16 +1,16 @@
 <script setup lang="ts">
-import type { RegisterRequest } from '@/components/features/auth/register-form';
+import type { RegisterRequest } from '@/components/auth/register-form';
 import type { AuthLoginRequest } from '@/interfaces/api/requests/AuthLoginRequest';
 
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 
+import { LoginForm } from '@/components/auth/login-form';
+import { RegisterForm } from '@/components/auth/register-form';
 import { HeadingText } from '@/components/common/heading-text';
 import { MovieBackground } from '@/components/common/movie-background';
-import { LoginForm } from '@/components/features/auth/login-form';
-import { RegisterForm } from '@/components/features/auth/register-form';
-import { LanguageMenu } from '@/components/features/locale/language-menu';
+import { LanguageMenu } from '@/components/locale/language-menu';
 import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
 import { useAuthStore } from '@/stores/auth/useAuthStore';
 
