@@ -48,8 +48,8 @@ vi.mock('../useShowEditor', () => ({ useShowEditor: () => editor }));
 vi.mock('../useShowVideoFileCheck', () => ({
   useShowVideoFileCheck: () => ({ isChecking: ref<boolean>(false), checkShow }),
 }));
-vi.mock('@/composables/dialog/useConfirmDialog', () => ({ useConfirmDialog: () => ({ confirm }) }));
-vi.mock('@/composables/snackbar/useCommonSnackbar', () => ({
+vi.mock('@/composables/common/dialog/useConfirmDialog', () => ({ useConfirmDialog: () => ({ confirm }) }));
+vi.mock('@/composables/common/snackbar/useCommonSnackbar', () => ({
   useCommonSnackbar: () => ({ showSuccessSnackbar, showWarningSnackbar }),
 }));
 vi.mock('@/components/features/show/show-template-dialog/useShowTemplate', () => ({

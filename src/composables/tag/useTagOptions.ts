@@ -1,11 +1,11 @@
 import type { TagType } from '@/enums/tag/TagType';
 import type { Tag } from '@/interfaces/api/models/Tag';
 import type { PaginatedResponse } from '@/interfaces/api/responses/PaginatedResponse';
-import type { SearchFilterOption } from '@/interfaces/search/SearchFilterOption';
+import type { SearchFilterOption } from '@/interfaces/common/search/SearchFilterOption';
 import { computed } from 'vue';
 
-import { useAPIQuery } from '@/composables/api/useAPIQuery';
-import { TagQueryKey } from '@/enums/query/tagQueryKey';
+import { useAPIQuery } from '@/composables/common/api/useAPIQuery';
+import { TagQueryKey } from '@/enums/tag/tagQueryKey';
 import { tagService } from '@/services/tag/tagService';
 
 /**

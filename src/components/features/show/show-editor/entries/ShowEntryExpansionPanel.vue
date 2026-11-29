@@ -5,7 +5,7 @@ import type { ComponentPublicInstance } from 'vue';
 import { makeDroppable } from '@vue-dnd-kit/core';
 import { computed, ref, useTemplateRef } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { formatFileSize } from '@/utils/file/formatFileSize';
+import { formatFileSize } from '@/utils/common/file/formatFileSize';
 import { getEntryVideoBytes } from '@/utils/show/video-file/getEntryVideoBytes';
 import { isEpisodeVideoFile } from '../video-files/isEpisodeVideoFile';
 import ShowEntryEpisodesFormPart from './ShowEntryEpisodesFormPart.vue';

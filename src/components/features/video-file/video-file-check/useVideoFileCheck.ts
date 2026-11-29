@@ -3,13 +3,13 @@ import type { VideoFileCheckStatus } from '@/interfaces/api/models/VideoFileChec
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-import { useBackgroundRun } from '@/composables/background-run/useBackgroundRun';
-import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
+import { useBackgroundRun } from '@/composables/common/background-run/useBackgroundRun';
+import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
 import { useVideoFileCheckReport } from '@/composables/video-file/useVideoFileCheckReport';
 import { videoFileCheckService } from '@/services/video-file/videoFileCheckService';
-import { getApiErrorDetailMessage } from '@/utils/api/getApiErrorDetailMessage';
-import { getBackgroundRunProgress } from '@/utils/background-run/getBackgroundRunProgress';
-import { formatDateTime } from '@/utils/time/formatDateTime';
+import { getApiErrorDetailMessage } from '@/utils/common/api/getApiErrorDetailMessage';
+import { getBackgroundRunProgress } from '@/utils/common/background-run/getBackgroundRunProgress';
+import { formatDateTime } from '@/utils/common/time/formatDateTime';
 import { getVideoFileProblemsText } from '@/utils/video-file/getVideoFileProblemsText';
 import { VideoFileCheckQueryKey } from './videoFileCheckQueryKey';
 

@@ -1,8 +1,8 @@
 import { QueryClient } from '@tanstack/vue-query';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { DownloadQueryKey } from '@/enums/query/downloadQueryKey';
-import { ShowQueryKey } from '@/enums/query/showQueryKey';
+import { DownloadQueryKey } from '@/enums/download/downloadQueryKey';
+import { ShowQueryKey } from '@/enums/show/showQueryKey';
 import { downloadService } from '@/services/download/downloadService';
 import { useDownloadRetry } from '../useDownloadRetry';
 
@@ -13,7 +13,7 @@ vi.mock('@tanstack/vue-query', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   useQueryClient: () => queryClient,
 }));
-vi.mock('@/composables/snackbar/useCommonSnackbar', () => ({ useCommonSnackbar: () => snackbar }));
+vi.mock('@/composables/common/snackbar/useCommonSnackbar', () => ({ useCommonSnackbar: () => snackbar }));
 vi.mock('@/services/download/downloadService', () => ({ downloadService: { retry: vi.fn() } }));
 
 /**

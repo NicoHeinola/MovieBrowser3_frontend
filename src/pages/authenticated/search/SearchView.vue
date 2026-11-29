@@ -12,7 +12,7 @@ import { ShowGrid, ShowGridSkeleton } from '@/components/features/show/show-grid
 import { useShowSearch } from '@/composables/show/useShowSearch';
 import { showSearchFilterDefinitions } from '@/data/show/showSearchFilterDefinitions';
 import { showSortOptions } from '@/data/show/showSortOptions';
-import { ShowQueryKey } from '@/enums/query/showQueryKey';
+import { ShowQueryKey } from '@/enums/show/showQueryKey';
 import { useShowDrawerStore } from '@/stores/show/useShowDrawerStore';
 import { SHOW_GRID_CARD_SIZE } from '@/utils/show/show-grid/showGridCardSize';
 import { WATCHED_SHOW_STATUSES } from '@/utils/show/watch-status/watchedShowStatuses';

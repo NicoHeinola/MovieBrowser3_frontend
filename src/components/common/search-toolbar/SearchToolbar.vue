@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { SortOption } from '@/interfaces/search/SortOption';
+import type { SortOption } from '@/interfaces/common/search/SortOption';
 
 import { useI18n } from 'vue-i18n';
 

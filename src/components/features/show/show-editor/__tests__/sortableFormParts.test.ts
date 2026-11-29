@@ -7,13 +7,13 @@ import { computed, nextTick } from 'vue';
 import { createI18n } from 'vue-i18n';
 import { createVuetify } from 'vuetify';
 
-import { useSortableItems } from '@/composables/sortable/useSortableItems';
-import { deepClone } from '@/utils/clone/deepClone';
+import { useSortableItems } from '@/composables/common/sortable/useSortableItems';
+import { deepClone } from '@/utils/common/clone/deepClone';
 import ShowEntriesFormPart from '../entries/ShowEntriesFormPart.vue';
 import ShowEntryEpisodesFormPart from '../entries/ShowEntryEpisodesFormPart.vue';
 import ShowEntryExpansionPanel from '../entries/ShowEntryExpansionPanel.vue';
 
-vi.mock('@/composables/sortable/useSortableItems', () => ({
+vi.mock('@/composables/common/sortable/useSortableItems', () => ({
   useSortableItems: vi.fn(() => []),
 }));
 
@@ -26,11 +26,11 @@ vi.mock('@/components/layouts/dialog-provider', () => ({
   useDialog: () => ({ showDialog: vi.fn() }),
 }));
 
-vi.mock('@/composables/dialog/useConfirmDialog', () => ({
+vi.mock('@/composables/common/dialog/useConfirmDialog', () => ({
   useConfirmDialog: () => ({ confirm: vi.fn() }),
 }));
 
-vi.mock('@/composables/snackbar/useCommonSnackbar', () => ({
+vi.mock('@/composables/common/snackbar/useCommonSnackbar', () => ({
   useCommonSnackbar: () => ({ showSuccessSnackbar: vi.fn(), showWarningSnackbar: vi.fn() }),
 }));
 

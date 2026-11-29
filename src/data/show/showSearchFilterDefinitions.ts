@@ -1,10 +1,10 @@
-import type { SearchFilterDefinition } from '@/interfaces/search/SearchFilterDefinition';
+import type { SearchFilterDefinition } from '@/interfaces/common/search/SearchFilterDefinition';
 import type { ShowSearchFilters } from '@/interfaces/show/ShowSearchFilters';
 
 import { useCategoryOptions } from '@/composables/show/useCategoryOptions';
 import { useEntryWatchStatusOptions } from '@/composables/show/useEntryWatchStatusOptions';
 import { useShowWatchStatusOptions } from '@/composables/show/useShowWatchStatusOptions';
-import { SearchFilterType } from '@/enums/search/SearchFilterType';
+import { SearchFilterType } from '@/enums/common/search/SearchFilterType';
 
 /** The filters of the show search, in drawer and URL order. */
 export const showSearchFilterDefinitions: SearchFilterDefinition<keyof ShowSearchFilters>[] = [

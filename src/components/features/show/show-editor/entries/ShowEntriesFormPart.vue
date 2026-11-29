@@ -5,12 +5,12 @@ import type { ShowEntryFormData } from './ShowEntryFormData';
 import { computed, ref, useTemplateRef } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { SortableItem } from '@/components/common/sortable-item';
-import { useConfirmDialog } from '@/composables/dialog/useConfirmDialog';
-import { useSortableItems } from '@/composables/sortable/useSortableItems';
+import { useConfirmDialog } from '@/composables/common/dialog/useConfirmDialog';
+import { useSortableItems } from '@/composables/common/sortable/useSortableItems';
 import { ShowEntryType } from '@/enums/show/ShowEntryType';
+import { getUnsavedRowKey } from '@/utils/common/sortable/getUnsavedRowKey';
+import { renumberItems } from '@/utils/common/sortable/renumberItems';
 import { getPrimaryTitle } from '@/utils/show/getPrimaryTitle';
-import { getUnsavedRowKey } from '@/utils/sortable/getUnsavedRowKey';
-import { renumberItems } from '@/utils/sortable/renumberItems';
 import FormItemList from '../FormItemList.vue';
 import ShowEntryExpansionPanel from './ShowEntryExpansionPanel.vue';
 

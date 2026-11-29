@@ -12,7 +12,7 @@ import BackupTable from '../BackupTable.vue';
 
 const snackbar = vi.hoisted(() => ({ showAPIErrorSnackbar: vi.fn(), showSuccessSnackbar: vi.fn() }));
 
-vi.mock('@/composables/snackbar/useCommonSnackbar', () => ({
+vi.mock('@/composables/common/snackbar/useCommonSnackbar', () => ({
   useCommonSnackbar: () => snackbar,
 }));
 

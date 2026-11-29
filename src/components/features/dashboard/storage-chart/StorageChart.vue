@@ -8,7 +8,7 @@ import type { DashboardStatsResponse } from '@/interfaces/api/responses/Dashboar
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useTheme } from 'vuetify';
-import { formatFileSize } from '@/utils/file/formatFileSize';
+import { formatFileSize } from '@/utils/common/file/formatFileSize';
 import { getPrimaryTitle } from '@/utils/show/getPrimaryTitle';
 
 import { getStorageRings } from './getStorageRings';

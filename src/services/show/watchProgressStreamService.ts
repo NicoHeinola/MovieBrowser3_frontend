@@ -3,7 +3,7 @@ import type { ShowWatchProgress } from '@/interfaces/api/models/ShowWatchProgres
 import type { EventSourceMessage } from '@microsoft/fetch-event-source';
 import { EventStreamContentType, fetchEventSource } from '@microsoft/fetch-event-source';
 
-import { getEnvString } from '@/utils/env/getEnvString';
+import { getEnvString } from '@/utils/common/env/getEnvString';
 
 /** Delay before reconnecting after an error; longer than the library's 1 s default so a stopped backend is not hammered. */
 const RETRY_INTERVAL_MS = 5000;

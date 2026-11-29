@@ -4,11 +4,11 @@ import { useI18n } from 'vue-i18n';
 
 import { CancelDownloadDialog } from '@/components/features/download/cancel-download-dialog';
 import { useDialog } from '@/components/layouts/dialog-provider';
-import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
-import { DownloadQueryKey } from '@/enums/query/downloadQueryKey';
-import { ShowQueryKey } from '@/enums/query/showQueryKey';
+import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
+import { DownloadQueryKey } from '@/enums/download/downloadQueryKey';
+import { ShowQueryKey } from '@/enums/show/showQueryKey';
+import { getQueryKeyFilter } from '@/utils/common/query/getQueryKeyFilter';
 import { isDownloadCompleted } from '@/utils/download/isDownloadCompleted';
-import { getQueryKeyFilter } from '@/utils/query/getQueryKeyFilter';
 
 /**
  * Cancels downloads through the cancel dialog, wherever a download shows: the dialog asks first and stays open

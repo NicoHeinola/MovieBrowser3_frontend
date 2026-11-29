@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { ApiErrorCode } from '@/enums/api/ApiErrorCode';
+import { ApiErrorCode } from '@/enums/common/api/ApiErrorCode';
 import { SetupCheckCode } from '@/enums/setup/SetupCheckCode';
 
 import enMessages from '../en.json';

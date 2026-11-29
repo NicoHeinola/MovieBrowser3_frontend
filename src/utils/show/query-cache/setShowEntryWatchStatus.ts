@@ -1,6 +1,6 @@
 import type { ShowEntryWatchStatus } from '@/interfaces/api/models/ShowEntryWatchStatus';
 
-import { updateCachedObjects } from '@/utils/query/updateCachedObjects';
+import { updateCachedObjects } from '@/utils/common/query/updateCachedObjects';
 import { ownsShowEntry } from './ownsShowEntry';
 
 /**

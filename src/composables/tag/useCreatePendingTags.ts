@@ -2,9 +2,9 @@ import type { TagType } from '@/enums/tag/TagType';
 import type { Tag } from '@/interfaces/api/models/Tag';
 import { useQueryClient } from '@tanstack/vue-query';
 
-import { TagQueryKey } from '@/enums/query/tagQueryKey';
+import { TagQueryKey } from '@/enums/tag/tagQueryKey';
 import { tagService } from '@/services/tag/tagService';
-import { getQueryKeyFilter } from '@/utils/query/getQueryKeyFilter';
+import { getQueryKeyFilter } from '@/utils/common/query/getQueryKeyFilter';
 import { isPendingTag } from '@/utils/tag/isPendingTag';
 
 /**

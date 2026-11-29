@@ -1,7 +1,7 @@
 import type { NyaaSearchFilters } from './NyaaSearchFilters';
-import type { SearchFilterDefinition } from '@/interfaces/search/SearchFilterDefinition';
+import type { SearchFilterDefinition } from '@/interfaces/common/search/SearchFilterDefinition';
 
-import { SearchFilterType } from '@/enums/search/SearchFilterType';
+import { SearchFilterType } from '@/enums/common/search/SearchFilterType';
 import { useNyaaCategoryOptions } from './useNyaaCategoryOptions';
 import { useNyaaTrustOptions } from './useNyaaTrustOptions';
 

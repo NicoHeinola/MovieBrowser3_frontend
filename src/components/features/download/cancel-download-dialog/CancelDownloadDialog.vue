@@ -6,7 +6,7 @@ import { useI18n } from 'vue-i18n';
 
 import { BaseDialog } from '@/components/common/base-dialog';
 import { DownloadCard } from '@/components/features/download/download-card';
-import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
+import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
 import { downloadService } from '@/services/download/downloadService';
 import { getDownloadProgress } from '@/utils/download/getDownloadProgress';
 import { isDownloadCompleted } from '@/utils/download/isDownloadCompleted';

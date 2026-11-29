@@ -2,11 +2,11 @@ import type { Website } from '@/interfaces/api/models/Website';
 import { useQueryClient } from '@tanstack/vue-query';
 import { ref } from 'vue';
 
-import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
-import { WebsiteQueryKey } from '@/enums/query/websiteQueryKey';
+import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
+import { WebsiteQueryKey } from '@/enums/website/websiteQueryKey';
 import { websiteService } from '@/services/website/websiteService';
-import { getQueryKeyFilter } from '@/utils/query/getQueryKeyFilter';
-import { updateCachedObjects } from '@/utils/query/updateCachedObjects';
+import { getQueryKeyFilter } from '@/utils/common/query/getQueryKeyFilter';
+import { updateCachedObjects } from '@/utils/common/query/updateCachedObjects';
 
 /**
  * Stars and unstars websites from the admin websites list without reloading it.

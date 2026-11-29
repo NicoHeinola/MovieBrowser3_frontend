@@ -13,7 +13,7 @@ vi.mock('vue-i18n', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   useI18n: () => ({ t: (key: string) => key }),
 }));
-vi.mock('@/composables/api/useAPIQuery', () => ({
+vi.mock('@/composables/common/api/useAPIQuery', () => ({
   useAPIQuery: () => ({ data: ref([]), isLoading: ref(false) }),
 }));
 

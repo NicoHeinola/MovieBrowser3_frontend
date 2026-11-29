@@ -3,6 +3,7 @@ import prettier from 'eslint-config-prettier';
 import vuetify from 'eslint-config-vuetify';
 import pluginVue from 'eslint-plugin-vue';
 
+import { domainFolderImport } from './eslint/domainFolderImport.js';
 import { noRelativeLayerExit } from './eslint/rules/noRelativeLayerExit.js';
 import { noStatefulImportInHelper } from './eslint/rules/noStatefulImportInHelper.js';
 
@@ -74,7 +75,7 @@ const statefulLayers = ['components', 'composables', 'pages', 'router', 'service
  * composables and stores, then services, utils and data, with interfaces and enums at the bottom. Tests may import
  * anything.
  */
-const layerBoundaries = [
+const layerRules = [
   {
     files: ['src/interfaces/**', 'src/enums/**'],
     forbidden: [
@@ -128,22 +129,37 @@ const layerBoundaries = [
     forbidden: ['pages'],
     message: 'Pages are entry points of routes; nothing but the router imports them.',
   },
-  {
-    // Flat config replaces a rule's options instead of merging them, so this repeats `pages` from the entry above.
-    files: ['src/components/common/**'],
-    forbidden: ['pages', 'components/features'],
-    message: 'Common components are generic and know no feature. Move a component that needs one into features.',
-  },
-].map(({ files, ignores = [], forbidden, message }) => ({
-  files,
-  ignores: [...ignores, 'src/**/__tests__/**'],
-  rules: {
-    'no-restricted-imports': [
-      'error',
-      { patterns: [{ group: forbidden.flatMap((layer) => [`@/${layer}`, `@/${layer}/*`]), message }] },
-    ],
-  },
-}));
+];
+
+/** The layers that keep generic code in `common/`, apart from the code of each domain. */
+const commonLayers = ['components', 'composables', 'data', 'enums', 'interfaces', 'utils'];
+
+/**
+ * Keeps `<layer>/common/` free of domains. Flat config replaces a rule's options instead of merging them. So each
+ * block repeats the forbidden layers of its layer, and it comes after the block of its layer.
+ */
+const commonRules = layerRules.flatMap(({ files, ignores, forbidden, message }) => {
+  const commonFiles = files
+    .filter((glob) => commonLayers.some((layer) => glob === `src/${layer}/**`))
+    .map((glob) => glob.replace(/\/\*\*$/, '/common/**'));
+
+  return commonFiles.length === 0
+    ? []
+    : [{ files: commonFiles, ignores, forbidden, message, extra: [domainFolderImport] }];
+});
+
+const layerBoundaries = [...layerRules, ...commonRules].map(
+  ({ files, ignores = [], forbidden, message, extra = [] }) => ({
+    files,
+    ignores: [...ignores, 'src/**/__tests__/**'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        { patterns: [{ group: forbidden.flatMap((layer) => [`@/${layer}`, `@/${layer}/*`]), message }, ...extra] },
+      ],
+    },
+  }),
+);
 
 /** This repo's own rules. Flat config allows one object per plugin name, so every block shares this one. */
 const localPlugin = {

@@ -6,15 +6,15 @@ import { useI18n } from 'vue-i18n';
 import { PageBackground } from '@/components/common/page-background';
 import { PageContainer } from '@/components/common/page-container';
 import { DownloadTable } from '@/components/features/download/download-table';
-import { useAPIQuery } from '@/composables/api/useAPIQuery';
+import { useAPIQuery } from '@/composables/common/api/useAPIQuery';
 import { useDownloadCancel } from '@/composables/download/useDownloadCancel';
 import { useDownloadRetry } from '@/composables/download/useDownloadRetry';
+import { DownloadQueryKey } from '@/enums/download/downloadQueryKey';
 import { DownloadStatus } from '@/enums/download/DownloadStatus';
-import { DownloadQueryKey } from '@/enums/query/downloadQueryKey';
 import { downloadService } from '@/services/download/downloadService';
+import { getPollInterval } from '@/utils/common/query/getPollInterval';
 import { isDownloadActive } from '@/utils/download/isDownloadActive';
 import { isDownloadCompleted } from '@/utils/download/isDownloadCompleted';
-import { getPollInterval } from '@/utils/query/getPollInterval';
 import { isDownloadRetryable } from './isDownloadRetryable';
 
 /** How often the list is read again while a download moves, so its progress does too. */

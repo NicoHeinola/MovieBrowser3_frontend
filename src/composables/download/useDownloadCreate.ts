@@ -4,10 +4,10 @@ import { isAxiosError } from 'axios';
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
-import { ApiErrorCode } from '@/enums/api/ApiErrorCode';
+import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
+import { ApiErrorCode } from '@/enums/common/api/ApiErrorCode';
 import { downloadService } from '@/services/download/downloadService';
-import { isApiErrorCode } from '@/utils/api/isApiErrorCode';
+import { isApiErrorCode } from '@/utils/common/api/isApiErrorCode';
 
 import { useDownloadRetry } from './useDownloadRetry';
 

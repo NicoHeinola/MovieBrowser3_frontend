@@ -6,14 +6,14 @@ paths:
   - 'src/pages/**/*.ts'
   - 'src/composables/**/*.ts'
   - 'src/**/*QueryKey.ts'
-  - 'src/utils/query/**/*.ts'
+  - 'src/utils/common/query/**/*.ts'
 ---
 
 # Query Rules
 
 ## Query Keys
 
-- Query keys are string enums in `<domain>QueryKey.ts`. A key enum that one owner uses lives with that owner (`nekobt-browser/nekoBtQueryKey.ts`); a shared one lives in `src/enums/query`. Give each call site its own member, even when two call sites fetch the same endpoint.
+- Query keys are string enums in `<domain>QueryKey.ts`. A key enum that one owner uses lives with that owner (`nekobt-browser/nekoBtQueryKey.ts`); a shared one lives in its domain folder of `src/enums` (`src/enums/show/showQueryKey.ts`). Give each call site its own member, even when two call sites fetch the same endpoint.
 - Every value is unique across the app, because two keys with one value share a cache entry. `src/__tests__/queryKeys.test.ts` checks it.
 - A shared component or composable that lists one of several kinds adds the kind as the next key part, so each kind keeps its own cache entry: `[TagQueryKey.TagAutocomplete, type]`. `usePaginatedSearch` takes such a key too.
 
@@ -27,7 +27,7 @@ export enum CategoryQueryKey {
 
 ## Reading Data
 
-- Use `useAPIQuery` from `src/composables/api/` as the shared `useQuery` wrapper. It adds centralized error handling through the snackbar provider.
+- Use `useAPIQuery` from `src/composables/common/api/` as the shared `useQuery` wrapper. It adds centralized error handling through the snackbar provider.
 - Call `useAPIQuery` directly in pages and components with inline query options. Do not create per-domain query composables unless the same query configuration is reused across multiple call sites.
 - Return the full query result object rather than cherry-picking; let callers destructure what they need.
 - List calls take `ApiQueryParams`: `sort: '-name'`, `filter`, `page: { number, size }`. `page: { number: 0, size: 0 }` fetches everything. Paginated endpoints return `PaginatedResponse<T>`.

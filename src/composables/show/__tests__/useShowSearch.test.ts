@@ -7,7 +7,7 @@ import { createApp, effectScope } from 'vue';
 import { createMemoryHistory, createRouter } from 'vue-router';
 
 import { adminShowSearchFilterDefinitions } from '@/data/show/adminShowSearchFilterDefinitions';
-import { ShowQueryKey } from '@/enums/query/showQueryKey';
+import { ShowQueryKey } from '@/enums/show/showQueryKey';
 import { WatchStatus } from '@/enums/show/WatchStatus';
 import { showService } from '@/services/show/showService';
 import { useShowEntryWatchStatus } from '../useShowEntryWatchStatus';
@@ -15,7 +15,7 @@ import { useShowSearch } from '../useShowSearch';
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
 
-vi.mock('@/composables/snackbar/useCommonSnackbar', () => ({
+vi.mock('@/composables/common/snackbar/useCommonSnackbar', () => ({
   useCommonSnackbar: () => ({ showAPIErrorSnackbar: vi.fn() }),
 }));
 

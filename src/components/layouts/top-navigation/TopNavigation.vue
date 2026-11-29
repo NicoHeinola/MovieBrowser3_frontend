@@ -12,7 +12,7 @@ import { PickAnotherButton, useSurpriseShow } from '@/components/features/show/p
 import { ShowSearchMenu } from '@/components/features/show/show-search-menu';
 import { SurpriseButton } from '@/components/features/show/surprise-button';
 import { UpdateNotice } from '@/components/features/version/update-notice';
-import { useConfirmDialog } from '@/composables/dialog/useConfirmDialog';
+import { useConfirmDialog } from '@/composables/common/dialog/useConfirmDialog';
 import { useAuthStore } from '@/stores/auth/useAuthStore';
 import { useShowDrawerStore } from '@/stores/show/useShowDrawerStore';
 import NavLinks from './NavLinks.vue';

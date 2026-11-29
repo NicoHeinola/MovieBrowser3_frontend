@@ -10,7 +10,7 @@ import { useNekoBtTorrentSearch } from '../useNekoBtTorrentSearch';
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
 
-vi.mock('@/composables/snackbar/useCommonSnackbar', () => ({
+vi.mock('@/composables/common/snackbar/useCommonSnackbar', () => ({
   useCommonSnackbar: () => ({ showAPIErrorSnackbar: vi.fn() }),
 }));
 

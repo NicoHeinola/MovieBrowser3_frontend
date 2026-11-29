@@ -12,10 +12,10 @@ import { CategoryEditDialog } from '@/components/features/category-edit-dialog';
 import { ShowSectionEditDialog } from '@/components/features/show/show-section-edit-dialog';
 import { ShowSectionList } from '@/components/features/show/show-section-list';
 import { useDialog } from '@/components/layouts/dialog-provider';
-import { useAPIQuery } from '@/composables/api/useAPIQuery';
-import { CategoryQueryKey } from '@/enums/query/categoryQueryKey';
+import { useAPIQuery } from '@/composables/common/api/useAPIQuery';
+import { CategoryQueryKey } from '@/enums/show/categoryQueryKey';
 import { categoryService } from '@/services/show/categoryService';
-import { deepClone } from '@/utils/clone/deepClone';
+import { deepClone } from '@/utils/common/clone/deepClone';
 import { useShowSections } from './useShowSections';
 
 const dialog = useDialog();

@@ -2,7 +2,7 @@
 import type { Show } from '@/interfaces/api/models/Show';
 import type { ShowLink } from '@/interfaces/api/models/ShowLink';
 import { useI18n } from 'vue-i18n';
-import { useConfirmDialog } from '@/composables/dialog/useConfirmDialog';
+import { useConfirmDialog } from '@/composables/common/dialog/useConfirmDialog';
 import { ShowLinkType } from '@/enums/show/ShowLinkType';
 import { getPrimaryTitle } from '@/utils/show/getPrimaryTitle';
 import FormItemList from '../FormItemList.vue';

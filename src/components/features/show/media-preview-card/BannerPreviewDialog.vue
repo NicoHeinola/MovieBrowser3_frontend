@@ -7,8 +7,8 @@ import { useI18n } from 'vue-i18n';
 
 import { HOME_BANNER_HEIGHT, MediaBanner } from '@/components/common/media-banner';
 import { LATEST_SHOWS_MAX_COLS, LatestShowsPanel } from '@/components/features/show/latest-shows-panel';
-import { useAPIQuery } from '@/composables/api/useAPIQuery';
-import { ShowQueryKey } from '@/enums/query/showQueryKey';
+import { useAPIQuery } from '@/composables/common/api/useAPIQuery';
+import { ShowQueryKey } from '@/enums/show/showQueryKey';
 import { showService } from '@/services/show/showService';
 
 const props = withDefaults(defineProps<BannerPreviewDialogProps>(), {

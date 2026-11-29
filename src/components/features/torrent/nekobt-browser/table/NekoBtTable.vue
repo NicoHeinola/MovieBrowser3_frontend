@@ -6,10 +6,10 @@ import { useI18n } from 'vue-i18n';
 
 import { SharedTooltip } from '@/components/common/shared-tooltip';
 import { useDialog } from '@/components/layouts/dialog-provider';
-import { useCopyText } from '@/composables/clipboard/useCopyText';
-import { useDataTableSort } from '@/composables/table/useDataTableSort';
-import { formatFileSize } from '@/utils/file/formatFileSize';
-import { formatDateTime } from '@/utils/time/formatDateTime';
+import { useCopyText } from '@/composables/common/clipboard/useCopyText';
+import { useDataTableSort } from '@/composables/common/table/useDataTableSort';
+import { formatFileSize } from '@/utils/common/file/formatFileSize';
+import { formatDateTime } from '@/utils/common/time/formatDateTime';
 import { getNekoBtBadges } from '../badges/getNekoBtBadges';
 import NekoBtBadge from '../badges/NekoBtBadge.vue';
 import DownloadIntoShowDialog from '../download-dialog/DownloadIntoShowDialog.vue';

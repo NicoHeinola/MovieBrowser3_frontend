@@ -4,7 +4,7 @@ import type { ShowSection } from '@/interfaces/api/models/ShowSection';
 import { useTemplateRef } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { SortableItem } from '@/components/common/sortable-item';
-import { useSortableItems } from '@/composables/sortable/useSortableItems';
+import { useSortableItems } from '@/composables/common/sortable/useSortableItems';
 
 const { t } = useI18n();
 

@@ -1,7 +1,7 @@
 import type { Download } from '@/interfaces/api/models/Download';
 
 import { i18n } from '@/plugins/i18n';
-import { formatFileSize } from '@/utils/file/formatFileSize';
+import { formatFileSize } from '@/utils/common/file/formatFileSize';
 
 /** How far a download got, as its two readable parts. */
 export interface DownloadProgress {

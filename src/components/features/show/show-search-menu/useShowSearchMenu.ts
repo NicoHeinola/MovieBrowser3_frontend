@@ -4,10 +4,10 @@ import type { LocationQueryRaw } from 'vue-router';
 import { computed } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
-import { useAPIQuery } from '@/composables/api/useAPIQuery';
-import { useDebouncedSearch } from '@/composables/search/useDebouncedSearch';
+import { useAPIQuery } from '@/composables/common/api/useAPIQuery';
+import { useDebouncedSearch } from '@/composables/common/search/useDebouncedSearch';
 import { showSortOptions } from '@/data/show/showSortOptions';
-import { ShowQueryKey } from '@/enums/query/showQueryKey';
+import { ShowQueryKey } from '@/enums/show/showQueryKey';
 import { showService } from '@/services/show/showService';
 
 /** How many matching shows the menu lists before pointing to the search page. */

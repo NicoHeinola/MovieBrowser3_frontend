@@ -11,7 +11,7 @@ import { showSectionService } from '@/services/show/showSectionService';
 import { showService } from '@/services/show/showService';
 import HomeView from '../HomeView.vue';
 
-vi.mock('@/composables/snackbar/useCommonSnackbar', () => ({
+vi.mock('@/composables/common/snackbar/useCommonSnackbar', () => ({
   useCommonSnackbar: () => ({ showAPIErrorSnackbar: vi.fn() }),
 }));
 

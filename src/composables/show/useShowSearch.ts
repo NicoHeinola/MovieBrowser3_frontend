@@ -1,14 +1,14 @@
-import type { ShowQueryKey } from '@/enums/query/showQueryKey';
+import type { ShowQueryKey } from '@/enums/show/showQueryKey';
 import type { Show } from '@/interfaces/api/models/Show';
-import type { SearchFilterDefinition } from '@/interfaces/search/SearchFilterDefinition';
-import type { SearchFilterValue } from '@/interfaces/search/SearchFilterValue';
+import type { SearchFilterDefinition } from '@/interfaces/common/search/SearchFilterDefinition';
+import type { SearchFilterValue } from '@/interfaces/common/search/SearchFilterValue';
 import type { ShowSearchFilters } from '@/interfaces/show/ShowSearchFilters';
 
-import { usePaginatedSearch } from '@/composables/search/usePaginatedSearch';
+import { usePaginatedSearch } from '@/composables/common/search/usePaginatedSearch';
 import { showSearchFilterDefinitions } from '@/data/show/showSearchFilterDefinitions';
 import { showSortOptions } from '@/data/show/showSortOptions';
 import { showService } from '@/services/show/showService';
-import { createSearchFilters } from '@/utils/filter/createSearchFilters';
+import { createSearchFilters } from '@/utils/common/filter/createSearchFilters';
 import { getShowGridLayout } from '@/utils/show/show-grid/getShowGridLayout';
 
 /**

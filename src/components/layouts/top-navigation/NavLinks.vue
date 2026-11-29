@@ -3,7 +3,7 @@ import type { NavigationLinkItem } from './navigationLinkItem';
 
 import { ref } from 'vue';
 
-import { captureComponentEl } from '@/utils/vue/captureComponentEl';
+import { captureComponentEl } from '@/utils/common/vue/captureComponentEl';
 
 import NavigationLink from './NavigationLink.vue';
 import NavIndicator from './NavIndicator.vue';

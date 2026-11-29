@@ -1,13 +1,13 @@
 <script setup lang="ts" generic="TFilters extends Record<keyof TFilters, SearchFilterValue>">
-import type { ChipsFilterValue } from '@/interfaces/search/ChipsFilterValue';
-import type { RangeFilterValue } from '@/interfaces/search/RangeFilterValue';
-import type { SearchFilterDefinition } from '@/interfaces/search/SearchFilterDefinition';
-import type { SearchFilterValue } from '@/interfaces/search/SearchFilterValue';
+import type { ChipsFilterValue } from '@/interfaces/common/search/ChipsFilterValue';
+import type { RangeFilterValue } from '@/interfaces/common/search/RangeFilterValue';
+import type { SearchFilterDefinition } from '@/interfaces/common/search/SearchFilterDefinition';
+import type { SearchFilterValue } from '@/interfaces/common/search/SearchFilterValue';
 
 import { watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { HighlightText } from '@/components/common/highlight-text';
-import { SearchFilterType } from '@/enums/search/SearchFilterType';
+import { SearchFilterType } from '@/enums/common/search/SearchFilterType';
 import FilterDrawer from './FilterDrawer.vue';
 import FilterDrawerSection from './FilterDrawerSection.vue';
 import SearchFilterChips from './SearchFilterChips.vue';

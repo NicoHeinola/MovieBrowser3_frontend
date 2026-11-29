@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { SearchFilterType } from '@/enums/search/SearchFilterType';
-import type { SearchFilterDefinition } from '@/interfaces/search/SearchFilterDefinition';
+import type { SearchFilterType } from '@/enums/common/search/SearchFilterType';
+import type { SearchFilterDefinition } from '@/interfaces/common/search/SearchFilterDefinition';
 
 import { watch } from 'vue';
 

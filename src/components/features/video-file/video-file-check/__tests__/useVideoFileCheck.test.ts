@@ -6,7 +6,7 @@ import { AxiosError } from 'axios';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { effectScope, nextTick, ref } from 'vue';
 
-import { ApiErrorCode } from '@/enums/api/ApiErrorCode';
+import { ApiErrorCode } from '@/enums/common/api/ApiErrorCode';
 import en from '@/plugins/i18n/en.json';
 import { videoFileCheckService } from '@/services/video-file/videoFileCheckService';
 
@@ -40,13 +40,13 @@ vi.mock('vue-i18n', async (importOriginal) => ({
   }),
 }));
 
-vi.mock('@/composables/api/useAPIQuery', () => ({
+vi.mock('@/composables/common/api/useAPIQuery', () => ({
   useAPIQuery: () => {
     return { data: status, isError, isPending: ref(false), refetch: vi.fn() };
   },
 }));
 
-vi.mock('@/composables/snackbar/useCommonSnackbar', () => ({
+vi.mock('@/composables/common/snackbar/useCommonSnackbar', () => ({
   useCommonSnackbar: () => ({ showAPIErrorSnackbar, showErrorSnackbar, showSuccessSnackbar, showWarningSnackbar }),
 }));
 

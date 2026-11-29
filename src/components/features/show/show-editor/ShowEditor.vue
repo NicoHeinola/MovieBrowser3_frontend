@@ -13,7 +13,7 @@ import { TitledSection } from '@/components/common/titled-section';
 import { DownloadCard } from '@/components/features/download/download-card';
 import { DownloadProgress } from '@/components/features/download/download-progress';
 import { TOP_NAVIGATION_HEIGHT } from '@/components/layouts/top-navigation';
-import { useScrollSpy } from '@/composables/scroll/useScrollSpy';
+import { useScrollSpy } from '@/composables/common/scroll/useScrollSpy';
 import { DownloadStatus } from '@/enums/download/DownloadStatus';
 import { getDownloadRate } from '@/utils/download/getDownloadRate';
 import { hasDownloadProgress } from '@/utils/download/hasDownloadProgress';

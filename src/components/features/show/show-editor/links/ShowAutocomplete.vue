@@ -6,8 +6,8 @@ import { refDebounced } from '@vueuse/core';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-import { useAPIQuery } from '@/composables/api/useAPIQuery';
-import { ShowQueryKey } from '@/enums/query/showQueryKey';
+import { useAPIQuery } from '@/composables/common/api/useAPIQuery';
+import { ShowQueryKey } from '@/enums/show/showQueryKey';
 import { showService } from '@/services/show/showService';
 import { getPrimaryTitle } from '@/utils/show/getPrimaryTitle';
 

@@ -4,10 +4,10 @@ import { createVuetify } from 'vuetify';
 
 import { VolumeControl } from '@/components/common/volume-control';
 import { YouTubePlayer } from '@/components/common/youtube-player';
-import { canAutoplaySound } from '@/utils/media/canAutoplaySound';
+import { canAutoplaySound } from '@/utils/common/media/canAutoplaySound';
 import MediaBanner from '../MediaBanner.vue';
 
-vi.mock('@/utils/media/canAutoplaySound', () => ({ canAutoplaySound: vi.fn() }));
+vi.mock('@/utils/common/media/canAutoplaySound', () => ({ canAutoplaySound: vi.fn() }));
 
 // VImg polls on a timer that only unmounting clears, and it would otherwise fire after jsdom is torn down.
 enableAutoUnmount(afterEach);

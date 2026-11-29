@@ -1,8 +1,8 @@
 import type { WebsiteSearchFilters } from './WebsiteSearchFilters';
-import type { SearchFilterDefinition } from '@/interfaces/search/SearchFilterDefinition';
+import type { SearchFilterDefinition } from '@/interfaces/common/search/SearchFilterDefinition';
 
 import { useTagOptions } from '@/composables/tag/useTagOptions';
-import { SearchFilterType } from '@/enums/search/SearchFilterType';
+import { SearchFilterType } from '@/enums/common/search/SearchFilterType';
 import { TagType } from '@/enums/tag/TagType';
 
 /** The filters of the website search, in drawer and URL order. */

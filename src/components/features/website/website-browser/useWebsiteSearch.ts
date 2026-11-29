@@ -2,11 +2,11 @@ import type { WebsiteSearchFilters } from './WebsiteSearchFilters';
 import type { Website } from '@/interfaces/api/models/Website';
 
 import { computed } from 'vue';
-import { usePaginatedSearch } from '@/composables/search/usePaginatedSearch';
-import { WebsiteQueryKey } from '@/enums/query/websiteQueryKey';
+import { usePaginatedSearch } from '@/composables/common/search/usePaginatedSearch';
+import { WebsiteQueryKey } from '@/enums/website/websiteQueryKey';
 import { websiteService } from '@/services/website/websiteService';
-import { createSearchFilters } from '@/utils/filter/createSearchFilters';
-import { toggleFilterValue } from '@/utils/filter/toggleFilterValue';
+import { createSearchFilters } from '@/utils/common/filter/createSearchFilters';
+import { toggleFilterValue } from '@/utils/common/filter/toggleFilterValue';
 import { websiteSearchFilterDefinitions } from './websiteSearchFilterDefinitions';
 import { websiteSortOptions } from './websiteSortOptions';
 

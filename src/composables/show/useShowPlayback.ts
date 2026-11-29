@@ -4,8 +4,8 @@ import type { ShowEntry } from '@/interfaces/api/models/ShowEntry';
 import type { ShowWatchProgress } from '@/interfaces/api/models/ShowWatchProgress';
 import { ref } from 'vue';
 
+import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
 import { useShowWatchProgressCache } from '@/composables/show/useShowWatchProgressCache';
-import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
 import { i18n } from '@/plugins/i18n';
 import { episodePlaybackService } from '@/services/show/episodePlaybackService';
 import { getResumeEpisode } from '@/utils/show/getResumeEpisode';

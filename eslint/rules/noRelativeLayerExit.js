@@ -7,8 +7,9 @@ const srcPath = (file) => path.relative(srcDir, file).split(path.sep).join('/');
 
 /**
  * Relative imports stay inside the top-level `src/<layer>` folder of the importing file. Imports of another layer use
- * `@/`, because the `layerBoundaries` patterns in `eslint.config.js` only see `@/` paths. Files straight in `src`
- * (main.ts, App.vue) belong to no layer, so the rule skips them.
+ * `@/`, because the `layerBoundaries` patterns in `eslint.config.js` only see `@/` paths. A file in `src/<layer>/common`
+ * stays inside that folder, so the check that common code imports no domain folder sees its imports too. Files straight
+ * in `src` (main.ts, App.vue) belong to no layer, so the rule skips them.
  */
 export const noRelativeLayerExit = {
   meta: {
@@ -22,10 +23,13 @@ export const noRelativeLayerExit = {
     },
   },
   create(context) {
-    const [layer, ...pathInLayer] = srcPath(context.filename).split('/');
-    if (layer === '..' || pathInLayer.length === 0) {
+    const [layerName, ...pathInLayer] = srcPath(context.filename).split('/');
+    if (layerName === '..' || pathInLayer.length === 0) {
       return {};
     }
+
+    // The folder that relative imports must stay in: the layer, or its `common` folder for a file inside that one.
+    const layer = pathInLayer.length > 1 && pathInLayer[0] === 'common' ? `${layerName}/common` : layerName;
 
     const checkImportSource = (node) => {
       // Skip package and `@/` imports, exports without a source, and dynamic imports of a computed path.

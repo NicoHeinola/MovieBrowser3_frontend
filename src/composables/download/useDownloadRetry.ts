@@ -1,9 +1,9 @@
 import { useQueryClient } from '@tanstack/vue-query';
 
-import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
-import { DownloadQueryKey } from '@/enums/query/downloadQueryKey';
+import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
+import { DownloadQueryKey } from '@/enums/download/downloadQueryKey';
 import { downloadService } from '@/services/download/downloadService';
-import { getQueryKeyFilter } from '@/utils/query/getQueryKeyFilter';
+import { getQueryKeyFilter } from '@/utils/common/query/getQueryKeyFilter';
 
 /**
  * Checks downloads again, wherever one shows: the backend finds which files are there, and missing files start again.

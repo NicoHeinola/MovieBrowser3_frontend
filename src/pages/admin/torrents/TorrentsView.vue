@@ -3,7 +3,7 @@ import { PageBackground } from '@/components/common/page-background';
 import { PageContainer } from '@/components/common/page-container';
 import { NekoBtBrowser } from '@/components/features/torrent/nekobt-browser';
 import { NyaaSearch } from '@/components/features/torrent/nyaa-search';
-import { useStoredTab } from '@/composables/tab/useStoredTab';
+import { useStoredTab } from '@/composables/common/tab/useStoredTab';
 import { TorrentSite } from './TorrentSite';
 
 /** One tab per torrent site, since each has its own filters and sorts. The last one used opens next time. */

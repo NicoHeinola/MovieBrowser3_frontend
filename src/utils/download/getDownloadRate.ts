@@ -2,8 +2,8 @@ import type { Download } from '@/interfaces/api/models/Download';
 
 import { DownloadStatus } from '@/enums/download/DownloadStatus';
 import { i18n } from '@/plugins/i18n';
-import { formatFileSize } from '@/utils/file/formatFileSize';
-import { formatDuration } from '@/utils/time/formatDuration';
+import { formatFileSize } from '@/utils/common/file/formatFileSize';
+import { formatDuration } from '@/utils/common/time/formatDuration';
 
 /** How fast a download goes, as its two readable parts. */
 export interface DownloadRate {

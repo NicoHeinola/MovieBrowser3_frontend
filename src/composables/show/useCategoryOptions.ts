@@ -1,10 +1,10 @@
 import type { Category } from '@/interfaces/api/models/Category';
 import type { PaginatedResponse } from '@/interfaces/api/responses/PaginatedResponse';
-import type { SearchFilterOption } from '@/interfaces/search/SearchFilterOption';
+import type { SearchFilterOption } from '@/interfaces/common/search/SearchFilterOption';
 import { computed } from 'vue';
 
-import { useAPIQuery } from '@/composables/api/useAPIQuery';
-import { CategoryQueryKey } from '@/enums/query/categoryQueryKey';
+import { useAPIQuery } from '@/composables/common/api/useAPIQuery';
+import { CategoryQueryKey } from '@/enums/show/categoryQueryKey';
 import { categoryService } from '@/services/show/categoryService';
 
 /**

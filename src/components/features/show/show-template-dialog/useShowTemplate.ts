@@ -2,7 +2,7 @@ import type { ShowTemplate } from '@/interfaces/api/models/ShowTemplate';
 
 import { ref } from 'vue';
 
-import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
+import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
 import { showTemplateService } from '@/services/show/showTemplateService';
 
 /**

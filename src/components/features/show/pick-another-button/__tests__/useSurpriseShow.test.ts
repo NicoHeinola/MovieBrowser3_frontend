@@ -7,7 +7,7 @@ import { createPinia, setActivePinia } from 'pinia';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { effectScope } from 'vue';
 
-import { ShowQueryKey } from '@/enums/query/showQueryKey';
+import { ShowQueryKey } from '@/enums/show/showQueryKey';
 import { showService } from '@/services/show/showService';
 import { useShowDrawerStore } from '@/stores/show/useShowDrawerStore';
 import { WATCHED_SHOW_STATUSES } from '@/utils/show/watch-status/watchedShowStatuses';
@@ -22,7 +22,7 @@ vi.mock('@tanstack/vue-query', async (importOriginal) => ({
   useQueryClient: () => queryClient,
 }));
 
-vi.mock('@/composables/snackbar/useCommonSnackbar', () => ({
+vi.mock('@/composables/common/snackbar/useCommonSnackbar', () => ({
   useCommonSnackbar: () => ({ showAPIErrorSnackbar, showWarningSnackbar }),
 }));
 

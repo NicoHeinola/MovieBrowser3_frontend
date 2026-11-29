@@ -9,7 +9,7 @@ import VChart from 'vue-echarts';
 import { useI18n } from 'vue-i18n';
 import { useTheme } from 'vuetify';
 import { registerECharts } from '@/plugins/echarts/registerECharts';
-import { formatFileSize } from '@/utils/file/formatFileSize';
+import { formatFileSize } from '@/utils/common/file/formatFileSize';
 
 import { getStorageSliceColor } from './getStorageSliceColor';
 import { getStorageSliceLabel } from './getStorageSliceLabel';

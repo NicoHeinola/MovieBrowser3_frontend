@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
 
-import { useCopyText } from '@/composables/clipboard/useCopyText';
+import { useCopyText } from '@/composables/common/clipboard/useCopyText';
 
 const props = defineProps<{
   /** The code to show and copy, such as a shell command. */

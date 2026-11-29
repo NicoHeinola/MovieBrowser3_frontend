@@ -1,10 +1,10 @@
 import type { TagType } from '@/enums/tag/TagType';
 import type { Tag } from '@/interfaces/api/models/Tag';
 
-import { usePaginatedSearch } from '@/composables/search/usePaginatedSearch';
-import { TagQueryKey } from '@/enums/query/tagQueryKey';
+import { usePaginatedSearch } from '@/composables/common/search/usePaginatedSearch';
+import { TagQueryKey } from '@/enums/tag/tagQueryKey';
 import { tagService } from '@/services/tag/tagService';
-import { createSearchFilters } from '@/utils/filter/createSearchFilters';
+import { createSearchFilters } from '@/utils/common/filter/createSearchFilters';
 
 /**
  * Debounced, paginated list of one type of tags, for a tags tab. It has no filters, and stays out of the URL, which

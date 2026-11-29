@@ -1,8 +1,8 @@
 import type { UserSearchFilters } from './UserSearchFilters';
-import type { ChipsFilterValue } from '@/interfaces/search/ChipsFilterValue';
-import type { SearchFilterDefinition } from '@/interfaces/search/SearchFilterDefinition';
+import type { ChipsFilterValue } from '@/interfaces/common/search/ChipsFilterValue';
+import type { SearchFilterDefinition } from '@/interfaces/common/search/SearchFilterDefinition';
 
-import { SearchFilterType } from '@/enums/search/SearchFilterType';
+import { SearchFilterType } from '@/enums/common/search/SearchFilterType';
 import { useUserRoleOptions } from './useUserRoleOptions';
 
 /**

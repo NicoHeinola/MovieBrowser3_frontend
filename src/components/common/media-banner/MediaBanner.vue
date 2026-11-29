@@ -3,8 +3,8 @@ import { computed, ref, watch } from 'vue';
 
 import { VolumeControl } from '@/components/common/volume-control';
 import { YouTubePlayer } from '@/components/common/youtube-player';
-import { canAutoplaySound } from '@/utils/media/canAutoplaySound';
-import { getYouTubeVideoId } from '@/utils/youtube/getYouTubeVideoId';
+import { canAutoplaySound } from '@/utils/common/media/canAutoplaySound';
+import { getYouTubeVideoId } from '@/utils/common/youtube/getYouTubeVideoId';
 
 const props = withDefaults(
   defineProps<{

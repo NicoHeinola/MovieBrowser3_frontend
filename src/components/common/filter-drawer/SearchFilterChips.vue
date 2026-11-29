@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import type { SearchFilterType } from '@/enums/search/SearchFilterType';
-import type { ChipsFilterValue } from '@/interfaces/search/ChipsFilterValue';
-import type { FilterChipState } from '@/interfaces/search/FilterChipState';
-import type { SearchFilterDefinition } from '@/interfaces/search/SearchFilterDefinition';
+import type { SearchFilterType } from '@/enums/common/search/SearchFilterType';
+import type { ChipsFilterValue } from '@/interfaces/common/search/ChipsFilterValue';
+import type { FilterChipState } from '@/interfaces/common/search/FilterChipState';
+import type { SearchFilterDefinition } from '@/interfaces/common/search/SearchFilterDefinition';
 
 import { watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { getFilterState } from '@/utils/filter/getFilterState';
-import { keepKnownFilterValues } from '@/utils/filter/keepKnownFilterValues';
-import { toggleFilterValue } from '@/utils/filter/toggleFilterValue';
+import { getFilterState } from '@/utils/common/filter/getFilterState';
+import { keepKnownFilterValues } from '@/utils/common/filter/keepKnownFilterValues';
+import { toggleFilterValue } from '@/utils/common/filter/toggleFilterValue';
 import FilterChip from './FilterChip.vue';
 
 const props = defineProps<{

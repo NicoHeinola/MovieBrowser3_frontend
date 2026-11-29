@@ -1,8 +1,8 @@
-import type { SearchFilterDefinition } from '@/interfaces/search/SearchFilterDefinition';
+import type { SearchFilterDefinition } from '@/interfaces/common/search/SearchFilterDefinition';
 import type { AdminShowSearchFilters } from '@/interfaces/show/AdminShowSearchFilters';
 
 import { useTagOptions } from '@/composables/tag/useTagOptions';
-import { SearchFilterType } from '@/enums/search/SearchFilterType';
+import { SearchFilterType } from '@/enums/common/search/SearchFilterType';
 import { TagType } from '@/enums/tag/TagType';
 import { showSearchFilterDefinitions } from './showSearchFilterDefinitions';
 

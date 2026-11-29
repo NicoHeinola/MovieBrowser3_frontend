@@ -22,7 +22,7 @@ vi.mock('@/services/setup/setupService', () => ({
 
 const showAPIErrorSnackbar = vi.fn();
 
-vi.mock('@/composables/snackbar/useCommonSnackbar', () => ({
+vi.mock('@/composables/common/snackbar/useCommonSnackbar', () => ({
   useCommonSnackbar: () => ({ showAPIErrorSnackbar }),
 }));
 

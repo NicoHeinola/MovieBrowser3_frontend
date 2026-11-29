@@ -53,51 +53,35 @@ const KIND_FOLDER_NAMES = new Set<string>([
 /** The global layers whose domain folders get sliced: a file with one owner moves to that owner. */
 const GLOBAL_LAYERS = new Set<string>(['utils', 'data', 'interfaces', 'composables', 'enums']);
 
+/** The layers that sort their files into `common/` and domain folders. Services and stores hold domain folders only. */
+const SORTED_LAYERS = new Set<string>([...GLOBAL_LAYERS, 'services', 'stores']);
+
+/** The folder of each global layer that holds generic code. It knows no domain, so its files stay global. */
+const COMMON_FOLDER = 'common';
+
 /**
- * Folders in the global layers that belong to one domain of the app. A file in one of them that only one owner uses
- * moves to that owner: a component folder or a page.
+ * The domains of the app. Every folder of a sorted layer, other than `common/`, names one of them. A file in one of
+ * them that only one owner uses moves to that owner: a component folder or a page.
  */
 const DOMAIN_FOLDERS = new Set<string>([
+  'auth',
+  'backup',
   'changelog',
   'cli',
+  'dashboard',
   'download',
   'locale',
+  'mal',
   'nekobt',
   'setting',
   'setup',
   'show',
   'tag',
+  'user',
+  'version',
+  'video',
   'video-file',
   'website',
-]);
-
-/** Folders in the global layers that hold helpers any part of the app could use. They stay global. */
-const HELPER_FOLDERS = new Set<string>([
-  'api',
-  'background-run',
-  'clipboard',
-  'clone',
-  'css',
-  'dialog',
-  'env',
-  'file',
-  'filter',
-  'media',
-  'object',
-  'pointer',
-  'query',
-  'route',
-  'router',
-  'scroll',
-  'search',
-  'snackbar',
-  'sortable',
-  'sync',
-  'tab',
-  'table',
-  'time',
-  'vue',
-  'youtube',
 ]);
 
 /** Folders that hold component namespaces, either straight or in domain folders (`features/show/show-card`). */
@@ -296,7 +280,7 @@ const getLayerFolder = (path: string): { layer: string; folder: string } => {
 
 /**
  * Tells whether a file sits in a domain folder of a global layer, so it moves to its owner when it has one.
- * Query key files in a global layer count too, in any folder: a key that one feature uses belongs to that feature.
+ * Query key files in a global layer count too, also in `common/`: a key that one feature uses belongs to that feature.
  * @param path - The file's `/src/...` path.
  * @returns Whether the file is a domain file.
  */
@@ -585,25 +569,54 @@ describe('single-use parts', () => {
 });
 
 describe('vertical slices', () => {
-  it('sorts every folder of the global layers into domain or helper folders', () => {
-    // A new folder needs one decision: does a file with one owner move to it, or stay global?
+  it('sorts every folder of the sorted layers into common/ or a domain folder', () => {
+    // A new folder needs one decision: is it generic code for common/, or a domain that DOMAIN_FOLDERS names?
     const unsorted = [...paths]
       .map((path) => getLayerFolder(path))
-      .filter(({ layer, folder }) => GLOBAL_LAYERS.has(layer) && !(layer === 'interfaces' && folder === 'api'))
-      .map(({ layer, folder }) => `/src/${layer}/${folder}`)
-      .filter((folder, index, folderList) => folderList.indexOf(folder) === index)
-      .filter((folder) => {
-        const name = folder.split('/').pop() ?? '';
+      .filter(({ layer, folder }) => SORTED_LAYERS.has(layer) && !(layer === 'interfaces' && folder === 'api'))
+      .filter(({ layer, folder }) => !(folder === COMMON_FOLDER && GLOBAL_LAYERS.has(layer)))
+      .filter(({ folder }) => !DOMAIN_FOLDERS.has(folder))
+      .map(({ layer, folder }) => ({ layer, folder: `/src/${layer}/${folder}` }))
+      .filter(({ folder }, index, folderList) => folderList.findIndex((found) => found.folder === folder) === index)
+      .map(({ layer, folder }) => {
+        // Services and stores have no common/ folder, so their files always go in a domain folder.
+        const target = GLOBAL_LAYERS.has(layer) ? 'common/ or a domain folder' : 'a domain folder';
 
-        return DOMAIN_FOLDERS.has(name) === HELPER_FOLDERS.has(name);
-      })
-      .map((folder) =>
-        folder.endsWith('.ts')
-          ? `${folder}: move the file into a domain or helper folder of its layer.`
-          : `${folder}: add its name to DOMAIN_FOLDERS or HELPER_FOLDERS.`,
-      );
+        return /\.(?:ts|vue)$/.test(folder)
+          ? `${folder}: move the file into ${target} of its layer.`
+          : `${folder}: move it into ${target}, and add a new domain's name to DOMAIN_FOLDERS.`;
+      });
 
     expect(unsorted).toEqual([]);
+  });
+
+  it('keeps every file in common/ in a folder that names no domain', () => {
+    // Lint only sees imports. A domain's code that imports nothing of its domain would still fit in common/ otherwise.
+    const misplaced = [...paths]
+      .filter((path) => GLOBAL_LAYERS.has(getLayerFolder(path).layer) && getLayerFolder(path).folder === COMMON_FOLDER)
+      .map((path) => ({ path, parts: path.split('/').slice(4) }))
+      .filter(({ parts }) => parts.length < 2 || DOMAIN_FOLDERS.has(parts[0] ?? ''))
+      .map(({ path, parts }) =>
+        parts.length < 2
+          ? `${path}: put the file in a folder of common/ that names its job, such as common/env/.`
+          : `${path}: ${parts[0]} is a domain. Move the file into the ${parts[0]} folder of its layer.`,
+      );
+
+    expect(misplaced).toEqual([]);
+  });
+
+  it('lists only domains that a sorted layer has a folder for', () => {
+    const usedDomains = new Set<string>(
+      [...paths]
+        .map((path) => getLayerFolder(path))
+        .filter(({ layer }) => SORTED_LAYERS.has(layer))
+        .map(({ folder }) => folder),
+    );
+    const unused = [...DOMAIN_FOLDERS]
+      .filter((domain) => !usedDomains.has(domain))
+      .map((domain) => `${domain}: no layer has a folder for it. Remove it from DOMAIN_FOLDERS.`);
+
+    expect(unused).toEqual([]);
   });
 
   it('keeps a domain file with one owner in that owner', () => {

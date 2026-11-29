@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 
-import { useDragScroll } from '@/composables/pointer/useDragScroll';
+import { useDragScroll } from '@/composables/common/pointer/useDragScroll';
 
 const props = defineProps<{
   dragThreshold?: number;

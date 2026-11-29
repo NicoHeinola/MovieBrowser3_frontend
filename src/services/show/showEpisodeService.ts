@@ -3,7 +3,7 @@ import type { CreateEpisodeRequest } from '@/interfaces/api/requests/CreateEpiso
 import type { UpdateEpisodeRequest } from '@/interfaces/api/requests/UpdateEpisodeRequest';
 
 import { apiClient } from '@/plugins/api/apiClient';
-import { toFormData } from '@/utils/object/toFormData';
+import { toFormData } from '@/utils/common/object/toFormData';
 
 const list = async (entryId: number): Promise<Episode[]> => {
   const response = await apiClient.get<Episode[]>(`show-entries/${entryId}/episodes`);

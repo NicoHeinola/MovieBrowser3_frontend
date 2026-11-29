@@ -4,8 +4,8 @@ import { QueryClient } from '@tanstack/vue-query';
 import { AxiosError } from 'axios';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { ApiErrorCode } from '@/enums/api/ApiErrorCode';
-import { ShowQueryKey } from '@/enums/query/showQueryKey';
+import { ApiErrorCode } from '@/enums/common/api/ApiErrorCode';
+import { ShowQueryKey } from '@/enums/show/showQueryKey';
 import { episodePlaybackService } from '@/services/show/episodePlaybackService';
 import { useShowPlayback } from '../useShowPlayback';
 
@@ -18,7 +18,7 @@ vi.mock('@tanstack/vue-query', async (importOriginal) => ({
   useQueryClient: () => queryClient,
 }));
 
-vi.mock('@/composables/snackbar/useCommonSnackbar', () => ({
+vi.mock('@/composables/common/snackbar/useCommonSnackbar', () => ({
   useCommonSnackbar: () => ({ showAPIErrorSnackbar, showWarningSnackbar }),
 }));
 

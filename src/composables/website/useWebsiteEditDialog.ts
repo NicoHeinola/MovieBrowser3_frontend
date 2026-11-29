@@ -4,10 +4,10 @@ import { useQueryClient } from '@tanstack/vue-query';
 
 import { WebsiteEditDialog } from '@/components/features/website/website-edit-dialog';
 import { useDialog } from '@/components/layouts/dialog-provider';
-import { TagQueryKey } from '@/enums/query/tagQueryKey';
-import { WebsiteQueryKey } from '@/enums/query/websiteQueryKey';
-import { deepClone } from '@/utils/clone/deepClone';
-import { getQueryKeyFilter } from '@/utils/query/getQueryKeyFilter';
+import { TagQueryKey } from '@/enums/tag/tagQueryKey';
+import { WebsiteQueryKey } from '@/enums/website/websiteQueryKey';
+import { deepClone } from '@/utils/common/clone/deepClone';
+import { getQueryKeyFilter } from '@/utils/common/query/getQueryKeyFilter';
 
 /**
  * Builds the blank website the dialog starts from when adding one.

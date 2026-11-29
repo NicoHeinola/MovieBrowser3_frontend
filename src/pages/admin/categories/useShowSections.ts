@@ -5,11 +5,11 @@ import { useQueryClient } from '@tanstack/vue-query';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-import { useAPIQuery } from '@/composables/api/useAPIQuery';
-import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
-import { ShowQueryKey } from '@/enums/query/showQueryKey';
+import { useAPIQuery } from '@/composables/common/api/useAPIQuery';
+import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
+import { ShowQueryKey } from '@/enums/show/showQueryKey';
 import { showSectionService } from '@/services/show/showSectionService';
-import { deepClone } from '@/utils/clone/deepClone';
+import { deepClone } from '@/utils/common/clone/deepClone';
 import { ShowSectionQueryKey } from './showSectionQueryKey';
 
 /** The home page's category sections as the admin edits them, from `useShowSections`. */

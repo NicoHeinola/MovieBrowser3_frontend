@@ -3,9 +3,9 @@ import type * as VueQuery from '@tanstack/vue-query';
 import { QueryClient } from '@tanstack/vue-query';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { TagQueryKey } from '@/enums/query/tagQueryKey';
-import { WebsiteQueryKey } from '@/enums/query/websiteQueryKey';
+import { TagQueryKey } from '@/enums/tag/tagQueryKey';
 import { TagType } from '@/enums/tag/TagType';
+import { WebsiteQueryKey } from '@/enums/website/websiteQueryKey';
 import { tagService } from '@/services/tag/tagService';
 import { useCreatePendingTags } from '../useCreatePendingTags';
 

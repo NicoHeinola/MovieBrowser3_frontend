@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { ref } from 'vue';
 
-import { TagQueryKey } from '@/enums/query/tagQueryKey';
+import { TagQueryKey } from '@/enums/tag/tagQueryKey';
 import { TagType } from '@/enums/tag/TagType';
 import { tagService } from '@/services/tag/tagService';
 import { useTagOptions } from '../useTagOptions';
@@ -11,7 +11,7 @@ const isPending = ref(true);
 let queryFn: () => Promise<unknown>;
 let queryKey: unknown[];
 
-vi.mock('@/composables/api/useAPIQuery', () => ({
+vi.mock('@/composables/common/api/useAPIQuery', () => ({
   useAPIQuery: (options: { queryKey: unknown[]; queryFn: () => Promise<unknown> }) => {
     queryFn = options.queryFn;
     queryKey = options.queryKey;

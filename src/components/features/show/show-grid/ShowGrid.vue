@@ -2,7 +2,7 @@
 import type { Show } from '@/interfaces/api/models/Show';
 import { computed } from 'vue';
 import { ShowCard } from '@/components/features/show/show-card';
-import { parseCssNumeric } from '@/utils/css/parseCssNumeric';
+import { parseCssNumeric } from '@/utils/common/css/parseCssNumeric';
 
 const props = withDefaults(
   defineProps<{

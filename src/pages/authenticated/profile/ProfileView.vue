@@ -11,7 +11,7 @@ import { PageContainer } from '@/components/common/page-container';
 import { TitledSection } from '@/components/common/titled-section';
 import { ChangePasswordForm } from '@/components/features/auth/change-password-form';
 import { UsernameForm } from '@/components/features/auth/username-form';
-import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
+import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
 import { useAuthStore } from '@/stores/auth/useAuthStore';
 
 const authStore = useAuthStore();

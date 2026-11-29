@@ -1,9 +1,9 @@
 import type { UserSearchFilters } from './UserSearchFilters';
 import type { User } from '@/interfaces/api/models/User';
 
-import { usePaginatedSearch } from '@/composables/search/usePaginatedSearch';
+import { usePaginatedSearch } from '@/composables/common/search/usePaginatedSearch';
 import { userService } from '@/services/user/userService';
-import { createSearchFilters } from '@/utils/filter/createSearchFilters';
+import { createSearchFilters } from '@/utils/common/filter/createSearchFilters';
 import { UserQueryKey } from './userQueryKey';
 import { userSearchFilterDefinitions } from './userSearchFilterDefinitions';
 import { userSortOptions } from './userSortOptions';

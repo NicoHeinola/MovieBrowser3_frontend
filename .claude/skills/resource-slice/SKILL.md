@@ -6,11 +6,11 @@ description: Adds or extends a backend resource end-to-end in the MovieBrowser3 
 # Resource Slice
 
 Reference slice: **categories**. Before writing anything, read the files it touches so the output matches them:
-`interfaces/api/models/Category.ts`, `interfaces/api/requests/{Create,Update}CategoryRequest.ts`, `services/show/categoryService.ts`, `enums/query/categoryQueryKey.ts`, `components/features/category-edit-dialog/*`, `pages/admin/categories/CategoriesView.vue`.
+`interfaces/api/models/Category.ts`, `interfaces/api/requests/{Create,Update}CategoryRequest.ts`, `services/show/categoryService.ts`, `enums/show/categoryQueryKey.ts`, `components/features/category-edit-dialog/*`, `pages/admin/categories/CategoriesView.vue`.
 
 ## 1. Decide Ownership
 
-- Pick the service domain folder. Reuse an existing one when the endpoints belong to the same backend area (categories live under `services/show/`).
+- Pick the service domain folder. Reuse an existing one when the endpoints belong to the same backend area (categories live under `services/show/`). A new domain folder needs its name in `DOMAIN_FOLDERS` in `src/__tests__/filePlacement.test.ts`.
 - If the resource has its own endpoint family, give it a **new sibling service**. Don't grow the parent service.
 - Ask the user for the backend field names when they're unknown. Don't guess snake_case shapes.
 
@@ -27,7 +27,7 @@ Reference slice: **categories**. Before writing anything, read the files it touc
 
 ## 4. Query Key
 
-- Add a string enum `<name>QueryKey.ts`, or extend the existing one for the domain. It starts next to its first owner, and moves to `enums/query` once several owners use it. Each call site gets its own member.
+- Add a string enum `<name>QueryKey.ts`, or extend the existing one for the domain. It starts next to its first owner, and moves to its domain folder of `enums` once several owners use it. Each call site gets its own member.
 
 ## 5. UI
 

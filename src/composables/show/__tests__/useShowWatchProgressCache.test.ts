@@ -2,7 +2,7 @@ import type * as VueQuery from '@tanstack/vue-query';
 import { QueryClient } from '@tanstack/vue-query';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { ShowQueryKey } from '@/enums/query/showQueryKey';
+import { ShowQueryKey } from '@/enums/show/showQueryKey';
 import { WatchStatus } from '@/enums/show/WatchStatus';
 import { useShowWatchProgressCache } from '../useShowWatchProgressCache';
 

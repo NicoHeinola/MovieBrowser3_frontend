@@ -23,7 +23,7 @@ vi.mock('vue-i18n', async (importOriginal) => ({
   }),
 }));
 
-vi.mock('@/composables/snackbar/useCommonSnackbar', () => ({
+vi.mock('@/composables/common/snackbar/useCommonSnackbar', () => ({
   useCommonSnackbar: () => ({ showAPIErrorSnackbar, showSuccessSnackbar, showWarningSnackbar }),
 }));
 

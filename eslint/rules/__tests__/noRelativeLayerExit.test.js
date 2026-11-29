@@ -24,6 +24,9 @@ ruleTester.run('no-relative-layer-exit', noRelativeLayerExit, {
       code: "import { WebsiteIcon } from '../website-icon';",
       filename: srcFile('components/features/website/a/A.vue'),
     },
+    // A domain folder may reach the common folder of its layer, and common code may reach other common code.
+    { code: "import { deepClone } from '../common/clone/deepClone';", filename: srcFile('utils/show/a.ts') },
+    { code: "import { useAPIQuery } from '../api/useAPIQuery';", filename: srcFile('composables/common/search/a.ts') },
     // Aliases and packages are the job of the `layerBoundaries` patterns.
     { code: "import router from '@/router';", filename: srcFile('plugins/index.ts') },
     { code: "import { ref } from 'vue';", filename: srcFile('plugins/index.ts') },
@@ -56,6 +59,19 @@ ruleTester.run('no-relative-layer-exit', noRelativeLayerExit, {
       code: "const page = () => import('../../pages/guest/auth/AuthView.vue');",
       filename: srcFile('components/a/A.vue'),
       output: "const page = () => import('@/pages/guest/auth/AuthView.vue');",
+      errors: [{ messageId: 'leavesLayer' }],
+    },
+    // Common code that reaches a domain folder of its own layer uses `@/`, so the common boundary sees it.
+    {
+      code: "import { getPrimaryTitle } from '../../show/getPrimaryTitle';",
+      filename: srcFile('utils/common/a/a.ts'),
+      output: "import { getPrimaryTitle } from '@/utils/show/getPrimaryTitle';",
+      errors: [{ messageId: 'leavesLayer', data: { layer: 'utils/common', alias: '@/utils/show/getPrimaryTitle' } }],
+    },
+    {
+      code: "import { ShowCard } from '../../features/show/show-card';",
+      filename: srcFile('components/common/a/A.vue'),
+      output: "import { ShowCard } from '@/components/features/show/show-card';",
       errors: [{ messageId: 'leavesLayer' }],
     },
     // Outside `src`, and `src` itself, have no `@/` form, so there is no fix.

@@ -3,8 +3,8 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { MediaPlaceholder } from '@/components/common/media-placeholder';
-import { getYouTubeThumbnailUrl } from '@/utils/youtube/getYouTubeThumbnailUrl';
-import { getYouTubeVideoId } from '@/utils/youtube/getYouTubeVideoId';
+import { getYouTubeThumbnailUrl } from '@/utils/common/youtube/getYouTubeThumbnailUrl';
+import { getYouTubeVideoId } from '@/utils/common/youtube/getYouTubeVideoId';
 import { useBannerPreviewDialog } from './useBannerPreviewDialog';
 
 const props = withDefaults(

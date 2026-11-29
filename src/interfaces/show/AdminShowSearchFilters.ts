@@ -1,5 +1,5 @@
 import type { ShowSearchFilters } from './ShowSearchFilters';
-import type { ChipsFilterValue } from '@/interfaces/search/ChipsFilterValue';
+import type { ChipsFilterValue } from '@/interfaces/common/search/ChipsFilterValue';
 
 /**
  * Filters of the admin shows page: the show search's, plus the entry link tags and the ones that find episodes without

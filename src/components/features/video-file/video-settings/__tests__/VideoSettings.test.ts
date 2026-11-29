@@ -23,7 +23,7 @@ vi.mock('vue-i18n', async (importOriginal) => ({
 }));
 
 vi.mock('@/stores/setting/useSettingStore', () => ({ useSettingStore: () => settingStore }));
-vi.mock('@/composables/snackbar/useCommonSnackbar', () => ({ useCommonSnackbar: () => snackbar }));
+vi.mock('@/composables/common/snackbar/useCommonSnackbar', () => ({ useCommonSnackbar: () => snackbar }));
 vi.mock('@/components/layouts/dialog-provider', () => ({ useDialog: () => ({ showDialog }) }));
 
 vi.mock('@/composables/video-file/useVideoBaseFolderMove', () => ({

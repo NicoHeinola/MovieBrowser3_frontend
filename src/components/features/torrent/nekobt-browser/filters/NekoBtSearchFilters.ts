@@ -1,4 +1,4 @@
-import type { ChipsFilterValue } from '@/interfaces/search/ChipsFilterValue';
+import type { ChipsFilterValue } from '@/interfaces/common/search/ChipsFilterValue';
 
 /** Filters the nekoBT search applies on top of the search term. */
 export interface NekoBtSearchFilters {

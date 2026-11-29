@@ -7,11 +7,11 @@ import { useI18n } from 'vue-i18n';
 import { BaseDialog } from '@/components/common/base-dialog';
 import { BaseForm } from '@/components/common/base-form';
 import { CategoryAutocomplete } from '@/components/features/category-autocomplete';
-import { useConfirmDialog } from '@/composables/dialog/useConfirmDialog';
-import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
+import { useConfirmDialog } from '@/composables/common/dialog/useConfirmDialog';
+import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
 import { showSectionService } from '@/services/show/showSectionService';
-import { deepClone } from '@/utils/clone/deepClone';
-import { getChangedObject } from '@/utils/object/hasObjectChanged';
+import { deepClone } from '@/utils/common/clone/deepClone';
+import { getChangedObject } from '@/utils/common/object/hasObjectChanged';
 import { getRules } from './showSectionEditDialogRules';
 
 const props = defineProps<

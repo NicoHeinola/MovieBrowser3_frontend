@@ -5,8 +5,8 @@ import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { TitledSection } from '@/components/common/titled-section';
-import { useAPIQuery } from '@/composables/api/useAPIQuery';
-import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
+import { useAPIQuery } from '@/composables/common/api/useAPIQuery';
+import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
 import { backupService } from '@/services/backup/backupService';
 import { BackupQueryKey } from './backupQueryKey';
 import BackupTable from './BackupTable.vue';

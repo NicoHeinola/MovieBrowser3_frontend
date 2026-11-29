@@ -4,7 +4,7 @@ import type * as VueQuery from '@tanstack/vue-query';
 import { QueryClient } from '@tanstack/vue-query';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { WebsiteQueryKey } from '@/enums/query/websiteQueryKey';
+import { WebsiteQueryKey } from '@/enums/website/websiteQueryKey';
 import { websiteService } from '@/services/website/websiteService';
 import { useWebsiteFavoriteToggle } from '../useWebsiteFavoriteToggle';
 
@@ -16,7 +16,7 @@ vi.mock('@tanstack/vue-query', async (importOriginal) => ({
   useQueryClient: () => queryClient,
 }));
 
-vi.mock('@/composables/snackbar/useCommonSnackbar', () => ({
+vi.mock('@/composables/common/snackbar/useCommonSnackbar', () => ({
   useCommonSnackbar: () => ({ showAPIErrorSnackbar }),
 }));
 

@@ -5,10 +5,10 @@ import { useI18n } from 'vue-i18n';
 import { useDisplay } from 'vuetify';
 
 import { MediaPlaceholder } from '@/components/common/media-placeholder';
-import { formatFileSize } from '@/utils/file/formatFileSize';
+import { formatFileSize } from '@/utils/common/file/formatFileSize';
+import { formatRuntime } from '@/utils/common/time/formatRuntime';
 import { getPrimaryTitle } from '@/utils/show/getPrimaryTitle';
 import { getShowVideoBytes } from '@/utils/show/video-file/getShowVideoBytes';
-import { formatRuntime } from '@/utils/time/formatRuntime';
 import { getShowVideoSeconds } from './video-files/getShowVideoSeconds';
 
 const props = defineProps<{

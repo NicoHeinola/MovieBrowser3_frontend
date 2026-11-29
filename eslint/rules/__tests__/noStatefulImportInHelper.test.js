@@ -45,11 +45,11 @@ ruleTester.run('no-stateful-import-in-helper', noStatefulImportInHelper, {
       filename: path.join(srcDir, 'components/features/show/show-editor/downloads/getDownloadFileTree.ts'),
       options,
     },
-    helperCase("import { formatFileSize } from '@/utils/file/formatFileSize';"),
+    helperCase("import { formatFileSize } from '@/utils/common/file/formatFileSize';"),
     helperCase("import { i18n } from '@/plugins/i18n';"),
     helperCase("import { NekoBtLevel } from '@/enums/nekobt/NekoBtLevel';"),
     // A relative import into `src/utils` is the job of `no-relative-layer-exit`, and fine here.
-    helperCase("import { formatFileSize } from '../../../../utils/file/formatFileSize';"),
+    helperCase("import { formatFileSize } from '../../../../utils/common/file/formatFileSize';"),
     // Packages.
     helperCase("import { computed } from 'vue';"),
     // Type imports hold no code.

@@ -5,9 +5,9 @@ import type { DashboardStatsResponse } from '@/interfaces/api/responses/Dashboar
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { adminShowSearchFilterDefinitions } from '@/data/show/adminShowSearchFilterDefinitions';
-import { formatFileSize } from '@/utils/file/formatFileSize';
-import { searchFilterQuery } from '@/utils/filter/searchFilterQuery';
-import { formatRuntime } from '@/utils/time/formatRuntime';
+import { formatFileSize } from '@/utils/common/file/formatFileSize';
+import { searchFilterQuery } from '@/utils/common/filter/searchFilterQuery';
+import { formatRuntime } from '@/utils/common/time/formatRuntime';
 
 const { t, locale } = useI18n();
 

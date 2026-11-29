@@ -16,7 +16,7 @@ import { useDialog } from '@/components/layouts/dialog-provider';
 import { useShowSearch } from '@/composables/show/useShowSearch';
 import { adminShowSearchFilterDefinitions } from '@/data/show/adminShowSearchFilterDefinitions';
 import { showSortOptions } from '@/data/show/showSortOptions';
-import { ShowQueryKey } from '@/enums/query/showQueryKey';
+import { ShowQueryKey } from '@/enums/show/showQueryKey';
 import { SHOW_GRID_CARD_SIZE } from '@/utils/show/show-grid/showGridCardSize';
 import { ShowGrid, ShowGridSkeleton } from '../show-grid';
 

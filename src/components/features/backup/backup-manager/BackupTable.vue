@@ -4,10 +4,10 @@ import type { DataTableHeader } from 'vuetify';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-import { useCopyText } from '@/composables/clipboard/useCopyText';
+import { useCopyText } from '@/composables/common/clipboard/useCopyText';
 import { CLI_PATH } from '@/data/cli/cliPath';
-import { formatFileSize } from '@/utils/file/formatFileSize';
-import { formatDateTime } from '@/utils/time/formatDateTime';
+import { formatFileSize } from '@/utils/common/file/formatFileSize';
+import { formatDateTime } from '@/utils/common/time/formatDateTime';
 
 const props = defineProps<{
   /** The dumps on disk, newest first. */

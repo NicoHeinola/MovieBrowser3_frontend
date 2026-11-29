@@ -13,11 +13,11 @@ import { DashboardStats } from '@/components/features/dashboard/dashboard-stats'
 import { StorageChart } from '@/components/features/dashboard/storage-chart';
 import { RecentShowList } from '@/components/features/show/recent-show-list';
 import { FavoriteWebsiteList } from '@/components/features/website/favorite-website-list';
-import { useAPIQuery } from '@/composables/api/useAPIQuery';
+import { useAPIQuery } from '@/composables/common/api/useAPIQuery';
 import { useWebsiteEditDialog } from '@/composables/website/useWebsiteEditDialog';
-import { DashboardQueryKey } from '@/enums/query/dashboardQueryKey';
-import { ShowQueryKey } from '@/enums/query/showQueryKey';
-import { WebsiteQueryKey } from '@/enums/query/websiteQueryKey';
+import { DashboardQueryKey } from '@/enums/dashboard/dashboardQueryKey';
+import { ShowQueryKey } from '@/enums/show/showQueryKey';
+import { WebsiteQueryKey } from '@/enums/website/websiteQueryKey';
 import { dashboardStatsService } from '@/services/dashboard/dashboardStatsService';
 import { showService } from '@/services/show/showService';
 import { websiteService } from '@/services/website/websiteService';

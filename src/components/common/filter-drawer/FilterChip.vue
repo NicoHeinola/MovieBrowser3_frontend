@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { FilterChipState } from '@/interfaces/search/FilterChipState';
+import type { FilterChipState } from '@/interfaces/common/search/FilterChipState';
 
 import { computed } from 'vue';
 

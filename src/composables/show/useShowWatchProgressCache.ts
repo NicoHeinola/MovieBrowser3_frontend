@@ -4,8 +4,8 @@ import type { ShowWatchProgress } from '@/interfaces/api/models/ShowWatchProgres
 import { useQueryClient } from '@tanstack/vue-query';
 
 import { useShowEntryWatchStatus } from '@/composables/show/useShowEntryWatchStatus';
-import { ShowQueryKey } from '@/enums/query/showQueryKey';
-import { getQueryKeyFilter } from '@/utils/query/getQueryKeyFilter';
+import { ShowQueryKey } from '@/enums/show/showQueryKey';
+import { getQueryKeyFilter } from '@/utils/common/query/getQueryKeyFilter';
 import { setShowWatchProgress } from '@/utils/show/query-cache/setShowWatchProgress';
 
 /** The cached show list ordered by progress, refetched on a change so a show can move up or join it. */

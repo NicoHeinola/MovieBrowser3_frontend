@@ -1,4 +1,4 @@
-import type { SearchFilterOption } from '@/interfaces/search/SearchFilterOption';
+import type { SearchFilterOption } from '@/interfaces/common/search/SearchFilterOption';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { WatchStatus } from '@/enums/show/WatchStatus';

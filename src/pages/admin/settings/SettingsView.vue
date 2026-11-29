@@ -9,8 +9,8 @@ import { DownloadClientSettings } from '@/components/features/download/download-
 import { DefaultMediaSection } from '@/components/features/home-banner/default-media-section';
 import { VideoFileCheck } from '@/components/features/video-file/video-file-check';
 import { VideoSettings } from '@/components/features/video-file/video-settings';
-import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
-import { useStoredTab } from '@/composables/tab/useStoredTab';
+import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
+import { useStoredTab } from '@/composables/common/tab/useStoredTab';
 import { useSettingStore } from '@/stores/setting/useSettingStore';
 import { SettingsTab } from './SettingsTab';
 

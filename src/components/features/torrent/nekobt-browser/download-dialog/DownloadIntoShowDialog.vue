@@ -12,13 +12,13 @@ import { CoverListItem } from '@/components/common/cover-list-item';
 import { SearchResultList } from '@/components/common/search-result-list';
 import { DownloadCard } from '@/components/features/download/download-card';
 import { ShowListItem } from '@/components/features/show/show-list-item';
-import { useAPIQuery } from '@/composables/api/useAPIQuery';
+import { useAPIQuery } from '@/composables/common/api/useAPIQuery';
+import { useDebouncedSearch } from '@/composables/common/search/useDebouncedSearch';
 import { useDownloadCreate } from '@/composables/download/useDownloadCreate';
-import { useDebouncedSearch } from '@/composables/search/useDebouncedSearch';
 import { showSortOptions } from '@/data/show/showSortOptions';
-import { ShowQueryKey } from '@/enums/query/showQueryKey';
+import { ShowQueryKey } from '@/enums/show/showQueryKey';
 import { showService } from '@/services/show/showService';
-import { formatFileSize } from '@/utils/file/formatFileSize';
+import { formatFileSize } from '@/utils/common/file/formatFileSize';
 
 const props = defineProps<DownloadIntoShowDialogProps>();
 

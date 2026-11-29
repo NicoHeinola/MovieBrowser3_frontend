@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 /**
  * Every query key enum, keyed by its `/src/...` path. A key enum lives in a `<domain>QueryKey.ts` file, next to its
- * one owner or in `src/enums/query` when several owners use it.
+ * one owner or in its domain folder of `src/enums` when several owners use it.
  */
 const keyModules = import.meta.glob<Record<string, unknown>>(['/src/**/*QueryKey.ts', '!**/__tests__/**'], {
   eager: true,

@@ -1,6 +1,6 @@
 import type { ShowWatchProgress } from '@/interfaces/api/models/ShowWatchProgress';
 
-import { updateCachedObjects } from '@/utils/query/updateCachedObjects';
+import { updateCachedObjects } from '@/utils/common/query/updateCachedObjects';
 
 /**
  * Rewrites the watch progress of one show anywhere inside cached query data, whatever its shape.

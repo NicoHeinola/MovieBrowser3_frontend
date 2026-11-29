@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { SearchFilterType } from '@/enums/search/SearchFilterType';
+import { SearchFilterType } from '@/enums/common/search/SearchFilterType';
 import { nekoBtSearchFilterDefinitions } from '../nekoBtSearchFilterDefinitions';
 
 describe('nekoBtSearchFilterDefinitions', () => {

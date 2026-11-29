@@ -7,8 +7,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, effectScope, reactive, ref } from 'vue';
 
 import { useWatchProgressStream } from '@/composables/show/useWatchProgressStream';
-import { ShowQueryKey } from '@/enums/query/showQueryKey';
 import { ShowEntryType } from '@/enums/show/ShowEntryType';
+import { ShowQueryKey } from '@/enums/show/showQueryKey';
 import { showService } from '@/services/show/showService';
 import { watchProgressStreamService } from '@/services/show/watchProgressStreamService';
 import { useSelectedShow } from '../useSelectedShow';
@@ -16,7 +16,7 @@ import { useSelectedShow } from '../useSelectedShow';
 const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: 60_000, retry: false } } });
 const authStore = reactive<{ token: string | null }>({ token: null });
 
-vi.mock('@/composables/snackbar/useCommonSnackbar', () => ({
+vi.mock('@/composables/common/snackbar/useCommonSnackbar', () => ({
   useCommonSnackbar: () => ({ showAPIErrorSnackbar: vi.fn() }),
 }));
 

@@ -7,9 +7,9 @@ import { SectionContainer } from '@/components/common/section-container';
 import { VolumeControl } from '@/components/common/volume-control';
 import { YouTubePlayer } from '@/components/common/youtube-player';
 import { useVideoAudioStore } from '@/stores/video/useVideoAudioStore';
-import { canAutoplaySound } from '@/utils/media/canAutoplaySound';
+import { canAutoplaySound } from '@/utils/common/media/canAutoplaySound';
+import { getYouTubeVideoId } from '@/utils/common/youtube/getYouTubeVideoId';
 import { getPrimaryTitle } from '@/utils/show/getPrimaryTitle';
-import { getYouTubeVideoId } from '@/utils/youtube/getYouTubeVideoId';
 
 const props = defineProps<{
   isShown: boolean;

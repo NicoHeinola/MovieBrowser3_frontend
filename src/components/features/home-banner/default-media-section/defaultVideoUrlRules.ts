@@ -1,6 +1,6 @@
 import { i18n } from '@/plugins/i18n';
 import { requiredRule } from '@/rules/requiredRule';
-import { isYouTubeUrl } from '@/utils/youtube/isYouTubeUrl';
+import { isYouTubeUrl } from '@/utils/common/youtube/isYouTubeUrl';
 
 export const getRules = () => {
   return {

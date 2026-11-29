@@ -6,8 +6,8 @@ import { useLocalStorage, watchDebounced } from '@vueuse/core';
 import { computed, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
-import { createSearchFilters } from '@/utils/filter/createSearchFilters';
-import { getQueryString } from '@/utils/route/getQueryString';
+import { createSearchFilters } from '@/utils/common/filter/createSearchFilters';
+import { getQueryString } from '@/utils/common/route/getQueryString';
 import { nyaaSearchFilterDefinitions } from './filters/nyaaSearchFilterDefinitions';
 import { getNyaaSearchUrl } from './getNyaaSearchUrl';
 import { getValidNyaaSearchSettings } from './getValidNyaaSearchSettings';

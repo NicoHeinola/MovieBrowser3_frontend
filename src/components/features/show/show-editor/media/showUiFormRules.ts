@@ -3,7 +3,7 @@ import { SHOW_REQUEST_LIMITS } from '@/interfaces/api/requests/showRequestLimits
 import { i18n } from '@/plugins/i18n';
 import { maxLengthRule } from '@/rules/maxLengthRule';
 import { urlRule } from '@/rules/urlRule';
-import { isYouTubeUrl } from '@/utils/youtube/isYouTubeUrl';
+import { isYouTubeUrl } from '@/utils/common/youtube/isYouTubeUrl';
 
 export const getRules = (_formData: ShowUiFormData | null) => {
   return {

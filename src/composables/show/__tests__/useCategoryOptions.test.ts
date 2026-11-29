@@ -8,7 +8,7 @@ const data = ref<unknown>(undefined);
 const isPending = ref(true);
 let queryFn: () => Promise<unknown>;
 
-vi.mock('@/composables/api/useAPIQuery', () => ({
+vi.mock('@/composables/common/api/useAPIQuery', () => ({
   useAPIQuery: (options: { queryFn: () => Promise<unknown> }) => {
     queryFn = options.queryFn;
 

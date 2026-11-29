@@ -5,18 +5,18 @@ import { useQueryClient } from '@tanstack/vue-query';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-import { useBackgroundRun } from '@/composables/background-run/useBackgroundRun';
-import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
-import { ApiErrorCode } from '@/enums/api/ApiErrorCode';
-import { ShowQueryKey } from '@/enums/query/showQueryKey';
-import { VideoBaseFolderMoveQueryKey } from '@/enums/query/videoBaseFolderMoveQueryKey';
+import { useBackgroundRun } from '@/composables/common/background-run/useBackgroundRun';
+import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
+import { ApiErrorCode } from '@/enums/common/api/ApiErrorCode';
+import { ShowQueryKey } from '@/enums/show/showQueryKey';
+import { VideoBaseFolderMoveQueryKey } from '@/enums/video-file/videoBaseFolderMoveQueryKey';
 import { videoBaseFolderMoveService } from '@/services/video-file/videoBaseFolderMoveService';
 import { useSettingStore } from '@/stores/setting/useSettingStore';
-import { getApiErrorDetailMessage } from '@/utils/api/getApiErrorDetailMessage';
-import { isApiErrorCode } from '@/utils/api/isApiErrorCode';
-import { getBackgroundRunProgress } from '@/utils/background-run/getBackgroundRunProgress';
-import { getQueryKeyFilter } from '@/utils/query/getQueryKeyFilter';
-import { formatDateTime } from '@/utils/time/formatDateTime';
+import { getApiErrorDetailMessage } from '@/utils/common/api/getApiErrorDetailMessage';
+import { isApiErrorCode } from '@/utils/common/api/isApiErrorCode';
+import { getBackgroundRunProgress } from '@/utils/common/background-run/getBackgroundRunProgress';
+import { getQueryKeyFilter } from '@/utils/common/query/getQueryKeyFilter';
+import { formatDateTime } from '@/utils/common/time/formatDateTime';
 
 /** How often the status is read while the videos move. */
 const POLL_INTERVAL_MS = 2000;

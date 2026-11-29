@@ -4,9 +4,9 @@ import { QueryClient } from '@tanstack/vue-query';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { WebsiteEditDialog } from '@/components/features/website/website-edit-dialog';
-import { ShowQueryKey } from '@/enums/query/showQueryKey';
-import { TagQueryKey } from '@/enums/query/tagQueryKey';
-import { WebsiteQueryKey } from '@/enums/query/websiteQueryKey';
+import { ShowQueryKey } from '@/enums/show/showQueryKey';
+import { TagQueryKey } from '@/enums/tag/tagQueryKey';
+import { WebsiteQueryKey } from '@/enums/website/websiteQueryKey';
 import { useWebsiteEditDialog } from '../useWebsiteEditDialog';
 
 const queryClient = new QueryClient();

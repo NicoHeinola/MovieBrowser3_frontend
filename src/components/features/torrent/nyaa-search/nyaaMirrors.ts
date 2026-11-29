@@ -1,6 +1,6 @@
 import type { NyaaMirror } from './NyaaMirror';
 
-import { getEnvArray } from '@/utils/env/getEnvArray';
+import { getEnvArray } from '@/utils/common/env/getEnvArray';
 
 /**
  * The nyaa mirrors to pick from, the default first, from `VITE_NYAA_MIRRORS`: which ones work changes from day to

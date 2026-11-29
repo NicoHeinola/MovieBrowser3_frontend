@@ -2,10 +2,10 @@ import type { VideoFileProblems } from '@/interfaces/api/models/VideoFileProblem
 import { useQueryClient } from '@tanstack/vue-query';
 import { useI18n } from 'vue-i18n';
 
-import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
-import { DashboardQueryKey } from '@/enums/query/dashboardQueryKey';
-import { ShowQueryKey } from '@/enums/query/showQueryKey';
-import { getQueryKeyFilter } from '@/utils/query/getQueryKeyFilter';
+import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
+import { DashboardQueryKey } from '@/enums/dashboard/dashboardQueryKey';
+import { ShowQueryKey } from '@/enums/show/showQueryKey';
+import { getQueryKeyFilter } from '@/utils/common/query/getQueryKeyFilter';
 import { getVideoFileProblemsText } from '@/utils/video-file/getVideoFileProblemsText';
 
 /**

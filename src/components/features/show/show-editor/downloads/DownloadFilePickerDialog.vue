@@ -7,7 +7,7 @@ import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { BaseDialog } from '@/components/common/base-dialog';
-import { formatFileSize } from '@/utils/file/formatFileSize';
+import { formatFileSize } from '@/utils/common/file/formatFileSize';
 import { isEpisodeVideoFile } from '../video-files/isEpisodeVideoFile';
 import { getDownloadFileName } from './getDownloadFileName';
 import { getDownloadFileTree } from './getDownloadFileTree';

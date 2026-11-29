@@ -3,9 +3,9 @@ import type { ShowEntry } from '@/interfaces/api/models/ShowEntry';
 import type { ShowEntryWatchStatus } from '@/interfaces/api/models/ShowEntryWatchStatus';
 import { useQueryClient } from '@tanstack/vue-query';
 
-import { ShowQueryKey } from '@/enums/query/showQueryKey';
+import { ShowQueryKey } from '@/enums/show/showQueryKey';
 import { showEntryWatchStatusService } from '@/services/show/showEntryWatchStatusService';
-import { getQueryKeyFilter } from '@/utils/query/getQueryKeyFilter';
+import { getQueryKeyFilter } from '@/utils/common/query/getQueryKeyFilter';
 import { setShowEntryWatchStatus } from '@/utils/show/query-cache/setShowEntryWatchStatus';
 
 /** The show lists whose results depend on watch status. */

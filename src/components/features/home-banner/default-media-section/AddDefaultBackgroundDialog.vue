@@ -7,7 +7,7 @@ import { useI18n } from 'vue-i18n';
 import { BaseDialog } from '@/components/common/base-dialog';
 import { BaseForm } from '@/components/common/base-form';
 import { MediaPreviewCard } from '@/components/features/show/media-preview-card';
-import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
+import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
 import { useSettingStore } from '@/stores/setting/useSettingStore';
 
 import { getRules } from './defaultBackgroundUrlRules';

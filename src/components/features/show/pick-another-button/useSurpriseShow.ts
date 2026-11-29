@@ -2,8 +2,8 @@ import type { Show } from '@/interfaces/api/models/Show';
 import { useQueryClient } from '@tanstack/vue-query';
 import { onScopeDispose, ref } from 'vue';
 
-import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
-import { ShowQueryKey } from '@/enums/query/showQueryKey';
+import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
+import { ShowQueryKey } from '@/enums/show/showQueryKey';
 import { i18n } from '@/plugins/i18n';
 import { showService } from '@/services/show/showService';
 import { useShowDrawerStore } from '@/stores/show/useShowDrawerStore';

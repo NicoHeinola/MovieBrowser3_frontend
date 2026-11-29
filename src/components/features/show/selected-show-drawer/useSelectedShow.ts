@@ -3,10 +3,10 @@ import type { Ref } from 'vue';
 import { keepPreviousData, useQueryClient } from '@tanstack/vue-query';
 import { computed, watch } from 'vue';
 
-import { useAPIQuery } from '@/composables/api/useAPIQuery';
-import { ShowQueryKey } from '@/enums/query/showQueryKey';
+import { useAPIQuery } from '@/composables/common/api/useAPIQuery';
+import { ShowQueryKey } from '@/enums/show/showQueryKey';
 import { showService } from '@/services/show/showService';
-import { getQueryKeyFilter } from '@/utils/query/getQueryKeyFilter';
+import { getQueryKeyFilter } from '@/utils/common/query/getQueryKeyFilter';
 import { findShow } from './findShow';
 
 /**

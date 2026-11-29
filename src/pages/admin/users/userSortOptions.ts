@@ -1,4 +1,4 @@
-import type { SortOption } from '@/interfaces/search/SortOption';
+import type { SortOption } from '@/interfaces/common/search/SortOption';
 
 /** Sorts the user search offers, named like the backend sorts. */
 export const userSortOptions: SortOption[] = [

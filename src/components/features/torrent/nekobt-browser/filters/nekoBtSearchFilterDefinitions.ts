@@ -1,12 +1,12 @@
 import type { NekoBtSearchFilters } from './NekoBtSearchFilters';
-import type { ChipsFilterValue } from '@/interfaces/search/ChipsFilterValue';
-import type { SearchFilterDefinition } from '@/interfaces/search/SearchFilterDefinition';
+import type { ChipsFilterValue } from '@/interfaces/common/search/ChipsFilterValue';
+import type { SearchFilterDefinition } from '@/interfaces/common/search/SearchFilterDefinition';
 
+import { SearchFilterType } from '@/enums/common/search/SearchFilterType';
 import { NekoBtLevel } from '@/enums/nekobt/NekoBtLevel';
 import { NekoBtVideoCodec } from '@/enums/nekobt/NekoBtVideoCodec';
 import { NekoBtVideoSource } from '@/enums/nekobt/NekoBtVideoSource';
-import { SearchFilterType } from '@/enums/search/SearchFilterType';
-import { getAnyOfValues } from '@/utils/filter/getAnyOfValues';
+import { getAnyOfValues } from '@/utils/common/filter/getAnyOfValues';
 import { useNekoBtAudioLanguageOptions } from './useNekoBtAudioLanguageOptions';
 import { useNekoBtBatchOptions } from './useNekoBtBatchOptions';
 import { useNekoBtLevelOptions } from './useNekoBtLevelOptions';

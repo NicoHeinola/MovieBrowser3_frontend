@@ -6,8 +6,8 @@ import { flushPromises } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, effectScope, ref } from 'vue';
 
-import { ShowQueryKey } from '@/enums/query/showQueryKey';
 import { ShowEntryType } from '@/enums/show/ShowEntryType';
+import { ShowQueryKey } from '@/enums/show/showQueryKey';
 import { showEntryService } from '@/services/show/showEntryService';
 import { showEpisodeService } from '@/services/show/showEpisodeService';
 import { showService } from '@/services/show/showService';
@@ -25,9 +25,9 @@ vi.mock('vue-i18n', async (importOriginal) => ({
   useI18n: () => ({ t: (key: string) => key }),
 }));
 
-vi.mock('@/composables/dialog/useConfirmDialog', () => ({ useConfirmDialog: () => ({ confirm }) }));
+vi.mock('@/composables/common/dialog/useConfirmDialog', () => ({ useConfirmDialog: () => ({ confirm }) }));
 
-vi.mock('@/composables/snackbar/useCommonSnackbar', () => ({
+vi.mock('@/composables/common/snackbar/useCommonSnackbar', () => ({
   useCommonSnackbar: () => ({ showAPIErrorSnackbar, showSuccessSnackbar: vi.fn() }),
 }));
 

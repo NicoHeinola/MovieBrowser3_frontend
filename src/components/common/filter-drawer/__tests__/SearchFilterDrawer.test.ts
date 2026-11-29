@@ -1,9 +1,9 @@
 import type { WebsiteSearchFilters } from '@/components/features/website/website-browser/WebsiteSearchFilters';
 import type { Category } from '@/interfaces/api/models/Category';
 import type { Tag } from '@/interfaces/api/models/Tag';
-import type { ChipsFilterValue } from '@/interfaces/search/ChipsFilterValue';
-import type { SearchFilterDefinition } from '@/interfaces/search/SearchFilterDefinition';
-import type { SearchFilterValue } from '@/interfaces/search/SearchFilterValue';
+import type { ChipsFilterValue } from '@/interfaces/common/search/ChipsFilterValue';
+import type { SearchFilterDefinition } from '@/interfaces/common/search/SearchFilterDefinition';
+import type { SearchFilterValue } from '@/interfaces/common/search/SearchFilterValue';
 import type { AdminShowSearchFilters } from '@/interfaces/show/AdminShowSearchFilters';
 import type { UserSearchFilters } from '@/pages/admin/users/UserSearchFilters';
 import type { Ref } from 'vue';
@@ -19,7 +19,7 @@ import { VApp } from 'vuetify/components';
 import { websiteSearchFilterDefinitions } from '@/components/features/website/website-browser/websiteSearchFilterDefinitions';
 import { adminShowSearchFilterDefinitions } from '@/data/show/adminShowSearchFilterDefinitions';
 import { showSearchFilterDefinitions } from '@/data/show/showSearchFilterDefinitions';
-import { SearchFilterType } from '@/enums/search/SearchFilterType';
+import { SearchFilterType } from '@/enums/common/search/SearchFilterType';
 import { WatchStatus } from '@/enums/show/WatchStatus';
 import { TagType } from '@/enums/tag/TagType';
 import { userSearchFilterDefinitions } from '@/pages/admin/users/userSearchFilterDefinitions';
@@ -35,7 +35,7 @@ interface TestFilters {
   isNew: boolean;
 }
 
-vi.mock('@/composables/snackbar/useCommonSnackbar', () => ({
+vi.mock('@/composables/common/snackbar/useCommonSnackbar', () => ({
   useCommonSnackbar: () => ({ showAPIErrorSnackbar: vi.fn() }),
 }));
 

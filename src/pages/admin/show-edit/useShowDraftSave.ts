@@ -13,11 +13,11 @@ import { showEpisodeService } from '@/services/show/showEpisodeService';
 import { showLinkService } from '@/services/show/showLinkService';
 import { showService } from '@/services/show/showService';
 import { showTitleService } from '@/services/show/showTitleService';
-import { getChangedObject } from '@/utils/object/hasObjectChanged';
-import { deleteRemovedItems } from '@/utils/sync/deleteRemovedItems';
-import { getSyncPlan } from '@/utils/sync/getSyncPlan';
-import { saveItems } from '@/utils/sync/saveItems';
-import { syncItems } from '@/utils/sync/syncItems';
+import { getChangedObject } from '@/utils/common/object/hasObjectChanged';
+import { deleteRemovedItems } from '@/utils/common/sync/deleteRemovedItems';
+import { getSyncPlan } from '@/utils/common/sync/getSyncPlan';
+import { saveItems } from '@/utils/common/sync/saveItems';
+import { syncItems } from '@/utils/common/sync/syncItems';
 import { getDownloadPicks } from './getDownloadPicks';
 
 /** A show as a ref unwraps it; the sync helpers take its nested lists, but not the plain interfaces. */

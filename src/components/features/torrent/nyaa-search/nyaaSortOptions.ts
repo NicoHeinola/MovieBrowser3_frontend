@@ -1,4 +1,4 @@
-import type { SortOption } from '@/interfaces/search/SortOption';
+import type { SortOption } from '@/interfaces/common/search/SortOption';
 
 /** nyaa's sorts for the sort menu, biggest first at the top, as its `s` fields with a leading `-` for descending. */
 export const nyaaSortOptions: SortOption[] = [

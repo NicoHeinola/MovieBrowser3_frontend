@@ -5,8 +5,8 @@ import { useI18n } from 'vue-i18n';
 
 import { TitledSection } from '@/components/common/titled-section';
 import { useDialog } from '@/components/layouts/dialog-provider';
-import { useConfirmDialog } from '@/composables/dialog/useConfirmDialog';
-import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
+import { useConfirmDialog } from '@/composables/common/dialog/useConfirmDialog';
+import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
 import { useSettingStore } from '@/stores/setting/useSettingStore';
 import AddDefaultBackgroundDialog from './AddDefaultBackgroundDialog.vue';
 import AddDefaultVideoDialog from './AddDefaultVideoDialog.vue';

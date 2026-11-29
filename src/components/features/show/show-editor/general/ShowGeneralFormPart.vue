@@ -3,7 +3,7 @@ import type { ShowGeneralFormData } from './ShowGeneralFormData';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { CategoryAutocomplete } from '@/components/features/category-autocomplete';
-import { useConfirmDialog } from '@/composables/dialog/useConfirmDialog';
+import { useConfirmDialog } from '@/composables/common/dialog/useConfirmDialog';
 import { getPrimaryTitle } from '@/utils/show/getPrimaryTitle';
 import FormItemList from '../FormItemList.vue';
 import { getRules } from './showGeneralFormRules';

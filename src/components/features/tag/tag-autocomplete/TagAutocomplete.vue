@@ -6,8 +6,8 @@ import type { PaginatedResponse } from '@/interfaces/api/responses/PaginatedResp
 
 import { computed, nextTick, ref, useAttrs } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useAPIQuery } from '@/composables/api/useAPIQuery';
-import { TagQueryKey } from '@/enums/query/tagQueryKey';
+import { useAPIQuery } from '@/composables/common/api/useAPIQuery';
+import { TagQueryKey } from '@/enums/tag/tagQueryKey';
 import { tagService } from '@/services/tag/tagService';
 import { createPendingTag } from '@/utils/tag/createPendingTag';
 import { isPendingTag } from '@/utils/tag/isPendingTag';

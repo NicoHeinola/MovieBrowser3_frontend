@@ -3,8 +3,8 @@ import type { ShowEditorEpisodeProgress } from './ShowEditorEpisodeProgress';
 import type { ShowSaveWork } from './useShowSaveTimeLeft';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { formatFileSizeRatio } from '@/utils/file/formatFileSizeRatio';
-import { formatDuration } from '@/utils/time/formatDuration';
+import { formatFileSizeRatio } from '@/utils/common/file/formatFileSizeRatio';
+import { formatDuration } from '@/utils/common/time/formatDuration';
 import { useShowSaveTimeLeft } from './useShowSaveTimeLeft';
 
 const props = defineProps<{

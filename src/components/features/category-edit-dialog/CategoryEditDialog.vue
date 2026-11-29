@@ -7,11 +7,11 @@ import { useI18n } from 'vue-i18n';
 import { BaseDialog } from '@/components/common/base-dialog';
 import { BaseForm } from '@/components/common/base-form';
 import { MdiIconAutocomplete } from '@/components/common/mdi-icon-autocomplete';
-import { useConfirmDialog } from '@/composables/dialog/useConfirmDialog';
-import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
+import { useConfirmDialog } from '@/composables/common/dialog/useConfirmDialog';
+import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
 import { categoryService } from '@/services/show/categoryService';
-import { deepClone } from '@/utils/clone/deepClone';
-import { getChangedObject } from '@/utils/object/hasObjectChanged';
+import { deepClone } from '@/utils/common/clone/deepClone';
+import { getChangedObject } from '@/utils/common/object/hasObjectChanged';
 import { getRules } from './categoryEditDialogRules';
 
 const props = defineProps<DialogComponentProps<boolean>>();

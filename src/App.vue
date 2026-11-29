@@ -7,7 +7,7 @@ import { SelectedShowDrawer } from '@/components/features/show/selected-show-dra
 import { DialogProvider } from '@/components/layouts/dialog-provider';
 import { SnackbarProvider } from '@/components/layouts/snackbar-provider';
 import { TopNavigation } from '@/components/layouts/top-navigation';
-import { useRouteLoading } from '@/composables/router/useRouteLoading';
+import { useRouteLoading } from '@/composables/common/router/useRouteLoading';
 import { useWatchProgressStream } from '@/composables/show/useWatchProgressStream';
 
 const isRouterReady = ref<boolean>(false);

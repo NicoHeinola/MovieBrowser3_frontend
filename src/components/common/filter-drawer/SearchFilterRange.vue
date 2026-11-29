@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { SearchFilterType } from '@/enums/search/SearchFilterType';
-import type { RangeFilterValue } from '@/interfaces/search/RangeFilterValue';
-import type { SearchFilterDefinition } from '@/interfaces/search/SearchFilterDefinition';
+import type { SearchFilterType } from '@/enums/common/search/SearchFilterType';
+import type { RangeFilterValue } from '@/interfaces/common/search/RangeFilterValue';
+import type { SearchFilterDefinition } from '@/interfaces/common/search/SearchFilterDefinition';
 
 import { useDebounceFn } from '@vueuse/core';
 import { ref, watch } from 'vue';

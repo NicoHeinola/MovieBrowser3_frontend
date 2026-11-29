@@ -3,7 +3,7 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 
-import { getEnvString } from '@/utils/env/getEnvString';
+import { getEnvString } from '@/utils/common/env/getEnvString';
 
 /** The running version, so dev builds of `main` show the upcoming version instead of the last release. */
 const appVersion: string = __APP_VERSION__;

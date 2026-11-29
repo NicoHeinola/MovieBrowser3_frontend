@@ -7,10 +7,10 @@ import { useI18n } from 'vue-i18n';
 
 import { DownloadProgress } from '@/components/features/download/download-progress';
 import { DownloadStatusChip } from '@/components/features/download/download-status-chip';
+import { formatDateTime } from '@/utils/common/time/formatDateTime';
 import { getDownloadRate } from '@/utils/download/getDownloadRate';
 import { hasDownloadProgress } from '@/utils/download/hasDownloadProgress';
 import { getPrimaryTitle } from '@/utils/show/getPrimaryTitle';
-import { formatDateTime } from '@/utils/time/formatDateTime';
 
 const props = defineProps<{
   downloads: Download[];

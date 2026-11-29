@@ -5,10 +5,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createI18n } from 'vue-i18n';
 import { createVuetify } from 'vuetify';
 
-import { useSortableItems } from '@/composables/sortable/useSortableItems';
+import { useSortableItems } from '@/composables/common/sortable/useSortableItems';
 import ShowSectionList from '../ShowSectionList.vue';
 
-vi.mock('@/composables/sortable/useSortableItems', () => ({
+vi.mock('@/composables/common/sortable/useSortableItems', () => ({
   useSortableItems: vi.fn(() => []),
 }));
 

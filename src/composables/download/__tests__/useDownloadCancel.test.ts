@@ -2,9 +2,9 @@ import type { Download } from '@/interfaces/api/models/Download';
 import { QueryClient } from '@tanstack/vue-query';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { DownloadQueryKey } from '@/enums/download/downloadQueryKey';
 import { DownloadStatus } from '@/enums/download/DownloadStatus';
-import { DownloadQueryKey } from '@/enums/query/downloadQueryKey';
-import { ShowQueryKey } from '@/enums/query/showQueryKey';
+import { ShowQueryKey } from '@/enums/show/showQueryKey';
 import { useDownloadCancel } from '../useDownloadCancel';
 
 const showDialog = vi.fn();
@@ -18,7 +18,7 @@ vi.mock('@tanstack/vue-query', async (importOriginal) => ({
 vi.mock('vue-i18n', () => ({ useI18n: () => ({ t: (key: string) => key }) }));
 vi.mock('@/components/features/download/cancel-download-dialog', () => ({ CancelDownloadDialog: {} }));
 vi.mock('@/components/layouts/dialog-provider', () => ({ useDialog: () => ({ showDialog }) }));
-vi.mock('@/composables/snackbar/useCommonSnackbar', () => ({ useCommonSnackbar: () => snackbar }));
+vi.mock('@/composables/common/snackbar/useCommonSnackbar', () => ({ useCommonSnackbar: () => snackbar }));
 
 const download = { id: 7, status: DownloadStatus.Downloading } as Download;
 

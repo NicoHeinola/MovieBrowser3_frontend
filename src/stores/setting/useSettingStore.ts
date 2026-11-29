@@ -3,8 +3,8 @@ import type { SettingValues } from '@/interfaces/api/models/SettingValues';
 import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
 
-import { SettingQueryKey } from '@/enums/query/settingQueryKey';
 import { SettingKey } from '@/enums/setting/SettingKey';
+import { SettingQueryKey } from '@/enums/setting/settingQueryKey';
 import { queryClient } from '@/plugins/query';
 import { settingService } from '@/services/setting/settingService';
 

@@ -4,8 +4,8 @@ import type { PaginatedResponse } from '@/interfaces/api/responses/PaginatedResp
 
 import { computed, useAttrs } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useAPIQuery } from '@/composables/api/useAPIQuery';
-import { CategoryQueryKey } from '@/enums/query/categoryQueryKey';
+import { useAPIQuery } from '@/composables/common/api/useAPIQuery';
+import { CategoryQueryKey } from '@/enums/show/categoryQueryKey';
 import { categoryService } from '@/services/show/categoryService';
 
 defineOptions({

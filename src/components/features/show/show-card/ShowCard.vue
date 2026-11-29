@@ -3,9 +3,9 @@ import type { Show } from '@/interfaces/api/models/Show';
 import { computed, onBeforeUnmount, ref } from 'vue';
 
 import { YouTubePlayer } from '@/components/common/youtube-player';
-import { useLongPress } from '@/composables/pointer/useLongPress';
+import { useLongPress } from '@/composables/common/pointer/useLongPress';
+import { getYouTubeVideoId } from '@/utils/common/youtube/getYouTubeVideoId';
 import { getPrimaryTitle } from '@/utils/show/getPrimaryTitle';
-import { getYouTubeVideoId } from '@/utils/youtube/getYouTubeVideoId';
 import { getShowWatchStatusColor } from './getShowWatchStatusColor';
 
 const props = withDefaults(

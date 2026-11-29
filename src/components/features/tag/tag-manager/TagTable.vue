@@ -4,9 +4,9 @@ import type { DataTableHeader } from 'vuetify';
 
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useConfirmDialog } from '@/composables/dialog/useConfirmDialog';
-import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
-import { useDataTableSort } from '@/composables/table/useDataTableSort';
+import { useConfirmDialog } from '@/composables/common/dialog/useConfirmDialog';
+import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
+import { useDataTableSort } from '@/composables/common/table/useDataTableSort';
 import { isTagNameTaken } from './isTagNameTaken';
 
 const props = defineProps<{

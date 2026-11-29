@@ -11,7 +11,7 @@ import { MovieBackground } from '@/components/common/movie-background';
 import { LoginForm } from '@/components/features/auth/login-form';
 import { RegisterForm } from '@/components/features/auth/register-form';
 import { LanguageMenu } from '@/components/features/locale/language-menu';
-import { useCommonSnackbar } from '@/composables/snackbar/useCommonSnackbar';
+import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
 import { useAuthStore } from '@/stores/auth/useAuthStore';
 
 const authStore = useAuthStore();

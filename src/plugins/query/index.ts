@@ -1,6 +1,6 @@
 import { QueryClient } from '@tanstack/vue-query';
 
-import { getEnvNumber } from '@/utils/env/getEnvNumber';
+import { getEnvNumber } from '@/utils/common/env/getEnvNumber';
 
 export const queryClient = new QueryClient({
   defaultOptions: {

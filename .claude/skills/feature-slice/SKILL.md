@@ -10,7 +10,7 @@ The rules for each layer load when you open its files; this skill gives the orde
 ## Workflow
 
 1. **Map it**: route entry, page composition, components, data source and backend contract. Read the closest existing feature first.
-2. **Place each file** with its owner: a part, composable, helper, type, data list or query key that one component folder or one page uses lives there. Files that several owners use, and generic helpers that any part of the app could use (`src/utils/sortable`, `src/composables/pointer`), go to a global layer. Pages compose, components render, services call the API, stores share client state, `interfaces/api` holds backend shapes. `src/__tests__/filePlacement.test.ts` names the folder for each misplaced file.
+2. **Place each file** with its owner: a part, composable, helper, type, data list or query key that one component folder or one page uses lives there. Files that several owners use go to a domain folder of their global layer. Generic helpers that know no domain go to its `common/` folder (`src/utils/common/sortable`, `src/composables/common/pointer`). Pages compose, components render, services call the API, stores share client state, `interfaces/api` holds backend shapes. `src/__tests__/filePlacement.test.ts` names the folder for each misplaced file.
 3. **Pick the data owner**:
    - One page, short-lived, not reused → `useAPIQuery` in the page.
    - Several components share it, or it needs cross-view mutations → Pinia store that consumes the service.

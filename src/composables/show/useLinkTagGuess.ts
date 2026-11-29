@@ -3,7 +3,7 @@ import type { Tag } from '@/interfaces/api/models/Tag';
 import type { PaginatedResponse } from '@/interfaces/api/responses/PaginatedResponse';
 import { useQueryClient } from '@tanstack/vue-query';
 
-import { TagQueryKey } from '@/enums/query/tagQueryKey';
+import { TagQueryKey } from '@/enums/tag/tagQueryKey';
 import { TagType } from '@/enums/tag/TagType';
 import { urlRule } from '@/rules/urlRule';
 import { tagService } from '@/services/tag/tagService';

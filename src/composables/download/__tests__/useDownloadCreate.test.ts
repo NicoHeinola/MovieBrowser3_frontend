@@ -11,7 +11,7 @@ vi.mock('vue-i18n', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   useI18n: () => ({ t: (key: string) => key }),
 }));
-vi.mock('@/composables/snackbar/useCommonSnackbar', () => ({ useCommonSnackbar: () => snackbar }));
+vi.mock('@/composables/common/snackbar/useCommonSnackbar', () => ({ useCommonSnackbar: () => snackbar }));
 vi.mock('@/services/download/downloadService', () => ({ downloadService: { create: vi.fn() } }));
 vi.mock('../useDownloadRetry', () => ({ useDownloadRetry: () => ({ retryDownload }) }));
 
