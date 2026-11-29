@@ -128,6 +128,12 @@ const layerBoundaries = [
     forbidden: ['pages'],
     message: 'Pages are entry points of routes; nothing but the router imports them.',
   },
+  {
+    // Flat config replaces a rule's options instead of merging them, so this repeats `pages` from the entry above.
+    files: ['src/components/common/**'],
+    forbidden: ['pages', 'components/features'],
+    message: 'Common components are generic and know no feature. Move a component that needs one into features.',
+  },
 ].map(({ files, ignores = [], forbidden, message }) => ({
   files,
   ignores: [...ignores, 'src/**/__tests__/**'],

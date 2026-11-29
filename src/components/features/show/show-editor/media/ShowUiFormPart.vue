@@ -4,7 +4,7 @@ import type { ShowUiFormData } from './ShowUiFormData';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-import { MediaPreviewCard } from '@/components/common/media-preview-card';
+import { MediaPreviewCard } from '@/components/features/show/media-preview-card';
 import { getPrimaryTitle } from '@/utils/show/getPrimaryTitle';
 
 import { getRules } from './showUiFormRules';

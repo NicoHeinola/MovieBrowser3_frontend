@@ -51,6 +51,7 @@ Dependencies point one way. ESLint (`layerBoundaries` in `eslint.config.js`) fai
 | `stores`                    | components, composables, pages, router                                                                                         |
 | `plugins`                   | components, composables, pages, router, stores (only `plugins/index.ts`, the startup wiring, may import stores and the router) |
 | `composables`, `components` | pages                                                                                                                          |
+| `components/common`         | features, pages (common components are generic: a component that needs a feature belongs in features)                          |
 
 A type that a lower layer needs lives in `src/interfaces`, not in the component or composable that first used it.
 

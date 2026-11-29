@@ -1,7 +1,7 @@
-import type { BannerPreviewDialogProps } from '@/components/features/show/banner-preview-dialog';
+import type { BannerPreviewDialogProps } from './bannerPreviewDialogProps';
 
-import { BannerPreviewDialog } from '@/components/features/show/banner-preview-dialog';
 import { useDialog } from '@/components/layouts/dialog-provider';
+import BannerPreviewDialog from './BannerPreviewDialog.vue';
 
 /**
  * Opens a preview of how an image and a video look on the home page banner.
