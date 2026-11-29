@@ -3,6 +3,7 @@ import type { Show } from '@/interfaces/api/models/Show';
 import { computed } from 'vue';
 import { ShowCard } from '@/components/show/show-card';
 import { parseCssNumeric } from '@/utils/common/css/parseCssNumeric';
+import { SHOW_GRID_GAP } from '@/utils/show/show-grid/showGridGap';
 
 const props = withDefaults(
   defineProps<{
@@ -50,7 +51,7 @@ const bannerCardContainerWidth = computed<string>(() => {
 
 <template>
   <div :style="{ maxWidth: `max(${bannerCardContainerWidth}, 100%)` }">
-    <v-row class="w-100 ga-8">
+    <v-row :gap="SHOW_GRID_GAP" class="w-100">
       <v-col v-for="show in showsToShow" cols="auto" :key="show.id">
         <show-card
           :height="cardHeight"

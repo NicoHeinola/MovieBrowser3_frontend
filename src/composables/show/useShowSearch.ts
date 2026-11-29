@@ -5,11 +5,19 @@ import type { SearchFilterValue } from '@/interfaces/common/search/SearchFilterV
 import type { ShowSearchFilters } from '@/interfaces/show/ShowSearchFilters';
 
 import { usePaginatedSearch } from '@/composables/common/search/usePaginatedSearch';
+import { PAGE_CONTAINER_PADDING } from '@/data/common/layout/pageContainerPadding';
+import { TOP_NAVIGATION_HEIGHT } from '@/data/common/layout/topNavigationHeight';
 import { showSearchFilterDefinitions } from '@/data/show/showSearchFilterDefinitions';
 import { showSortOptions } from '@/data/show/showSortOptions';
 import { showService } from '@/services/show/showService';
 import { createSearchFilters } from '@/utils/common/filter/createSearchFilters';
 import { getShowGridLayout } from '@/utils/show/show-grid/getShowGridLayout';
+
+/**
+ * Height of the search toolbar, the result count and the row gaps below each, in pixels. These follow the
+ * text field and the font, which have no shared constant, so they are measured.
+ */
+const SEARCH_HEADER_HEIGHT = 113;
 
 /**
  * Debounced, paginated show search shared by the search page and the admin shows page, kept in the URL query.
@@ -32,7 +40,11 @@ export const useShowSearch = <
 
   // Read once: the page size only has to fit the screen the page opens on. The window width is the one a scrollbar
   // does not change, so the grid does not depend on whether the results overflow the page.
-  const { pageSize, width } = getShowGridLayout(window.innerWidth, window.innerHeight);
+  const gridAvailableWidth = window.innerWidth - 2 * PAGE_CONTAINER_PADDING.pixels;
+  // The floating pagination is left out: it only covers the bottom of the page, and the page can scroll past it.
+  const gridTopOffset = TOP_NAVIGATION_HEIGHT + PAGE_CONTAINER_PADDING.pixels + SEARCH_HEADER_HEIGHT;
+  const gridAvailableHeight = window.innerHeight - gridTopOffset;
+  const { pageSize, width } = getShowGridLayout(gridAvailableWidth, gridAvailableHeight);
 
   const { items, ...search } = usePaginatedSearch<Show, TFilters>({
     queryKey,

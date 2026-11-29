@@ -4,16 +4,16 @@ import { getShowGridLayout } from '../getShowGridLayout';
 
 describe('getShowGridLayout', () => {
   it.each([
-    { name: '1440p browser window', viewportWidth: 2560, viewportHeight: 1251, pageSize: 32, width: 2464 },
-    { name: '1440p full screen', viewportWidth: 2560, viewportHeight: 1440, pageSize: 40, width: 2464 },
-    { name: '1080p browser window', viewportWidth: 1920, viewportHeight: 893, pageSize: 15, width: 1528 },
-    { name: '4K browser window', viewportWidth: 3840, viewportHeight: 1971, pageSize: 96, width: 3712 },
-    { name: 'laptop browser window', viewportWidth: 1366, viewportHeight: 625, pageSize: 8, width: 1216 },
-  ])('fits whole rows and columns in a $name', ({ viewportWidth, viewportHeight, pageSize, width }) => {
-    expect(getShowGridLayout(viewportWidth, viewportHeight)).toEqual({ pageSize, width });
+    { name: '1440p browser window', availableWidth: 2464, availableHeight: 1026, pageSize: 32, width: 2464 },
+    { name: '1440p full screen', availableWidth: 2464, availableHeight: 1215, pageSize: 40, width: 2464 },
+    { name: '1080p browser window', availableWidth: 1824, availableHeight: 668, pageSize: 15, width: 1528 },
+    { name: '4K browser window', availableWidth: 3744, availableHeight: 1746, pageSize: 96, width: 3712 },
+    { name: 'laptop browser window', availableWidth: 1270, availableHeight: 400, pageSize: 8, width: 1216 },
+  ])('fits whole rows and columns in a $name', ({ availableWidth, availableHeight, pageSize, width }) => {
+    expect(getShowGridLayout(availableWidth, availableHeight)).toEqual({ pageSize, width });
   });
 
-  it('keeps one column and two rows on a window smaller than a card', () => {
-    expect(getShowGridLayout(320, 200)).toEqual({ pageSize: 2, width: 280 });
+  it('keeps one column and two rows in a space smaller than a card', () => {
+    expect(getShowGridLayout(224, 0)).toEqual({ pageSize: 2, width: 280 });
   });
 });
