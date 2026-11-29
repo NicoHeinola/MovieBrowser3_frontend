@@ -2,9 +2,9 @@ import type { NekoBtTorrent } from '@/interfaces/api/models/NekoBtTorrent';
 
 import { describe, expect, it } from 'vitest';
 
-import { NekoBtLevel } from '@/enums/nekobt/NekoBtLevel';
-import { NekoBtVideoCodec } from '@/enums/nekobt/NekoBtVideoCodec';
-import { NekoBtVideoSource } from '@/enums/nekobt/NekoBtVideoSource';
+import { NekoBtLevel } from '@/enums/torrent/NekoBtLevel';
+import { NekoBtVideoCodec } from '@/enums/torrent/NekoBtVideoCodec';
+import { NekoBtVideoSource } from '@/enums/torrent/NekoBtVideoSource';
 import { getNekoBtBadges } from '../getNekoBtBadges';
 
 const createTorrent = (overrides: Partial<NekoBtTorrent> = {}): NekoBtTorrent => ({

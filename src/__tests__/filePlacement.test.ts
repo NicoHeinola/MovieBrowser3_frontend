@@ -77,7 +77,6 @@ const DOMAIN_FOLDERS = new Set<string>([
   'home-banner',
   'locale',
   'mal',
-  'nekobt',
   'setting',
   'setup',
   'show',

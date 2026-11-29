@@ -47,7 +47,7 @@ ruleTester.run('no-stateful-import-in-helper', noStatefulImportInHelper, {
     },
     helperCase("import { formatFileSize } from '@/utils/common/file/formatFileSize';"),
     helperCase("import { i18n } from '@/plugins/i18n';"),
-    helperCase("import { NekoBtLevel } from '@/enums/nekobt/NekoBtLevel';"),
+    helperCase("import { NekoBtLevel } from '@/enums/torrent/NekoBtLevel';"),
     // A relative import into `src/utils` is the job of `no-relative-layer-exit`, and fine here.
     helperCase("import { formatFileSize } from '../../../../utils/common/file/formatFileSize';"),
     // Packages.

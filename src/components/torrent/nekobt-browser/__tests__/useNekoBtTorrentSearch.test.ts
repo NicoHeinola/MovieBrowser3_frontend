@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, effectScope } from 'vue';
 import { createMemoryHistory, createRouter } from 'vue-router';
 
-import { nekoBtTorrentService } from '@/services/nekobt/nekoBtTorrentService';
+import { nekoBtTorrentService } from '@/services/torrent/nekoBtTorrentService';
 import { useNekoBtTorrentSearch } from '../useNekoBtTorrentSearch';
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -14,7 +14,7 @@ vi.mock('@/composables/common/snackbar/useCommonSnackbar', () => ({
   useCommonSnackbar: () => ({ showAPIErrorSnackbar: vi.fn() }),
 }));
 
-vi.mock('@/services/nekobt/nekoBtTorrentService', () => ({
+vi.mock('@/services/torrent/nekoBtTorrentService', () => ({
   nekoBtTorrentService: {
     list: vi.fn(),
   },

@@ -1,6 +1,6 @@
-import type { NekoBtLevel } from '@/enums/nekobt/NekoBtLevel';
-import type { NekoBtVideoCodec } from '@/enums/nekobt/NekoBtVideoCodec';
-import type { NekoBtVideoSource } from '@/enums/nekobt/NekoBtVideoSource';
+import type { NekoBtLevel } from '@/enums/torrent/NekoBtLevel';
+import type { NekoBtVideoCodec } from '@/enums/torrent/NekoBtVideoCodec';
+import type { NekoBtVideoSource } from '@/enums/torrent/NekoBtVideoSource';
 
 /** One torrent of a nekoBT search. Its links point at nekoBT, except the magnet, which works anywhere. */
 export interface NekoBtTorrent {

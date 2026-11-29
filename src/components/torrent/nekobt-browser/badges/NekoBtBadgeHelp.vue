@@ -4,9 +4,9 @@ import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { CollapsibleSection } from '@/components/common/collapsible-section';
-import { NekoBtLevel } from '@/enums/nekobt/NekoBtLevel';
-import { NekoBtVideoCodec } from '@/enums/nekobt/NekoBtVideoCodec';
-import { NekoBtVideoSource } from '@/enums/nekobt/NekoBtVideoSource';
+import { NekoBtLevel } from '@/enums/torrent/NekoBtLevel';
+import { NekoBtVideoCodec } from '@/enums/torrent/NekoBtVideoCodec';
+import { NekoBtVideoSource } from '@/enums/torrent/NekoBtVideoSource';
 import NekoBtBadge from './NekoBtBadge.vue';
 import { NEKOBT_BADGE_STYLES } from './nekoBtBadgeStyles';
 

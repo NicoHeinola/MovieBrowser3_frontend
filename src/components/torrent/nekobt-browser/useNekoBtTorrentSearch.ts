@@ -2,7 +2,7 @@ import type { NekoBtSearchFilters } from './filters/NekoBtSearchFilters';
 import type { NekoBtTorrent } from '@/interfaces/api/models/NekoBtTorrent';
 
 import { usePaginatedSearch } from '@/composables/common/search/usePaginatedSearch';
-import { nekoBtTorrentService } from '@/services/nekobt/nekoBtTorrentService';
+import { nekoBtTorrentService } from '@/services/torrent/nekoBtTorrentService';
 import { createSearchFilters } from '@/utils/common/filter/createSearchFilters';
 import { NekoBtAudioLanguage } from './filters/NekoBtAudioLanguage';
 import { nekoBtSearchFilterDefinitions } from './filters/nekoBtSearchFilterDefinitions';

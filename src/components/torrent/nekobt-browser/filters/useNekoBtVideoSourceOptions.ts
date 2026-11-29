@@ -2,7 +2,7 @@ import type { SearchFilterOption } from '@/interfaces/common/search/SearchFilter
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-import { NekoBtVideoSource } from '@/enums/nekobt/NekoBtVideoSource';
+import { NekoBtVideoSource } from '@/enums/torrent/NekoBtVideoSource';
 
 /**
  * Provides one chip per nekoBT video source.

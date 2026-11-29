@@ -2,7 +2,7 @@ import type { SearchFilterOption } from '@/interfaces/common/search/SearchFilter
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-import { NekoBtLevel } from '@/enums/nekobt/NekoBtLevel';
+import { NekoBtLevel } from '@/enums/torrent/NekoBtLevel';
 import { NEKOBT_BADGE_STYLES } from '../badges/nekoBtBadgeStyles';
 
 /**

@@ -1,6 +1,6 @@
 import type { NekoBtBadge } from './NekoBtBadge';
 
-import { NekoBtLevel } from '@/enums/nekobt/NekoBtLevel';
+import { NekoBtLevel } from '@/enums/torrent/NekoBtLevel';
 
 /**
  * How every nekoBT badge looks, for the table and its help alike: the theme color of each level, source and codec

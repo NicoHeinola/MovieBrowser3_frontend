@@ -3,9 +3,9 @@ import type { ChipsFilterValue } from '@/interfaces/common/search/ChipsFilterVal
 import type { SearchFilterDefinition } from '@/interfaces/common/search/SearchFilterDefinition';
 
 import { SearchFilterType } from '@/enums/common/search/SearchFilterType';
-import { NekoBtLevel } from '@/enums/nekobt/NekoBtLevel';
-import { NekoBtVideoCodec } from '@/enums/nekobt/NekoBtVideoCodec';
-import { NekoBtVideoSource } from '@/enums/nekobt/NekoBtVideoSource';
+import { NekoBtLevel } from '@/enums/torrent/NekoBtLevel';
+import { NekoBtVideoCodec } from '@/enums/torrent/NekoBtVideoCodec';
+import { NekoBtVideoSource } from '@/enums/torrent/NekoBtVideoSource';
 import { getAnyOfValues } from '@/utils/common/filter/getAnyOfValues';
 import { useNekoBtAudioLanguageOptions } from './useNekoBtAudioLanguageOptions';
 import { useNekoBtBatchOptions } from './useNekoBtBatchOptions';
