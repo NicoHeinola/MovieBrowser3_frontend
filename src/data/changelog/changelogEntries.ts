@@ -71,6 +71,14 @@ export const changelogEntries: ChangelogEntry[] = [
       },
       {
         type: ChangelogChangeType.Added,
+        text: 'The admin area has the search field too, with Ctrl+K.',
+        details: [
+          'A show opens in its editor, and Enter lists the matching shows on the Shows page.',
+          'It also finds the admin pages and their tabs by name: "backups" opens the Backups tab of Settings.',
+        ],
+      },
+      {
+        type: ChangelogChangeType.Added,
         text: 'The Torrents link shows a dot while downloads are moving, and its Downloads tab shows how many.',
       },
       {

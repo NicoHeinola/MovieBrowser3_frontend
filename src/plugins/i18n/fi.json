@@ -327,7 +327,10 @@
     "toggleAdmin": "Vaihda ylläpitoalueen näkymää",
     "changelog": "Muutosloki",
     "downloads": "Lataukset",
-    "homePage": "Etusivu"
+    "homePage": "Etusivu",
+    "pages": "Sivut",
+    "adminSearchPlaceholder": "Hae sarjoja ja sivuja",
+    "noSearchMatches": "Ei osumia"
   },
   "sort": {
     "newest": "Uusin",

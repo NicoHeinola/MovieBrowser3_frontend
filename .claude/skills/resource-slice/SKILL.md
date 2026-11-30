@@ -42,7 +42,7 @@ A new kind of name that the user puts on things (like categories, website tags o
 ## 6. Route + Nav
 
 - Most resources belong to a subject that has an admin page already: add a tab to that page (its route's `meta.tabs` and `:tab` param), and put the list in a component the page shows in that tab.
-- Only a new subject gets a lazy route `admin-<names>` with `meta: { requiresAuth: true, requiresAdmin: true }` in `src/router/index.ts`, and an entry in `adminLinks` in `components/app/top-navigation/TopNavigation.vue` with an `mdi-*` icon.
+- Only a new subject gets a lazy route `admin-<names>` with `meta: { requiresAuth: true, requiresAdmin: true }` in `src/router/index.ts`, and an entry in `ADMIN_NAVIGATION_LINKS` (`src/data/common/navigation/adminNavigationLinks.ts`) with an `mdi-*` icon.
 
 ## 7. Validate
 

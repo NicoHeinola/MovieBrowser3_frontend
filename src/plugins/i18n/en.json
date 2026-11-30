@@ -327,7 +327,10 @@
     "toggleAdmin": "Toggle Admin Area",
     "changelog": "Changelog",
     "downloads": "Downloads",
-    "homePage": "Home page"
+    "homePage": "Home page",
+    "pages": "Pages",
+    "adminSearchPlaceholder": "Search shows and pages",
+    "noSearchMatches": "Nothing matches"
   },
   "sort": {
     "newest": "Newest",

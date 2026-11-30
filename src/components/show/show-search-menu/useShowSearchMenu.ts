@@ -1,7 +1,8 @@
 import type { Show } from '@/interfaces/api/models/Show';
 import type { PaginatedResponse } from '@/interfaces/api/responses/PaginatedResponse';
-import type { LocationQueryRaw } from 'vue-router';
-import { computed } from 'vue';
+import type { MaybeRefOrGetter } from 'vue';
+import type { LocationQueryRaw, RouteLocationNamedRaw } from 'vue-router';
+import { computed, toValue } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useAPIQuery } from '@/composables/common/api/useAPIQuery';
@@ -15,10 +16,11 @@ const suggestionCount = 8;
 
 /**
  * Debounced show suggestions for the navigation search, plus the jump to the full search page.
+ * @param searchRoute - The search page that takes the term as `q`: the user search, or the admin Shows list.
  * @returns The search input, its trimmed term, the suggested shows, the total match count, the loading state and
  * `openSearchPage`.
  */
-export const useShowSearchMenu = () => {
+export const useShowSearchMenu = (searchRoute: MaybeRefOrGetter<RouteLocationNamedRaw>) => {
   const { search, term, debouncedTerm, isWaiting } = useDebouncedSearch();
 
   const route = useRoute();
@@ -48,7 +50,8 @@ export const useShowSearchMenu = () => {
    * @returns void
    */
   const openSearchPage = async (): Promise<void> => {
-    const isOnSearchPage = route.name === 'authenticated-search';
+    const target = toValue(searchRoute);
+    const isOnSearchPage = route.name === target.name;
     if (isOnSearchPage && !term.value) {
       return;
     }
@@ -60,7 +63,7 @@ export const useShowSearchMenu = () => {
     };
 
     search.value = '';
-    await router.push({ name: 'authenticated-search', query });
+    await router.push({ ...target, query });
   };
 
   return {

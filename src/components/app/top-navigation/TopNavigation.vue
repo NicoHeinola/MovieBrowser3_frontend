@@ -1,6 +1,5 @@
 <script lang="ts" setup>
 import type { NavigationLinkItem } from './navigationLinkItem';
-import type { Show } from '@/interfaces/api/models/Show';
 
 import { computed, onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -15,6 +14,8 @@ import { UpdateNotice } from '@/components/version/update-notice';
 import { useConfirmDialog } from '@/composables/common/dialog/useConfirmDialog';
 import { useActiveDownloadCount } from '@/composables/download/useActiveDownloadCount';
 import { TOP_NAVIGATION_HEIGHT } from '@/data/common/layout/topNavigationHeight';
+import { ADMIN_NAVIGATION_LINKS } from '@/data/common/navigation/adminNavigationLinks';
+import { NavigationArea } from '@/enums/common/navigation/NavigationArea';
 import { useAuthStore } from '@/stores/auth/useAuthStore';
 import { useShowDrawerStore } from '@/stores/show/useShowDrawerStore';
 import NavLinks from './NavLinks.vue';
@@ -38,22 +39,20 @@ const authenticatedLinks = computed<NavigationLinkItem[]>(() => [
 ]);
 
 const isInAdminArea = computed<boolean>(() => String(route.name ?? '').startsWith('admin-'));
+/** The area the search runs in: it finds admin pages and opens the show editor only in the admin area. */
+const area = computed<NavigationArea>(() => (isInAdminArea.value ? NavigationArea.Admin : NavigationArea.User));
 /** Read only in the admin area, where the Torrents link shows it. */
 const activeDownloadCount = useActiveDownloadCount(isInAdminArea);
 
-const adminLinks = computed<NavigationLinkItem[]>(() => [
-  { label: t('nav.dashboard'), routeName: 'admin-dashboard', icon: 'mdi-view-dashboard' },
-  { label: t('nav.shows'), routeName: 'admin-shows', icon: 'mdi-movie-edit' },
-  {
-    label: t('nav.torrents'),
-    routeName: 'admin-torrents',
-    icon: 'mdi-magnet',
-    tabBadges: { downloads: activeDownloadCount.value },
-  },
-  { label: t('nav.homePage'), routeName: 'admin-home-page', icon: 'mdi-home-edit' },
-  { label: t('nav.websites'), routeName: 'admin-websites', icon: 'mdi-web' },
-  { label: t('nav.settings'), routeName: 'admin-settings', icon: 'mdi-cog' },
-]);
+const adminLinks = computed<NavigationLinkItem[]>(() =>
+  ADMIN_NAVIGATION_LINKS.map((link) => ({
+    label: t(link.labelKey),
+    routeName: link.routeName,
+    icon: link.icon,
+    // The active downloads show on the Torrents link's Downloads tab
+    tabBadges: link.routeName === 'admin-torrents' ? { downloads: activeDownloadCount.value } : undefined,
+  })),
+);
 
 const logout = async (): Promise<void> => {
   const isConfirmed = await confirm({
@@ -99,8 +98,8 @@ onMounted(() => {
       </v-list>
 
       <div class="flex-1-1-0 d-flex align-center justify-end ga-2">
-        <div class="d-none d-md-block" style="width: 280px" v-if="!isInAdminArea">
-          <show-search-menu @select:show="(show: Show) => showDrawerStore.open(show.id)" />
+        <div class="d-none d-md-block" style="width: 280px">
+          <show-search-menu :area="area" />
         </div>
         <surprise-button :loading="isPicking" @click="pickShow" v-if="!isInAdminArea" />
         <v-btn

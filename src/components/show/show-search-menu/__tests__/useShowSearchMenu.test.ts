@@ -1,5 +1,6 @@
 import type { Show } from '@/interfaces/api/models/Show';
 import type { EffectScope } from 'vue';
+import type { RouteLocationNamedRaw } from 'vue-router';
 import { QueryClient, VueQueryPlugin } from '@tanstack/vue-query';
 import { flushPromises } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -28,15 +29,17 @@ const scopes: EffectScope[] = [];
 /**
  * Runs the navigation search on a memory router opened at the given URL.
  * @param url - The URL the router starts at.
+ * @param searchRoute - The search page Enter opens.
  * @returns The search state and the router.
  */
-const setupSearch = async (url = '/') => {
+const setupSearch = async (url = '/', searchRoute?: RouteLocationNamedRaw) => {
   const component = { template: '<div />' };
   const router = createRouter({
     history: createMemoryHistory(),
     routes: [
       { path: '/', name: 'authenticated-home', component },
       { path: '/search', name: 'authenticated-search', component },
+      { path: '/admin/shows/:tab(categories)?', name: 'admin-shows', component },
     ],
   });
   await router.push(url);
@@ -48,7 +51,8 @@ const setupSearch = async (url = '/') => {
   const scope = effectScope();
   scopes.push(scope);
 
-  const search = app.runWithContext(() => scope.run(() => useShowSearchMenu()))!;
+  const route = searchRoute ?? { name: 'authenticated-search' };
+  const search = app.runWithContext(() => scope.run(() => useShowSearchMenu(route)))!;
   await flushPromises();
 
   return { ...search, router };
@@ -151,5 +155,17 @@ describe('useShowSearchMenu', () => {
     await openSearchPage();
 
     expect(router.currentRoute.value.fullPath).toBe('/search?q=bleach&page=2');
+  });
+
+  it('opens the admin Shows list with the term, from any of its tabs', async () => {
+    const { search, openSearchPage, router } = await setupSearch('/admin/shows/categories', {
+      name: 'admin-shows',
+      params: { tab: '' },
+    });
+
+    search.value = 'naruto';
+    await openSearchPage();
+
+    expect(router.currentRoute.value.fullPath).toBe('/admin/shows?q=naruto');
   });
 });
