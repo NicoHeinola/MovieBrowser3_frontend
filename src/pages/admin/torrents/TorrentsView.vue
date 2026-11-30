@@ -11,9 +11,11 @@ import { NekoBtBadgeHelp, NekoBtBrowser } from '@/components/torrent/nekobt-brow
 import { NyaaSearch } from '@/components/torrent/nyaa-search';
 import { TorrentSite, TorrentSiteList } from '@/components/torrent/torrent-site-list';
 import { useStoredTab } from '@/composables/common/tab/useStoredTab';
+import { useActiveDownloadCount } from '@/composables/download/useActiveDownloadCount';
 
 const { tab } = useRouteTab<'search' | 'downloads'>();
 const { t } = useI18n();
+const activeDownloadCount = useActiveDownloadCount();
 
 /** Each site's search. Each has its own filters and sorts. */
 const SITE_SEARCHES: Record<TorrentSite, Component> = {
@@ -29,7 +31,7 @@ const site = useStoredTab<TorrentSite>('torrentSite', Object.values(TorrentSite)
   <page-background />
 
   <page-container class="mb-12">
-    <page-tabs />
+    <page-tabs :badges="{ downloads: activeDownloadCount }" />
 
     <side-menu-layout :title="t('torrents.sites')" v-show="tab === 'search'">
       <template #menu>

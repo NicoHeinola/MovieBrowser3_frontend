@@ -4,6 +4,8 @@ import type { WritableComputedRef } from 'vue';
 import { computed } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
+import { getTabParam } from '@/utils/common/route/getTabParam';
+
 /** What `useRouteTab` returns. */
 export interface RouteTab<T extends string> {
   /** The open tab, for `v-model`. */
@@ -31,9 +33,9 @@ export const useRouteTab = <T extends string = string>(): RouteTab<T> => {
       return (tabs.find((pageTab) => pageTab.value === value) ?? tabs[0])?.value as T;
     },
     set: (value) => {
-      // The default tab has no URL segment, so every tab has one URL. The query stays, so a search survives a switch.
+      // The query stays, so a search survives a switch.
       void router.replace({
-        params: { ...route.params, tab: value === tabs[0]?.value ? '' : value },
+        params: { ...route.params, tab: getTabParam(tabs, value) },
         query: route.query,
       });
     },

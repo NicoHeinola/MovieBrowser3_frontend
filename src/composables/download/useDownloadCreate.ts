@@ -1,11 +1,13 @@
 import type { CreateDownloadRequest } from '@/interfaces/api/requests/CreateDownloadRequest';
 import type { ApiErrorResponse } from '@/interfaces/api/responses/ApiErrorResponse';
+import { useQueryClient } from '@tanstack/vue-query';
 import { isAxiosError } from 'axios';
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
 import { ApiErrorCode } from '@/enums/common/api/ApiErrorCode';
+import { DownloadQueryKey } from '@/enums/download/downloadQueryKey';
 import { downloadService } from '@/services/download/downloadService';
 import { isApiErrorCode } from '@/utils/common/api/isApiErrorCode';
 
@@ -32,6 +34,7 @@ const getExistingDownloadId = (error: unknown): number | null => {
 export const useDownloadCreate = () => {
   const isCreating = ref<boolean>(false);
 
+  const queryClient = useQueryClient();
   const { showAPIErrorSnackbar } = useCommonSnackbar();
   const { retryDownload } = useDownloadRetry();
   const { t } = useI18n();
@@ -46,6 +49,9 @@ export const useDownloadCreate = () => {
 
     try {
       const download = await downloadService.create(request);
+
+      // It fetches its file list now, which counts as active
+      void queryClient.invalidateQueries({ queryKey: [DownloadQueryKey.ActiveDownloadCount] });
 
       return download.id;
     } catch (error: unknown) {

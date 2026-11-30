@@ -1,12 +1,19 @@
+import { QueryClient } from '@tanstack/vue-query';
 import { AxiosError } from 'axios';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { DownloadQueryKey } from '@/enums/download/downloadQueryKey';
 import { downloadService } from '@/services/download/downloadService';
 import { useDownloadCreate } from '../useDownloadCreate';
 
 const snackbar = { showAPIErrorSnackbar: vi.fn() };
 const retryDownload = vi.fn();
+let queryClient: QueryClient;
 
+vi.mock('@tanstack/vue-query', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  useQueryClient: () => queryClient,
+}));
 vi.mock('vue-i18n', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   useI18n: () => ({ t: (key: string) => key }),
@@ -28,6 +35,7 @@ const createExistsError = (): AxiosError =>
 describe('useDownloadCreate', () => {
   beforeEach(() => {
     vi.resetAllMocks();
+    queryClient = new QueryClient();
   });
 
   it('adds a new torrent without going over it', async () => {
@@ -35,6 +43,15 @@ describe('useDownloadCreate', () => {
 
     expect(await useDownloadCreate().createDownload({ magnet_url: 'magnet:' })).toBe(3);
     expect(retryDownload).not.toHaveBeenCalled();
+  });
+
+  it('reads the active download count again after adding a torrent', async () => {
+    vi.mocked(downloadService.create).mockResolvedValue({ id: 3 } as never);
+    const invalidateQueries = vi.spyOn(queryClient, 'invalidateQueries');
+
+    await useDownloadCreate().createDownload({ magnet_url: 'magnet:' });
+
+    expect(invalidateQueries).toHaveBeenCalledWith({ queryKey: [DownloadQueryKey.ActiveDownloadCount] });
   });
 
   it('checks a torrent again that was added before', async () => {

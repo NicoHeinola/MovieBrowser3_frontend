@@ -2,6 +2,7 @@
 import type { NavigationLinkItem } from './navigationLinkItem';
 
 import { ref } from 'vue';
+import { useRouter } from 'vue-router';
 
 import { captureComponentEl } from '@/utils/common/vue/captureComponentEl';
 
@@ -12,8 +13,12 @@ const props = defineProps<{
   links: NavigationLinkItem[];
 }>();
 
+const router = useRouter();
+
 const linkEls = ref<HTMLElement[]>([]);
 const linkRouteNames = props.links.map((link) => link.routeName);
+/** Each link's page tabs, from its route, for the link's hover menu. Routes are fixed, so they are read once. */
+const linkTabs = props.links.map((link) => router.resolve({ name: link.routeName }).meta.tabs ?? []);
 </script>
 
 <template>
@@ -22,6 +27,8 @@ const linkRouteNames = props.links.map((link) => link.routeName);
       :icon="link.icon"
       :label="link.label"
       :route-name="link.routeName"
+      :tab-badges="link.tabBadges"
+      :tabs="linkTabs[index]"
       :ref="(el) => captureComponentEl(linkEls, el, index)"
     />
   </v-list-item>

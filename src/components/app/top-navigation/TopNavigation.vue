@@ -13,6 +13,7 @@ import { ShowSearchMenu } from '@/components/show/show-search-menu';
 import { SurpriseButton } from '@/components/show/surprise-button';
 import { UpdateNotice } from '@/components/version/update-notice';
 import { useConfirmDialog } from '@/composables/common/dialog/useConfirmDialog';
+import { useActiveDownloadCount } from '@/composables/download/useActiveDownloadCount';
 import { TOP_NAVIGATION_HEIGHT } from '@/data/common/layout/topNavigationHeight';
 import { useAuthStore } from '@/stores/auth/useAuthStore';
 import { useShowDrawerStore } from '@/stores/show/useShowDrawerStore';
@@ -36,16 +37,23 @@ const authenticatedLinks = computed<NavigationLinkItem[]>(() => [
   { label: t('nav.search'), routeName: 'authenticated-search', icon: 'mdi-magnify' },
 ]);
 
+const isInAdminArea = computed<boolean>(() => String(route.name ?? '').startsWith('admin-'));
+/** Read only in the admin area, where the Torrents link shows it. */
+const activeDownloadCount = useActiveDownloadCount(isInAdminArea);
+
 const adminLinks = computed<NavigationLinkItem[]>(() => [
   { label: t('nav.dashboard'), routeName: 'admin-dashboard', icon: 'mdi-view-dashboard' },
   { label: t('nav.shows'), routeName: 'admin-shows', icon: 'mdi-movie-edit' },
-  { label: t('nav.torrents'), routeName: 'admin-torrents', icon: 'mdi-magnet' },
+  {
+    label: t('nav.torrents'),
+    routeName: 'admin-torrents',
+    icon: 'mdi-magnet',
+    tabBadges: { downloads: activeDownloadCount.value },
+  },
   { label: t('nav.homePage'), routeName: 'admin-home-page', icon: 'mdi-home-edit' },
   { label: t('nav.websites'), routeName: 'admin-websites', icon: 'mdi-web' },
   { label: t('nav.settings'), routeName: 'admin-settings', icon: 'mdi-cog' },
 ]);
-
-const isInAdminArea = computed<boolean>(() => String(route.name ?? '').startsWith('admin-'));
 
 const logout = async (): Promise<void> => {
   const isConfirmed = await confirm({

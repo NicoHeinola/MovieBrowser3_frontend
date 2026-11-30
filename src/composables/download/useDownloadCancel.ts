@@ -42,8 +42,9 @@ export const useDownloadCancel = () => {
 
     showSuccessSnackbar(successMessage);
 
-    // Only the list: the show editor's own query of this download would now get a 404
+    // Only the list and the count: the show editor's own query of this download would now get a 404
     await queryClient.invalidateQueries({ queryKey: [DownloadQueryKey.AdminDownloads] });
+    await queryClient.invalidateQueries({ queryKey: [DownloadQueryKey.ActiveDownloadCount] });
 
     // It can have removed episodes. Only marked stale: no page that cancels shows a list of shows, and the show editor
     // loads its show again itself

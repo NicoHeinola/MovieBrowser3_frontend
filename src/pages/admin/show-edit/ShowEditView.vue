@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Download } from '@/interfaces/api/models/Download';
 import type { ShowTemplate } from '@/interfaces/api/models/ShowTemplate';
+import { useQueryClient } from '@tanstack/vue-query';
 import { useEventListener } from '@vueuse/core';
 import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -36,6 +37,7 @@ const templateUrl = ref<string>('');
 /** Whether the user has left the page, so a template that finishes loading afterwards isn't filled in. */
 let hasLeftPage = false;
 
+const queryClient = useQueryClient();
 const route = useRoute();
 const router = useRouter();
 const { confirm } = useConfirmDialog();
@@ -148,9 +150,10 @@ const saveShow = async (): Promise<void> => {
     return;
   }
 
-  // A download's status follows its picks, which the save just sent
+  // A download's status follows its picks, which the save just sent: picks start it, so the active count changes too
   if (downloadIds.value.length > 0) {
     void downloadsQuery.refetch();
+    void queryClient.invalidateQueries({ queryKey: [DownloadQueryKey.ActiveDownloadCount] });
   }
 
   // The downloads stay in the URL, so more of their files can still be picked

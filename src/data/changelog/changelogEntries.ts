@@ -66,6 +66,14 @@ export const changelogEntries: ChangelogEntry[] = [
         ],
       },
       {
+        type: ChangelogChangeType.Added,
+        text: "Hovering a link in the admin area lists its page's tabs, to open one straight away.",
+      },
+      {
+        type: ChangelogChangeType.Added,
+        text: 'The Torrents link shows a dot while downloads are moving, and its Downloads tab shows how many.',
+      },
+      {
         type: ChangelogChangeType.Changed,
         text: 'The admin area has 6 links instead of 8, and each page holds one subject.',
         details: [
