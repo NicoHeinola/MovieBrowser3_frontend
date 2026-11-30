@@ -9,7 +9,7 @@ import { userSearchFilterDefinitions } from './userSearchFilterDefinitions';
 import { userSortOptions } from './userSortOptions';
 
 /**
- * Debounced, paginated user search for the admin users page, kept in the URL query.
+ * Debounced, paginated user search for the Users tab of the Settings page, kept in the URL query.
  *
  * @returns The search input, filter, sort and page refs, the query, and the users.
  */

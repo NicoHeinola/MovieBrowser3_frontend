@@ -36,6 +36,7 @@ pnpm-debug.log*
 
 *.d.ts
 !env.d.ts
+!src/router/routeMeta.d.ts
 
 node_modules/
 

@@ -3,9 +3,9 @@ import type { Show } from '@/interfaces/api/models/Show';
 
 import { useStorage } from '@vueuse/core';
 import { useI18n } from 'vue-i18n';
-import { CollapsibleSection } from '@/components/common/collapsible-section';
 import { getPrimaryTitle } from '@/utils/show/getPrimaryTitle';
 import { SHOW_LINK_TYPE_ICONS } from '@/utils/show/showLinkTypeIcons';
+import CollapsibleSection from './CollapsibleSection.vue';
 
 const { t } = useI18n();
 

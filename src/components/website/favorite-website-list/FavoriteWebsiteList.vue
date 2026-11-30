@@ -36,12 +36,8 @@ const props = defineProps<{
     </v-col>
   </v-row>
 
+  <!-- No link to the Websites page: the section's "All websites" button already goes there. -->
   <div class="d-flex" v-else>
-    <v-alert class="flex-0-1" type="info">
-      {{ t('website.noFavorites') }}
-      <template #append>
-        <v-btn :to="{ name: 'admin-websites' }" color="info" size="small" variant="text">{{ t('nav.websites') }}</v-btn>
-      </template>
-    </v-alert>
+    <v-alert class="flex-0-1" type="info">{{ t('website.noFavorites') }}</v-alert>
   </div>
 </template>

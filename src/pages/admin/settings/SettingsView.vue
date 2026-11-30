@@ -1,67 +1,31 @@
 <script setup lang="ts">
-import { onMounted } from 'vue';
-import { useI18n } from 'vue-i18n';
-
 import { BackupManager } from '@/components/backup/backup-manager';
 import { PageBackground } from '@/components/common/page-background';
 import { PageContainer } from '@/components/common/page-container';
+import { PageTabs, useRouteTab } from '@/components/common/page-tabs';
 import { DownloadClientSettings } from '@/components/download/download-client-settings';
-import { DefaultMediaSection } from '@/components/home-banner/default-media-section';
+import { UserBrowser } from '@/components/user/user-browser';
 import { VideoFileCheck } from '@/components/video-file/video-file-check';
 import { VideoSettings } from '@/components/video-file/video-settings';
-import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
-import { useStoredTab } from '@/composables/common/tab/useStoredTab';
-import { useSettingStore } from '@/stores/setting/useSettingStore';
-import { SettingsTab } from './SettingsTab';
+import { useFreshSettings } from '@/composables/setting/useFreshSettings';
+import { NARROW_COLUMN } from '@/data/common/layout/narrowColumn';
 
-const { showAPIErrorSnackbar } = useCommonSnackbar();
-const settingStore = useSettingStore();
-const { t } = useI18n();
+const { tab } = useRouteTab<'videos' | 'download-client' | 'backups' | 'users'>();
 
-/** The last tab used opens next time. */
-const tab = useStoredTab<SettingsTab>('settingsTab', [
-  SettingsTab.Videos,
-  SettingsTab.Downloads,
-  SettingsTab.HomeBanner,
-  SettingsTab.Backups,
-]);
-
-const loadSettings = async (): Promise<void> => {
-  try {
-    // Fresh on every visit: a video base folder move or another tab may have changed them since they were cached.
-    await settingStore.reloadSettings();
-  } catch (error: unknown) {
-    showAPIErrorSnackbar(error);
-  }
-};
-
-onMounted(() => {
-  void loadSettings();
-});
+useFreshSettings();
 </script>
 
 <template>
   <page-background />
 
   <page-container class="mb-12">
-    <v-row class="mb-4" justify="center">
-      <v-col cols="auto">
-        <v-tabs v-model="tab">
-          <v-tab :value="SettingsTab.Videos" prepend-icon="mdi-filmstrip">{{ t('settings.videosTab') }}</v-tab>
-          <v-tab :value="SettingsTab.Downloads" prepend-icon="mdi-download">{{ t('settings.downloadsSection') }}</v-tab>
-          <v-tab :value="SettingsTab.HomeBanner" prepend-icon="mdi-image-outline">
-            {{ t('settings.homeBannerTab') }}
-          </v-tab>
-          <v-tab :value="SettingsTab.Backups" prepend-icon="mdi-database-outline">{{ t('backup.section') }}</v-tab>
-        </v-tabs>
-      </v-col>
-    </v-row>
+    <page-tabs />
 
     <!--
       Every tab stays mounted, so unsaved fields survive a switch and a run that ends in another tab is reported. The
       gap also sets the space above a row, so it is the same on each, or the content would jump between tabs.
     -->
-    <v-row gap="48" v-show="tab === SettingsTab.Videos">
+    <v-row gap="48" v-show="tab === 'videos'">
       <v-col cols="12" lg="6">
         <video-settings />
       </v-col>
@@ -70,19 +34,23 @@ onMounted(() => {
       </v-col>
     </v-row>
 
-    <v-row gap="48" justify="center" v-show="tab === SettingsTab.Downloads">
-      <v-col cols="12" lg="8">
+    <v-row gap="48" justify="center" v-show="tab === 'download-client'">
+      <v-col v-bind="NARROW_COLUMN">
         <download-client-settings />
       </v-col>
     </v-row>
 
-    <v-row gap="48" v-show="tab === SettingsTab.HomeBanner">
-      <default-media-section is-video />
-      <default-media-section />
+    <v-row gap="48" justify="center" v-show="tab === 'backups'">
+      <v-col v-bind="NARROW_COLUMN">
+        <backup-manager />
+      </v-col>
     </v-row>
 
-    <v-row gap="48" v-show="tab === SettingsTab.Backups">
-      <backup-manager />
+    <!-- The user search keeps its state in the URL query, the only search on this page. -->
+    <v-row gap="48" v-show="tab === 'users'">
+      <v-col cols="12">
+        <user-browser />
+      </v-col>
     </v-row>
   </page-container>
 </template>

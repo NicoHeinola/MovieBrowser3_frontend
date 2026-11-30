@@ -1,27 +1,26 @@
 <script setup lang="ts">
-import { ref, useTemplateRef } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { useRouter } from 'vue-router';
 import { PageBackground } from '@/components/common/page-background';
 import { PageContainer } from '@/components/common/page-container';
+import { PageTabs, useRouteTab } from '@/components/common/page-tabs';
 import { ShowBrowser } from '@/components/show/show-browser';
 import { TagManager } from '@/components/tag/tag-manager';
 import { TagType } from '@/enums/tag/TagType';
 
+const router = useRouter();
+const { tab } = useRouteTab<'shows' | 'categories' | 'link-tags'>();
 const { t } = useI18n();
 
-/** The open tab: the shows, or the tags their seasons' and movies' links share. */
-const tab = ref<'shows' | 'link-tags'>('shows');
-/** Not named `showBrowser`: the template would resolve `<show-browser>` to that binding instead of the component. */
-const browser = useTemplateRef<InstanceType<typeof ShowBrowser>>('browser');
-
 /**
- * Lists the shows with a link that has a tag, from its count in the link tags table.
+ * Lists the shows with a tag, from its count in a tags table. The URL carries the filter, so the shows tab shows only
+ * them, and Back returns to the tags.
+ * @param param - The shows filter's URL param, such as `category`.
  * @param tagId - The tag id.
- * @returns void
+ * @returns Nothing.
  */
-const showShowsWithLinkTag = (tagId: number): void => {
-  browser.value?.showShowsWithLinkTag(tagId);
-  tab.value = 'shows';
+const showShowsWithTag = async (param: 'category' | 'link_tag', tagId: number): Promise<void> => {
+  await router.push({ name: 'admin-shows', params: { tab: '' }, query: { [param]: String(tagId) } });
 };
 </script>
 
@@ -29,20 +28,21 @@ const showShowsWithLinkTag = (tagId: number): void => {
   <page-background />
 
   <page-container class="mb-12">
-    <v-row class="mb-4" justify="center">
-      <v-col cols="auto">
-        <v-tabs v-model="tab">
-          <v-tab prepend-icon="mdi-movie-edit" value="shows">{{ t('nav.shows') }}</v-tab>
-          <v-tab prepend-icon="mdi-tag-multiple-outline" value="link-tags">{{ t('show.entryLinkTags') }}</v-tab>
-        </v-tabs>
-      </v-col>
-    </v-row>
+    <page-tabs />
 
     <div v-show="tab === 'shows'">
-      <show-browser ref="browser" />
+      <show-browser />
+    </div>
+    <div v-show="tab === 'categories'">
+      <!-- A delete also deletes the category's Home section, and a rename shows in the section list -->
+      <tag-manager
+        :delete-note="t('categories.deleteNote')"
+        :type="TagType.Show"
+        @click:count="showShowsWithTag('category', $event)"
+      />
     </div>
     <div v-show="tab === 'link-tags'">
-      <tag-manager :type="TagType.ShowEntryLink" @click:count="showShowsWithLinkTag" />
+      <tag-manager :type="TagType.ShowEntryLink" @click:count="showShowsWithTag('link_tag', $event)" />
     </div>
   </page-container>
 </template>

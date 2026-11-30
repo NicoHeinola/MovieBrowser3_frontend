@@ -1,26 +1,23 @@
 <script setup lang="ts">
-import { ref, useTemplateRef } from 'vue';
-import { useI18n } from 'vue-i18n';
+import { useRouter } from 'vue-router';
 import { PageBackground } from '@/components/common/page-background';
 import { PageContainer } from '@/components/common/page-container';
+import { PageTabs, useRouteTab } from '@/components/common/page-tabs';
 import { TagManager } from '@/components/tag/tag-manager';
 import { WebsiteBrowser } from '@/components/website/website-browser';
 import { TagType } from '@/enums/tag/TagType';
 
-const { t } = useI18n();
-
-const tab = ref<'websites' | 'tags'>('websites');
-/** Not named `websiteBrowser`: the template would resolve `<website-browser>` to that binding instead of the component. */
-const browser = useTemplateRef<InstanceType<typeof WebsiteBrowser>>('browser');
+const router = useRouter();
+const { tab } = useRouteTab<'websites' | 'tags'>();
 
 /**
- * Lists the websites using a tag, from its count in the tags table.
+ * Lists the websites using a tag, from its count in the tags table. The URL carries the filter, so the websites tab
+ * shows only them, and Back returns to the tags.
  * @param tagId - The tag id.
- * @returns void
+ * @returns Nothing.
  */
-const showWebsitesWithTag = (tagId: number): void => {
-  browser.value?.showWebsitesWithTag(tagId);
-  tab.value = 'websites';
+const showWebsitesWithTag = async (tagId: number): Promise<void> => {
+  await router.push({ name: 'admin-websites', params: { tab: '' }, query: { tag: String(tagId) } });
 };
 </script>
 
@@ -28,17 +25,10 @@ const showWebsitesWithTag = (tagId: number): void => {
   <page-background />
 
   <page-container class="mb-12">
-    <v-row class="mb-4" justify="center">
-      <v-col cols="auto">
-        <v-tabs v-model="tab">
-          <v-tab prepend-icon="mdi-web" value="websites">{{ t('nav.websites') }}</v-tab>
-          <v-tab prepend-icon="mdi-tag-multiple-outline" value="tags">{{ t('websites.tags') }}</v-tab>
-        </v-tabs>
-      </v-col>
-    </v-row>
+    <page-tabs />
 
     <div v-show="tab === 'websites'">
-      <website-browser ref="browser" />
+      <website-browser />
     </div>
     <div v-show="tab === 'tags'">
       <tag-manager :type="TagType.Website" @click:count="showWebsitesWithTag" />

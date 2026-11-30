@@ -51,7 +51,7 @@ describe('DashboardStats', () => {
       query: { has_missing_video_file: 'true' },
     });
     expect(links['dashboard.websites']).toEqual({ name: 'admin-websites' });
-    expect(links['dashboard.users']).toEqual({ name: 'admin-users' });
+    expect(links['dashboard.users']).toEqual({ name: 'admin-settings', params: { tab: 'users' } });
   });
 
   it('leaves the tiles without a matching filter plain', () => {

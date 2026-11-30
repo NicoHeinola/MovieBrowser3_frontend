@@ -4,7 +4,7 @@ paths:
   - 'src/composables/tag/**'
   - 'src/utils/tag/**'
   - 'src/enums/tag/**'
-  - 'src/pages/admin/categories/**'
+  - 'src/pages/admin/shows/**'
 ---
 
 # Tag Rules
@@ -12,7 +12,7 @@ paths:
 The backend keeps every kind of tag in one `tags` table with a `type` (`TagType`), behind one `/tags` API. The frontend has one copy of each tag piece, and each piece takes the `TagType`:
 
 - `tagService.list(type, query)` lists one type. The other calls take a tag id.
-- `tag-manager` is a whole tags tab: the search, the table (icon, rename, delete, counts), the add dialog and the paging. Its private part `TagTable` is not exported. A click on a count emits `click:count`: the page then lists what uses the tag, through its browser's exposed method (`showWebsitesWithTag`, `showShowsWithLinkTag`), or on another page (the Categories page opens the Shows page). After every add, change or delete it reloads the lists in `TAG_TYPE_RELATED_QUERY_KEYS`. For show tags those are the `ShowQueryKey` lists, the Home sections too.
+- `tag-manager` is a whole tags tab: the search, the table (icon, rename, delete, counts), the add dialog and the paging. Its private part `TagTable` is not exported. A click on a count emits `click:count`: the page then pushes its list tab with the tag's filter in the URL query (`?category=5`). The list's search reads the URL, and Back returns to the tags. After every add, change or delete it reloads the lists in `TAG_TYPE_RELATED_QUERY_KEYS`. For show tags those are the `ShowQueryKey` lists, the Home sections too.
 - `tag-edit-dialog` holds a tag's name and icon, for a new tag and a saved one. Its `save` prop keeps them: the tags table saves at once, a tag field makes a pending tag.
 - `tag-autocomplete` picks tags, with `multiple` for a list (websites, show categories) or without it for one tag (links, a Home section). Its `v-model` takes the caller's own shape, pending tags too: a `Tag[]`, or a `Tag | null` for one tag. A list without `multiple` holds at most one tag (links). A new name opens `tag-edit-dialog`, so a new tag gets its icon too. `disabledIds` shows tags that can't be picked. Items and chips show each tag's icon.
 - `useCreatePendingTags` creates a form's pending tags on save, once per name, and puts the saved tags in their place. The form then sends the ids of its tags.

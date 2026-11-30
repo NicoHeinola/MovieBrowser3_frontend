@@ -270,7 +270,6 @@
     "backgroundRemoved": "Background removed.",
     "videoRemoved": "Video removed.",
     "videosTab": "Videos",
-    "homeBannerTab": "Home banner",
     "videosTitle": "Default banner videos",
     "videosSubtitle": "Played at random in the home page banner, before any background.",
     "backgroundsTitle": "Default banner backgrounds",
@@ -281,7 +280,7 @@
     "removeVideoConfirm": "Remove this default banner video?\n\n{url}",
     "favoritesLink": "Websites",
     "openSetup": "Run setup again",
-    "downloadsSection": "Downloads",
+    "downloadsSection": "Download client",
     "downloadsSectionSubtitle": "qBittorrent downloads torrents into your shows.",
     "qbittorrentUrl": "qBittorrent address",
     "qbittorrentUrlHint": "The address of qBittorrent's Web UI. Turn it on in qBittorrent under Tools, Options, Web UI. Leave it empty to turn downloads off.",
@@ -310,14 +309,15 @@
     "saved": "Frontpage section saved successfully.",
     "orderSaved": "Frontpage order saved successfully.",
     "removeConfirm": "Are you sure you want to remove this category from the frontpage?",
-    "description": "Description"
+    "description": "Description",
+    "sectionsTab": "Sections",
+    "bannerTab": "Banner"
   },
   "nav": {
     "home": "Home",
     "search": "Search",
     "dashboard": "Dashboard",
     "shows": "Shows",
-    "categories": "Categories",
     "websites": "Websites",
     "torrents": "Torrents",
     "users": "Users",
@@ -326,7 +326,8 @@
     "logoutConfirm": "Log out of your account?",
     "toggleAdmin": "Toggle Admin Area",
     "changelog": "Changelog",
-    "downloads": "Downloads"
+    "downloads": "Downloads",
+    "homePage": "Home page"
   },
   "sort": {
     "newest": "Newest",
@@ -477,11 +478,13 @@
         "trustedOnly": "Trusted only"
       },
       "searchPlaceholder": "Search on {host}, press Enter to open it",
-      "explanation": "nyaa can't be searched from here, so the search opens on nyaa in a new tab, with these filters and sort."
+      "explanation": "Results open on nyaa, in a new tab.",
+      "content": "Anime, music and more"
     },
     "openSite": "Open {site}",
     "nekobt": {
-      "searchPlaceholder": "Search anime torrents on nekoBT"
+      "searchPlaceholder": "Search anime torrents on nekoBT",
+      "content": "Anime"
     },
     "help": {
       "title": "What do the badges mean?",
@@ -551,7 +554,10 @@
     "openMagnet": "Open in your torrent client",
     "copyMagnet": "Copy magnet link",
     "downloadTorrentFile": "Download the .torrent file",
-    "noNekoBtPage": "nekoBT has no show page for this torrent"
+    "noNekoBtPage": "nekoBT has no show page for this torrent",
+    "searchTab": "Search",
+    "opensOnSite": "Opens in a new tab",
+    "sites": "Torrent sites"
   },
   "mal": {
     "searchTitle": "Search MyAnimeList",

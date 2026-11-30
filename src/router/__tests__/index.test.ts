@@ -18,7 +18,7 @@ vi.mock('@/services/setup/setupService', () => ({
 }));
 
 // The guard is under test, not the pages, so every route opens an empty component.
-vi.mock('@/pages/admin/users/UsersView.vue', () => ({ default: { render: () => null } }));
+vi.mock('@/pages/admin/settings/SettingsView.vue', () => ({ default: { render: () => null } }));
 vi.mock('@/pages/admin/setup/SetupView.vue', () => ({ default: { render: () => null } }));
 vi.mock('@/pages/authenticated/home/HomeView.vue', () => ({ default: { render: () => null } }));
 vi.mock('@/pages/authenticated/search/SearchView.vue', () => ({ default: { render: () => null } }));
@@ -56,7 +56,7 @@ describe('router setup redirect', () => {
     vi.mocked(setupService.get).mockResolvedValue(createStatus(null));
     logIn(true);
 
-    await router.push('/admin/users');
+    await router.push('/admin/settings/users');
 
     expect(router.currentRoute.value.name).toBe('admin-setup');
   });
@@ -65,9 +65,9 @@ describe('router setup redirect', () => {
     vi.mocked(setupService.get).mockResolvedValue(createStatus('2026-11-01T12:00:00.000000Z'));
     logIn(true);
 
-    await router.push('/admin/users');
+    await router.push('/admin/settings/users');
 
-    expect(router.currentRoute.value.name).toBe('admin-users');
+    expect(router.currentRoute.value.name).toBe('admin-settings');
   });
 
   it('never sends a non-admin to the setup wizard', async () => {
@@ -80,7 +80,7 @@ describe('router setup redirect', () => {
     vi.mocked(setupService.get).mockRejectedValue(new Error('Request failed with status code 404'));
     logIn(true);
 
-    await router.push('/admin/users');
+    await router.push('/admin/settings/users');
     await router.push('/');
 
     expect(router.currentRoute.value.name).toBe('authenticated-home');
@@ -96,7 +96,7 @@ describe('router setup redirect', () => {
     });
     logIn(true);
 
-    await router.push('/admin/users').catch(() => undefined);
+    await router.push('/admin/settings/users').catch(() => undefined);
 
     expect(useSetupStore().isSkipped).toBe(false);
 
@@ -106,5 +106,30 @@ describe('router setup redirect', () => {
     await router.push('/');
 
     expect(router.currentRoute.value.name).toBe('admin-setup');
+  });
+});
+
+describe('router tabs', () => {
+  it('takes every tab but the default as the tab param', () => {
+    const tabbedRoutes = router.getRoutes().filter((route) => route.meta.tabs);
+
+    expect(tabbedRoutes.length).toBeGreaterThan(0);
+
+    for (const route of tabbedRoutes) {
+      const values = (route.meta.tabs ?? []).slice(1).map((tab) => tab.value);
+
+      expect(route.path).toMatch(new RegExp(String.raw`/:tab\(${values.join(String.raw`\|`)}\)\?$`));
+    }
+  });
+
+  it('opens a tab from the URL path', () => {
+    const route = router.resolve('/admin/settings/users');
+
+    expect(route.name).toBe('admin-settings');
+    expect(route.params.tab).toBe('users');
+  });
+
+  it('matches no page for an unknown tab', () => {
+    expect(router.resolve('/admin/settings/gone').matched).toHaveLength(0);
   });
 });

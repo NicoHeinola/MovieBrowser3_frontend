@@ -79,7 +79,7 @@ const tiles = computed<DashboardStatTile[]>(() => [
     icon: 'mdi-account-group',
     color: 'secondary',
     value: props.stats?.users_count ?? null,
-    to: { name: 'admin-users' },
+    to: { name: 'admin-settings', params: { tab: 'users' } },
   },
 ]);
 

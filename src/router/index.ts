@@ -57,11 +57,16 @@ const router = createRouter({
       component: () => import('@/pages/admin/dashboard/DashboardView.vue'),
     },
     {
-      path: '/admin/shows',
+      path: '/admin/shows/:tab(categories|link-tags)?',
       name: 'admin-shows',
       meta: {
         requiresAuth: true,
         requiresAdmin: true,
+        tabs: [
+          { value: 'shows', titleKey: 'nav.shows', icon: 'mdi-movie-edit' },
+          { value: 'categories', titleKey: 'categories.title', icon: 'mdi-shape' },
+          { value: 'link-tags', titleKey: 'show.entryLinkTags', icon: 'mdi-tag-multiple-outline' },
+        ],
       },
       component: () => import('@/pages/admin/shows/ShowsView.vue'),
     },
@@ -86,56 +91,56 @@ const router = createRouter({
       component: () => import('@/pages/admin/show-edit/ShowEditView.vue'),
     },
     {
-      path: '/admin/categories',
-      name: 'admin-categories',
+      path: '/admin/home-page/:tab(sections)?',
+      name: 'admin-home-page',
       meta: {
         requiresAuth: true,
         requiresAdmin: true,
+        tabs: [
+          { value: 'banner', titleKey: 'frontpage.bannerTab', icon: 'mdi-image-outline' },
+          { value: 'sections', titleKey: 'frontpage.sectionsTab', icon: 'mdi-view-agenda-outline' },
+        ],
       },
-      component: () => import('@/pages/admin/categories/CategoriesView.vue'),
+      component: () => import('@/pages/admin/home-page/HomePageView.vue'),
     },
     {
-      path: '/admin/websites',
+      path: '/admin/websites/:tab(tags)?',
       name: 'admin-websites',
       meta: {
         requiresAuth: true,
         requiresAdmin: true,
+        tabs: [
+          { value: 'websites', titleKey: 'nav.websites', icon: 'mdi-web' },
+          { value: 'tags', titleKey: 'websites.tags', icon: 'mdi-tag-multiple-outline' },
+        ],
       },
       component: () => import('@/pages/admin/websites/WebsitesView.vue'),
     },
     {
-      path: '/admin/torrents',
+      path: '/admin/torrents/:tab(downloads)?',
       name: 'admin-torrents',
       meta: {
         requiresAuth: true,
         requiresAdmin: true,
+        tabs: [
+          { value: 'search', titleKey: 'torrents.searchTab', icon: 'mdi-magnify' },
+          { value: 'downloads', titleKey: 'nav.downloads', icon: 'mdi-download-multiple' },
+        ],
       },
       component: () => import('@/pages/admin/torrents/TorrentsView.vue'),
     },
     {
-      path: '/admin/downloads',
-      name: 'admin-downloads',
-      meta: {
-        requiresAuth: true,
-        requiresAdmin: true,
-      },
-      component: () => import('@/pages/admin/downloads/DownloadsView.vue'),
-    },
-    {
-      path: '/admin/users',
-      name: 'admin-users',
-      meta: {
-        requiresAuth: true,
-        requiresAdmin: true,
-      },
-      component: () => import('@/pages/admin/users/UsersView.vue'),
-    },
-    {
-      path: '/admin/settings',
+      path: '/admin/settings/:tab(download-client|backups|users)?',
       name: 'admin-settings',
       meta: {
         requiresAuth: true,
         requiresAdmin: true,
+        tabs: [
+          { value: 'videos', titleKey: 'settings.videosTab', icon: 'mdi-filmstrip' },
+          { value: 'download-client', titleKey: 'settings.downloadsSection', icon: 'mdi-download' },
+          { value: 'backups', titleKey: 'backup.section', icon: 'mdi-database-outline' },
+          { value: 'users', titleKey: 'nav.users', icon: 'mdi-account-group' },
+        ],
       },
       component: () => import('@/pages/admin/settings/SettingsView.vue'),
     },

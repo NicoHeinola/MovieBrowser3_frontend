@@ -13,8 +13,7 @@ import { websiteSortOptions } from './websiteSortOptions';
 /**
  * Debounced, paginated website search for the admin websites page, kept in the URL query.
  *
- * @returns The search input, filter, sort and page refs, the query, the websites, `includedTagIds`, `toggleTag` and
- * `showOnlyTag`.
+ * @returns The search input, filter, sort and page refs, the query, the websites, `includedTagIds` and `toggleTag`.
  */
 export const useWebsiteSearch = () => {
   const { routeQuery, ...filterOptions } = createSearchFilters<WebsiteSearchFilters>(
@@ -49,21 +48,11 @@ export const useWebsiteSearch = () => {
     filters.value = { tag: { included: toggleFilterValue(included, value, !included.includes(value)), excluded } };
   };
 
-  /**
-   * Filters on a single tag, replacing every other tag filter.
-   * @param tagId - The tag id.
-   * @returns void
-   */
-  const showOnlyTag = (tagId: number): void => {
-    filters.value = { tag: { included: [String(tagId)], excluded: [] } };
-  };
-
   return {
     ...search,
     filters,
     includedTagIds,
     toggleTag,
-    showOnlyTag,
     websites: items,
   };
 };

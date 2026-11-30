@@ -14,6 +14,8 @@ const APP_WIDE_COMMON_NAMESPACES = new Set<string>([
   '/src/components/common/confirm-dialog',
   // `vue.md` tells every table and long list to put its hover hints in one shared tooltip.
   '/src/components/common/shared-tooltip',
+  // The same for a menu that the rows of a table open: one shared menu, not a `v-menu` per row.
+  '/src/components/common/shared-menu',
 ]);
 
 /**

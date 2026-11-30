@@ -51,17 +51,6 @@ const editShow = async (show?: Show | null): Promise<void> => {
 };
 
 /**
- * Lists only the shows with a link that has a tag, clearing the search and the other filters.
- * @param tagId - The link tag id.
- * @returns void
- */
-const showShowsWithLinkTag = (tagId: number): void => {
-  searchInput.value = '';
-  clearFilters();
-  filters.value = { ...filters.value, linkTag: { included: [String(tagId)], excluded: [] } };
-};
-
-/**
  * Searches MyAnimeList and opens the show editor on a new show filled in from the picked anime's page.
  * @returns Nothing.
  */
@@ -72,10 +61,6 @@ const addShowFromMal = async (): Promise<void> => {
     await router.push({ name: 'admin-show-new', query: { template: anime.url } });
   }
 };
-
-defineExpose({
-  showShowsWithLinkTag,
-});
 </script>
 
 <template>

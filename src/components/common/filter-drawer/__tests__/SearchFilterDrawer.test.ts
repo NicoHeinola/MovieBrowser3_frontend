@@ -1,10 +1,10 @@
+import type { UserSearchFilters } from '@/components/user/user-browser/UserSearchFilters';
 import type { WebsiteSearchFilters } from '@/components/website/website-browser/WebsiteSearchFilters';
 import type { Tag } from '@/interfaces/api/models/Tag';
 import type { ChipsFilterValue } from '@/interfaces/common/search/ChipsFilterValue';
 import type { SearchFilterDefinition } from '@/interfaces/common/search/SearchFilterDefinition';
 import type { SearchFilterValue } from '@/interfaces/common/search/SearchFilterValue';
 import type { AdminShowSearchFilters } from '@/interfaces/show/AdminShowSearchFilters';
-import type { UserSearchFilters } from '@/pages/admin/users/UserSearchFilters';
 import type { Ref } from 'vue';
 import { QueryClient, VueQueryPlugin } from '@tanstack/vue-query';
 import { flushPromises, mount } from '@vue/test-utils';
@@ -15,13 +15,13 @@ import { createVuetify } from 'vuetify';
 import * as components from 'vuetify/components';
 import { VApp } from 'vuetify/components';
 
+import { userSearchFilterDefinitions } from '@/components/user/user-browser/userSearchFilterDefinitions';
 import { websiteSearchFilterDefinitions } from '@/components/website/website-browser/websiteSearchFilterDefinitions';
 import { adminShowSearchFilterDefinitions } from '@/data/show/adminShowSearchFilterDefinitions';
 import { showSearchFilterDefinitions } from '@/data/show/showSearchFilterDefinitions';
 import { SearchFilterType } from '@/enums/common/search/SearchFilterType';
 import { WatchStatus } from '@/enums/show/WatchStatus';
 import { TagType } from '@/enums/tag/TagType';
-import { userSearchFilterDefinitions } from '@/pages/admin/users/userSearchFilterDefinitions';
 import enMessages from '@/plugins/i18n/en.json';
 import { tagService } from '@/services/tag/tagService';
 import { MIXED_WATCH_STATUS } from '@/utils/show/watch-status/mixedWatchStatus';

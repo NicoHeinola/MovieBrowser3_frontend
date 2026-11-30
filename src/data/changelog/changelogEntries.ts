@@ -30,7 +30,7 @@ export const changelogEntries: ChangelogEntry[] = [
         type: ChangelogChangeType.Added,
         text: 'Downloads can be checked again at any time.',
         details: [
-          'A button on the Downloads page checks which files are really there, and starts what is missing.',
+          'A button in the Downloads tab checks which files are really there, and starts what is missing.',
           'Adding a torrent that was added before does the same, instead of only opening it.',
         ],
       },
@@ -60,10 +60,34 @@ export const changelogEntries: ChangelogEntry[] = [
         text: 'Categories work like the other tags.',
         details: [
           'The show editor and the Home section dialog can make a new category.',
-          'The Categories page lists them like the other tags tabs, with search, use counts and renaming.',
-          'A click on the use count of a category lists its shows on the Shows page.',
-          'Home sections have a tab of their own on the Categories page.',
+          'The Categories tab of the Shows page lists them like other tags, with search, use counts and renaming.',
+          'A click on the use count of a category lists its shows.',
           'The category filter shows how many shows have each category.',
+        ],
+      },
+      {
+        type: ChangelogChangeType.Changed,
+        text: 'The admin area has 6 links instead of 8, and each page holds one subject.',
+        details: [
+          'Categories are a tab of the Shows page.',
+          'The new Home page holds the default banner media and the Home sections.',
+          'Downloads are a tab of the Torrents page.',
+          'The download client and the users are tabs of the Settings page.',
+          'The torrent sites are a list beside the search, instead of tabs.',
+          'The open tab is in the address, so a reload, a link or Back opens the same tab.',
+        ],
+      },
+      {
+        type: ChangelogChangeType.Changed,
+        text: "The dashboard's note about having no favorite websites has no Websites button of its own.",
+      },
+      {
+        type: ChangelogChangeType.Changed,
+        text: 'The nekoBT results give the torrent names more room.',
+        details: [
+          'Seeders, leechers and downloads have icons as column titles, with the name in a hint.',
+          'Each row shows "Download into a show" and "Create a show from this", the rest is under "More options".',
+          'What the badges mean is a list beside the results, instead of a section above them.',
         ],
       },
       {

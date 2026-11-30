@@ -108,14 +108,6 @@ describe('useWebsiteSearch', () => {
     expect(filters.value.tag).toEqual({ included: ['3', '4'], excluded: ['2'] });
   });
 
-  it('replaces every tag filter when showing a single tag', async () => {
-    const { filters, showOnlyTag } = await setupSearch('/admin/websites?tag=1&exclude_tag=2');
-
-    showOnlyTag(3);
-
-    expect(filters.value.tag).toEqual({ included: ['3'], excluded: [] });
-  });
-
   it('keeps the tag filters in the URL query', async () => {
     const { toggleTag, router } = await setupSearch('/admin/websites?exclude_tag=3&sort=-created_at');
 

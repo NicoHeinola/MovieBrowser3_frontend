@@ -4,6 +4,7 @@ import type { DataTableHeader } from 'vuetify';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
+import { SharedMenu, useSharedMenu } from '@/components/common/shared-menu';
 import { SharedTooltip } from '@/components/common/shared-tooltip';
 import { useCopyText } from '@/composables/common/clipboard/useCopyText';
 import { useDialog } from '@/composables/common/dialog/useDialog';
@@ -28,8 +29,17 @@ const props = defineProps<{
 /** Backend sort, such as `-size`; clicking a column header changes it. */
 const sort = defineModel<string>('sort', { required: true });
 
+/** The count columns. Each header is an icon with a hint, so the name gets the room their titles took. */
+const COUNT_COLUMNS = [
+  { key: 'seeders', icon: 'mdi-arrow-up-bold', titleKey: 'torrents.seeders' },
+  { key: 'leechers', icon: 'mdi-arrow-down-bold', titleKey: 'torrents.leechers' },
+  { key: 'downloads', icon: 'mdi-check-all', titleKey: 'torrents.downloads' },
+] as const;
+
 const dialog = useDialog();
 const { copyText } = useCopyText();
+/** The menu of a row's other actions, one for every row. */
+const actionMenu = useSharedMenu<NekoBtTorrent>();
 const { locale, t } = useI18n();
 // `best` has no column, so no header shows as sorted while it's picked
 const { sortBy } = useDataTableSort(sort, {
@@ -41,14 +51,18 @@ const { sortBy } = useDataTableSort(sort, {
 });
 
 const headers = computed<DataTableHeader[]>(() => [
+  // The only column without a width: it gets the room the others leave.
   { title: t('torrents.name'), key: 'title', sortable: false },
   // Wide enough for the title and the sort arrow side by side, with room between neighbors
-  { title: t('torrents.size'), key: 'size_bytes', align: 'end', width: 120 },
+  { title: t('torrents.size'), key: 'size_bytes', align: 'end', width: 110 },
   { title: t('torrents.uploaded'), key: 'uploaded_at', align: 'end', width: 200 },
-  { title: t('torrents.seeders'), key: 'seeders', align: 'end', width: 120 },
-  { title: t('torrents.leechers'), key: 'leechers', align: 'end', width: 120 },
-  { title: t('torrents.downloads'), key: 'downloads', align: 'end', width: 130 },
-  { title: '', key: 'actions', align: 'end', sortable: false, width: 320 },
+  ...COUNT_COLUMNS.map((column): DataTableHeader => ({
+    title: t(column.titleKey),
+    key: column.key,
+    align: 'end',
+    width: 80,
+  })),
+  { title: '', key: 'actions', align: 'end', sortable: false, width: 150 },
 ]);
 
 /**
@@ -90,6 +104,17 @@ const copyMagnet = async (torrent: NekoBtTorrent): Promise<void> => {
       hover
       must-sort
     >
+      <template
+        v-for="column in COUNT_COLUMNS"
+        :key="column.key"
+        #[`header.${column.key}`]="{ column: header, isSorted, getSortIcon }"
+      >
+        <span :data-hint="t(column.titleKey)" class="d-inline-flex align-center ga-2">
+          <v-icon :icon="getSortIcon(header)" size="small" v-if="isSorted(header)" />
+          <v-icon :icon="column.icon" size="small" />
+        </span>
+      </template>
+
       <template #item.title="{ item }">
         <div class="d-flex flex-column ga-2 py-2">
           <a
@@ -146,7 +171,8 @@ const copyMagnet = async (torrent: NekoBtTorrent): Promise<void> => {
         <span class="text-medium-emphasis">{{ value }}</span>
       </template>
 
-      <!-- What the app does with the torrent first, then the nekoBT page, then the raw links for another client -->
+      <!-- What the app does with the torrent stays in the row. The nekoBT page and the raw links for another client are
+           in the shared menu. -->
       <template #item.actions="{ item }">
         <div class="d-flex justify-end ga-2">
           <v-btn
@@ -156,7 +182,7 @@ const copyMagnet = async (torrent: NekoBtTorrent): Promise<void> => {
             variant="text"
             @click="void openDownloadDialog(item)"
           />
-          <!-- Both need the show's nekoBT page. Without one they stay in place, disabled, so every row's buttons line up;
+          <!-- It needs the show's nekoBT page. Without one it stays in place, disabled, so every row's buttons line up;
                the hint sits on a wrapper, since a disabled button gets no hover. -->
           <span :data-hint="item.media_url ? t('torrents.createShow') : t('torrents.noNekoBtPage')">
             <!-- The new-show editor fills itself in from the show's nekoBT page -->
@@ -168,37 +194,12 @@ const copyMagnet = async (torrent: NekoBtTorrent): Promise<void> => {
               variant="text"
             />
           </span>
-          <span :data-hint="item.media_url ? t('torrents.openNekoBtPage') : t('torrents.noNekoBtPage')">
-            <v-btn
-              :disabled="!item.media_url"
-              :href="item.media_url ?? undefined"
-              icon="mdi-open-in-new"
-              rel="noopener"
-              size="small"
-              target="_blank"
-              variant="text"
-            />
-          </span>
           <v-btn
-            :data-hint="t('torrents.openMagnet')"
-            :href="item.magnet_url"
-            icon="mdi-magnet"
+            :data-hint="t('common.moreOptions')"
+            icon="mdi-dots-vertical"
             size="small"
             variant="text"
-          />
-          <v-btn
-            :data-hint="t('torrents.copyMagnet')"
-            icon="mdi-content-copy"
-            size="small"
-            variant="text"
-            @click="void copyMagnet(item)"
-          />
-          <v-btn
-            :data-hint="t('torrents.downloadTorrentFile')"
-            :href="item.torrent_url"
-            icon="mdi-file-download-outline"
-            size="small"
-            variant="text"
+            @click="actionMenu.toggle($event, item)"
           />
         </div>
       </template>
@@ -208,6 +209,31 @@ const copyMagnet = async (torrent: NekoBtTorrent): Promise<void> => {
       </template>
     </v-data-table-server>
   </shared-tooltip>
+
+  <shared-menu :menu="actionMenu" v-slot="{ item: torrent }">
+    <v-list>
+      <v-list-item
+        :disabled="!torrent.media_url"
+        :href="torrent.media_url ?? undefined"
+        :subtitle="torrent.media_url ? undefined : t('torrents.noNekoBtPage')"
+        :title="t('torrents.openNekoBtPage')"
+        prepend-icon="mdi-open-in-new"
+        rel="noopener"
+        target="_blank"
+      />
+      <v-list-item :href="torrent.magnet_url" :title="t('torrents.openMagnet')" prepend-icon="mdi-magnet" />
+      <v-list-item
+        :title="t('torrents.copyMagnet')"
+        prepend-icon="mdi-content-copy"
+        @click="void copyMagnet(torrent)"
+      />
+      <v-list-item
+        :href="torrent.torrent_url"
+        :title="t('torrents.downloadTorrentFile')"
+        prepend-icon="mdi-file-download-outline"
+      />
+    </v-list>
+  </shared-menu>
 </template>
 
 <style scoped lang="scss">

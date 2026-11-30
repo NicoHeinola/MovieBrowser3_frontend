@@ -8,12 +8,12 @@ import { useI18n } from 'vue-i18n';
 
 import { BaseForm } from '@/components/common/base-form';
 import { FormCard } from '@/components/common/form-card';
-import { SectionLabel } from '@/components/common/section-label';
+import { SideMenuLayout } from '@/components/common/side-menu-layout';
 import { TitledSection } from '@/components/common/titled-section';
 import { DownloadCard } from '@/components/download/download-card';
 import { DownloadProgress } from '@/components/download/download-progress';
 import { useScrollSpy } from '@/composables/common/scroll/useScrollSpy';
-import { TOP_NAVIGATION_HEIGHT } from '@/data/common/layout/topNavigationHeight';
+import { SIDE_MENU_STICKY_TOP } from '@/data/common/layout/sideMenuStickyTop';
 import { DownloadStatus } from '@/enums/download/DownloadStatus';
 import { getDownloadRate } from '@/utils/download/getDownloadRate';
 import { hasDownloadProgress } from '@/utils/download/hasDownloadProgress';
@@ -25,12 +25,6 @@ import ShowGeneralFormPart from './general/ShowGeneralFormPart.vue';
 import ShowLinksFormPart from './links/ShowLinksFormPart.vue';
 import ShowUiFormPart from './media/ShowUiFormPart.vue';
 import ShowEditorSectionNav from './ShowEditorSectionNav.vue';
-
-/**
- * Where the sticky table of contents and a section picked from it stop, in pixels from the top of the window: below
- * the fixed navigation bar, with a 24px gap.
- */
-const STICKY_TOP = TOP_NAVIGATION_HEIGHT + 24;
 
 const { downloads = [] } = defineProps<{
   /** The torrents whose files can be picked for episodes or whose progress the episodes show, newest first. */
@@ -60,7 +54,7 @@ const linksForm = useTemplateRef<InstanceType<typeof BaseForm>>('linksForm');
 const { t } = useI18n();
 const { activeSectionId, scrollToSection } = useScrollSpy(
   ['show-editor-general', 'show-editor-media', 'show-editor-entries', 'show-editor-links'],
-  STICKY_TOP,
+  SIDE_MENU_STICKY_TOP,
 );
 
 const sections = computed<ShowEditorSection[]>(() => [
@@ -159,7 +153,7 @@ const validate = async (): Promise<boolean> => {
 };
 
 /**
- * The line under a torrent's name while it downloads, like the Downloads page's speed and time left columns.
+ * The line under a torrent's name while it downloads, like the speed and time left columns of the Downloads tab.
  * @param download - The torrent.
  * @returns Such as "2.0 MB/s, 5:00 left", only the speed while qBittorrent can't tell the time, or nothing while it
  * doesn't download.
@@ -180,101 +174,96 @@ provide(showEditorDownloadsKey, editorDownloads);
 </script>
 
 <template>
-  <v-row>
-    <v-col class="d-none d-md-block" cols="12" lg="2" md="3">
-      <div :style="{ top: `${STICKY_TOP}px` }" class="position-sticky d-flex flex-column ga-4">
-        <section-label :title="t('showEditor.sections')" />
-        <show-editor-section-nav :active-id="activeSectionId" :sections="sections" @select="scrollToSection" />
-      </div>
-    </v-col>
+  <side-menu-layout :title="t('showEditor.sections')">
+    <template #menu>
+      <show-editor-section-nav :active-id="activeSectionId" :sections="sections" @select="scrollToSection" />
+    </template>
 
-    <v-col cols="12" lg="10" md="9">
-      <v-row gap="48">
-        <!-- On very wide screens the two short sections share a row, so the page doesn't stretch every field. -->
-        <titled-section
-          :icon="sectionsByKey.general.icon"
-          :icon-color="sectionsByKey.general.color"
-          :subtitle="sectionsByKey.general.subtitle"
-          :title="sectionsByKey.general.title"
-          xl="6"
-          id="show-editor-general"
-        >
-          <form-card>
-            <base-form v-model:is-valid="validity.general" id="show-general-form" ref="generalForm">
-              <show-general-form-part v-model:show="show" />
-            </base-form>
-          </form-card>
-        </titled-section>
+    <v-row gap="48">
+      <!-- On very wide screens the two short sections share a row, so the page doesn't stretch every field. -->
+      <titled-section
+        :icon="sectionsByKey.general.icon"
+        :icon-color="sectionsByKey.general.color"
+        :subtitle="sectionsByKey.general.subtitle"
+        :title="sectionsByKey.general.title"
+        xl="6"
+        id="show-editor-general"
+      >
+        <form-card>
+          <base-form v-model:is-valid="validity.general" id="show-general-form" ref="generalForm">
+            <show-general-form-part v-model:show="show" />
+          </base-form>
+        </form-card>
+      </titled-section>
 
-        <titled-section
-          :icon="sectionsByKey.media.icon"
-          :icon-color="sectionsByKey.media.color"
-          :subtitle="sectionsByKey.media.subtitle"
-          :title="sectionsByKey.media.title"
-          xl="6"
-          id="show-editor-media"
-        >
-          <form-card>
-            <base-form v-model:is-valid="validity.media" id="show-media-form" ref="mediaForm">
-              <show-ui-form-part v-model:show="show" />
-            </base-form>
-          </form-card>
-        </titled-section>
+      <titled-section
+        :icon="sectionsByKey.media.icon"
+        :icon-color="sectionsByKey.media.color"
+        :subtitle="sectionsByKey.media.subtitle"
+        :title="sectionsByKey.media.title"
+        xl="6"
+        id="show-editor-media"
+      >
+        <form-card>
+          <base-form v-model:is-valid="validity.media" id="show-media-form" ref="mediaForm">
+            <show-ui-form-part v-model:show="show" />
+          </base-form>
+        </form-card>
+      </titled-section>
 
-        <titled-section
-          :icon="sectionsByKey.entries.icon"
-          :icon-color="sectionsByKey.entries.color"
-          :subtitle="sectionsByKey.entries.subtitle"
-          :title="sectionsByKey.entries.title"
-          id="show-editor-entries"
-        >
-          <!-- The torrents still in use, like the settings page's status cards, with their progress like the Downloads
-               page. The icon outside says how to pick their files, or why one failed. -->
-          <div v-for="{ download } in openTorrents" class="d-flex align-center ga-4 mb-4" :key="download.id">
-            <v-icon
-              :icon="download.status === DownloadStatus.Failed ? 'mdi-alert-circle' : 'mdi-help-circle'"
-              v-tooltip:bottom="
-                download.status === DownloadStatus.Failed
-                  ? t(`download.errorCodes.${download.error_code}`)
-                  : t('download.pickFilesHint')
-              "
-            />
-            <download-card
-              :details="getTorrentDetails(download)"
-              :name="download.name"
-              :status="download.status"
-              class="flex-1-1"
-              is-one-line
-            >
-              <template #actions v-if="$slots['torrent-actions']">
-                <slot :download="download" name="torrent-actions" />
-              </template>
+      <titled-section
+        :icon="sectionsByKey.entries.icon"
+        :icon-color="sectionsByKey.entries.color"
+        :subtitle="sectionsByKey.entries.subtitle"
+        :title="sectionsByKey.entries.title"
+        id="show-editor-entries"
+      >
+        <!-- The torrents still in use, like the settings page's status cards, with their progress like the Downloads
+               tab. The icon outside says how to pick their files, or why one failed. -->
+        <div v-for="{ download } in openTorrents" class="d-flex align-center ga-4 mb-4" :key="download.id">
+          <v-icon
+            :icon="download.status === DownloadStatus.Failed ? 'mdi-alert-circle' : 'mdi-help-circle'"
+            v-tooltip:bottom="
+              download.status === DownloadStatus.Failed
+                ? t(`download.errorCodes.${download.error_code}`)
+                : t('download.pickFilesHint')
+            "
+          />
+          <download-card
+            :details="getTorrentDetails(download)"
+            :name="download.name"
+            :status="download.status"
+            class="flex-1-1"
+            is-one-line
+          >
+            <template #actions v-if="$slots['torrent-actions']">
+              <slot :download="download" name="torrent-actions" />
+            </template>
 
-              <download-progress :download="download" v-if="hasDownloadProgress(download)" />
-            </download-card>
-          </div>
+            <download-progress :download="download" v-if="hasDownloadProgress(download)" />
+          </download-card>
+        </div>
 
-          <form-card>
-            <base-form v-model:is-valid="validity.entries" id="show-entries-form" ref="entriesForm">
-              <show-entries-form-part v-model:show="show" />
-            </base-form>
-          </form-card>
-        </titled-section>
+        <form-card>
+          <base-form v-model:is-valid="validity.entries" id="show-entries-form" ref="entriesForm">
+            <show-entries-form-part v-model:show="show" />
+          </base-form>
+        </form-card>
+      </titled-section>
 
-        <titled-section
-          :icon="sectionsByKey.links.icon"
-          :icon-color="sectionsByKey.links.color"
-          :subtitle="sectionsByKey.links.subtitle"
-          :title="sectionsByKey.links.title"
-          id="show-editor-links"
-        >
-          <form-card>
-            <base-form v-model:is-valid="validity.links" id="show-links-form" ref="linksForm">
-              <show-links-form-part v-model:outgoing-links="show.outgoing_links" :show-id="show.id" />
-            </base-form>
-          </form-card>
-        </titled-section>
-      </v-row>
-    </v-col>
-  </v-row>
+      <titled-section
+        :icon="sectionsByKey.links.icon"
+        :icon-color="sectionsByKey.links.color"
+        :subtitle="sectionsByKey.links.subtitle"
+        :title="sectionsByKey.links.title"
+        id="show-editor-links"
+      >
+        <form-card>
+          <base-form v-model:is-valid="validity.links" id="show-links-form" ref="linksForm">
+            <show-links-form-part v-model:outgoing-links="show.outgoing_links" :show-id="show.id" />
+          </base-form>
+        </form-card>
+      </titled-section>
+    </v-row>
+  </side-menu-layout>
 </template>

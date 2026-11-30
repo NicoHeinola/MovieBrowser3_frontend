@@ -39,11 +39,9 @@ const authenticatedLinks = computed<NavigationLinkItem[]>(() => [
 const adminLinks = computed<NavigationLinkItem[]>(() => [
   { label: t('nav.dashboard'), routeName: 'admin-dashboard', icon: 'mdi-view-dashboard' },
   { label: t('nav.shows'), routeName: 'admin-shows', icon: 'mdi-movie-edit' },
-  { label: t('nav.categories'), routeName: 'admin-categories', icon: 'mdi-shape' },
-  { label: t('nav.websites'), routeName: 'admin-websites', icon: 'mdi-web' },
   { label: t('nav.torrents'), routeName: 'admin-torrents', icon: 'mdi-magnet' },
-  { label: t('nav.downloads'), routeName: 'admin-downloads', icon: 'mdi-download-multiple' },
-  { label: t('nav.users'), routeName: 'admin-users', icon: 'mdi-account-group' },
+  { label: t('nav.homePage'), routeName: 'admin-home-page', icon: 'mdi-home-edit' },
+  { label: t('nav.websites'), routeName: 'admin-websites', icon: 'mdi-web' },
   { label: t('nav.settings'), routeName: 'admin-settings', icon: 'mdi-cog' },
 ]);
 

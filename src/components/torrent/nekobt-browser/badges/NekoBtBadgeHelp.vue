@@ -1,17 +1,14 @@
 <script setup lang="ts">
 import type { NekoBtBadge as NekoBtBadgeStyle } from './NekoBtBadge';
-import { computed, ref } from 'vue';
+import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-import { CollapsibleSection } from '@/components/common/collapsible-section';
+import { SectionLabel } from '@/components/common/section-label';
 import { NekoBtLevel } from '@/enums/torrent/NekoBtLevel';
 import { NekoBtVideoCodec } from '@/enums/torrent/NekoBtVideoCodec';
 import { NekoBtVideoSource } from '@/enums/torrent/NekoBtVideoSource';
 import NekoBtBadge from './NekoBtBadge.vue';
 import { NEKOBT_BADGE_STYLES } from './nekoBtBadgeStyles';
-
-/** A one-time lookup, so it starts closed and stays out of the way. */
-const isOpen = ref<boolean>(false);
 
 const { t } = useI18n();
 
@@ -56,14 +53,15 @@ const groups = computed<{ titleKey: string; badges: (NekoBtBadgeStyle & { descri
 </script>
 
 <template>
-  <!-- The section's body is a row already, so the groups are its columns. -->
-  <collapsible-section v-model="isOpen" :title="t('torrents.help.title')">
-    <v-col v-for="group in groups" class="d-flex flex-column ga-2" cols="12" lg="3" md="6" :key="group.titleKey">
+  <!-- A legend beside the table: one group under the other, each badge with what it means. -->
+  <div class="d-flex flex-column ga-6">
+    <section-label :title="t('torrents.help.title')" />
+    <div v-for="group in groups" class="d-flex flex-column ga-2" :key="group.titleKey">
       <p class="text-label-large font-weight-bold">{{ t(group.titleKey) }}</p>
-      <div v-for="badge in group.badges" class="d-flex align-baseline ga-2" :key="badge.key">
+      <div v-for="badge in group.badges" class="d-flex flex-column align-start ga-2" :key="badge.key">
         <neko-bt-badge :badge="badge" />
         <span class="text-body-small text-medium-emphasis">{{ t(badge.descriptionKey) }}</span>
       </div>
-    </v-col>
-  </collapsible-section>
+    </div>
+  </div>
 </template>

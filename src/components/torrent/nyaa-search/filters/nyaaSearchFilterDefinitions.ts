@@ -5,7 +5,7 @@ import { SearchFilterType } from '@/enums/common/search/SearchFilterType';
 import { useNyaaCategoryOptions } from './useNyaaCategoryOptions';
 import { useNyaaTrustOptions } from './useNyaaTrustOptions';
 
-/** The nyaa tab's filters. Their `api` params are nyaa's own query params, and clearing picks "everything". */
+/** The nyaa search's filters. Their `api` params are nyaa's own query params, and clearing picks "everything". */
 export const nyaaSearchFilterDefinitions: SearchFilterDefinition<keyof NyaaSearchFilters>[] = [
   {
     key: 'category',

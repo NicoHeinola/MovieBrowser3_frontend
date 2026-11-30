@@ -15,9 +15,9 @@ import { nyaaMirrors } from './nyaaMirrors';
 import { nyaaSortOptions } from './nyaaSortOptions';
 
 /**
- * The nyaa tab's search. nyaa can't be searched from the app, so instead of listing results it opens the search on a
- * nyaa mirror in a new tab. The search term is the URL's `q`, which the other torrent tabs use too, so it carries
- * over between tabs and survives a reload. The mirror, sort and filters are remembered in this browser; the filters
+ * The nyaa site's search. nyaa can't be searched from the app, so instead of listing results it opens the search on
+ * a nyaa mirror in a new tab. The search term is the URL's `q`, which the other torrent sites use too, so it carries
+ * over between sites and survives a reload. The mirror, sort and filters are remembered in this browser; the filters
  * start on English-translated anime, which counts as an active filter, since clearing them searches every category.
  *
  * @returns The search term, the remembered `settings`, the picked `mirror`, the active filter count, `clearFilters`,

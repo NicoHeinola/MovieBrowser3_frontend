@@ -270,7 +270,6 @@
     "backgroundRemoved": "Tausta poistettu.",
     "videoRemoved": "Video poistettu.",
     "videosTab": "Videot",
-    "homeBannerTab": "Etusivun banneri",
     "videosTitle": "Bannerin oletusvideot",
     "videosSubtitle": "Toistetaan satunnaisesti etusivun bannerissa, ennen taustoja.",
     "backgroundsTitle": "Bannerin oletustaustat",
@@ -281,7 +280,7 @@
     "removeVideoConfirm": "Poistetaanko tämä bannerin oletusvideo?\n\n{url}",
     "favoritesLink": "Verkkosivut",
     "openSetup": "Käy käyttöönotto uudelleen",
-    "downloadsSection": "Lataukset",
+    "downloadsSection": "Latausohjelma",
     "downloadsSectionSubtitle": "qBittorrent lataa torrentit sarjoihisi.",
     "qbittorrentUrl": "qBittorrentin osoite",
     "qbittorrentUrlHint": "qBittorrentin Web UI:n osoite. Ota se käyttöön qBittorrentissa kohdasta Työkalut, Asetukset, Web UI. Jätä tyhjäksi, jos et halua latauksia.",
@@ -310,14 +309,15 @@
     "saved": "Etusivun osio tallennettu.",
     "orderSaved": "Etusivun järjestys tallennettu.",
     "removeConfirm": "Haluatko varmasti poistaa tämän kategorian etusivulta?",
-    "description": "Kuvaus"
+    "description": "Kuvaus",
+    "sectionsTab": "Osiot",
+    "bannerTab": "Banneri"
   },
   "nav": {
     "home": "Koti",
     "search": "Haku",
     "dashboard": "Hallintapaneeli",
     "shows": "Sarjat",
-    "categories": "Kategoriat",
     "websites": "Verkkosivut",
     "torrents": "Torrentit",
     "users": "Käyttäjät",
@@ -326,7 +326,8 @@
     "logoutConfirm": "Kirjaudutaanko ulos tililtä?",
     "toggleAdmin": "Vaihda ylläpitoalueen näkymää",
     "changelog": "Muutosloki",
-    "downloads": "Lataukset"
+    "downloads": "Lataukset",
+    "homePage": "Etusivu"
   },
   "sort": {
     "newest": "Uusin",
@@ -477,11 +478,13 @@
         "trustedOnly": "Vain luotetut"
       },
       "searchPlaceholder": "Hae sivustolta {host}, avaa Enterillä",
-      "explanation": "nyaata ei voi hakea täältä, joten haku aukeaa nyaaan uuteen välilehteen näillä suodattimilla ja järjestyksellä."
+      "explanation": "Tulokset aukeavat nyaassa, uudessa välilehdessä.",
+      "content": "Animea, musiikkia ja muuta"
     },
     "openSite": "Avaa {site}",
     "nekobt": {
-      "searchPlaceholder": "Hae animetorrentteja nekoBT:stä"
+      "searchPlaceholder": "Hae animetorrentteja nekoBT:stä",
+      "content": "Animea"
     },
     "help": {
       "title": "Mitä merkit tarkoittavat?",
@@ -551,7 +554,10 @@
     "openMagnet": "Avaa torrent-ohjelmassa",
     "copyMagnet": "Kopioi magnet-linkki",
     "downloadTorrentFile": "Lataa .torrent-tiedosto",
-    "noNekoBtPage": "nekoBT:ssä ei ole tämän torrentin sarjasivua"
+    "noNekoBtPage": "nekoBT:ssä ei ole tämän torrentin sarjasivua",
+    "searchTab": "Haku",
+    "opensOnSite": "Avautuu uuteen välilehteen",
+    "sites": "Torrent-sivustot"
   },
   "mal": {
     "searchTitle": "Hae MyAnimeLististä",

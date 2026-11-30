@@ -5,7 +5,6 @@ import { useI18n } from 'vue-i18n';
 import { SearchFilterDrawer } from '@/components/common/filter-drawer';
 import { FloatingPagination } from '@/components/common/floating-pagination';
 import { SearchToolbar } from '@/components/common/search-toolbar';
-import NekoBtBadgeHelp from './badges/NekoBtBadgeHelp.vue';
 import { nekoBtSearchFilterDefinitions } from './filters/nekoBtSearchFilterDefinitions';
 import { NEKOBT_URL } from './nekoBtUrl';
 import NekoBtTable from './table/NekoBtTable.vue';
@@ -38,8 +37,6 @@ const { t } = useI18n();
       />
     </template>
   </search-toolbar>
-
-  <neko-bt-badge-help />
 
   <v-row>
     <v-col cols="12">

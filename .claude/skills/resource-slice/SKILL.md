@@ -6,7 +6,7 @@ description: Adds or extends a backend resource end-to-end in the MovieBrowser3 
 # Resource Slice
 
 Reference slice: **show sections**. Before writing anything, read the files it touches so the output matches them:
-`interfaces/api/models/ShowSection.ts`, `interfaces/api/requests/{Create,Update}ShowSectionRequest.ts`, `services/show/showSectionService.ts`, `ShowQueryKey.AdminShowSections` in `enums/show/showQueryKey.ts`, `components/show/show-section-edit-dialog/*`, `pages/admin/categories/CategoriesView.vue`.
+`interfaces/api/models/ShowSection.ts`, `interfaces/api/requests/{Create,Update}ShowSectionRequest.ts`, `services/show/showSectionService.ts`, `ShowQueryKey.AdminShowSections` in `enums/show/showQueryKey.ts`, `components/show/show-section-edit-dialog/*`, `pages/admin/home-page/HomePageView.vue`.
 
 A new kind of name that the user puts on things (like categories, website tags or link tags) is no resource of its own: it is a `TagType` (see the `tags` rule).
 
@@ -41,8 +41,8 @@ A new kind of name that the user puts on things (like categories, website tags o
 
 ## 6. Route + Nav
 
-- Add a lazy route `admin-<names>` with `meta: { requiresAuth: true, requiresAdmin: true }` in `src/router/index.ts`.
-- Add an entry to `adminLinks` in `components/app/top-navigation/TopNavigation.vue` with an `mdi-*` icon.
+- Most resources belong to a subject that has an admin page already: add a tab to that page (its route's `meta.tabs` and `:tab` param), and put the list in a component the page shows in that tab.
+- Only a new subject gets a lazy route `admin-<names>` with `meta: { requiresAuth: true, requiresAdmin: true }` in `src/router/index.ts`, and an entry in `adminLinks` in `components/app/top-navigation/TopNavigation.vue` with an `mdi-*` icon.
 
 ## 7. Validate
 

@@ -3,6 +3,7 @@ import type { SortOption } from '@/interfaces/common/search/SortOption';
 
 import { useI18n } from 'vue-i18n';
 
+import { NARROW_COLUMN } from '@/data/common/layout/narrowColumn';
 import SortMenu from './SortMenu.vue';
 
 const { t } = useI18n();
@@ -51,7 +52,7 @@ const onEnter = (event: KeyboardEvent): void => {
 
 <template>
   <v-row justify="center">
-    <v-col class="d-flex ga-2 align-center" cols="12" lg="8" md="10" xl="6">
+    <v-col v-bind="NARROW_COLUMN" class="d-flex ga-2 align-center">
       <v-text-field
         v-model="search"
         :placeholder="props.placeholder ?? t('common.searchPlaceholder')"

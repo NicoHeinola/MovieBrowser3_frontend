@@ -6,7 +6,6 @@ import type { CombinedWatchStatus } from '@/utils/show/watch-status/CombinedWatc
 import { useStorage } from '@vueuse/core';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { CollapsibleSection } from '@/components/common/collapsible-section';
 import { SplitButton } from '@/components/common/split-button';
 import { MissingVideoFileChip } from '@/components/show/missing-video-file-chip';
 import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
@@ -16,6 +15,7 @@ import { isEpisodeVideoMissing } from '@/utils/show/video-file/isEpisodeVideoMis
 import { getCombinedWatchStatus } from '@/utils/show/watch-status/getCombinedWatchStatus';
 import { MIXED_WATCH_STATUS } from '@/utils/show/watch-status/mixedWatchStatus';
 import { getWebsiteHostname } from '@/utils/website/getWebsiteHostname';
+import CollapsibleSection from '../CollapsibleSection.vue';
 import { getEpisodeName } from './getEpisodeName';
 import { getWatchedEpisodeIds } from './getWatchedEpisodeIds';
 import ShowEntryPicker from './ShowEntryPicker.vue';

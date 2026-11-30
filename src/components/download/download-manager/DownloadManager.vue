@@ -3,9 +3,6 @@ import type { Download } from '@/interfaces/api/models/Download';
 
 import { useI18n } from 'vue-i18n';
 
-import { PageBackground } from '@/components/common/page-background';
-import { PageContainer } from '@/components/common/page-container';
-import { DownloadTable } from '@/components/download/download-table';
 import { useAPIQuery } from '@/composables/common/api/useAPIQuery';
 import { useDownloadCancel } from '@/composables/download/useDownloadCancel';
 import { useDownloadRetry } from '@/composables/download/useDownloadRetry';
@@ -15,6 +12,7 @@ import { downloadService } from '@/services/download/downloadService';
 import { getPollInterval } from '@/utils/common/query/getPollInterval';
 import { isDownloadActive } from '@/utils/download/isDownloadActive';
 import { isDownloadCompleted } from '@/utils/download/isDownloadCompleted';
+import DownloadTable from './DownloadTable.vue';
 import { isDownloadRetryable } from './isDownloadRetryable';
 
 /** How often the list is read again while a download moves, so its progress does too. */
@@ -27,7 +25,7 @@ const { t } = useI18n();
 const downloadsQuery = useAPIQuery<Download[]>({
   queryKey: [DownloadQueryKey.AdminDownloads],
   queryFn: async () => await downloadService.list(),
-  // Progress lives in qBittorrent: read it again while something moves, and fresh on every visit
+  // Progress lives in qBittorrent: read it again while something moves, and fresh each time the tab opens
   refetchInterval: (query) =>
     getPollInterval(
       query.state,
@@ -39,36 +37,32 @@ const downloadsQuery = useAPIQuery<Download[]>({
 </script>
 
 <template>
-  <page-background />
+  <v-row justify="center">
+    <v-col cols="12">
+      <download-table :downloads="downloadsQuery.data.value ?? []" :is-pending="downloadsQuery.isPending.value">
+        <template #actions="{ download }">
+          <v-btn
+            icon="mdi-refresh"
+            size="small"
+            variant="text"
+            @click="void retryDownload(download.id, t('download.retryStarted'))"
+            v-tooltip:bottom="download.status === DownloadStatus.Failed ? t('download.retry') : t('download.recheck')"
+            v-if="isDownloadRetryable(download)"
+          />
+          <v-btn
+            color="error"
+            icon="mdi-trash-can"
+            size="small"
+            variant="text"
+            @click="void cancelDownload(download)"
+            v-tooltip:bottom="isDownloadCompleted(download.status) ? t('download.remove') : t('download.cancel')"
+          />
+        </template>
 
-  <page-container class="mb-12">
-    <v-row justify="center">
-      <v-col cols="12" xl="10">
-        <download-table :downloads="downloadsQuery.data.value ?? []" :is-pending="downloadsQuery.isPending.value">
-          <template #actions="{ download }">
-            <v-btn
-              icon="mdi-refresh"
-              size="small"
-              variant="text"
-              @click="void retryDownload(download.id, t('download.retryStarted'))"
-              v-tooltip:bottom="download.status === DownloadStatus.Failed ? t('download.retry') : t('download.recheck')"
-              v-if="isDownloadRetryable(download)"
-            />
-            <v-btn
-              color="error"
-              icon="mdi-trash-can"
-              size="small"
-              variant="text"
-              @click="void cancelDownload(download)"
-              v-tooltip:bottom="isDownloadCompleted(download.status) ? t('download.remove') : t('download.cancel')"
-            />
-          </template>
-
-          <template #no-data>
-            {{ t('download.none') }}
-          </template>
-        </download-table>
-      </v-col>
-    </v-row>
-  </page-container>
+        <template #no-data>
+          {{ t('download.none') }}
+        </template>
+      </download-table>
+    </v-col>
+  </v-row>
 </template>

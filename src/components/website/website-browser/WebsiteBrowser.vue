@@ -23,7 +23,6 @@ const {
   clearFilters,
   includedTagIds,
   toggleTag,
-  showOnlyTag,
   sort,
   page,
   websites,
@@ -35,20 +34,6 @@ const {
 const { openWebsiteEditDialog } = useWebsiteEditDialog();
 const { savingFavoriteIds, toggleFavorite } = useWebsiteFavoriteToggle();
 const { t } = useI18n();
-
-/**
- * Lists only the websites using a tag, clearing the search and other filters.
- * @param tagId - The tag id.
- * @returns void
- */
-const showWebsitesWithTag = (tagId: number): void => {
-  searchInput.value = '';
-  showOnlyTag(tagId);
-};
-
-defineExpose({
-  showWebsitesWithTag,
-});
 </script>
 
 <template>

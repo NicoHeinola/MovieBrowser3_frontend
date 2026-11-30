@@ -15,6 +15,7 @@ import { TagEditDialog } from '@/components/tag/tag-edit-dialog';
 import { useAPIQuery } from '@/composables/common/api/useAPIQuery';
 import { useDialog } from '@/composables/common/dialog/useDialog';
 import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
+import { NARROW_COLUMN } from '@/data/common/layout/narrowColumn';
 import { TagQueryKey } from '@/enums/tag/tagQueryKey';
 import { tagService } from '@/services/tag/tagService';
 import { getQueryKeyFilter } from '@/utils/common/query/getQueryKeyFilter';
@@ -127,7 +128,7 @@ const openTagDialog = async (tag?: Tag): Promise<void> => {
   <search-toolbar v-model:search="searchInput" :placeholder="t(getTagTextKey(type, 'search'))" />
 
   <v-row justify="center">
-    <v-col cols="12" lg="8" md="10" xl="6">
+    <v-col v-bind="NARROW_COLUMN">
       <tag-table
         v-model:sort="sort"
         :all-tags="allTags"

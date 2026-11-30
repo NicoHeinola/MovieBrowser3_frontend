@@ -9,7 +9,7 @@ import { createVuetify } from 'vuetify';
 import { ShowSectionList } from '@/components/show/show-section-list';
 import { showSectionService } from '@/services/show/showSectionService';
 import { tagService } from '@/services/tag/tagService';
-import CategoriesView from '../CategoriesView.vue';
+import HomePageView from '../HomePageView.vue';
 
 const snackbar = vi.hoisted(() => ({ showAPIErrorSnackbar: vi.fn(), showSuccessSnackbar: vi.fn() }));
 
@@ -19,6 +19,15 @@ vi.mock('@/composables/common/snackbar/useCommonSnackbar', () => ({
 
 vi.mock('@/composables/common/dialog/useDialog', () => ({
   useDialog: () => ({ showDialog: vi.fn() }),
+}));
+
+vi.mock('@/components/common/page-tabs', () => ({
+  PageTabs: { render: () => null },
+  useRouteTab: () => ({ tab: { value: 'sections' }, tabs: [] }),
+}));
+
+vi.mock('@/composables/setting/useFreshSettings', () => ({
+  useFreshSettings: vi.fn(),
 }));
 
 vi.mock('@/services/tag/tagService', () => ({
@@ -52,7 +61,7 @@ const createSection = (id: number, sortOrder: number): ShowSection => {
  * @returns void
  */
 const reorderSections = async (sections: ShowSection[]): Promise<void> => {
-  const wrapper = shallowMount(CategoriesView, {
+  const wrapper = shallowMount(HomePageView, {
     global: {
       plugins: [
         createVuetify(),
@@ -69,7 +78,7 @@ const reorderSections = async (sections: ShowSection[]): Promise<void> => {
   await flushPromises();
 };
 
-describe('CategoriesView', () => {
+describe('HomePageView', () => {
   beforeAll(() => {
     // The section list sits inside stubbed layout components, so their slots have to render.
     config.global.renderStubDefaultSlot = true;
