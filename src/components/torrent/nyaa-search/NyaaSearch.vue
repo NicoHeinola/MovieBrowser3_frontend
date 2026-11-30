@@ -62,7 +62,7 @@ const { t } = useI18n();
 
   <v-row justify="center">
     <v-col class="d-flex justify-center" cols="12">
-      <v-alert class="flex-0-1" type="info" variant="tonal">{{ t('torrents.nyaa.explanation') }}</v-alert>
+      <v-alert class="flex-0-1" type="info">{{ t('torrents.nyaa.explanation') }}</v-alert>
     </v-col>
   </v-row>
 

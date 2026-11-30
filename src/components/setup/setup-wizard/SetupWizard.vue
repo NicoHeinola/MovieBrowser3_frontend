@@ -201,7 +201,7 @@ const saveVlcPath = async (path: string): Promise<void> => {
 
           <template #changed="{ savedPath }">
             <!-- While a move runs its progress already says where the videos go. -->
-            <v-alert class="mt-4" type="info" variant="tonal" v-if="!isMovingFolder">
+            <v-alert class="mt-4" type="info" v-if="!isMovingFolder">
               {{ t('setup.videoBaseFolderMoveWarning', { path: savedPath }) }}
             </v-alert>
           </template>
@@ -228,10 +228,10 @@ const saveVlcPath = async (path: string): Promise<void> => {
           </heading-text>
 
           <template #notices>
-            <v-alert class="mt-4" type="success" variant="tonal" v-if="isUsingDetectedVlc">
+            <v-alert class="mt-4" type="success" v-if="isUsingDetectedVlc">
               {{ t('setup.vlcDetected') }}
             </v-alert>
-            <v-alert class="mt-4" type="info" variant="tonal" v-else-if="!props.status.detected_vlc_media_player_path">
+            <v-alert class="mt-4" type="info" v-else-if="!props.status.detected_vlc_media_player_path">
               {{ t('setup.vlcNotDetected') }}
               <a :href="VLC_DOWNLOAD_URL" class="text-link" rel="noopener" target="_blank">
                 {{ t('setup.vlcDownload') }}

@@ -165,6 +165,10 @@ export const changelogEntries: ChangelogEntry[] = [
         text: 'One file that fails to import no longer holds back the other files of its torrent.',
       },
       {
+        type: ChangelogChangeType.Fixed,
+        text: 'The "No videos available." message for the home banner looks like all other messages.',
+      },
+      {
         type: ChangelogChangeType.Removed,
         text: 'The import of shows from MovieBrowser2.',
       },

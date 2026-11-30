@@ -109,7 +109,7 @@ const pickedSummary = computed<string>(() => {
           v-if="props.sources.length > 1"
         />
 
-        <v-alert class="flex-0-1" type="info" variant="tonal" v-if="files.length === 0">
+        <v-alert class="flex-0-1" type="info" v-if="files.length === 0">
           {{ t('download.noFilesLeft') }}
         </v-alert>
 

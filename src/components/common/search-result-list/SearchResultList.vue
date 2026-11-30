@@ -44,7 +44,7 @@ defineSlots<{
     </v-list>
 
     <div class="d-flex justify-center" v-if="!props.loading && props.isEmpty && props.emptyText">
-      <v-alert class="flex-0-1" type="info" variant="tonal">{{ props.emptyText }}</v-alert>
+      <v-alert class="flex-0-1" type="info">{{ props.emptyText }}</v-alert>
     </div>
   </div>
 </template>

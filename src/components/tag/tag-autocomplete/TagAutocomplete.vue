@@ -244,7 +244,7 @@ const onEnter = async (): Promise<void> => {
         @click="void pickPendingTag()"
         v-if="searchState.canCreate"
       />
-      <v-alert class="flex-0-1" type="info" variant="tonal" v-else>{{ noDataText }}</v-alert>
+      <v-alert class="flex-0-1" type="info" v-else>{{ noDataText }}</v-alert>
     </template>
 
     <template #append-item v-if="searchState.canCreate && searchState.hasVisibleMatches">

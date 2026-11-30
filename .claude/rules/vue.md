@@ -152,6 +152,7 @@ const save = async (): Promise<void> => {
 - A full-width button at the bottom of a strongly rounded card (`rounded="xl"` or rounder, such as the show search menu) is `rounded="pill"`, so its shape follows the card's.
 - Show an image or video together with its URL field or link in `media-preview-card`.
 - Empty and info `v-alert`s shrink to their content with `class="flex-0-1"`; never let them stretch across the row. Empty results ("nothing matches") are such an alert, also inside lists and dialogs, never a disabled `v-list-item`.
+- A `v-alert` gets its look from the `VAlert` defaults in `src/plugins/vuetify/ComponentDefaults.ts`. Set only `type`, never `variant`, `density` or `border`, so all alerts look the same (#123).
 - Hover hints on elements that repeat in a table or long list go in a `data-hint` attribute inside one `shared-tooltip`, not a `v-tooltip` on each element. Every `v-tooltip` mounts a component, and a page of them makes the page slow to open (the nekoBT table, #100).
 - A menu that each row of a table or long list opens (row actions) is one `shared-menu` with `useSharedMenu<Row>()`, not a `v-menu` per row, for the same reason. The rows' buttons call `menu.toggle($event, row)`, and the slot gets the row (the nekoBT table's "More options").
 - A field's explanation is a `mdi-help-circle` icon in its `#prepend` slot with `v-tooltip:bottom` (the settings page), not a persistent `hint`, which pushes the buttons beside the field out of line.

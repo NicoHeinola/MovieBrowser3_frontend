@@ -42,7 +42,7 @@ const folders = computed<{ labelKey: string; path: string }[]>(() => [
         </template>
       </div>
 
-      <v-alert density="compact" type="info" variant="tonal">
+      <v-alert type="info">
         {{ t('settings.videoBaseFolderMoveConfirmNote') }}
       </v-alert>
     </div>

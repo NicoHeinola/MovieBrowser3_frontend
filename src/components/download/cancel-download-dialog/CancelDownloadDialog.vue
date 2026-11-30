@@ -73,10 +73,10 @@ const cancelDownload = async (): Promise<void> => {
         <!-- The torrent, like the download dialog shows it -->
         <download-card :details="details" :name="props.download.name" :status="props.download.status" />
 
-        <v-alert class="flex-0-1" type="info" variant="tonal" v-if="isCompleted">
+        <v-alert class="flex-0-1" type="info" v-if="isCompleted">
           {{ t('download.removeText') }}
         </v-alert>
-        <v-alert class="flex-0-1" type="warning" variant="tonal" v-else>{{ t('download.cancelText') }}</v-alert>
+        <v-alert class="flex-0-1" type="warning" v-else>{{ t('download.cancelText') }}</v-alert>
 
         <!-- A choice about the episodes, apart from the cancel itself -->
         <v-sheet border="sm" rounded="lg" v-if="hasWaitingEpisodes">

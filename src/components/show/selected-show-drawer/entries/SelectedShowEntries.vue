@@ -242,11 +242,11 @@ watch([() => props.show?.id, () => props.isShown], () => {
     </template>
 
     <v-col cols="12" v-if="!selectedEntry">
-      <v-alert class="flex-0-1" type="info" variant="tonal">{{ t('show.selectEntry') }}</v-alert>
+      <v-alert class="flex-0-1" type="info">{{ t('show.selectEntry') }}</v-alert>
     </v-col>
 
     <v-col cols="12" v-else-if="!selectedEntry.episodes || selectedEntry.episodes.length === 0">
-      <v-alert class="flex-0-1" type="info" variant="tonal">{{ t('show.noEpisodes') }}</v-alert>
+      <v-alert class="flex-0-1" type="info">{{ t('show.noEpisodes') }}</v-alert>
     </v-col>
 
     <!-- A grid keeps the number column as wide as its widest chip, so every row lines up. -->

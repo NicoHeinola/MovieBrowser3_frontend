@@ -26,7 +26,7 @@ const { t } = useI18n();
   <v-skeleton-loader type="card" width="390" v-if="props.loading" />
 
   <div class="d-flex" v-else-if="props.urls.length === 0">
-    <v-alert class="flex-0-1" type="info" border> {{ props.emptyText }} </v-alert>
+    <v-alert class="flex-0-1" type="info"> {{ props.emptyText }} </v-alert>
   </div>
 
   <v-row v-else>
