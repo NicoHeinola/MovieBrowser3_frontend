@@ -5,6 +5,7 @@ import { useTemplateRef } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { SortableItem } from '@/components/common/sortable-item';
 import { useSortableItems } from '@/composables/common/sortable/useSortableItems';
+import { TAG_FALLBACK_ICON } from '@/data/tag/tagFallbackIcon';
 
 const { t } = useI18n();
 
@@ -40,9 +41,9 @@ const draftSections = useSortableItems<ShowSection>(zoneRef, {
             :class="['handle', props.disabled ? 'text-disabled' : 'cursor-grab text-medium-emphasis']"
             icon="mdi-drag-vertical"
           />
-          <v-icon>{{ section.category.icon }}</v-icon>
+          <v-icon :icon="section.tag.icon ?? TAG_FALLBACK_ICON" />
           <div class="text-truncate">
-            <p class="text-truncate">{{ section.category.name }}</p>
+            <p class="text-truncate">{{ section.tag.name }}</p>
             <p class="text-body-small text-medium-emphasis text-truncate" v-if="section.description">
               {{ section.description }}
             </p>

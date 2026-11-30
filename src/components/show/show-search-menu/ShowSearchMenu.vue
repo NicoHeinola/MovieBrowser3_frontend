@@ -6,6 +6,7 @@ import { useI18n } from 'vue-i18n';
 import { useDisplay } from 'vuetify';
 
 import { SearchResultList } from '@/components/common/search-result-list';
+import { getCategoryNames } from '@/utils/show/getCategoryNames';
 
 import { ShowListItem } from '../show-list-item';
 import { useShowSearchMenu } from './useShowSearchMenu';
@@ -20,13 +21,6 @@ const searchField = useTemplateRef<{ focus: () => void }>('searchField');
 const { mdAndUp } = useDisplay();
 const { search, term, shows, totalResults, isLoading, openSearchPage } = useShowSearchMenu();
 const { t } = useI18n();
-
-/**
- * Lists a show's category names for the suggestion subtitle.
- * @param show - The suggested show.
- * @returns The comma-separated category names.
- */
-const getCategoryNames = (show: Show): string => (show.categories ?? []).map((category) => category.name).join(', ');
 
 /**
  * Reopens the suggestions when the field is clicked with a term still in it.

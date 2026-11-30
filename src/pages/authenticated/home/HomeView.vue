@@ -15,6 +15,7 @@ import { ShowCarousel } from '@/components/show/show-carousel';
 import { useAPIQuery } from '@/composables/common/api/useAPIQuery';
 import { useShowPlayback } from '@/composables/show/useShowPlayback';
 import { TOP_NAVIGATION_HEIGHT } from '@/data/common/layout/topNavigationHeight';
+import { TAG_FALLBACK_ICON } from '@/data/tag/tagFallbackIcon';
 import { ShowQueryKey } from '@/enums/show/showQueryKey';
 import { showSectionService } from '@/services/show/showSectionService';
 import { showService } from '@/services/show/showService';
@@ -49,7 +50,7 @@ const showsQuery = useAPIQuery<HomeShowsResponse>({
     const sectionShows = await Promise.all(
       sections.data.map((section: ShowSection) =>
         showService.list({
-          filter: { 'categories.value': section.category.value },
+          filter: { 'tags.id': String(section.tag_id) },
           sort: '-created_at',
           page: { size: 20 },
         }),
@@ -59,9 +60,9 @@ const showsQuery = useAPIQuery<HomeShowsResponse>({
     return {
       randomShows: random.data,
       categorySections: sections.data.map((section: ShowSection) => ({
-        title: section.category.name,
+        title: section.tag.name,
         subtitle: section.description ?? '',
-        icon: section.category.icon,
+        icon: section.tag.icon ?? TAG_FALLBACK_ICON,
         iconColor: 'primary',
         dataKey: `showSection-${section.id}`,
         lazyLoad: true,

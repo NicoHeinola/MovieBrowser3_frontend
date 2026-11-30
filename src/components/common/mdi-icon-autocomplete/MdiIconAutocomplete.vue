@@ -12,7 +12,7 @@ const props = withDefaults(
     label?: string;
     maxResults?: number;
     placeholder?: string;
-    rules?: Array<(value: string) => boolean | string>;
+    rules?: Array<(value: string | null) => boolean | string>;
   }>(),
   {
     label: undefined,
@@ -22,8 +22,9 @@ const props = withDefaults(
   },
 );
 
-const selectedIcon = defineModel<string>({
-  default: '',
+/** The picked icon's name, or null for none. */
+const selectedIcon = defineModel<string | null>({
+  default: null,
 });
 
 const search = ref<string>('');
@@ -133,7 +134,7 @@ const noDataText = computed<string>(() => {
   >
     <template #selection="{ item }">
       <div class="d-flex align-center ga-2" v-if="item">
-        <v-icon :icon="selectedIcon" />
+        <v-icon :icon="selectedIcon ?? undefined" />
         <span class="text-truncate">{{ item.title || item }}</span>
       </div>
     </template>

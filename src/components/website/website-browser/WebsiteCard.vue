@@ -86,6 +86,7 @@ const copyUrl = async (): Promise<void> => {
         <v-chip
           v-for="tag in props.website.tags"
           :color="props.includedTagIds?.includes(tag.id) ? 'secondary' : undefined"
+          :prepend-icon="tag.icon ?? undefined"
           size="small"
           label
           @click="emit('click:tag', tag.id)"

@@ -1,13 +1,11 @@
-import type { ShowEditorEpisodeProgress } from '@/components/show/show-editor';
+import type { ShowDraft, ShowEditorEpisodeProgress } from '@/components/show/show-editor';
 import type { Episode } from '@/interfaces/api/models/Episode';
-import type { Show } from '@/interfaces/api/models/Show';
 import type { UnwrapRef } from 'vue';
 
 import { ref } from 'vue';
 import { useCreatePendingTags } from '@/composables/tag/useCreatePendingTags';
 import { TagType } from '@/enums/tag/TagType';
 import { downloadFileService } from '@/services/download/downloadFileService';
-import { showCategoryService } from '@/services/show/showCategoryService';
 import { showEntryService } from '@/services/show/showEntryService';
 import { showEpisodeService } from '@/services/show/showEpisodeService';
 import { showLinkService } from '@/services/show/showLinkService';
@@ -20,21 +18,32 @@ import { saveItems } from '@/utils/common/sync/saveItems';
 import { syncItems } from '@/utils/common/sync/syncItems';
 import { getDownloadPicks } from './getDownloadPicks';
 
-/** A show as a ref unwraps it; the sync helpers take its nested lists, but not the plain interfaces. */
-type ShowDraft = UnwrapRef<Show>;
+/** A show draft as a ref unwraps it; the sync helpers take its nested lists, but not the plain interfaces. */
+type UnwrappedShowDraft = UnwrapRef<ShowDraft>;
 
 /**
- * Creates the show, or updates its own fields when they changed.
+ * Lists the ids of a show's tags (categories), sorted, so two shows with the same tags give the same list.
+ * @param show - The show, or null for a show not created yet.
+ * @returns The tag ids.
+ */
+const getTagIds = (show: UnwrappedShowDraft | null): number[] =>
+  (show?.tags ?? []).map((tag) => tag.id).toSorted((first, second) => first - second);
+
+/**
+ * Creates the show, or updates its own fields and its tags (categories) when they changed. The tags go with the show:
+ * their ids replace the saved ones.
  * @param draft - The show being saved.
  * @param savedShow - What the backend holds, or null for a show not created yet.
  * @returns Nothing.
  */
-const saveShowFields = async (draft: ShowDraft, savedShow: ShowDraft | null): Promise<void> => {
+const saveShowFields = async (draft: UnwrappedShowDraft, savedShow: UnwrappedShowDraft | null): Promise<void> => {
+  const tagIds = getTagIds(draft);
   const request = {
     banner_url: draft.banner_url,
     card_image_url: draft.card_image_url,
     preview_url: draft.preview_url,
     description: draft.description,
+    tag_ids: tagIds,
   };
 
   if (!draft.id) {
@@ -42,36 +51,14 @@ const saveShowFields = async (draft: ShowDraft, savedShow: ShowDraft | null): Pr
     return;
   }
 
-  const hasShowChanged =
+  const haveFieldsChanged =
     getChangedObject(savedShow, draft, {
-      excludes: ['titles', 'categories', 'entries', 'outgoing_links', 'incoming_links', 'watch_progress'],
+      excludes: ['titles', 'tags', 'entries', 'outgoing_links', 'incoming_links', 'watch_progress'],
     }) !== undefined;
+  const haveTagsChanged = tagIds.join(',') !== getTagIds(savedShow).join(',');
 
-  if (hasShowChanged) {
+  if (haveFieldsChanged || haveTagsChanged) {
     await showService.update(draft.id, request);
-  }
-};
-
-/**
- * Adds and removes the show's categories.
- * @param draft - The show being saved.
- * @param savedShow - What the backend holds, or null for a show not created yet.
- * @returns Nothing.
- */
-const saveCategories = async (draft: ShowDraft, savedShow: ShowDraft | null): Promise<void> => {
-  const selectedIds = new Set<number>((draft.categories ?? []).map((category) => category.id));
-  const savedIds = new Set<number>((savedShow?.categories ?? []).map((category) => category.id));
-
-  for (const categoryId of selectedIds) {
-    if (!savedIds.has(categoryId)) {
-      await showCategoryService.create(draft.id, categoryId);
-    }
-  }
-
-  for (const categoryId of savedIds) {
-    if (!selectedIds.has(categoryId)) {
-      await showCategoryService.remove(draft.id, categoryId);
-    }
   }
 };
 
@@ -88,8 +75,8 @@ type EpisodeDraft = Episode & { file?: File };
  * @returns Nothing.
  */
 const saveEpisodes = async (
-  draft: ShowDraft,
-  savedShow: ShowDraft | null,
+  draft: UnwrappedShowDraft,
+  savedShow: UnwrappedShowDraft | null,
   onEpisodeProgress: (progress: ShowEditorEpisodeProgress) => void,
 ): Promise<void> => {
   const savedEntries = savedShow?.entries ?? [];
@@ -215,7 +202,7 @@ const saveEpisodes = async (
  * @param savedShow - What the backend holds, or null for a show not created yet.
  * @returns Nothing.
  */
-const saveDownloadPicks = async (draft: ShowDraft, savedShow: ShowDraft | null): Promise<void> => {
+const saveDownloadPicks = async (draft: UnwrappedShowDraft, savedShow: UnwrappedShowDraft | null): Promise<void> => {
   const draftPicks = getDownloadPicks(draft.entries ?? []);
   const savedPicks = getDownloadPicks(savedShow?.entries ?? []);
 
@@ -233,9 +220,10 @@ const saveDownloadPicks = async (draft: ShowDraft, savedShow: ShowDraft | null):
 };
 
 /**
- * Saves show drafts with their titles, categories, entries, episodes and links, in the order the backend needs:
+ * Saves show drafts with their titles, categories (tags), entries, episodes and links, in the order the backend needs:
  *
- * - the show first, so a new show has an id;
+ * - new categories first, because the show points to them by id;
+ * - the show next, with its categories, so a new show has an id;
  * - new link tags before the entries, whose links point to them by id;
  * - entries are created before their episodes;
  * - every upload runs before any delete, and entries are deleted last, because deleting an episode or an entry
@@ -256,15 +244,15 @@ export const useShowDraftSave = () => {
    * @param draft - The show being saved.
    * @returns Nothing.
    */
-  const saveLinkTags = async (draft: ShowDraft): Promise<void> => {
+  const saveLinkTags = async (draft: UnwrappedShowDraft): Promise<void> => {
     const links = (draft.entries ?? []).flatMap((entry) => entry.links ?? []);
 
-    const tagLists = links.map((link) => link.tags ?? []);
+    const tagLists = links.map((link) => link.tags);
 
     await createPendingTags(TagType.ShowEntryLink, tagLists);
 
     for (const link of links) {
-      link.tag_ids = (link.tags ?? []).map((tag) => tag.id);
+      link.tag_ids = link.tags.map((tag) => tag.id);
     }
   };
 
@@ -276,12 +264,14 @@ export const useShowDraftSave = () => {
    * @param savedShow - What the backend holds, or null for a show not created yet, so every item is created.
    * @returns Nothing. A new show's id is on the draft afterwards.
    */
-  const saveDraft = async (draft: ShowDraft, savedShow: ShowDraft | null): Promise<void> => {
+  const saveDraft = async (draft: UnwrappedShowDraft, savedShow: UnwrappedShowDraft | null): Promise<void> => {
     const onEpisodeProgress = (progress: ShowEditorEpisodeProgress): void => {
       episodeProgress.value = progress;
     };
 
     try {
+      // New categories come first: the show sends their ids
+      await createPendingTags(TagType.Show, [draft.tags]);
       await saveShowFields(draft, savedShow);
       await syncItems(draft.titles, savedShow?.titles ?? [], {
         create: (title) => showTitleService.create(draft.id, title),
@@ -290,7 +280,6 @@ export const useShowDraftSave = () => {
         },
         delete: (id) => showTitleService.remove(id),
       });
-      await saveCategories(draft, savedShow);
       await saveLinkTags(draft);
 
       const savedEntries = savedShow?.entries ?? [];

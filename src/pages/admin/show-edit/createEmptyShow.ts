@@ -1,4 +1,4 @@
-import type { Show } from '@/interfaces/api/models/Show';
+import type { ShowDraft } from '@/components/show/show-editor';
 
 import { ShowEntryType } from '@/enums/show/ShowEntryType';
 
@@ -7,11 +7,11 @@ import { ShowEntryType } from '@/enums/show/ShowEntryType';
  * and the editor names the seasons it adds in English, so this one is English too.
  * @returns The new show.
  */
-export const createEmptyShow = (): Show =>
+export const createEmptyShow = (): ShowDraft =>
   ({
     titles: [{ title: '', is_primary: true }],
-    categories: [],
+    tags: [],
     entries: [{ name: 'Season 1', type: ShowEntryType.Season, sort_order: 0, episodes: [] }],
     outgoing_links: [],
     incoming_links: [],
-  }) as unknown as Show;
+  }) as unknown as ShowDraft;

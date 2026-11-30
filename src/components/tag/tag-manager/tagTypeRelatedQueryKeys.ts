@@ -6,4 +6,5 @@ import { WebsiteQueryKey } from '@/enums/website/websiteQueryKey';
 export const TAG_TYPE_RELATED_QUERY_KEYS: Record<TagType, Record<string, string>> = {
   [TagType.Website]: WebsiteQueryKey,
   [TagType.ShowEntryLink]: ShowQueryKey,
+  [TagType.Show]: ShowQueryKey,
 };

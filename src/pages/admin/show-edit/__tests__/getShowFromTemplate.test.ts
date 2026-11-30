@@ -19,7 +19,7 @@ const createTemplate = (overrides: Partial<ShowTemplate> = {}): ShowTemplate => 
   banner_url: 'https://example.com/banner.jpg',
   card_image_url: 'https://example.com/cover.jpg',
   preview_url: null,
-  categories: [{ id: 1, name: 'Action', value: 'action', icon: null }] as ShowTemplate['categories'],
+  tags: [{ id: 1, name: 'Action', icon: null }],
   unmatched_genres: [],
   ...overrides,
 });
@@ -41,7 +41,7 @@ describe('getShowFromTemplate', () => {
     expect(show.banner_url).toBe('https://example.com/banner.jpg');
     expect(show.card_image_url).toBe('https://example.com/cover.jpg');
     expect(show.preview_url).toBeNull();
-    expect(show.categories?.map((category) => category.id)).toEqual([1]);
+    expect(show.tags?.map((tag) => tag.id)).toEqual([1]);
     expect(show.outgoing_links).toEqual([]);
     expect(show.incoming_links).toEqual([]);
   });

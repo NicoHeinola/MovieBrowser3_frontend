@@ -75,6 +75,7 @@ describe('useLinkTagGuess', () => {
     await expect(useLinkTagGuess().guessLinkTag(MAL_URL, [{ id: -2, name: 'Wiki' }])).resolves.toEqual({
       id: -3,
       name: 'MyAnimeList',
+      icon: null,
     });
   });
 
@@ -84,13 +85,18 @@ describe('useLinkTagGuess', () => {
     await expect(useLinkTagGuess().guessLinkTag('https://anidb.net/anime/1', [])).resolves.toEqual({
       id: -1,
       name: 'Anidb',
+      icon: null,
     });
   });
 
   it('does not match names that only contain the site name', async () => {
     mockSavedTags([{ id: 1, name: 'Malware' }]);
 
-    await expect(useLinkTagGuess().guessLinkTag(MAL_URL, [])).resolves.toEqual({ id: -1, name: 'MyAnimeList' });
+    await expect(useLinkTagGuess().guessLinkTag(MAL_URL, [])).resolves.toEqual({
+      id: -1,
+      name: 'MyAnimeList',
+      icon: null,
+    });
   });
 
   it('gives no tag for an address that is not valid, without loading the tags', async () => {

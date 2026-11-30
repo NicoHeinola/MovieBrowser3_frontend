@@ -226,6 +226,7 @@ watch([() => props.show?.id, () => props.isShown], () => {
       <v-btn
         v-for="link in selectedEntry.links"
         :href="link.url"
+        :prepend-icon="link.tags?.[0]?.icon ?? undefined"
         append-icon="mdi-open-in-new"
         class="text-medium-emphasis"
         color="default"

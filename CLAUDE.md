@@ -72,5 +72,5 @@ the refresh request during app startup.
 ## Customization
 
 - **Rules** (`.claude/rules/*.md`): what files matching their `paths` look like. They load when Claude reads a matching file.
-- **Skills** (`.claude/skills/<name>/SKILL.md`): this repo's moments, such as "add X like categories" or reviewing a frontend change. Generic moments (tickets, reviews, tests, push, releases) are global skills; their repo specifics live in this file and the rules.
+- **Skills** (`.claude/skills/<name>/SKILL.md`): this repo's moments, such as "add X like show sections" or reviewing a frontend change. Generic moments (tickets, reviews, tests, push, releases) are global skills; their repo specifics live in this file and the rules.
 - A change to a convention, structure, ownership boundary or workflow updates the affected rule or skill in the same change. A backend endpoint family that moves, splits or gains a new service concept counts.

@@ -6,26 +6,26 @@ paths:
 
 # Edit Dialog Rules
 
-`category-edit-dialog` is the reference dialog.
+`show-section-edit-dialog` is the reference dialog.
 
 ## Dialog Component
 
-- Props are `defineProps<DialogComponentProps<boolean>>()`. Visibility is `defineModel<boolean>({ required: true })`, and the entity is a named `defineModel`.
+- Props are `defineProps<DialogComponentProps<boolean>>()`, or a sibling `<dialog>Props.ts` interface that extends it when the dialog takes more (`showSectionEditDialogProps.ts`). Visibility is `defineModel<boolean>({ required: true })`, and the entity is a named `defineModel`.
 - Wrap the content in `base-dialog` with `#title`, `#default` and `#actions` slots.
 - Snapshot the original in `onMounted` with `deepClone`. On save, skip the update when `getChangedObject(original, entity)` returns `undefined`.
 - Close with `props.close(true)` after a save or delete, so the caller knows to refetch.
 
 ```ts
-const props = defineProps<DialogComponentProps<boolean>>();
+const props = defineProps<ShowSectionEditDialogProps>();
 
-const category = defineModel<Category>('category', { required: true });
-const originalCategory = ref<Category | null>(null);
+const showSection = defineModel<ShowSectionFormData>('showSection', { required: true });
+const originalShowSection = ref<ShowSectionFormData | null>(null);
 
 const isDialogVisible = defineModel<boolean>({ required: true });
 
 onMounted(() => {
-  if (category.value?.id) {
-    originalCategory.value = deepClone<Category>(category.value);
+  if (showSection.value?.id) {
+    originalShowSection.value = deepClone<ShowSectionFormData>(showSection.value);
   }
 });
 ```

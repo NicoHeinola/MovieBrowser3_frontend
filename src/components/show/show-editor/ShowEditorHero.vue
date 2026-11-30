@@ -90,17 +90,17 @@ const videoSeconds = computed<number>(() => getShowVideoSeconds(props.show));
           {{ title || t('showEditor.untitled') }}
         </h1>
 
-        <div class="d-flex flex-wrap ga-2" v-if="(props.show.categories?.length ?? 0) > 0">
+        <div class="d-flex flex-wrap ga-2" v-if="(props.show.tags?.length ?? 0) > 0">
           <v-chip
-            v-for="category in props.show.categories"
-            :prepend-icon="category.icon"
+            v-for="tag in props.show.tags"
+            :prepend-icon="tag.icon ?? undefined"
             class="glass-panel high"
             color="primary"
             size="small"
             variant="tonal"
-            :key="category.id"
+            :key="tag.id"
           >
-            {{ category.name }}
+            {{ tag.name }}
           </v-chip>
         </div>
 

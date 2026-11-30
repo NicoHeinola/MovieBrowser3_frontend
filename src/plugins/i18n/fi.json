@@ -163,6 +163,7 @@
     "invalidYouTubeUrl": "Anna kelvollinen YouTube-osoite",
     "titleUnique": "Nimen on oltava yksilöllinen",
     "maxTags": "Käytä enintään {max} tunnistetta",
+    "maxCategories": "Käytä enintään {max} kategoriaa",
     "maxLength": "Käytä enintään {max} merkkiä",
     "invalidMagnetUrl": "Liitä magnet-linkki, joka alkaa magnet:?"
   },
@@ -184,14 +185,6 @@
     "welcomeSubtitle": "Kirjaudu sisään jatkaaksesi kirjastosi ja suositustesi selaamista.",
     "createTitle": "Luo tili",
     "createSubtitle": "Rekisteröidy aloittaaksesi elokuvakirjastosi rakentamisen."
-  },
-  "category": {
-    "label": "Kategoria",
-    "saved": "Kategoria tallennettu.",
-    "deleteConfirm": "Haluatko varmasti poistaa tämän kategorian? Tätä ei voi perua.",
-    "name": "Nimi",
-    "value": "Arvo",
-    "valueHint": "Taustajärjestelmän käyttämä pysyvä sisäinen avain."
   },
   "dashboard": {
     "shows": "Sarjat",
@@ -312,6 +305,8 @@
     "finished": "Tietokanta varmuuskopioitu."
   },
   "frontpage": {
+    "edit": "Muokkaa etusivun osiota",
+    "add": "Lisää etusivun osio",
     "saved": "Etusivun osio tallennettu.",
     "orderSaved": "Etusivun järjestys tallennettu.",
     "removeConfirm": "Haluatko varmasti poistaa tämän kategorian etusivulta?",
@@ -342,9 +337,27 @@
     "username": "Käyttäjätunnus",
     "adminsFirst": "Ylläpitäjät ensin"
   },
+  "category": {
+    "add": "Lisää kategoria",
+    "added": "Kategoria “{name}” lisätty.",
+    "allAdded": "Kaikki kategoriat on jo lisätty. Kirjoita nimi luodaksesi uuden.",
+    "create": "Luo kategoria “{name}”",
+    "delete": "Poista kategoria",
+    "deleteConfirm": "Poistetaanko kategoria “{name}”? Tätä ei voi perua. | Poistetaanko kategoria “{name}”? Sitä käytetään kerran. Tätä ei voi perua. | Poistetaanko kategoria “{name}”? Sitä käytetään {count} kertaa. Tätä ei voi perua.",
+    "edit": "Muokkaa kategoriaa",
+    "nameOf": "Kategorian {name} nimi",
+    "nameTaken": "Kategoria “{name}” on jo olemassa.",
+    "newTooltip": "Uusi kategoria, luodaan tallennettaessa",
+    "noneAdd": "Ei vielä kategorioita. Lisää uusi +-painikkeella tai kirjoita se kategoriakenttään.",
+    "noneMatch": "Mikään kategoria ei vastaa hakua.",
+    "noneType": "Ei vielä kategorioita. Kirjoita nimi luodaksesi uuden.",
+    "renamed": "Kategorian uusi nimi on “{name}”.",
+    "saved": "Kategoria “{name}” tallennettu.",
+    "search": "Hae kategorioita..."
+  },
   "categories": {
+    "deleteNote": "Sen etusivun osio poistetaan myös.",
     "title": "Kategoriat",
-    "subtitle": "Näitä voi lisätä sarjoihin ja elokuviin.",
     "frontpageTitle": "Etusivun kategoriat",
     "frontpageSubtitle": "Päätä, mitkä kategoriat näkyvät etusivulla.",
     "frontpageEmpty": "Etusivulle ei ole vielä lisätty kategorioita."
@@ -549,6 +562,7 @@
     "addShow": "Lisää sarja MyAnimeLististä"
   },
   "show": {
+    "category": "Kategoria",
     "added": "Lisätty {time}",
     "relatedShows": "Liittyvät sarjat",
     "suffixEntry": "({type})",
@@ -710,11 +724,13 @@
     "editUser": "Muokkaa käyttäjää"
   },
   "tag": {
+    "colIcon": "Kuvake",
+    "saved": "Tunniste “{name}” tallennettu.",
+    "edit": "Muokkaa tunnistetta",
     "colName": "Nimi",
     "noneMatch": "Mikään tunniste ei vastaa hakua.",
     "renamed": "Tunnisteen uusi nimi on “{name}”.",
-    "deleteConfirm": "Poistetaanko tunniste “{name}”? Tätä ei voi perua.",
-    "deleteConfirmUsed": "Poistetaanko tunniste “{name}”? Sitä käytetään kerran. Tätä ei voi perua. | Poistetaanko tunniste “{name}”? Sitä käytetään {count} kertaa. Tätä ei voi perua.",
+    "deleteConfirm": "Poistetaanko tunniste “{name}”? Tätä ei voi perua. | Poistetaanko tunniste “{name}”? Sitä käytetään kerran. Tätä ei voi perua. | Poistetaanko tunniste “{name}”? Sitä käytetään {count} kertaa. Tätä ei voi perua.",
     "nameOf": "Tunnisteen {name} nimi",
     "delete": "Poista tunniste",
     "search": "Hae tunnisteita...",

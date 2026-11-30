@@ -4,6 +4,7 @@ paths:
   - 'src/composables/tag/**'
   - 'src/utils/tag/**'
   - 'src/enums/tag/**'
+  - 'src/pages/admin/categories/**'
 ---
 
 # Tag Rules
@@ -11,9 +12,12 @@ paths:
 The backend keeps every kind of tag in one `tags` table with a `type` (`TagType`), behind one `/tags` API. The frontend has one copy of each tag piece, and each piece takes the `TagType`:
 
 - `tagService.list(type, query)` lists one type. The other calls take a tag id.
-- `tag-manager` is a whole tags tab: the search, the table (rename, delete, counts), the add dialog and the paging. Its private parts (`TagTable`, `TagCreateDialog`) are not exported. A click on a count emits `click:count`: the page then lists what uses the tag, through its browser's exposed method (`showWebsitesWithTag`, `showShowsWithLinkTag`).
-- `tag-autocomplete` picks tags, with `multiple` for a list (websites) or without it for one tag (links). Its `v-model` is the picked `Tag[]`, pending ones too.
+- `tag-manager` is a whole tags tab: the search, the table (icon, rename, delete, counts), the add dialog and the paging. Its private part `TagTable` is not exported. A click on a count emits `click:count`: the page then lists what uses the tag, through its browser's exposed method (`showWebsitesWithTag`, `showShowsWithLinkTag`), or on another page (the Categories page opens the Shows page). After every add, change or delete it reloads the lists in `TAG_TYPE_RELATED_QUERY_KEYS`. For show tags those are the `ShowQueryKey` lists, the Home sections too.
+- `tag-edit-dialog` holds a tag's name and icon, for a new tag and a saved one. Its `save` prop keeps them: the tags table saves at once, a tag field makes a pending tag.
+- `tag-autocomplete` picks tags, with `multiple` for a list (websites, show categories) or without it for one tag (links, a Home section). Its `v-model` takes the caller's own shape, pending tags too: a `Tag[]`, or a `Tag | null` for one tag. A list without `multiple` holds at most one tag (links). A new name opens `tag-edit-dialog`, so a new tag gets its icon too. `disabledIds` shows tags that can't be picked. Items and chips show each tag's icon.
 - `useCreatePendingTags` creates a form's pending tags on save, once per name, and puts the saved tags in their place. The form then sends the ids of its tags.
+- Every tag can have an `icon`. A place that needs one, such as a Home section's heading, falls back to `TAG_FALLBACK_ICON` (`src/data/tag/`).
+- Categories are the show tags, `TagType.Show`: the code says show tag. Every UI text says category. The shared tag pieces take their texts through `getTagTextKey`, which picks the `category` i18n block for show tags and the `tag` block for the others. Shows send them as `tags` and save them as `tag_ids`, like websites, and Home sections point at one with `tag_id`.
 
 Every tags table uses the same texts: a "Uses" count and one empty text. A new tag type adds a `TagType` value and a row in `TAG_TYPE_RELATED_QUERY_KEYS` (`tag-manager/tagTypeRelatedQueryKeys.ts`): the query keys of the lists that show its names. Its search filter gets its chips from `useTagOptions(type)`, and the backend needs an include and an exclude filter for it.
 

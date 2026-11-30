@@ -34,7 +34,8 @@ export const useCreatePendingTags = () => {
 
           // Two lists can hold the same new tag: the second one gets the tag that the first one created
           const nameKey = tag.name.toLowerCase();
-          const savedTag = createdTags.get(nameKey) ?? (await tagService.create({ type, name: tag.name }));
+          const savedTag =
+            createdTags.get(nameKey) ?? (await tagService.create({ type, name: tag.name, icon: tag.icon }));
 
           createdTags.set(nameKey, savedTag);
           tags[index] = savedTag;

@@ -19,6 +19,7 @@ import { showSortOptions } from '@/data/show/showSortOptions';
 import { ShowQueryKey } from '@/enums/show/showQueryKey';
 import { showService } from '@/services/show/showService';
 import { formatFileSize } from '@/utils/common/file/formatFileSize';
+import { getCategoryNames } from '@/utils/show/getCategoryNames';
 
 const props = defineProps<DownloadIntoShowDialogProps>();
 
@@ -58,13 +59,6 @@ const showsQuery = useAPIQuery<PaginatedResponse<Show>>({
 const shows = computed<Show[]>(() => showsQuery.data.value?.data ?? []);
 /** Loading while the typed term waits for the debounce too, so the old results don't pass for the new term's. */
 const isLoading = computed<boolean>(() => isWaiting.value || showsQuery.isFetching.value);
-
-/**
- * Lists a show's category names for its subtitle, like the navigation search does.
- * @param show - The show.
- * @returns The comma-separated category names.
- */
-const getCategoryNames = (show: Show): string => (show.categories ?? []).map((category) => category.name).join(', ');
 
 /**
  * Hands the torrent to qBittorrent and opens the picked show's editor with it, where its files are picked. A failure

@@ -30,24 +30,25 @@ describe('useCreatePendingTags', () => {
 
   it('creates the pending tags of its type and puts the saved tags in their place', async () => {
     vi.mocked(tagService.create)
-      .mockResolvedValueOnce({ id: 20, name: 'music' })
-      .mockResolvedValueOnce({ id: 21, name: 'art' });
+      .mockResolvedValueOnce({ id: 20, name: 'music', icon: null })
+      .mockResolvedValueOnce({ id: 21, name: 'art', icon: 'mdi-palette' });
 
+    // A pending tag keeps the icon picked for it, and the backend gets it
     const tags: Tag[] = [
-      { id: 4, name: 'docs' },
-      { id: -1, name: 'music' },
-      { id: -2, name: 'art' },
+      { id: 4, name: 'docs', icon: null },
+      { id: -1, name: 'music', icon: null },
+      { id: -2, name: 'art', icon: 'mdi-palette' },
     ];
 
     await useCreatePendingTags().createPendingTags(TagType.Website, [tags]);
 
     expect(tagService.create).toHaveBeenCalledTimes(2);
-    expect(tagService.create).toHaveBeenNthCalledWith(1, { type: TagType.Website, name: 'music' });
-    expect(tagService.create).toHaveBeenNthCalledWith(2, { type: TagType.Website, name: 'art' });
+    expect(tagService.create).toHaveBeenNthCalledWith(1, { type: TagType.Website, name: 'music', icon: null });
+    expect(tagService.create).toHaveBeenNthCalledWith(2, { type: TagType.Website, name: 'art', icon: 'mdi-palette' });
     expect(tags).toEqual([
-      { id: 4, name: 'docs' },
-      { id: 20, name: 'music' },
-      { id: 21, name: 'art' },
+      { id: 4, name: 'docs', icon: null },
+      { id: 20, name: 'music', icon: null },
+      { id: 21, name: 'art', icon: 'mdi-palette' },
     ]);
   });
 

@@ -93,7 +93,7 @@ describe('useShowSearch', () => {
     filters.value = {
       watchStatus: { included: [WatchStatus.Watching], excluded: [WatchStatus.Dropped] },
       entryWatchStatus: { included: [WatchStatus.OnHold], excluded: [WatchStatus.PlanToWatch] },
-      category: { included: ['anime'], excluded: ['horror'] },
+      category: { included: ['3'], excluded: ['5'] },
       episodeCount: { min: 2, max: 24 },
       hasPreview: true,
       linkTag: { included: ['3'], excluded: ['4'] },
@@ -103,8 +103,8 @@ describe('useShowSearch', () => {
     await flushPromises();
 
     expect(vi.mocked(showService.list).mock.lastCall?.[0].filter).toEqual({
-      'categories.value': ['anime'],
-      exclude_categories: ['horror'],
+      'tags.id': ['3'],
+      exclude_tags: ['5'],
       watch_status: [WatchStatus.Watching],
       exclude_watch_status: [WatchStatus.Dropped],
       entry_watch_status: [WatchStatus.OnHold],
@@ -162,17 +162,17 @@ describe('useShowSearch', () => {
   });
 
   it('keeps the filters in the URL query', async () => {
-    const { filters, router } = await setupSearch('/search?category=anime&watch_status=watching&has_preview=true');
+    const { filters, router } = await setupSearch('/search?category=3&watch_status=watching&has_preview=true');
 
     expect(vi.mocked(showService.list).mock.lastCall?.[0].filter).toEqual({
-      'categories.value': ['anime'],
+      'tags.id': ['3'],
       watch_status: [WatchStatus.Watching],
       preview_url: 'not_null',
     });
 
     filters.value = {
       ...filters.value,
-      category: { included: ['anime'], excluded: ['horror'] },
+      category: { included: ['3'], excluded: ['5'] },
       episodeCount: { min: null, max: null },
       hasPreview: false,
       hasMissingVideoFile: false,
@@ -180,9 +180,7 @@ describe('useShowSearch', () => {
     };
     await flushPromises();
 
-    expect(router.currentRoute.value.fullPath).toBe(
-      '/search?watch_status=watching&category=anime&exclude_category=horror',
-    );
+    expect(router.currentRoute.value.fullPath).toBe('/search?watch_status=watching&category=3&exclude_category=5');
   });
 
   describe('with default filters', () => {

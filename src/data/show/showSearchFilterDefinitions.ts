@@ -1,10 +1,11 @@
 import type { SearchFilterDefinition } from '@/interfaces/common/search/SearchFilterDefinition';
 import type { ShowSearchFilters } from '@/interfaces/show/ShowSearchFilters';
 
-import { useCategoryOptions } from '@/composables/show/useCategoryOptions';
 import { useEntryWatchStatusOptions } from '@/composables/show/useEntryWatchStatusOptions';
 import { useShowWatchStatusOptions } from '@/composables/show/useShowWatchStatusOptions';
+import { useTagOptions } from '@/composables/tag/useTagOptions';
 import { SearchFilterType } from '@/enums/common/search/SearchFilterType';
+import { TagType } from '@/enums/tag/TagType';
 
 /** The filters of the show search, in drawer and URL order. */
 export const showSearchFilterDefinitions: SearchFilterDefinition<keyof ShowSearchFilters>[] = [
@@ -32,8 +33,8 @@ export const showSearchFilterDefinitions: SearchFilterDefinition<keyof ShowSearc
     param: 'category',
     title: 'show.categoriesFilter',
     hint: { keypath: 'show.filterEveryIncluded', include: 'every', exclude: 'none' },
-    api: { include: 'categories.value', exclude: 'exclude_categories' },
-    useOptions: useCategoryOptions,
+    api: { include: 'tags.id', exclude: 'exclude_tags' },
+    useOptions: () => useTagOptions(TagType.Show),
     emptyText: 'show.noCategories',
   },
   {

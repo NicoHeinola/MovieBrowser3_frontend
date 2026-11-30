@@ -9,7 +9,7 @@ describe('createEmptyShow', () => {
 
     expect(show.id).toBeUndefined();
     expect(show.titles).toEqual([{ title: '', is_primary: true }]);
-    expect(show.categories).toEqual([]);
+    expect(show.tags).toEqual([]);
     expect(show.entries).toEqual([{ name: 'Season 1', type: ShowEntryType.Season, sort_order: 0, episodes: [] }]);
     expect(show.outgoing_links).toEqual([]);
     expect(show.incoming_links).toEqual([]);

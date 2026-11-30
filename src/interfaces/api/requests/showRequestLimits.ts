@@ -6,4 +6,6 @@ export const SHOW_REQUEST_LIMITS = {
   card_image_url: 2048,
   /** The most characters in the preview video address. */
   preview_url: 2048,
+  /** The most tags (categories) on one show. */
+  tag_ids: 50,
 } as const;

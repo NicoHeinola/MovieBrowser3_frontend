@@ -6,6 +6,7 @@ import { ExpandableText } from '@/components/common/expandable-text';
 import { SectionContainer } from '@/components/common/section-container';
 import { VolumeControl } from '@/components/common/volume-control';
 import { YouTubePlayer } from '@/components/common/youtube-player';
+import { TAG_FALLBACK_ICON } from '@/data/tag/tagFallbackIcon';
 import { useVideoAudioStore } from '@/stores/video/useVideoAudioStore';
 import { canAutoplaySound } from '@/utils/common/media/canAutoplaySound';
 import { getYouTubeVideoId } from '@/utils/common/youtube/getYouTubeVideoId';
@@ -112,11 +113,11 @@ watch(
     <div class="position-absolute w-100 h-100 top-0 left-0">
       <section-container class="d-flex flex-column justify-end h-100">
         <div class="d-flex ga-2">
-          <v-tooltip v-for="category in props.show?.categories" :key="category.value">
+          <v-tooltip v-for="tag in props.show?.tags" :key="tag.id">
             <template #activator="{ props: tooltipProps }">
-              <v-icon :icon="category.icon" color="primary" v-bind="tooltipProps"> </v-icon>
+              <v-icon :icon="tag.icon ?? TAG_FALLBACK_ICON" color="primary" v-bind="tooltipProps"> </v-icon>
             </template>
-            <span>{{ category.name }}</span>
+            <span>{{ tag.name }}</span>
           </v-tooltip>
         </div>
 

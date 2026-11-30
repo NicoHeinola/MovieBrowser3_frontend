@@ -7,7 +7,7 @@ export interface ShowSearchFilters {
   watchStatus: ChipsFilterValue;
   /** Watch statuses of which a show needs at least one on any entry, and ones no entry may have. */
   entryWatchStatus: ChipsFilterValue;
-  /** Category values a show must all have, and ones it must not have any of. */
+  /** Category (show tag) ids a show must all have, and ones it must not have any of. */
   category: ChipsFilterValue;
   /** Fewest and most episodes a show may have across all its entries. */
   episodeCount: RangeFilterValue;

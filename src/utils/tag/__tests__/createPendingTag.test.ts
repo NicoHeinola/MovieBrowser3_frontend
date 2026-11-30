@@ -4,15 +4,15 @@ import { createPendingTag } from '../createPendingTag';
 
 describe('createPendingTag', () => {
   it('starts at -1', () => {
-    expect(createPendingTag('music', [])).toEqual({ id: -1, name: 'music' });
+    expect(createPendingTag('music', [])).toEqual({ id: -1, name: 'music', icon: null });
   });
 
   it('counts down from the lowest pending id', () => {
     const pendingTags = [
-      { id: -1, name: 'a' },
-      { id: -3, name: 'b' },
+      { id: -1, name: 'a', icon: null },
+      { id: -3, name: 'b', icon: null },
     ];
 
-    expect(createPendingTag('c', pendingTags)).toEqual({ id: -4, name: 'c' });
+    expect(createPendingTag('c', pendingTags)).toEqual({ id: -4, name: 'c', icon: null });
   });
 });

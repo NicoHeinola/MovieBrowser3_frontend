@@ -47,6 +47,31 @@ export const changelogEntries: ChangelogEntry[] = [
         text: 'The show editor shows when a title, name or web address is too long, before you save.',
       },
       {
+        type: ChangelogChangeType.Added,
+        text: 'Tags can have an icon: categories, website tags and link tags.',
+        details: [
+          'A new tag typed in a tag field opens a small dialog for its name and icon.',
+          "The tags tabs show each tag's icon. A click on it changes the tag's name and icon.",
+          "Website cards and the show drawer's link buttons show the icons.",
+        ],
+      },
+      {
+        type: ChangelogChangeType.Added,
+        text: 'Categories work like the other tags.',
+        details: [
+          'The show editor and the Home section dialog can make a new category.',
+          'The Categories page lists them like the other tags tabs, with search, use counts and renaming.',
+          'A click on the use count of a category lists its shows on the Shows page.',
+          'Home sections have a tab of their own on the Categories page.',
+          'The category filter shows how many shows have each category.',
+        ],
+      },
+      {
+        type: ChangelogChangeType.Changed,
+        text: 'Search links name categories by a number now.',
+        details: ['A bookmarked search from before no longer filters by its categories.'],
+      },
+      {
         type: ChangelogChangeType.Changed,
         text: 'Downloaded files reach their episodes much faster, and at once when both folders are on the same drive.',
       },
@@ -102,6 +127,11 @@ export const changelogEntries: ChangelogEntry[] = [
       {
         type: ChangelogChangeType.Removed,
         text: 'The import of shows from MovieBrowser2.',
+      },
+      {
+        type: ChangelogChangeType.Removed,
+        text: 'The "Value" field of categories.',
+        details: ['A show from a MAL or nekoBT page gets the categories that have the names of its genres.'],
       },
       {
         type: ChangelogChangeType.Removed,

@@ -1,4 +1,4 @@
-import type { Show } from '@/interfaces/api/models/Show';
+import type { ShowDraft } from '@/components/show/show-editor';
 import type { ShowTemplate } from '@/interfaces/api/models/ShowTemplate';
 
 import { createEmptyShow } from './createEmptyShow';
@@ -11,7 +11,7 @@ import { createEmptyShow } from './createEmptyShow';
  * @param template - The template.
  * @returns The draft.
  */
-export const getShowFromTemplate = (template: ShowTemplate): Show => {
+export const getShowFromTemplate = (template: ShowTemplate): ShowDraft => {
   const show = createEmptyShow();
 
   return {
@@ -25,10 +25,10 @@ export const getShowFromTemplate = (template: ShowTemplate): Show => {
     banner_url: template.banner_url ?? '',
     card_image_url: template.card_image_url ?? '',
     preview_url: template.preview_url,
-    categories: template.categories,
+    tags: template.tags,
     // The page the show was filled in from describes its first season, so that season links to it
     entries: show.entries?.map((entry, index) =>
       index === 0 ? { ...entry, links: [{ id: 0, url: template.source_url, tag_ids: [], tags: [] }] } : entry,
     ),
-  } as Show;
+  } as ShowDraft;
 };

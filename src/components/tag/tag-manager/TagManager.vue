@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { TagCreateDialogProps } from './tagCreateDialogProps';
+import type { TagEditDialogOpenProps } from '@/components/tag/tag-edit-dialog';
 import type { TagType } from '@/enums/tag/TagType';
 import type { Tag } from '@/interfaces/api/models/Tag';
 import type { PaginatedResponse } from '@/interfaces/api/responses/PaginatedResponse';
@@ -11,19 +11,23 @@ import { FloatingActionButton } from '@/components/common/floating-action-button
 import { FloatingContainer } from '@/components/common/floating-container';
 import { FloatingPagination } from '@/components/common/floating-pagination';
 import { SearchToolbar } from '@/components/common/search-toolbar';
+import { TagEditDialog } from '@/components/tag/tag-edit-dialog';
 import { useAPIQuery } from '@/composables/common/api/useAPIQuery';
 import { useDialog } from '@/composables/common/dialog/useDialog';
+import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
 import { TagQueryKey } from '@/enums/tag/tagQueryKey';
 import { tagService } from '@/services/tag/tagService';
 import { getQueryKeyFilter } from '@/utils/common/query/getQueryKeyFilter';
-import TagCreateDialog from './TagCreateDialog.vue';
+import { getTagTextKey } from '@/utils/tag/getTagTextKey';
 import TagTable from './TagTable.vue';
 import { TAG_TYPE_RELATED_QUERY_KEYS } from './tagTypeRelatedQueryKeys';
 import { useTagSearch } from './useTagSearch';
 
-const { type } = defineProps<{
-  /** Which tags to list, rename, delete and add. */
+const { type, deleteNote } = defineProps<{
+  /** Which tags to list, edit, delete and add. */
   type: TagType;
+  /** A sentence the delete confirmation adds, for what else a delete takes away. */
+  deleteNote?: string;
 }>();
 
 const emit = defineEmits<{
@@ -33,6 +37,7 @@ const emit = defineEmits<{
 
 const dialog = useDialog();
 const queryClient = useQueryClient();
+const { showSuccessSnackbar } = useCommonSnackbar();
 const { t } = useI18n();
 const { searchInput, searchTerm, sort, page, query, tags, totalPages, isLoading } = useTagSearch(type);
 
@@ -82,35 +87,59 @@ const removeTag = async (tagId: number): Promise<void> => {
 };
 
 /**
- * Opens the dialog that adds a tag, and reloads the tag lists when it saves.
+ * Saves a tag from the tag dialog: creates a new one, or saves the name and icon of one that exists.
+ * @param tag - The tag as the dialog holds it, with id 0 when it is new.
  * @returns Nothing.
  */
-const openCreateTagDialog = async (): Promise<void> => {
-  const refresh = await dialog.showDialog<boolean, Pick<TagCreateDialogProps, 'type' | 'tags'>>({
-    component: TagCreateDialog,
-    props: { type, tags: allTags.value },
-  });
+const saveTag = async (tag: Tag): Promise<void> => {
+  const request = { name: tag.name, icon: tag.icon };
 
-  if (refresh) {
-    await queryClient.invalidateQueries(getQueryKeyFilter(TagQueryKey));
+  if (tag.id > 0) {
+    await tagService.update(tag.id, request);
+    showSuccessSnackbar(t(getTagTextKey(type, 'saved'), { name: tag.name }));
+  } else {
+    await tagService.create({ type, ...request });
+    showSuccessSnackbar(t(getTagTextKey(type, 'added'), { name: tag.name }));
   }
+
+  await invalidateTagLists();
+};
+
+/**
+ * Opens the tag dialog, to add a tag or to change the name and icon of one.
+ * @param tag - The tag to change. Without one, the dialog adds a tag.
+ * @returns Nothing.
+ */
+const openTagDialog = async (tag?: Tag): Promise<void> => {
+  await dialog.showDialog<boolean, TagEditDialogOpenProps>({
+    component: TagEditDialog,
+    props: {
+      type,
+      tags: allTags.value,
+      save: saveTag,
+      tag: tag ? { ...tag } : { id: 0, name: '', icon: null },
+    },
+  });
 };
 </script>
 
 <template>
-  <search-toolbar v-model:search="searchInput" :placeholder="t('tag.search')" />
+  <search-toolbar v-model:search="searchInput" :placeholder="t(getTagTextKey(type, 'search'))" />
 
   <v-row justify="center">
     <v-col cols="12" lg="8" md="10" xl="6">
       <tag-table
         v-model:sort="sort"
         :all-tags="allTags"
+        :delete-note="deleteNote"
+        :edit="openTagDialog"
         :is-pending="query.isPending.value"
         :is-searching="isSearching"
         :loading="isLoading"
         :remove="removeTag"
         :rename="renameTag"
         :tags="tags"
+        :type="type"
         @click:count="emit('click:count', $event)"
       />
     </v-col>
@@ -119,6 +148,6 @@ const openCreateTagDialog = async (): Promise<void> => {
   <floating-pagination v-model:page="page" :length="totalPages" class="mb-6" />
 
   <floating-container>
-    <floating-action-button icon="mdi-plus" @click="openCreateTagDialog" />
+    <floating-action-button icon="mdi-plus" @click="openTagDialog()" />
   </floating-container>
 </template>

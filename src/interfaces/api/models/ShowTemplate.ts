@@ -1,4 +1,4 @@
-import type { Category } from './Category';
+import type { Tag } from './Tag';
 
 /**
  * A show as an outside page (such as a nekoBT media page) describes it, for the show editor to start from. Seasons and
@@ -13,8 +13,8 @@ export interface ShowTemplate {
   banner_url: string | null;
   card_image_url: string | null;
   preview_url: string | null;
-  /** The app's categories that match the page's genres. */
-  categories: Category[];
+  /** The app's categories (show tags) that match the page's genres. */
+  tags: Tag[];
   /** Genres no category matches. */
   unmatched_genres: string[];
 }

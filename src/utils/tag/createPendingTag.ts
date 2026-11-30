@@ -10,5 +10,5 @@ import type { Tag } from '@/interfaces/api/models/Tag';
 export const createPendingTag = (name: string, pendingTags: Tag[]): Tag => {
   const lowestId = Math.min(0, ...pendingTags.map((tag) => tag.id));
 
-  return { id: lowestId - 1, name };
+  return { id: lowestId - 1, name, icon: null };
 };

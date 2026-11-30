@@ -25,7 +25,7 @@ describe('showTemplateService', () => {
       banner_url: null,
       card_image_url: null,
       preview_url: null,
-      categories: [],
+      tags: [],
       unmatched_genres: [],
     };
     vi.mocked(apiClient.get).mockResolvedValue({ data: template });

@@ -1,4 +1,5 @@
-/** A tag's type never changes, so only its name can. */
+/** A tag's type never changes, so only its name and its icon can. */
 export interface UpdateTagRequest {
-  name: string;
+  name?: string;
+  icon?: string | null;
 }

@@ -1,25 +1,22 @@
 <script setup lang="ts">
+import type { ShowSectionEditDialogProps } from './showSectionEditDialogProps';
 import type { ShowSectionFormData } from './ShowSectionFormData';
-import type { DialogComponentProps } from '@/interfaces/common/dialog/DialogComponentProps';
 
 import { onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { BaseDialog } from '@/components/common/base-dialog';
 import { BaseForm } from '@/components/common/base-form';
-import { CategoryAutocomplete } from '@/components/show/category-autocomplete';
+import { TagAutocomplete } from '@/components/tag/tag-autocomplete';
 import { useConfirmDialog } from '@/composables/common/dialog/useConfirmDialog';
 import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
+import { useCreatePendingTags } from '@/composables/tag/useCreatePendingTags';
+import { TagType } from '@/enums/tag/TagType';
 import { showSectionService } from '@/services/show/showSectionService';
 import { deepClone } from '@/utils/common/clone/deepClone';
 import { getChangedObject } from '@/utils/common/object/hasObjectChanged';
 import { getRules } from './showSectionEditDialogRules';
 
-const props = defineProps<
-  DialogComponentProps<boolean> & {
-    /** Categories already used by other sections; the backend allows one section per category. */
-    usedCategoryIds?: number[];
-  }
->();
+const props = defineProps<ShowSectionEditDialogProps>();
 
 const showSection = defineModel<ShowSectionFormData>('showSection', { required: true });
 const isDialogVisible = defineModel<boolean>({ required: true });
@@ -29,19 +26,25 @@ const isFormValid = ref<boolean>(false);
 const isSaving = ref<boolean>(false);
 
 const { confirm } = useConfirmDialog();
+const { createPendingTags } = useCreatePendingTags();
 const { showAPIErrorSnackbar, showSuccessSnackbar } = useCommonSnackbar();
 const { t } = useI18n();
 const rules = getRules();
 
 const saveShowSection = async (): Promise<void> => {
-  if (!showSection.value.category_id) {
+  if (!showSection.value.tag) {
     return;
   }
 
   showSection.value.description ||= null;
 
+  // A category typed in as new is created first, because the section points to it by id
+  const tags = [showSection.value.tag];
+  await createPendingTags(TagType.Show, [tags]);
+  showSection.value.tag = tags[0];
+
   const request = {
-    category_id: showSection.value.category_id,
+    tag_id: tags[0].id,
     description: showSection.value.description,
     sort_order: showSection.value.sort_order,
   };
@@ -115,17 +118,19 @@ onMounted(() => {
 <template>
   <base-dialog v-model="isDialogVisible" max-width="600px">
     <template #title>
-      {{ showSection?.id ? 'Edit Frontpage Section' : 'Create Frontpage Section' }}
+      {{ showSection?.id ? t('frontpage.edit') : t('frontpage.add') }}
     </template>
 
     <template #default>
       <base-form v-model:is-valid="isFormValid" @submit="handleSave" id="show-section-form">
         <v-row>
           <v-col cols="12">
-            <category-autocomplete
-              v-model="showSection.category_id"
-              :disabled-ids="props.usedCategoryIds"
-              :rules="rules.category_id"
+            <tag-autocomplete
+              v-model="showSection.tag"
+              :disabled-ids="props.usedTagIds"
+              :label="t('show.category')"
+              :rules="rules.tag"
+              :type="TagType.Show"
               class="required"
             />
           </v-col>

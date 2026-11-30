@@ -1,15 +1,19 @@
-<script setup lang="ts">
+<script setup lang="ts" generic="TModel extends Tag[] | Tag | null">
 import type { TagSearchState } from './getTagSearchState';
+import type { TagEditDialogOpenProps } from '@/components/tag/tag-edit-dialog';
 import type { TagType } from '@/enums/tag/TagType';
 import type { Tag } from '@/interfaces/api/models/Tag';
 import type { PaginatedResponse } from '@/interfaces/api/responses/PaginatedResponse';
 
 import { computed, nextTick, ref, useAttrs } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { TagEditDialog } from '@/components/tag/tag-edit-dialog';
 import { useAPIQuery } from '@/composables/common/api/useAPIQuery';
+import { useDialog } from '@/composables/common/dialog/useDialog';
 import { TagQueryKey } from '@/enums/tag/tagQueryKey';
 import { tagService } from '@/services/tag/tagService';
 import { createPendingTag } from '@/utils/tag/createPendingTag';
+import { getTagTextKey } from '@/utils/tag/getTagTextKey';
 import { isPendingTag } from '@/utils/tag/isPendingTag';
 import { getTagSearchState } from './getTagSearchState';
 
@@ -17,24 +21,32 @@ defineOptions({
   inheritAttrs: false,
 });
 
-const { type, multiple = false } = defineProps<{
+const {
+  type,
+  multiple = false,
+  disabledIds = [],
+} = defineProps<{
   /** Which tags to list and create. */
   type: TagType;
-  /** Whether more than one tag can be picked. Otherwise the field holds at most one. */
+  /** Whether more than one tag can be picked, as chips. Needs a list as the model. */
   multiple?: boolean;
+  /** Tags shown but not pickable, such as categories that already have a Home section. */
+  disabledIds?: number[];
 }>();
 
 /**
- * The picked tags. A new one typed in the field is pending until the form saves it (see `createPendingTag`). The form
- * creates it with `useCreatePendingTags`.
+ * The picked tags: a list, or one tag (or null) for a field that holds one. A list without `multiple` holds at most one
+ * tag. A new tag typed in the field is pending until the form saves it (see `createPendingTag`). The form creates it
+ * with `useCreatePendingTags`.
  */
-const tags = defineModel<Tag[]>({ required: true });
+const model = defineModel<TModel>({ required: true });
 
 const search = ref<string>('');
 /** Whether the list of tags is open. */
 const isMenuOpen = ref<boolean>(false);
 
 const attrs = useAttrs();
+const dialog = useDialog();
 const { t } = useI18n();
 
 const tagsQuery = useAPIQuery<PaginatedResponse<Tag>>({
@@ -47,6 +59,29 @@ const tagsQuery = useAPIQuery<PaginatedResponse<Tag>>({
   },
   placeholderData: (previousData) => previousData,
 });
+
+/** The picked tags as a list, whatever the shape of the model. */
+const tags = computed<Tag[]>(() => {
+  if (Array.isArray(model.value)) {
+    return model.value;
+  }
+
+  return model.value ? [model.value] : [];
+});
+
+/**
+ * Writes the picked tags to the model in its own shape: the list, or its first tag.
+ * @param pickedTags - The picked tags.
+ * @returns Nothing.
+ */
+const setTags = (pickedTags: Tag[]): void => {
+  if (Array.isArray(model.value)) {
+    model.value = pickedTags as TModel;
+    return;
+  }
+
+  model.value = (pickedTags[0] ?? null) as TModel;
+};
 
 /** The saved tags, plus the picked pending ones, so the field can show them. */
 const items = computed<Tag[]>(() => [...(tagsQuery.data.value?.data ?? []), ...tags.value.filter(isPendingTag)]);
@@ -64,18 +99,18 @@ const selection = computed<Tag[] | Tag | null>({
   get: () => (multiple ? tags.value : (tags.value[0] ?? null)),
   set: (value) => {
     if (Array.isArray(value)) {
-      tags.value = value;
+      setTags(value);
       return;
     }
 
-    tags.value = value ? [value] : [];
+    setTags(value ? [value] : []);
   },
 });
 
 const noDataText = computed<string>(() => {
   if (searchState.value.exactMatch) return t('tag.alreadyAdded', { name: searchState.value.exactMatch.name });
-  if (items.value.length > 0) return t('tag.allAdded');
-  return t('tag.noneType');
+  if (items.value.length > 0) return t(getTagTextKey(type, 'allAdded'));
+  return t(getTagTextKey(type, 'noneType'));
 });
 
 /**
@@ -85,9 +120,9 @@ const noDataText = computed<string>(() => {
  */
 const pickTag = async (tag: Tag): Promise<void> => {
   if (!multiple) {
-    tags.value = [tag];
+    setTags([tag]);
   } else if (!tags.value.some((picked) => picked.id === tag.id)) {
-    tags.value = [...tags.value, tag];
+    setTags([...tags.value, tag]);
   }
 
   search.value = '';
@@ -98,14 +133,39 @@ const pickTag = async (tag: Tag): Promise<void> => {
 };
 
 /**
- * Picks the typed name as a new, pending tag.
+ * Opens the tag dialog for the typed name, so the new tag gets its icon too. Its save picks the tag as pending.
  * @returns Nothing.
  */
 const pickPendingTag = async (): Promise<void> => {
-  if (searchState.value.canCreate) {
-    await pickTag(createPendingTag(searchState.value.name, tags.value.filter(isPendingTag)));
+  if (!searchState.value.canCreate) {
+    return;
   }
+
+  const pendingTag = createPendingTag(searchState.value.name, tags.value.filter(isPendingTag));
+  isMenuOpen.value = false;
+
+  await dialog.showDialog<boolean, TagEditDialogOpenProps>({
+    component: TagEditDialog,
+    props: {
+      type,
+      tags: items.value,
+      tag: pendingTag,
+      save: async (tag: Tag) => {
+        await pickTag(tag);
+      },
+    },
+  });
 };
+
+/**
+ * Gives a list item its icon, and turns off the tags that `disabledIds` names.
+ * @param tag - The tag of the item.
+ * @returns The item's props.
+ */
+const getItemProps = (tag: Tag): { prependIcon?: string; disabled: boolean } => ({
+  prependIcon: tag.icon ?? undefined,
+  disabled: disabledIds.includes(tag.id),
+});
 
 /**
  * Enter picks the tag with exactly the typed name, or a new tag with that name when there is none.
@@ -113,6 +173,11 @@ const pickPendingTag = async (): Promise<void> => {
  */
 const onEnter = async (): Promise<void> => {
   const { exactMatch } = searchState.value;
+
+  // The list turns off a tag in `disabledIds`, but Enter would still pick it
+  if (exactMatch && disabledIds.includes(exactMatch.id)) {
+    return;
+  }
 
   if (exactMatch) {
     await pickTag(exactMatch);
@@ -132,6 +197,7 @@ const onEnter = async (): Promise<void> => {
     :clearable="!multiple"
     :closable-chips="multiple"
     :hide-selected="multiple"
+    :item-props="getItemProps"
     :items="items"
     :loading="tagsQuery.isFetching.value"
     :multiple="multiple"
@@ -149,24 +215,30 @@ const onEnter = async (): Promise<void> => {
     </template>
 
     <template #chip="{ props: chipProps, item }">
-      <v-chip v-bind="chipProps" :prepend-icon="isPendingTag(item) ? 'mdi-plus' : undefined">
+      <v-chip v-bind="chipProps" :prepend-icon="isPendingTag(item) ? 'mdi-plus' : (item.icon ?? undefined)">
         {{ item.name }}
         <v-tooltip activator="parent" location="top" v-if="isPendingTag(item)">
-          {{ t('tag.newTooltip') }}
+          {{ t(getTagTextKey(type, 'newTooltip')) }}
         </v-tooltip>
       </v-chip>
     </template>
 
     <template #selection="{ item }" v-if="!multiple">
       <span class="d-flex ga-2 align-center text-truncate">
-        <v-icon icon="mdi-plus" size="small" v-tooltip:bottom="t('tag.newTooltip')" v-if="isPendingTag(item)" />
+        <v-icon
+          icon="mdi-plus"
+          size="small"
+          v-tooltip:bottom="t(getTagTextKey(type, 'newTooltip'))"
+          v-if="isPendingTag(item)"
+        />
+        <v-icon :icon="item.icon" size="small" v-else-if="item.icon" />
         {{ item.name }}
       </span>
     </template>
 
     <template #no-data>
       <v-list-item
-        :title="t('tag.create', { name: searchState.name })"
+        :title="t(getTagTextKey(type, 'create'), { name: searchState.name })"
         base-color="primary"
         prepend-icon="mdi-plus"
         @click="void pickPendingTag()"
@@ -177,7 +249,7 @@ const onEnter = async (): Promise<void> => {
 
     <template #append-item v-if="searchState.canCreate && searchState.hasVisibleMatches">
       <v-list-item
-        :title="t('tag.create', { name: searchState.name })"
+        :title="t(getTagTextKey(type, 'create'), { name: searchState.name })"
         base-color="primary"
         prepend-icon="mdi-plus"
         @click="void pickPendingTag()"

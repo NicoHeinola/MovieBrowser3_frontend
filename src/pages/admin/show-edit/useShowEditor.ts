@@ -1,3 +1,4 @@
+import type { ShowDraft } from '@/components/show/show-editor';
 import type { Show } from '@/interfaces/api/models/Show';
 import type { ShowTemplate } from '@/interfaces/api/models/ShowTemplate';
 import type { Ref } from 'vue';
@@ -16,6 +17,7 @@ import { deepClone } from '@/utils/common/clone/deepClone';
 import { getChangedObject } from '@/utils/common/object/hasObjectChanged';
 import { getQueryKeyFilter } from '@/utils/common/query/getQueryKeyFilter';
 import { createEmptyShow } from './createEmptyShow';
+import { getShowDraft } from './getShowDraft';
 import { getShowFromTemplate } from './getShowFromTemplate';
 import { useShowDraftSave } from './useShowDraftSave';
 
@@ -58,11 +60,11 @@ export const useShowEditor = (showId: Readonly<Ref<number | null>>) => {
   const { guessLinkTag } = useLinkTagGuess();
 
   /** The show being edited; form parts change it in place. */
-  const show = ref<Show | null>(showId.value === null ? createEmptyShow() : null);
+  const show = ref<ShowDraft | null>(showId.value === null ? createEmptyShow() : null);
   /** The draft as it was loaded or last saved, for change detection and discarding. */
-  const pristineShow = ref<Show | null>(show.value ? deepClone(show.value) : null);
+  const pristineShow = ref<ShowDraft | null>(show.value ? deepClone(show.value) : null);
   /** What the backend holds, for the sync plan. Null for a show not created yet, so every item is created. */
-  const savedShow = ref<Show | null>(null);
+  const savedShow = ref<ShowDraft | null>(null);
 
   const isSaving = ref<boolean>(false);
   const isDeleting = ref<boolean>(false);
@@ -95,9 +97,11 @@ export const useShowEditor = (showId: Readonly<Ref<number | null>>) => {
    * @returns Nothing.
    */
   const reset = (loadedShow: Show): void => {
-    show.value = deepClone(loadedShow);
-    pristineShow.value = deepClone(loadedShow);
-    savedShow.value = deepClone(loadedShow);
+    const draft = getShowDraft(loadedShow);
+
+    show.value = draft;
+    pristineShow.value = deepClone(draft);
+    savedShow.value = deepClone(draft);
   };
 
   watch(
@@ -159,7 +163,7 @@ export const useShowEditor = (showId: Readonly<Ref<number | null>>) => {
         const showQueries = getQueryKeyFilter(ShowQueryKey);
         const editorQueryHash = hashKey(getEditorQueryKey(draft.id));
 
-        // New link tags and changed links change the link tags tab's names and counts
+        // New categories and link tags, and changed links, change the tags tabs' names and counts
         void queryClient.invalidateQueries(getQueryKeyFilter(TagQueryKey));
         void queryClient.invalidateQueries({
           // The editor's own query holds the reload already; invalidating it would fetch the show a second time.

@@ -7,8 +7,8 @@ import { createI18n } from 'vue-i18n';
 import { createVuetify } from 'vuetify';
 
 import { ShowSectionList } from '@/components/show/show-section-list';
-import { categoryService } from '@/services/show/categoryService';
 import { showSectionService } from '@/services/show/showSectionService';
+import { tagService } from '@/services/tag/tagService';
 import CategoriesView from '../CategoriesView.vue';
 
 const snackbar = vi.hoisted(() => ({ showAPIErrorSnackbar: vi.fn(), showSuccessSnackbar: vi.fn() }));
@@ -21,8 +21,8 @@ vi.mock('@/composables/common/dialog/useDialog', () => ({
   useDialog: () => ({ showDialog: vi.fn() }),
 }));
 
-vi.mock('@/services/show/categoryService', () => ({
-  categoryService: {
+vi.mock('@/services/tag/tagService', () => ({
+  tagService: {
     list: vi.fn(),
   },
 }));
@@ -81,7 +81,7 @@ describe('CategoriesView', () => {
 
   beforeEach(() => {
     vi.resetAllMocks();
-    vi.mocked(categoryService.list).mockResolvedValue({ data: [], meta });
+    vi.mocked(tagService.list).mockResolvedValue({ data: [], meta });
     vi.mocked(showSectionService.list).mockResolvedValue({ data: [createSection(1, 0), createSection(2, 1)], meta });
   });
 

@@ -1,4 +1,6 @@
 import type { ShowGeneralFormData } from './ShowGeneralFormData';
+import type { Tag } from '@/interfaces/api/models/Tag';
+import { SHOW_REQUEST_LIMITS } from '@/interfaces/api/requests/showRequestLimits';
 import { SHOW_TITLE_REQUEST_LIMITS } from '@/interfaces/api/requests/showTitleRequestLimits';
 import { i18n } from '@/plugins/i18n';
 import { maxLengthRule } from '@/rules/maxLengthRule';
@@ -26,5 +28,10 @@ export const getRules = (formData: ShowGeneralFormData | null) => {
     },
 
     description: [],
+    tags: [
+      (value: Tag[] | undefined) =>
+        (value?.length ?? 0) <= SHOW_REQUEST_LIMITS.tag_ids ||
+        i18n.global.t('rules.maxCategories', { max: SHOW_REQUEST_LIMITS.tag_ids }),
+    ],
   };
 };

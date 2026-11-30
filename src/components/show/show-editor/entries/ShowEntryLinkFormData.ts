@@ -8,5 +8,5 @@ export interface ShowEntryLinkFormData {
   /** The ids of `tags`, which the backend reads. The show's save sets them from `tags`. */
   tag_ids: number[];
   /** What the link is, such as "Trailer": exactly one tag, which a new link guesses from its site. */
-  tags?: Tag[];
+  tags: Tag[];
 }

@@ -2,8 +2,9 @@
 import type { ShowGeneralFormData } from './ShowGeneralFormData';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { CategoryAutocomplete } from '@/components/show/category-autocomplete';
+import { TagAutocomplete } from '@/components/tag/tag-autocomplete';
 import { useConfirmDialog } from '@/composables/common/dialog/useConfirmDialog';
+import { TagType } from '@/enums/tag/TagType';
 import { getPrimaryTitle } from '@/utils/show/getPrimaryTitle';
 import FormItemList from '../FormItemList.vue';
 import { getRules } from './showGeneralFormRules';
@@ -122,13 +123,12 @@ const googleSearch = (searchTerm: string) => {
 
   <v-row>
     <v-col cols="12">
-      <category-autocomplete
-        v-model="show!.categories"
+      <tag-autocomplete
+        v-model="show.tags"
         :label="t('show.categories')"
-        chips
-        closable-chips
+        :rules="rules.tags"
+        :type="TagType.Show"
         multiple
-        return-object
       />
     </v-col>
   </v-row>

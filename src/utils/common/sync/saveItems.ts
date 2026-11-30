@@ -8,8 +8,8 @@ export interface SaveItemsOptions<T, K extends keyof T> {
   idKey?: K;
   /** Paths to include or exclude when deciding whether an existing item changed. */
   compareOptions?: ObjectChangeCheckOptions;
-  /** Service method to create a new item. */
-  create: (item: T) => Promise<T>;
+  /** Service method to create a new item. Only the id of what it returns is read. */
+  create: (item: T) => Promise<NoInfer<Pick<T, K>>>;
   /** Service method to update an existing item by id. */
   update: (id: T[K], item: T) => Promise<void>;
   /** Called after each create or update. */

@@ -1,5 +1,4 @@
 import type { WebsiteSearchFilters } from '@/components/website/website-browser/WebsiteSearchFilters';
-import type { Category } from '@/interfaces/api/models/Category';
 import type { Tag } from '@/interfaces/api/models/Tag';
 import type { ChipsFilterValue } from '@/interfaces/common/search/ChipsFilterValue';
 import type { SearchFilterDefinition } from '@/interfaces/common/search/SearchFilterDefinition';
@@ -24,7 +23,6 @@ import { WatchStatus } from '@/enums/show/WatchStatus';
 import { TagType } from '@/enums/tag/TagType';
 import { userSearchFilterDefinitions } from '@/pages/admin/users/userSearchFilterDefinitions';
 import enMessages from '@/plugins/i18n/en.json';
-import { categoryService } from '@/services/show/categoryService';
 import { tagService } from '@/services/tag/tagService';
 import { MIXED_WATCH_STATUS } from '@/utils/show/watch-status/mixedWatchStatus';
 import SearchFilterDrawer from '../SearchFilterDrawer.vue';
@@ -37,12 +35,6 @@ interface TestFilters {
 
 vi.mock('@/composables/common/snackbar/useCommonSnackbar', () => ({
   useCommonSnackbar: () => ({ showAPIErrorSnackbar: vi.fn() }),
-}));
-
-vi.mock('@/services/show/categoryService', () => ({
-  categoryService: {
-    list: vi.fn(),
-  },
 }));
 
 vi.mock('@/services/tag/tagService', () => ({
@@ -249,21 +241,23 @@ describe('SearchFilterDrawer', () => {
 
   describe('with the real definitions', () => {
     beforeEach(() => {
-      const categories = [{ id: 1, name: 'Anime', value: 'anime', icon: 'mdi-sword' }] as Category[];
+      const categories = [{ id: 7, name: 'Anime', icon: 'mdi-sword', taggables_count: 4 }] as Tag[];
       const tags = [
         { id: 1, name: 'Docs', taggables_count: 3 },
         { id: 2, name: 'Tools' },
       ] as Tag[];
 
-      vi.mocked(categoryService.list).mockResolvedValue({ data: categories, meta });
-      vi.mocked(tagService.list).mockResolvedValue({ data: tags, meta });
+      vi.mocked(tagService.list).mockImplementation(async (type) => ({
+        data: type === TagType.Show ? categories : tags,
+        meta,
+      }));
     });
 
     it('shows the show filters and keeps only values that have a chip', async () => {
       const filters = ref<AdminShowSearchFilters>({
         watchStatus: { included: ['binged', MIXED_WATCH_STATUS.value], excluded: [WatchStatus.Completed] },
         entryWatchStatus: { included: [WatchStatus.Watching, MIXED_WATCH_STATUS.value], excluded: [] },
-        category: { included: ['anime', 'deleted'], excluded: [] },
+        category: { included: ['7', '99'], excluded: [] },
         episodeCount: { min: null, max: null },
         hasPreview: false,
         linkTag: { included: ['2', '9'], excluded: [] },
@@ -291,7 +285,7 @@ describe('SearchFilterDrawer', () => {
         enMessages.show.onlyWithLostVideoFile,
         enMessages.showEntry.watchStatus.completed,
         enMessages.show.mixed,
-        'Anime',
+        'Anime (4)',
       ]) {
         expect(wrapper.text()).toContain(text);
       }
@@ -301,9 +295,10 @@ describe('SearchFilterDrawer', () => {
         excluded: [WatchStatus.Completed],
       });
       expect(filters.value.entryWatchStatus).toEqual({ included: [WatchStatus.Watching], excluded: [] });
-      expect(filters.value.category).toEqual({ included: ['anime'], excluded: [] });
+      expect(filters.value.category).toEqual({ included: ['7'], excluded: [] });
       expect(filters.value.linkTag).toEqual({ included: ['2'], excluded: [] });
       expect(tagService.list).toHaveBeenCalledWith(TagType.ShowEntryLink, expect.anything());
+      expect(tagService.list).toHaveBeenCalledWith(TagType.Show, expect.anything());
     });
 
     it('shows the website tags with their count and keeps tags by their id', async () => {

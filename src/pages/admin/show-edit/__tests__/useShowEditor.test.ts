@@ -43,9 +43,6 @@ vi.mock('@/services/show/showEntryService', () => ({
 vi.mock('@/services/show/showEpisodeService', () => ({
   showEpisodeService: { create: vi.fn(), update: vi.fn(), remove: vi.fn() },
 }));
-vi.mock('@/services/show/showCategoryService', () => ({
-  showCategoryService: { create: vi.fn(), remove: vi.fn() },
-}));
 vi.mock('@/services/tag/tagService', () => ({ tagService: { list: vi.fn() } }));
 vi.mock('@/services/show/showLinkService', () => ({
   showLinkService: { create: vi.fn(), update: vi.fn(), remove: vi.fn() },
@@ -66,7 +63,7 @@ const createShow = (description = 'Ninjas'): Show =>
     preview_url: null,
     description,
     titles: [{ id: 40, show_id: 4, title: 'Naruto', is_primary: true }],
-    categories: [],
+    tags: [],
     entries: [
       {
         id: 41,
@@ -135,7 +132,7 @@ describe('useShowEditor', () => {
       banner_url: null,
       card_image_url: 'https://example.com/cover.jpg',
       preview_url: null,
-      categories: [],
+      tags: [],
       unmatched_genres: [],
     };
 
@@ -165,7 +162,7 @@ describe('useShowEditor', () => {
       banner_url: null,
       card_image_url: null,
       preview_url: null,
-      categories: [],
+      tags: [],
       unmatched_genres: [],
     };
 
@@ -190,11 +187,11 @@ describe('useShowEditor', () => {
       banner_url: null,
       card_image_url: null,
       preview_url: null,
-      categories: [],
+      tags: [],
       unmatched_genres: [],
     });
 
-    expect(newShow.show.value?.entries?.[0]?.links?.[0]?.tags).toEqual([{ id: -1, name: 'nekoBT' }]);
+    expect(newShow.show.value?.entries?.[0]?.links?.[0]?.tags).toEqual([{ id: -1, name: 'nekoBT', icon: null }]);
   });
 
   it('loads a copy of the show and tracks changes against it', async () => {

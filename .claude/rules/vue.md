@@ -90,7 +90,7 @@ const save = async (): Promise<void> => {
   isSaving.value = true;
 
   try {
-    await categoryService.update(category.value.id, request);
+    await showSectionService.update(showSection.value.id, request);
     props.close(true);
   } catch (error: unknown) {
     showAPIErrorSnackbar(error);

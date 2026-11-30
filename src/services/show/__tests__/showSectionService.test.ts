@@ -22,10 +22,10 @@ const createResponse = <T>(data: T): { data: T } => ({ data });
 
 const section: ShowSection = {
   id: 5,
-  category_id: 2,
+  tag_id: 2,
   description: 'World-hopping stories.',
   sort_order: 1,
-  category: { id: 2, name: 'Isekai', value: 'isekai', icon: 'mdi-earth' },
+  tag: { id: 2, name: 'Isekai', icon: 'mdi-earth' },
 };
 
 describe('showSectionService', () => {
@@ -51,7 +51,7 @@ describe('showSectionService', () => {
 
   it('creates and updates show sections', async () => {
     const createRequest: CreateShowSectionRequest = {
-      category_id: 2,
+      tag_id: 2,
       description: null,
       sort_order: 1,
     };

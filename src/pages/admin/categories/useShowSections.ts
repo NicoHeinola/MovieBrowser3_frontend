@@ -10,7 +10,6 @@ import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackb
 import { ShowQueryKey } from '@/enums/show/showQueryKey';
 import { showSectionService } from '@/services/show/showSectionService';
 import { deepClone } from '@/utils/common/clone/deepClone';
-import { ShowSectionQueryKey } from './showSectionQueryKey';
 
 /** The home page's category sections as the admin edits them, from `useShowSections`. */
 export interface ShowSections {
@@ -39,7 +38,7 @@ export const useShowSections = (): ShowSections => {
   const { t } = useI18n();
 
   const sectionsQuery = useAPIQuery<PaginatedResponse<ShowSection>>({
-    queryKey: [ShowSectionQueryKey.AdminShowSections],
+    queryKey: [ShowQueryKey.AdminShowSections],
     queryFn: async () => {
       return await showSectionService.list({
         sort: 'sort_order',

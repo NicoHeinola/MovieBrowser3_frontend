@@ -1,6 +1,6 @@
 ---
 name: feature-slice
-description: Builds or restructures a frontend feature that spans several layers (pages, components, router, stores, services, interfaces, tests), or decides where code should live. Use when the ownership or data flow still needs mapping, when moving data orchestration out of a page, or when reorganizing files. For a standard CRUD resource like categories, use `resource-slice`.
+description: Builds or restructures a frontend feature that spans several layers (pages, components, router, stores, services, interfaces, tests), or decides where code should live. Use when the ownership or data flow still needs mapping, when moving data orchestration out of a page, or when reorganizing files. For a standard CRUD resource like show sections, use `resource-slice`.
 ---
 
 # Feature Slice

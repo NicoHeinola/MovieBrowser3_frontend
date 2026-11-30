@@ -65,7 +65,7 @@ const getValidUrl = (link: ShowEntryLinkFormData): string | null => {
  * Lists the tags of the entry's links, pending ones too, so a guess reuses a new tag instead of making it again.
  * @returns The tags.
  */
-const getUsedTags = (): Tag[] => (entry.value.links ?? []).flatMap((link) => link.tags ?? []);
+const getUsedTags = (): Tag[] => (entry.value.links ?? []).flatMap((link) => link.tags);
 
 /**
  * Adds a link at the end of the entry's links.
@@ -140,12 +140,11 @@ const openUrl = (url: string): void => {
         <v-row v-for="(link, index) in entry.links" align="start" :key="getLinkKey(link)">
           <v-col cols="4">
             <tag-autocomplete
+              v-model="link.tags"
               :label="t('show.entryLinkTag')"
-              :model-value="link.tags ?? []"
               :rules="rules.linkTag"
               :type="TagType.ShowEntryLink"
               class="required"
-              @update:model-value="link.tags = $event"
             />
           </v-col>
           <v-col class="d-flex ga-2 align-center" cols="8">

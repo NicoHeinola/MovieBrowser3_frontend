@@ -11,6 +11,7 @@ import { downloadFileService } from '@/services/download/downloadFileService';
 import { showEntryService } from '@/services/show/showEntryService';
 import { showEpisodeService } from '@/services/show/showEpisodeService';
 import { showLinkService } from '@/services/show/showLinkService';
+import { showService } from '@/services/show/showService';
 import { tagService } from '@/services/tag/tagService';
 import { deepClone } from '@/utils/common/clone/deepClone';
 import { useShowDraftSave } from '../useShowDraftSave';
@@ -32,9 +33,6 @@ vi.mock('@/services/show/showEntryService', () => ({
 vi.mock('@/services/show/showEpisodeService', () => ({
   showEpisodeService: { create: vi.fn(), update: vi.fn(), remove: vi.fn() },
 }));
-vi.mock('@/services/show/showCategoryService', () => ({
-  showCategoryService: { create: vi.fn(), remove: vi.fn() },
-}));
 vi.mock('@/services/download/downloadFileService', () => ({ downloadFileService: { update: vi.fn() } }));
 vi.mock('@/services/tag/tagService', () => ({
   tagService: { create: vi.fn() },
@@ -51,7 +49,7 @@ const createShow = (): UnwrapRef<Show> =>
   ({
     id: 4,
     titles: [],
-    categories: [],
+    tags: [],
     entries: [
       {
         id: 41,
@@ -130,6 +128,46 @@ describe('useShowDraftSave', () => {
     // A retry has nothing left to create
     await useShowDraftSave().saveDraft(draft, savedShow);
     expect(tagService.create).toHaveBeenCalledTimes(1);
+  });
+
+  it('sends the tag ids (categories) with the show, and only when they or the fields changed', async () => {
+    recordCalls();
+    const savedShow = createShow();
+    savedShow.tags = [
+      { id: 3, name: 'Action', icon: null },
+      { id: 5, name: 'Drama', icon: 'mdi-drama-masks' },
+    ];
+    const draft = deepClone(savedShow);
+
+    // The same categories in another order are no change
+    draft.tags = [savedShow.tags[1]!, savedShow.tags[0]!];
+    await useShowDraftSave().saveDraft(draft, savedShow);
+    expect(showService.update).not.toHaveBeenCalled();
+
+    draft.tags = [{ id: 7, name: 'Comedy', icon: null }, savedShow.tags[0]!];
+    await useShowDraftSave().saveDraft(draft, savedShow);
+    expect(showService.update).toHaveBeenCalledWith(4, expect.objectContaining({ tag_ids: [3, 7] }));
+  });
+
+  it('creates a new show with its categories, the new ones first', async () => {
+    recordCalls();
+    vi.mocked(showService.create).mockResolvedValue({ id: 8 } as never);
+    vi.mocked(tagService.create).mockResolvedValue({ id: 9, name: 'Mecha', icon: 'mdi-robot' });
+    const draft = {
+      ...createShow(),
+      id: 0,
+      entries: [],
+      tags: [
+        { id: 5, name: 'Drama', icon: null },
+        { id: -1, name: 'Mecha', icon: 'mdi-robot' },
+      ],
+    };
+
+    await useShowDraftSave().saveDraft(draft, null);
+
+    expect(tagService.create).toHaveBeenCalledWith({ type: TagType.Show, name: 'Mecha', icon: 'mdi-robot' });
+    expect(showService.create).toHaveBeenCalledWith(expect.objectContaining({ tag_ids: [5, 9] }));
+    expect(draft.id).toBe(8);
   });
 
   it('moves an episode to another entry instead of deleting it, even when its old entry goes', async () => {

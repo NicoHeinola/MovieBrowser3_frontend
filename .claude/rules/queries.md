@@ -18,10 +18,11 @@ paths:
 - A shared component or composable that lists one of several kinds adds the kind as the next key part, so each kind keeps its own cache entry: `[TagQueryKey.TagAutocomplete, type]`. `usePaginatedSearch` takes such a key too.
 
 ```ts
-export enum CategoryQueryKey {
-  AdminCategories = 'adminCategories',
-  CategoryAutocomplete = 'categoryAutocomplete',
-  ShowFilterCategories = 'showFilterCategories',
+export enum TagQueryKey {
+  AdminTags = 'adminTags',
+  AdminTagNames = 'adminTagNames',
+  TagAutocomplete = 'tagAutocomplete',
+  FilterTags = 'filterTags',
 }
 ```
 

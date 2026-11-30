@@ -35,7 +35,7 @@ const previewUrl = ref<string>(normalizeWebsiteUrl(website.value.url ?? ''));
 /** Title last filled in from the URL, so a later URL change can replace it but never a title the user typed. */
 const autofilledTitle = ref<string | null>(null);
 const iconKind = ref<WebsiteIconKind>(initialIconKind);
-const mdiIcon = ref<string>(initialIconKind === WebsiteIconKind.Mdi ? (website.value.icon ?? '') : 'mdi-web');
+const mdiIcon = ref<string | null>(initialIconKind === WebsiteIconKind.Mdi ? website.value.icon : 'mdi-web');
 const imageUrl = ref<string>(initialIconKind === WebsiteIconKind.Image ? (website.value.icon ?? '') : '');
 const originalRequest = ref<CreateWebsiteRequest | null>(null);
 const isFormValid = ref<boolean>(false);
@@ -56,7 +56,7 @@ const iconKindOptions = computed<{ value: WebsiteIconKind; label: string; icon: 
 /** Icon value saved for the chosen icon kind; null lets the site's favicon show. */
 const resolvedIcon = computed<string | null>(() => {
   if (iconKind.value === WebsiteIconKind.Mdi) {
-    return mdiIcon.value || null;
+    return mdiIcon.value;
   }
 
   if (iconKind.value === WebsiteIconKind.Image) {

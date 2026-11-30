@@ -9,7 +9,7 @@ paths:
 
 - One service per file, named after its concept (`authService.ts`), in `src/services/<domain>/`. Reuse the domain folder when the endpoints belong to the same backend area.
 - Declare `const list/get/create/update/remove` arrow functions, then export them as one object: `export const xService = { list, get, create, update, remove }`. Use `remove`, not `delete`. Other methods are named for the domain (`login`, not `authPost`).
-- Use relative paths without a leading slash (`'categories'`, `` `episodes/${id}` ``) and return `response.data`.
+- Use relative paths without a leading slash (`'tags'`, `` `episodes/${id}` ``) and return `response.data`.
 - List methods take `ApiQueryParams` and pass it as `params`. Paginated endpoints return `PaginatedResponse<T>`.
 - File uploads go through `toFormData(request)` with a `multipart/form-data` header.
 - A backend sub-resource with its own endpoint family gets a sibling service file. Keep `showService.ts` on `/shows`, and put `/shows/:showId/titles` plus `/titles/:titleId` in `showTitleService.ts`.

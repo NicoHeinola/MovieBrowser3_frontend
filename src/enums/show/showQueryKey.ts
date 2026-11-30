@@ -12,4 +12,9 @@ export enum ShowQueryKey {
   SurpriseShows = 'surpriseShows',
   SelectedShow = 'selectedShow',
   AdminShowEditor = 'adminShowEditor',
+  /**
+   * The Home sections on the Categories page. A section shows its category, so it is a show key: a change to a category
+   * reloads it with the other show lists.
+   */
+  AdminShowSections = 'adminShowSections',
 }

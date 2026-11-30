@@ -9,7 +9,8 @@ import { TagQueryKey } from '@/enums/tag/tagQueryKey';
 import { tagService } from '@/services/tag/tagService';
 
 /**
- * Provides a filter chip for every tag of one type, with its count when the backend sends one.
+ * Provides a filter chip for every tag of one type, with its count when the backend sends one, and its icon when it has
+ * one.
  * @param type - The tags to offer.
  * @returns The options and their loading state.
  */
@@ -30,6 +31,7 @@ export const useTagOptions = (type: TagType) => {
       (tagsQuery.data.value?.data ?? []).map((tag) => ({
         value: String(tag.id),
         text: tag.taggables_count === undefined ? tag.name : `${tag.name} (${tag.taggables_count})`,
+        icon: tag.icon ?? undefined,
       })),
     ),
     isPending: tagsQuery.isPending,

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { TagType } from '@/enums/tag/TagType';
 import type { Tag } from '@/interfaces/api/models/Tag';
 import type { DataTableHeader } from 'vuetify';
 
@@ -7,13 +8,18 @@ import { useI18n } from 'vue-i18n';
 import { useConfirmDialog } from '@/composables/common/dialog/useConfirmDialog';
 import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
 import { useDataTableSort } from '@/composables/common/table/useDataTableSort';
-import { isTagNameTaken } from './isTagNameTaken';
+import { getTagTextKey } from '@/utils/tag/getTagTextKey';
+import { isTagNameTaken } from '@/utils/tag/isTagNameTaken';
 
 const props = defineProps<{
+  /** The tag type, for the words of the texts. */
+  type: TagType;
   /** The current page of tags, searched, sorted and paged by the backend; the parent's pagination picks the page. */
   tags: Tag[];
   /** Every tag of the type, whose names a rename can't take. */
   allTags: Tag[];
+  /** A sentence the delete confirmation adds, for what else a delete takes away. */
+  deleteNote?: string;
   /** Shows a placeholder instead of the table, for the first load. */
   isPending: boolean;
   /** Shows the table's loading bar while another page, sort or search loads. */
@@ -22,6 +28,8 @@ const props = defineProps<{
   isSearching: boolean;
   /** Saves a tag's new name, and reloads what shows it. */
   rename: (tagId: number, name: string) => Promise<void>;
+  /** Opens the tag dialog, which changes the name and icon of a tag. */
+  edit: (tag: Tag) => Promise<void>;
   /** Deletes a tag, and reloads what shows it. */
   remove: (tagId: number) => Promise<void>;
 }>();
@@ -44,6 +52,7 @@ const { t } = useI18n();
 const { sortBy } = useDataTableSort(sort, { name: 'name' });
 
 const headers = computed<DataTableHeader[]>(() => [
+  { title: t('tag.colIcon'), key: 'icon', sortable: false, width: 72 },
   { title: t('tag.colName'), key: 'name' },
   { title: t('tag.colUses'), key: 'taggables_count', align: 'end', sortable: false, width: 140 },
   { title: '', key: 'actions', align: 'end', sortable: false, width: 72 },
@@ -83,7 +92,7 @@ const saveName = async (tag: Tag): Promise<void> => {
   }
 
   if (isTagNameTaken(name, props.allTags, tag.id)) {
-    showWarningSnackbar(t('tag.nameTaken', { name }));
+    showWarningSnackbar(t(getTagTextKey(props.type, 'nameTaken'), { name }));
     resetName(tag.id);
     return;
   }
@@ -92,7 +101,7 @@ const saveName = async (tag: Tag): Promise<void> => {
 
   try {
     await props.rename(tag.id, name);
-    showSuccessSnackbar(t('tag.renamed', { name }));
+    showSuccessSnackbar(t(getTagTextKey(props.type, 'renamed'), { name }));
   } catch (error: unknown) {
     showAPIErrorSnackbar(error);
   } finally {
@@ -107,11 +116,12 @@ const saveName = async (tag: Tag): Promise<void> => {
  * @returns Nothing.
  */
 const confirmDelete = async (tag: Tag): Promise<void> => {
+  // The message has a form for no uses, one use and more uses
+  const count = tag.taggables_count ?? 0;
+  const messageKey = getTagTextKey(props.type, 'deleteConfirm');
+  const message = t(messageKey, { name: tag.name, count }, count);
   const confirmed = await confirm({
-    message:
-      (tag.taggables_count ?? 0) > 0
-        ? t('tag.deleteConfirmUsed', { name: tag.name, count: tag.taggables_count }, tag.taggables_count ?? 0)
-        : t('tag.deleteConfirm', { name: tag.name }),
+    message: props.deleteNote ? `${message} ${props.deleteNote}` : message,
     confirmText: t('common.delete'),
     confirmColor: 'error',
     cancelText: t('common.cancel'),
@@ -149,9 +159,20 @@ const confirmDelete = async (tag: Tag): Promise<void> => {
     must-sort
     v-else
   >
+    <template #item.icon="{ item }">
+      <v-btn
+        :disabled="busyTagId !== null"
+        :icon="item.icon ?? 'mdi-shape-plus-outline'"
+        :variant="item.icon ? 'text' : 'plain'"
+        size="small"
+        @click="void props.edit(item)"
+        v-tooltip:bottom="t(getTagTextKey(props.type, 'edit'))"
+      />
+    </template>
+
     <template #item.name="{ item }">
       <v-text-field
-        :aria-label="t('tag.nameOf', { name: item.name })"
+        :aria-label="t(getTagTextKey(props.type, 'nameOf'), { name: item.name })"
         :disabled="busyTagId !== null && busyTagId !== item.id"
         :model-value="editedNames[item.id] ?? item.name"
         prepend-inner-icon="mdi-pencil-outline"
@@ -183,12 +204,12 @@ const confirmDelete = async (tag: Tag): Promise<void> => {
         size="small"
         variant="text"
         @click="confirmDelete(item)"
-        v-tooltip:bottom="t('tag.delete')"
+        v-tooltip:bottom="t(getTagTextKey(props.type, 'delete'))"
       />
     </template>
 
     <template #no-data>
-      {{ props.isSearching ? t('tag.noneMatch') : t('tag.noneAdd') }}
+      {{ props.isSearching ? t(getTagTextKey(props.type, 'noneMatch')) : t(getTagTextKey(props.type, 'noneAdd')) }}
     </template>
   </v-data-table-server>
 </template>

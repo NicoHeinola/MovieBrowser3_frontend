@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { ShowEditorDownloads, ShowEditorTorrent } from './downloads/ShowEditorDownloads';
+import type { ShowDraft } from './ShowDraft';
 import type { ShowEditorSection } from './ShowEditorSection';
 import type { Download } from '@/interfaces/api/models/Download';
-import type { Show } from '@/interfaces/api/models/Show';
 import { computed, nextTick, provide, ref, useTemplateRef } from 'vue';
 import { useI18n } from 'vue-i18n';
 
@@ -37,7 +37,7 @@ const { downloads = [] } = defineProps<{
   downloads?: Download[];
 }>();
 
-const show = defineModel<Show>('show', { required: true });
+const show = defineModel<ShowDraft>('show', { required: true });
 
 defineSlots<{
   /** Buttons on each torrent's card above the entries, such as cancel. */
