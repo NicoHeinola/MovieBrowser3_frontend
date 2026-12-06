@@ -8,7 +8,8 @@ import { ShowQueryKey } from '@/enums/show/showQueryKey';
 import { useDownloadCancel } from '../useDownloadCancel';
 
 const showDialog = vi.fn();
-const snackbar = { showSuccessSnackbar: vi.fn() };
+const snackbar = { showSuccessSnackbar: vi.fn(), showAPIErrorSnackbar: vi.fn() };
+const remove = vi.fn();
 let queryClient: QueryClient;
 
 vi.mock('@tanstack/vue-query', async (importOriginal) => ({
@@ -19,6 +20,9 @@ vi.mock('vue-i18n', () => ({ useI18n: () => ({ t: (key: string) => key }) }));
 vi.mock('@/components/download/cancel-download-dialog', () => ({ CancelDownloadDialog: {} }));
 vi.mock('@/composables/common/dialog/useDialog', () => ({ useDialog: () => ({ showDialog }) }));
 vi.mock('@/composables/common/snackbar/useCommonSnackbar', () => ({ useCommonSnackbar: () => snackbar }));
+vi.mock('@/services/download/downloadService', () => ({
+  downloadService: { remove: (...args: unknown[]) => remove(...args) },
+}));
 
 const download = { id: 7, status: DownloadStatus.Downloading } as Download;
 
@@ -66,5 +70,22 @@ describe('useDownloadCancel', () => {
     expect(isCancelled).toBe(false);
     expect(snackbar.showSuccessSnackbar).not.toHaveBeenCalled();
     expect(isInvalidated(DownloadQueryKey.AdminDownloads)).toBe(false);
+  });
+
+  it('cancels several without asking, keeps their episodes and carries on past a failure', async () => {
+    const error = new Error('qBittorrent is closed');
+    remove.mockRejectedValueOnce(error).mockResolvedValue(undefined);
+
+    const cancelledIds = await useDownloadCancel().cancelDownloadsWithoutDialog([7, 8]);
+
+    expect(cancelledIds).toEqual([8]);
+    expect(remove.mock.calls).toEqual([
+      [7, false],
+      [8, false],
+    ]);
+    expect(snackbar.showAPIErrorSnackbar).toHaveBeenCalledWith(error);
+    expect(snackbar.showSuccessSnackbar).toHaveBeenCalledWith('download.cancelled');
+    expect(showDialog).not.toHaveBeenCalled();
+    expect(isInvalidated(DownloadQueryKey.AdminDownloads)).toBe(true);
   });
 });

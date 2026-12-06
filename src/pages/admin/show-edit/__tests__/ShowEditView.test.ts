@@ -33,6 +33,7 @@ const editor = {
   remove: vi.fn(),
   discard: vi.fn(),
   applyTemplate: vi.fn(),
+  reload: vi.fn(),
 };
 
 /** A template as a nekoBT page gives it, with one genre the app has no category for. */
@@ -43,8 +44,17 @@ const template = {
 } as unknown as ShowTemplate;
 
 const checkShow = vi.fn();
+const listDownloads = vi.fn();
+const cancelDownload = vi.fn();
+const cancelDownloadsWithoutDialog = vi.fn();
 
 vi.mock('../useShowEditor', () => ({ useShowEditor: () => editor }));
+vi.mock('@/composables/download/useDownloadCancel', () => ({
+  useDownloadCancel: () => ({ cancelDownload, cancelDownloadsWithoutDialog }),
+}));
+vi.mock('@/services/download/downloadService', () => ({
+  downloadService: { list: (...args: unknown[]) => listDownloads(...args) },
+}));
 vi.mock('../useShowVideoFileCheck', () => ({
   useShowVideoFileCheck: () => ({ isChecking: ref<boolean>(false), checkShow }),
 }));
@@ -60,12 +70,18 @@ vi.mock('@/composables/common/dialog/useDialog', () => ({ useDialog: () => ({ sh
 vi.mock('@/components/show/show-editor', () => ({
   ShowEditor: defineComponent({
     name: 'ShowEditor',
+    props: { downloads: { type: Array, default: () => [] } },
     setup: (_props, { expose }) => expose({ validate }),
-    template: '<div />',
+    // Renders each torrent's actions, so its cancel button can be clicked
+    template: '<div><slot v-for="download in downloads" name="torrent-actions" :download="download" /></div>',
   }),
   // Renders its actions, so the page's buttons in them can be clicked
   ShowEditorHero: { name: 'ShowEditorHero', template: '<div><slot name="actions" /></div>' },
-  ShowEditorSaveBar: { name: 'ShowEditorSaveBar', template: '<div />' },
+  ShowEditorSaveBar: {
+    name: 'ShowEditorSaveBar',
+    emits: ['discard'],
+    template: `<button class="discard" @click="$emit('discard')" />`,
+  },
   ShowEditorSkeleton: { name: 'ShowEditorSkeleton', template: '<div />' },
 }));
 
@@ -255,6 +271,93 @@ describe('ShowEditView', () => {
       button?.click();
       await flushPromises();
       expect(editor.applyTemplate).toHaveBeenCalledWith(template);
+    });
+  });
+
+  describe('torrents', () => {
+    const torrent = { id: 7, show: null, status: 'waiting_for_files' };
+    const otherShowsTorrent = { id: 8, show: { id: 4 }, status: 'downloading' };
+    const path = '/admin/shows/new?download=7&download=8';
+
+    beforeEach(() => {
+      editor.show.value = {
+        titles: [],
+        entries: [{ episodes: [{ download: { id: 7, file_index: 0 } }] }],
+      } as unknown as Show;
+      editor.hasChanges.value = true;
+      listDownloads.mockResolvedValue([torrent, otherShowsTorrent]);
+      cancelDownloadsWithoutDialog.mockResolvedValue([7]);
+    });
+
+    it('cancels one with unsaved changes, takes its picks off the draft and stops following it', async () => {
+      cancelDownload.mockResolvedValue(true);
+      const router = await openPage(path);
+
+      document.querySelector<HTMLElement>('.mdi-trash-can')?.closest('button')?.click();
+      await flushPromises();
+
+      expect(cancelDownload).toHaveBeenCalledWith(torrent);
+      expect(editor.show.value?.entries?.[0]?.episodes?.[0]?.download).toBeNull();
+      expect(editor.reload).not.toHaveBeenCalled();
+      expect(router.currentRoute.value.query.download).toEqual(['8']);
+    });
+
+    it('reloads a created show after a cancel', async () => {
+      editor.show.value = { id: 4, titles: [] } as unknown as Show;
+      editor.hasChanges.value = false;
+      cancelDownload.mockResolvedValue(true);
+      await openPage('/admin/shows/4?download=7');
+
+      document.querySelector<HTMLElement>('.mdi-trash-can')?.closest('button')?.click();
+      await flushPromises();
+
+      expect(editor.reload).toHaveBeenCalled();
+    });
+
+    it("asks to save a created show's unsaved changes before a cancel", async () => {
+      editor.show.value = { id: 4, titles: [] } as unknown as Show;
+      await openPage('/admin/shows/4?download=7');
+
+      document.querySelector<HTMLElement>('.mdi-trash-can')?.closest('button')?.click();
+      await flushPromises();
+
+      expect(showWarningSnackbar).toHaveBeenCalledWith('download.saveBeforeCancel');
+      expect(cancelDownload).not.toHaveBeenCalled();
+    });
+
+    it('offers to cancel the unused ones after a discard', async () => {
+      confirm.mockResolvedValue(true);
+      const router = await openPage(path);
+
+      document.querySelector<HTMLElement>('.discard')?.click();
+      await flushPromises();
+
+      expect(editor.discard).toHaveBeenCalled();
+      expect(cancelDownloadsWithoutDialog).toHaveBeenCalledWith([7]);
+      expect(router.currentRoute.value.query.download).toEqual(['8']);
+    });
+
+    it('offers on leaving, also without typed changes, and leaves with them kept', async () => {
+      editor.hasChanges.value = false;
+      confirm.mockResolvedValue(false);
+      const router = await openPage(path);
+
+      await router.push({ name: 'admin-shows' });
+
+      expect(confirm).toHaveBeenCalledTimes(1);
+      expect(cancelDownloadsWithoutDialog).not.toHaveBeenCalled();
+      expect(router.currentRoute.value.name).toBe('admin-shows');
+    });
+
+    it('stays when a cancel fails on leaving', async () => {
+      confirm.mockResolvedValue(true);
+      cancelDownloadsWithoutDialog.mockResolvedValue([]);
+      const router = await openPage(path);
+
+      await router.push({ name: 'admin-shows' });
+      await flushPromises();
+
+      expect(router.currentRoute.value.name).toBe('admin-show-new');
     });
   });
 });

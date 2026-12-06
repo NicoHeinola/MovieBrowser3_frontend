@@ -7,19 +7,30 @@ import { useDialog } from '@/composables/common/dialog/useDialog';
 import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
 import { DownloadQueryKey } from '@/enums/download/downloadQueryKey';
 import { ShowQueryKey } from '@/enums/show/showQueryKey';
+import { downloadService } from '@/services/download/downloadService';
 import { getQueryKeyFilter } from '@/utils/common/query/getQueryKeyFilter';
 import { isDownloadCompleted } from '@/utils/download/isDownloadCompleted';
 
 /**
- * Cancels downloads through the cancel dialog, wherever a download shows: the dialog asks first and stays open
- * on a failure, and a done cancel gets its snackbar here.
- * @returns `cancelDownload`.
+ * Cancels downloads, wherever a download shows. `cancelDownload` asks in the cancel dialog first, which stays open on a
+ * failure. `cancelDownloadsWithoutDialog` is for a caller that has asked already. A done cancel gets its snackbar here.
+ * @returns `cancelDownload` and `cancelDownloadsWithoutDialog`.
  */
 export const useDownloadCancel = () => {
   const dialog = useDialog();
   const queryClient = useQueryClient();
-  const { showSuccessSnackbar } = useCommonSnackbar();
+  const { showAPIErrorSnackbar, showSuccessSnackbar } = useCommonSnackbar();
   const { t } = useI18n();
+
+  /**
+   * Reads the list of downloads and the active count again. Not the show editor's own query of the download, which
+   * would now get a 404.
+   * @returns Nothing.
+   */
+  const refreshDownloads = async (): Promise<void> => {
+    await queryClient.invalidateQueries({ queryKey: [DownloadQueryKey.AdminDownloads] });
+    await queryClient.invalidateQueries({ queryKey: [DownloadQueryKey.ActiveDownloadCount] });
+  };
 
   /**
    * Asks before cancelling a download. A completed one is only removed from the list: its episodes have their videos.
@@ -42,9 +53,7 @@ export const useDownloadCancel = () => {
 
     showSuccessSnackbar(successMessage);
 
-    // Only the list and the count: the show editor's own query of this download would now get a 404
-    await queryClient.invalidateQueries({ queryKey: [DownloadQueryKey.AdminDownloads] });
-    await queryClient.invalidateQueries({ queryKey: [DownloadQueryKey.ActiveDownloadCount] });
+    await refreshDownloads();
 
     // It can have removed episodes. Only marked stale: no page that cancels shows a list of shows, and the show editor
     // loads its show again itself
@@ -53,5 +62,32 @@ export const useDownloadCancel = () => {
     return true;
   };
 
-  return { cancelDownload };
+  /**
+   * Cancels downloads without the cancel dialog. Their episodes stay. Each failure shows its own snackbar, and the
+   * others still go.
+   * @param downloadIds - The downloads.
+   * @returns The ids of the cancelled ones.
+   */
+  const cancelDownloadsWithoutDialog = async (downloadIds: number[]): Promise<number[]> => {
+    const cancelledIds: number[] = [];
+
+    for (const downloadId of downloadIds) {
+      try {
+        await downloadService.remove(downloadId, false);
+        cancelledIds.push(downloadId);
+      } catch (error: unknown) {
+        showAPIErrorSnackbar(error);
+      }
+    }
+
+    if (cancelledIds.length > 0) {
+      showSuccessSnackbar(t('download.cancelled'));
+    }
+
+    await refreshDownloads();
+
+    return cancelledIds;
+  };
+
+  return { cancelDownload, cancelDownloadsWithoutDialog };
 };
