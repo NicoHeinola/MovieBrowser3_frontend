@@ -62,6 +62,7 @@ const setupSearch = async () => {
 const routeOptions: PaginatedSearchOptions<Item, Filters> = {
   ...options,
   routeQuery: {
+    params: ['color'],
     sortValues: ['-created_at', 'title'],
     getFiltersQuery: (filters) => (filters.colors.length > 0 ? { color: filters.colors } : {}),
     getFiltersFromQuery: (query) => ({ colors: getQueryStrings(query.color) }),
@@ -271,6 +272,15 @@ describe('usePaginatedSearch', () => {
       search.sort.value = '-created_at';
       await flushPromises();
       expect(router.currentRoute.value.fullPath).toBe('/search');
+    });
+
+    it("rewrites only its own params and keeps the page's", async () => {
+      const { search, router } = await setupRouteSearch('/search?show=12&color=red&page=2');
+
+      search.filters.value = { colors: [] };
+      await flushPromises();
+
+      expect(router.currentRoute.value.fullPath).toBe('/search?show=12');
     });
 
     it('replaces the history entry instead of adding one', async () => {

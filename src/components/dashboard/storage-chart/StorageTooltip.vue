@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { Show } from '@/interfaces/api/models/Show';
 
+import { CoverImage } from '@/components/common/cover-image';
+
 /** The storage chart's tooltip: a show gets its card image beside its title, other slices just their name. */
 const props = defineProps<{
   label: string;
@@ -14,7 +16,7 @@ const props = defineProps<{
 
 <template>
   <div class="d-flex align-center ga-4">
-    <v-img :src="props.show.card_image_url" height="68" rounded="sm" width="48" cover v-if="props.show" />
+    <cover-image :image-url="props.show.card_image_url" icon="mdi-television-classic" size="large" v-if="props.show" />
 
     <div class="d-flex flex-column" style="max-width: 220px; white-space: normal">
       <span class="font-weight-bold">

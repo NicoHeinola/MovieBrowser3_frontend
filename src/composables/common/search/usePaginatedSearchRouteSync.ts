@@ -67,7 +67,14 @@ export const usePaginatedSearchRouteSync = <TFilters>(
         return;
       }
 
-      void router.replace({ query: getPaginatedSearchQuery(searchState, routeQuery, defaultSort) });
+      // The search rewrites only its own params. The page's other params, such as the Torrents page's target show,
+      // stay.
+      const searchParams = new Set<string>(['q', 'sort', 'page', ...routeQuery.params]);
+      const keptQuery = Object.fromEntries(Object.entries(route.query).filter(([param]) => !searchParams.has(param)));
+
+      const searchQuery = getPaginatedSearchQuery(searchState, routeQuery, defaultSort);
+
+      void router.replace({ query: { ...keptQuery, ...searchQuery } });
     },
     { deep: true },
   );

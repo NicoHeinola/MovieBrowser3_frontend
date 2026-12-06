@@ -44,9 +44,7 @@ export const useDownloadCreate = () => {
    * @param request - The torrent.
    * @returns The download's id, or null when it failed.
    */
-  const createDownload = async (request: CreateDownloadRequest): Promise<number | null> => {
-    isCreating.value = true;
-
+  const addDownload = async (request: CreateDownloadRequest): Promise<number | null> => {
     try {
       const download = await downloadService.create(request);
 
@@ -65,13 +63,52 @@ export const useDownloadCreate = () => {
       // A failure only shows in a snackbar: the download is there to look at either way
       await retryDownload(existingDownloadId, t('download.restarted'));
       return existingDownloadId;
+    }
+  };
+
+  /**
+   * Hands a torrent to qBittorrent.
+   * @param request - The torrent.
+   * @returns The download's id, or null when it failed.
+   */
+  const createDownload = async (request: CreateDownloadRequest): Promise<number | null> => {
+    isCreating.value = true;
+
+    try {
+      return await addDownload(request);
     } finally {
       isCreating.value = false;
     }
   };
 
+  /**
+   * Hands several torrents to qBittorrent, one after another. Each failure shows its own snackbar, and the others still
+   * go.
+   * @param requests - The torrents.
+   * @returns The ids of the downloads that were added or checked again, in the torrents' order, each once.
+   */
+  const createDownloads = async (requests: CreateDownloadRequest[]): Promise<number[]> => {
+    isCreating.value = true;
+    const downloadIds = new Set<number>();
+
+    try {
+      for (const request of requests) {
+        const downloadId = await addDownload(request);
+
+        if (downloadId !== null) {
+          downloadIds.add(downloadId);
+        }
+      }
+    } finally {
+      isCreating.value = false;
+    }
+
+    return [...downloadIds];
+  };
+
   return {
     isCreating,
     createDownload,
+    createDownloads,
   };
 };

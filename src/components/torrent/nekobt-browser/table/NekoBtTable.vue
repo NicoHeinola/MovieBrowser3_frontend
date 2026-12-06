@@ -7,13 +7,11 @@ import { useI18n } from 'vue-i18n';
 import { SharedMenu, useSharedMenu } from '@/components/common/shared-menu';
 import { SharedTooltip } from '@/components/common/shared-tooltip';
 import { useCopyText } from '@/composables/common/clipboard/useCopyText';
-import { useDialog } from '@/composables/common/dialog/useDialog';
 import { useDataTableSort } from '@/composables/common/table/useDataTableSort';
 import { formatFileSize } from '@/utils/common/file/formatFileSize';
 import { formatDateTime } from '@/utils/common/time/formatDateTime';
 import { getNekoBtBadges } from '../badges/getNekoBtBadges';
 import NekoBtBadge from '../badges/NekoBtBadge.vue';
-import DownloadIntoShowDialog from '../download-dialog/DownloadIntoShowDialog.vue';
 import NekoBtLanguageFlags from './NekoBtLanguageFlags.vue';
 
 const props = defineProps<{
@@ -26,8 +24,16 @@ const props = defineProps<{
   isFiltered: boolean;
 }>();
 
+defineSlots<{
+  /** Buttons at the start of a row's actions, which the parent wires up, such as downloading the torrent. */
+  'row-actions': (props: { torrent: NekoBtTorrent }) => unknown;
+}>();
+
 /** Backend sort, such as `-size`; clicking a column header changes it. */
 const sort = defineModel<string>('sort', { required: true });
+
+/** The checked torrents. They stay checked across pages, sorts and searches. */
+const selected = defineModel<NekoBtTorrent[]>('selected', { required: true });
 
 /** The count columns. Each header is an icon with a hint, so the name gets the room their titles took. */
 const COUNT_COLUMNS = [
@@ -36,7 +42,6 @@ const COUNT_COLUMNS = [
   { key: 'downloads', icon: 'mdi-check-all', titleKey: 'torrents.downloads' },
 ] as const;
 
-const dialog = useDialog();
 const { copyText } = useCopyText();
 /** The menu of a row's other actions, one for every row. */
 const actionMenu = useSharedMenu<NekoBtTorrent>();
@@ -66,15 +71,6 @@ const headers = computed<DataTableHeader[]>(() => [
 ]);
 
 /**
- * Opens the dialog that sends the torrent into a show; it opens that show's editor itself.
- * @param torrent - The torrent.
- * @returns Nothing.
- */
-const openDownloadDialog = async (torrent: NekoBtTorrent): Promise<void> => {
-  await dialog.showDialog<void, { torrent: NekoBtTorrent }>({ component: DownloadIntoShowDialog, props: { torrent } });
-};
-
-/**
  * Copies a torrent's magnet link, for a torrent client on another machine.
  * @param torrent - The torrent.
  * @returns Nothing.
@@ -92,6 +88,7 @@ const copyMagnet = async (torrent: NekoBtTorrent): Promise<void> => {
   -->
   <shared-tooltip v-else>
     <v-data-table-server
+      v-model="selected"
       v-model:sort-by="sortBy"
       :headers="headers"
       :items="props.torrents"
@@ -100,9 +97,12 @@ const copyMagnet = async (torrent: NekoBtTorrent): Promise<void> => {
       :loading="props.loading"
       class="torrent-table"
       initial-sort-order="desc"
+      item-value="id"
       hide-default-footer
       hover
       must-sort
+      return-object
+      show-select
     >
       <template
         v-for="column in COUNT_COLUMNS"
@@ -175,13 +175,7 @@ const copyMagnet = async (torrent: NekoBtTorrent): Promise<void> => {
            in the shared menu. -->
       <template #item.actions="{ item }">
         <div class="d-flex justify-end ga-2">
-          <v-btn
-            :data-hint="t('download.addToShow')"
-            icon="mdi-download-box-outline"
-            size="small"
-            variant="text"
-            @click="void openDownloadDialog(item)"
-          />
+          <slot :torrent="item" name="row-actions" />
           <!-- It needs the show's nekoBT page. Without one it stays in place, disabled, so every row's buttons line up;
                the hint sits on a wrapper, since a disabled button gets no hover. -->
           <span :data-hint="item.media_url ? t('torrents.createShow') : t('torrents.noNekoBtPage')">

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { CoverImage } from '@/components/common/cover-image';
+
 /** A list row led by a cover (a show's, an anime's), or an icon of the same size. Other `v-list-item` props and
  * listeners, such as `@click` or `value`, fall through to the row. */
 const props = defineProps<{
@@ -19,17 +21,7 @@ defineSlots<{
 <template>
   <v-list-item :prepend-gap="16" :subtitle="props.subtitle" :title="props.title">
     <template #prepend>
-      <v-img :src="props.imageUrl" height="52" rounded="sm" width="36" cover v-if="props.imageUrl" />
-      <v-sheet
-        class="d-flex align-center justify-center"
-        color="surface-variant"
-        height="52"
-        rounded="sm"
-        width="36"
-        v-else
-      >
-        <v-icon :icon="props.icon ?? 'mdi-image-outline'" size="small" />
-      </v-sheet>
+      <cover-image :icon="props.icon" :image-url="props.imageUrl" />
     </template>
 
     <template #append v-if="$slots.append">

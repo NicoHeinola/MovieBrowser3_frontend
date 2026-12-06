@@ -12,6 +12,8 @@ export enum ShowQueryKey {
   SurpriseShows = 'surpriseShows',
   SelectedShow = 'selectedShow',
   AdminShowEditor = 'adminShowEditor',
+  /** The show the Torrents page adds torrents to, for its banner. */
+  TorrentsTargetShow = 'torrentsTargetShow',
   /**
    * The Home sections on the admin Home page. A section shows its category, so it is a show key: a change to a category
    * reloads it with the other show lists.

@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { getPaginatedSearchQuery } from '../getPaginatedSearchQuery';
 
 const routeQuery: PaginatedSearchRouteQuery<string[]> = {
+  params: [],
   sortValues: ['-created_at', 'title'],
   getFiltersQuery: (colors) => (colors.length > 0 ? { color: colors } : {}),
   getFiltersFromQuery: () => [],

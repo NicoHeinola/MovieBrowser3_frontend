@@ -52,6 +52,10 @@ const getRouteQuery = (defaultFilters: Partial<TestFilters> = {}) =>
   createSearchFilters<TestFilters>(definitions, 'search', defaultFilters).routeQuery;
 
 describe('createSearchFilters', () => {
+  it('lists the URL params of all filters', () => {
+    expect(getRouteQuery().params).toEqual(['color', 'exclude_color', 'stock', 'exclude_stock', 'new']);
+  });
+
   it('creates a new empty filter set every time', () => {
     const { createEmptyFilters } = createSearchFilters<TestFilters>(definitions, 'search');
 

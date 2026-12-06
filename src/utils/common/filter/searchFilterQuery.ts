@@ -19,6 +19,17 @@ const hasSameValues = (values: string[], otherValues: string[]): boolean =>
   values.length === otherValues.length && values.every((value) => otherValues.includes(value));
 
 /**
+ * Names the URL query params of a filter by their role. Every function here takes the names from this one place.
+ * @param param - The filter's base param.
+ * @returns The range bounds' params and the excluded chips' param.
+ */
+const getParamNames = (param: string) => ({
+  min: `${param}_min`,
+  max: `${param}_max`,
+  exclude: `exclude_${param}`,
+});
+
+/**
  * Writes one filter as URL query params.
  * @param definition - The filter.
  * @param value - The filter's value.
@@ -43,12 +54,13 @@ const write = (
   if (definition.type === SearchFilterType.Range) {
     const { min, max } = value as RangeFilterValue;
     const defaults = defaultValue as RangeFilterValue;
+    const names = getParamNames(param);
 
     return min === defaults.min && max === defaults.max
       ? {}
       : {
-          [`${param}_min`]: min === null ? undefined : String(min),
-          [`${param}_max`]: max === null ? undefined : String(max),
+          [names.min]: min === null ? undefined : String(min),
+          [names.max]: max === null ? undefined : String(max),
         };
   }
 
@@ -66,7 +78,7 @@ const write = (
 
   return {
     ...(included.length > 0 && { [param]: included }),
-    ...(excluded.length > 0 && { [`exclude_${param}`]: excluded }),
+    ...(excluded.length > 0 && { [getParamNames(param).exclude]: excluded }),
   };
 };
 
@@ -94,18 +106,17 @@ const read = (
   }
 
   if (definition.type === SearchFilterType.Range) {
-    const minParam = `${param}_min`;
-    const maxParam = `${param}_max`;
+    const names = getParamNames(param);
 
     // With neither param, the user has not changed the filter.
-    if (!(minParam in query) && !(maxParam in query)) {
+    if (!(names.min in query) && !(names.max in query)) {
       return defaultValue;
     }
 
-    return { min: getQueryNumber(query[minParam]), max: getQueryNumber(query[maxParam]) };
+    return { min: getQueryNumber(query[names.min]), max: getQueryNumber(query[names.max]) };
   }
 
-  const excludeParam = `exclude_${param}`;
+  const excludeParam = getParamNames(param).exclude;
 
   // Either param means the URL holds the whole filter. With neither, the user has not changed it.
   if (!(param in query) && !(excludeParam in query)) {
@@ -115,8 +126,29 @@ const read = (
   return { included: getQueryStrings(query[param]), excluded: getQueryStrings(query[excludeParam]) };
 };
 
+/**
+ * Lists the URL query params one filter can write.
+ * @param definition - The filter.
+ * @returns The params.
+ */
+const params = (definition: SearchFilterDefinition): string[] => {
+  const { param } = definition;
+  const names = getParamNames(param);
+
+  if (definition.type === SearchFilterType.Range) {
+    return [names.min, names.max];
+  }
+
+  if (definition.type === SearchFilterType.Chips) {
+    return [param, names.exclude];
+  }
+
+  return [param];
+};
+
 /** Reads and writes one search filter in the URL query. */
 export const searchFilterQuery = {
   write,
   read,
+  params,
 };

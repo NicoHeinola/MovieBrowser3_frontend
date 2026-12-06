@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { NekoBtTorrent } from '@/interfaces/api/models/NekoBtTorrent';
+import type { Show } from '@/interfaces/api/models/Show';
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
@@ -8,12 +10,22 @@ import { SearchToolbar } from '@/components/common/search-toolbar';
 import { nekoBtSearchFilterDefinitions } from './filters/nekoBtSearchFilterDefinitions';
 import { NEKOBT_URL } from './nekoBtUrl';
 import NekoBtTable from './table/NekoBtTable.vue';
+import TorrentSelectionActions from './TorrentSelectionActions.vue';
 import { useNekoBtTorrentSearch } from './useNekoBtTorrentSearch';
+import { useTorrentDownload } from './useTorrentDownload';
+
+const props = defineProps<{
+  /** The show torrents go into straight away, without the show picker; null to pick one each time. */
+  targetShow: Show | null;
+}>();
 
 const isFilterDrawerVisible = ref<boolean>(false);
+/** The checked torrents, which the Actions menu acts on. */
+const selected = ref<NekoBtTorrent[]>([]);
 
 const { searchInput, filters, activeFilterCount, clearFilters, sort, page, query, torrents, totalPages, isLoading } =
   useNekoBtTorrentSearch();
+const { isCreating, downloadHint, pickShow, addToTargetShow, download } = useTorrentDownload(() => props.targetShow);
 const { t } = useI18n();
 </script>
 
@@ -40,13 +52,39 @@ const { t } = useI18n();
 
   <v-row>
     <v-col cols="12">
+      <torrent-selection-actions v-model:selected="selected" :loading="isCreating" class="mb-4">
+        <v-list-item
+          :title="downloadHint"
+          prepend-icon="mdi-download-box-outline"
+          @click="void addToTargetShow(selected)"
+          v-if="props.targetShow"
+        />
+        <v-list-item
+          :title="props.targetShow ? t('torrents.addToOtherShow') : t('download.addToShow')"
+          prepend-icon="mdi-movie-search-outline"
+          @click="void pickShow(selected)"
+        />
+      </torrent-selection-actions>
+
       <neko-bt-table
+        v-model:selected="selected"
         v-model:sort="sort"
         :is-filtered="activeFilterCount > 0"
         :is-pending="query.isPending.value"
         :loading="isLoading"
         :torrents="torrents"
-      />
+      >
+        <template #row-actions="{ torrent }">
+          <v-btn
+            :data-hint="downloadHint"
+            :disabled="isCreating"
+            icon="mdi-download-box-outline"
+            size="small"
+            variant="text"
+            @click="void download([torrent])"
+          />
+        </template>
+      </neko-bt-table>
     </v-col>
   </v-row>
 

@@ -5,6 +5,7 @@ import { getQueryStrings } from '@/utils/common/route/getQueryStrings';
 import { getPaginatedSearchStateFromQuery } from '../getPaginatedSearchStateFromQuery';
 
 const routeQuery: PaginatedSearchRouteQuery<string[]> = {
+  params: ['color'],
   sortValues: ['-created_at', 'title'],
   getFiltersQuery: () => ({}),
   getFiltersFromQuery: (query) => getQueryStrings(query.color),

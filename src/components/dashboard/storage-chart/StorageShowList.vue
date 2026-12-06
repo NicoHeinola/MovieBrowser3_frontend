@@ -2,6 +2,8 @@
 import type { StorageShowRow } from './StorageShowRow';
 import type { Show } from '@/interfaces/api/models/Show';
 
+import { CoverImage } from '@/components/common/cover-image';
+
 const props = defineProps<{
   rows: StorageShowRow[];
 }>();
@@ -26,7 +28,7 @@ const emit = defineEmits<{
       :key="row.show.id"
     >
       <template #prepend>
-        <v-img :src="row.show.card_image_url" height="44" rounded="sm" width="30" cover />
+        <cover-image :image-url="row.show.card_image_url" icon="mdi-television-classic" size="small" />
       </template>
 
       <div class="d-flex flex-column ga-2">

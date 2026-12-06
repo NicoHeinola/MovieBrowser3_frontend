@@ -14,6 +14,23 @@ export const changelogEntries: ChangelogEntry[] = [
     changes: [
       {
         type: ChangelogChangeType.Added,
+        text: 'The show editor has a "Find torrents" button, which opens the Torrents page for that show.',
+        details: [
+          'The Torrents page opens in a new tab, so unsaved changes in the editor stay.',
+          "It searches for the show's title, and a banner names the show the torrents go into.",
+          'Download buttons add to that show without asking which one. The tab then closes, and the editor has them.',
+        ],
+      },
+      {
+        type: ChangelogChangeType.Added,
+        text: 'nekoBT torrents can be checked, to act on several at once.',
+        details: [
+          'The Actions menu downloads the checked torrents into a show.',
+          'Torrents stay checked across pages and searches.',
+        ],
+      },
+      {
+        type: ChangelogChangeType.Added,
         text: 'Seasons and movies can have several links, each with a tag such as "Trailer".',
         details: [
           'The show editor has an "Add link" button on each season or movie.',

@@ -17,13 +17,16 @@ import { useConfirmDialog } from '@/composables/common/dialog/useConfirmDialog';
 import { useDialog } from '@/composables/common/dialog/useDialog';
 import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
 import { useDownloadCancel } from '@/composables/download/useDownloadCancel';
+import { TORRENTS_TARGET_SHOW_PARAM } from '@/data/torrent/torrentsTargetShowParam';
 import { DownloadQueryKey } from '@/enums/download/downloadQueryKey';
 import { downloadService } from '@/services/download/downloadService';
 import { getPollInterval } from '@/utils/common/query/getPollInterval';
 import { getQueryString } from '@/utils/common/route/getQueryString';
 import { getQueryStrings } from '@/utils/common/route/getQueryStrings';
 import { isDownloadActive } from '@/utils/download/isDownloadActive';
+import { getPrimaryTitle } from '@/utils/show/getPrimaryTitle';
 import { getUnfinishedDownloadIds } from './getUnfinishedDownloadIds';
+import { useDownloadHandoffReceiver } from './useDownloadHandoffReceiver';
 import { useShowEditor } from './useShowEditor';
 import { useShowVideoFileCheck } from './useShowVideoFileCheck';
 
@@ -228,18 +231,40 @@ const openTemplateDialog = async (): Promise<void> => {
 };
 
 /**
- * Adds a torrent pasted as a magnet link, such as one from nyaa, next to the editor's others, so its files can be
- * picked for episodes.
+ * Puts added torrents next to the editor's others, in the link, so their files can be picked for episodes. A torrent
+ * that is there already stays there once: adding a torrent again checks the same download again.
+ * @param downloadIds - The added torrents' download ids.
+ * @returns Nothing.
+ */
+const followDownloads = async (downloadIds: number[]): Promise<void> => {
+  const download = [...new Set([...getQueryStrings(route.query.download), ...downloadIds.map(String)])];
+
+  await router.replace({ query: { ...route.query, download } });
+};
+
+/**
+ * Adds a torrent pasted as a magnet link, such as one from nyaa.
  * @returns Nothing.
  */
 const addTorrent = async (): Promise<void> => {
   const addedId = await dialog.showDialog<number>({ component: AddTorrentDialog });
 
   if (addedId !== undefined) {
-    const download = [...getQueryStrings(route.query.download), String(addedId)];
-
-    await router.replace({ query: { ...route.query, download } });
+    await followDownloads([addedId]);
   }
+};
+
+/**
+ * Opens the Torrents page in a new tab, searching for the show's title and adding to the show, so the editor keeps its
+ * unsaved changes. The torrents added there come back through `useDownloadHandoffReceiver`. Opened without `noopener`,
+ * so the Torrents tab may close itself afterwards.
+ * @param savedShowId - The show, which must be saved, since the Torrents page loads it.
+ * @returns Nothing.
+ */
+const findTorrents = (savedShowId: number): void => {
+  const query = { [TORRENTS_TARGET_SHOW_PARAM]: String(savedShowId), q: getPrimaryTitle(show.value, '').trim() };
+
+  window.open(router.resolve({ name: 'admin-torrents', query }).href, '_blank');
 };
 
 /**
@@ -275,6 +300,8 @@ const deleteShow = async (): Promise<void> => {
     await goBack();
   }
 };
+
+useDownloadHandoffReceiver(showId, followDownloads);
 
 onBeforeRouteLeave(async () => {
   // A running save still counts as unsaved: if it fails after the user left, the edits would be gone. A new show's
@@ -347,6 +374,15 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
       <template v-else>
         <show-editor-hero :show="show">
           <template #actions v-if="show.id">
+            <v-btn
+              :disabled="isSaving || isDeleting"
+              class="glass-panel"
+              prepend-icon="mdi-cloud-search-outline"
+              variant="tonal"
+              @click="findTorrents(show.id)"
+            >
+              {{ t('torrents.findTorrents') }}
+            </v-btn>
             <v-btn
               :disabled="isSaving || isDeleting"
               class="glass-panel"

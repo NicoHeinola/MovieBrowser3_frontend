@@ -124,4 +124,13 @@ describe('searchFilterQuery', () => {
       expect(searchFilterQuery.read(chips, query, noChips)).toEqual(value);
     });
   });
+
+  describe('params', () => {
+    it('lists every param a filter can write', () => {
+      expect(searchFilterQuery.params(chips)).toEqual(['color', 'exclude_color']);
+      expect(searchFilterQuery.params(toggle)).toEqual(['new']);
+      expect(searchFilterQuery.params(range)).toEqual(['year_min', 'year_max']);
+      expect(searchFilterQuery.params(choice)).toEqual(['category']);
+    });
+  });
 });

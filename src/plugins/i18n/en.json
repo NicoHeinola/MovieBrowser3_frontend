@@ -560,7 +560,17 @@
     "noNekoBtPage": "nekoBT has no show page for this torrent",
     "searchTab": "Search",
     "opensOnSite": "Opens in a new tab",
-    "sites": "Torrent sites"
+    "sites": "Torrent sites",
+    "findTorrents": "Find torrents",
+    "actions": "Actions",
+    "selectedCount": "{count} torrent selected | {count} torrents selected",
+    "addToShow": "Add to {show}",
+    "addToOtherShow": "Download into another show",
+    "target": {
+      "title": "Adding torrents to {show}",
+      "hint": "Download buttons add straight to this show. Afterwards this tab closes, and the show editor has the torrents.",
+      "clear": "Stop adding to this show"
+    }
   },
   "mal": {
     "searchTitle": "Search MyAnimeList",
@@ -905,7 +915,8 @@
     "remove": "Remove from the list",
     "removeTitle": "Remove this download from the list?",
     "removeText": "Its episodes keep their videos. If qBittorrent still seeds it, the torrent and its files there go too.",
-    "removed": "Download removed."
+    "removed": "Download removed.",
+    "addTorrentsToShow": "Download into a show | Download {count} torrents into a show"
   },
   "update": {
     "available": "Update available",

@@ -560,7 +560,17 @@
     "noNekoBtPage": "nekoBT:ssä ei ole tämän torrentin sarjasivua",
     "searchTab": "Haku",
     "opensOnSite": "Avautuu uuteen välilehteen",
-    "sites": "Torrent-sivustot"
+    "sites": "Torrent-sivustot",
+    "findTorrents": "Etsi torrentteja",
+    "actions": "Toiminnot",
+    "selectedCount": "{count} torrent valittu | {count} torrenttia valittu",
+    "addToShow": "Lisää sarjaan {show}",
+    "addToOtherShow": "Lataa toiseen sarjaan",
+    "target": {
+      "title": "Lisätään torrentteja sarjaan {show}",
+      "hint": "Latauspainikkeet lisäävät suoraan tähän sarjaan. Sen jälkeen tämä välilehti sulkeutuu, ja torrentit ovat sarjan muokkauksessa.",
+      "clear": "Lopeta tähän sarjaan lisääminen"
+    }
   },
   "mal": {
     "searchTitle": "Hae MyAnimeLististä",
@@ -905,7 +915,8 @@
     "remove": "Poista listalta",
     "removeTitle": "Poistetaanko tämä lataus listalta?",
     "removeText": "Jaksot pitävät videonsa. Jos qBittorrent vielä jakaa sitä, torrent ja sen tiedostot poistuvat myös sieltä.",
-    "removed": "Lataus poistettu."
+    "removed": "Lataus poistettu.",
+    "addTorrentsToShow": "Lataa sarjaan | Lataa {count} torrenttia sarjaan"
   },
   "update": {
     "available": "Päivitys saatavilla",

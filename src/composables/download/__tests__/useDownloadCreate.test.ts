@@ -68,4 +68,31 @@ describe('useDownloadCreate', () => {
     expect(await useDownloadCreate().createDownload({ magnet_url: 'magnet:' })).toBeNull();
     expect(snackbar.showAPIErrorSnackbar).toHaveBeenCalledOnce();
   });
+
+  it('adds several torrents, skipping failures and repeats, while staying busy throughout', async () => {
+    const busyStates: boolean[] = [];
+    const { createDownloads, isCreating } = useDownloadCreate();
+
+    vi.mocked(downloadService.create).mockImplementation(async (request) => {
+      busyStates.push(isCreating.value);
+
+      if (request.magnet_url === 'magnet:fail') {
+        throw new Error('closed');
+      }
+
+      return { id: request.magnet_url === 'magnet:b' ? 4 : 3 } as never;
+    });
+
+    const ids = await createDownloads([
+      { magnet_url: 'magnet:a' },
+      { magnet_url: 'magnet:fail' },
+      { magnet_url: 'magnet:b' },
+      { magnet_url: 'magnet:a' },
+    ]);
+
+    expect(ids).toEqual([3, 4]);
+    expect(busyStates).toEqual([true, true, true, true]);
+    expect(isCreating.value).toBe(false);
+    expect(snackbar.showAPIErrorSnackbar).toHaveBeenCalledOnce();
+  });
 });

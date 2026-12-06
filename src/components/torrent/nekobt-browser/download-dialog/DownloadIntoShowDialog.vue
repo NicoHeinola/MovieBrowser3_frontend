@@ -20,6 +20,7 @@ import { ShowQueryKey } from '@/enums/show/showQueryKey';
 import { showService } from '@/services/show/showService';
 import { formatFileSize } from '@/utils/common/file/formatFileSize';
 import { getCategoryNames } from '@/utils/show/getCategoryNames';
+import { getTorrentDownloadRequest } from '../getTorrentDownloadRequest';
 
 const props = defineProps<DownloadIntoShowDialogProps>();
 
@@ -33,7 +34,7 @@ const target = ref<number | 'new' | null>(null);
 
 const router = useRouter();
 const { search, term, debouncedTerm, isWaiting } = useDebouncedSearch();
-const { createDownload, isCreating } = useDownloadCreate();
+const { createDownloads, isCreating } = useDownloadCreate();
 const { locale, t } = useI18n();
 
 /** The list's selection: at most the one picked target. */
@@ -57,12 +58,16 @@ const showsQuery = useAPIQuery<PaginatedResponse<Show>>({
 });
 
 const shows = computed<Show[]>(() => showsQuery.data.value?.data ?? []);
+/** The site's page of the show, from the first torrent that has one, which fills a new show in. */
+const mediaUrl = computed<string | null>(
+  () => props.torrents.find((torrent) => torrent.media_url !== null)?.media_url ?? null,
+);
 /** Loading while the typed term waits for the debounce too, so the old results don't pass for the new term's. */
 const isLoading = computed<boolean>(() => isWaiting.value || showsQuery.isFetching.value);
 
 /**
- * Hands the torrent to qBittorrent and opens the picked show's editor with it, where its files are picked. A failure
- * keeps the dialog open, to retry once qBittorrent is fixed.
+ * Hands the torrents to qBittorrent and opens the picked show's editor with them, where their files are picked. When
+ * every one fails, the dialog stays open, to retry once qBittorrent is fixed.
  * @returns Nothing.
  */
 const startDownload = async (): Promise<void> => {
@@ -70,27 +75,18 @@ const startDownload = async (): Promise<void> => {
     return;
   }
 
-  const downloadId = await createDownload({
-    magnet_url: props.torrent.magnet_url,
-    torrent_url: props.torrent.torrent_url,
-    name: props.torrent.title,
-  });
+  const downloadIds = await createDownloads(props.torrents.map((torrent) => getTorrentDownloadRequest(torrent)));
 
-  if (downloadId === null) {
+  if (downloadIds.length === 0) {
     return;
   }
 
+  const download = downloadIds.map(String);
+
   // A new show fills itself in from the site's page of the show, when there is one
   await (target.value === 'new'
-    ? router.push({
-        name: 'admin-show-new',
-        query: { template: props.torrent.media_url ?? undefined, download: String(downloadId) },
-      })
-    : router.push({
-        name: 'admin-show-edit',
-        params: { showId: target.value },
-        query: { download: String(downloadId) },
-      }));
+    ? router.push({ name: 'admin-show-new', query: { template: mediaUrl.value ?? undefined, download } })
+    : router.push({ name: 'admin-show-edit', params: { showId: target.value }, query: { download } }));
 
   props.close();
 };
@@ -105,11 +101,21 @@ watch(shows, (current) => {
 
 <template>
   <base-dialog v-model="isDialogVisible" max-width="600px">
-    <template #title> {{ t('download.addToShow') }} </template>
+    <template #title>
+      {{ t('download.addTorrentsToShow', { count: props.torrents.length }, props.torrents.length) }}
+    </template>
 
     <template #default>
       <div class="d-flex flex-column ga-4">
-        <download-card :details="formatFileSize(props.torrent.size_bytes, locale)" :name="props.torrent.title" />
+        <!-- Each torrent, scrolling once there are more than a few -->
+        <div class="d-flex flex-column ga-2 overflow-y-auto" style="max-height: 220px">
+          <download-card
+            v-for="torrent in props.torrents"
+            :details="formatFileSize(torrent.size_bytes, locale)"
+            :name="torrent.title"
+            :key="torrent.magnet_url"
+          />
+        </div>
 
         <span class="text-medium-emphasis text-body-small">{{ t('download.pickShowHint') }}</span>
 
@@ -131,7 +137,7 @@ watch(shows, (current) => {
           <!-- Always first, also while shows load -->
           <template #prepend>
             <cover-list-item
-              :subtitle="props.torrent.media_url ? t('download.newShowFilled') : t('download.newShowEmpty')"
+              :subtitle="mediaUrl ? t('download.newShowFilled') : t('download.newShowEmpty')"
               :title="t('download.newShow')"
               :value="'new'"
               class="mb-4"

@@ -127,6 +127,10 @@ export const createSearchFilters = <TFilters extends Record<keyof TFilters, Sear
     createEmptyFilters,
     getFilterParams,
     countActiveFilters,
-    routeQuery: { getFiltersQuery, getFiltersFromQuery },
+    routeQuery: {
+      params: definitions.flatMap((definition) => searchFilterQuery.params(definition)),
+      getFiltersQuery,
+      getFiltersFromQuery,
+    },
   };
 };
