@@ -11,6 +11,6 @@
     "tag/tag-autocomplete"
   ],
   "show/show-section-edit-dialog": ["tag/tag-autocomplete"],
-  "torrent/nekobt-browser": ["download/download-card", "show/show-list-item"],
+  "torrent/torrent-browser": ["download/download-card", "show/show-list-item"],
   "website/website-edit-dialog": ["tag/tag-autocomplete"]
 }

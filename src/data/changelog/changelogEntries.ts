@@ -14,6 +14,15 @@ export const changelogEntries: ChangelogEntry[] = [
     changes: [
       {
         type: ChangelogChangeType.Added,
+        text: 'The Torrents page can search The Pirate Bay for movies and TV.',
+        details: [
+          'Results list in the app, like nekoBT, and download into a show the same way.',
+          'Filters pick movies, TV or other video, and can hide uploads of untrusted uploaders.',
+          'Without a search term, it lists the most seeded videos.',
+        ],
+      },
+      {
+        type: ChangelogChangeType.Added,
         text: 'The show editor has a "Find torrents" button, which opens the Torrents page for that show.',
         details: [
           'The Torrents page opens in a new tab, so unsaved changes in the editor stay.',

@@ -1,4 +1,4 @@
-import type { DownloadableTorrent } from './download-dialog/DownloadableTorrent';
+import type { DownloadableTorrent } from './DownloadableTorrent';
 import type { Show } from '@/interfaces/api/models/Show';
 import type { MaybeRefOrGetter } from 'vue';
 import { computed, toValue } from 'vue';
@@ -7,7 +7,7 @@ import { useI18n } from 'vue-i18n';
 import { useDialog } from '@/composables/common/dialog/useDialog';
 import { useDownloadCreate } from '@/composables/download/useDownloadCreate';
 import { getPrimaryTitle } from '@/utils/show/getPrimaryTitle';
-import DownloadIntoShowDialog from './download-dialog/DownloadIntoShowDialog.vue';
+import DownloadIntoShowDialog from './DownloadIntoShowDialog.vue';
 import { getTorrentDownloadRequest } from './getTorrentDownloadRequest';
 import { useDownloadHandoff } from './useDownloadHandoff';
 

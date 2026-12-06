@@ -20,6 +20,12 @@ export const TORRENT_SITE_DETAILS: Record<TorrentSite, TorrentSiteDetails> = {
     icon: 'mdi-cat',
     opensOutside: false,
   },
+  [TorrentSite.PirateBay]: {
+    title: 'The Pirate Bay',
+    contentKey: 'torrents.piratebay.content',
+    icon: 'mdi-skull-crossbones',
+    opensOutside: false,
+  },
   [TorrentSite.Nyaa]: {
     title: 'nyaa',
     contentKey: 'torrents.nyaa.content',

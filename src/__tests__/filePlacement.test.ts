@@ -469,7 +469,8 @@ describe('vertical slices', () => {
   it('moves a file out of its owner once another owner uses it', () => {
     // Components, barrels and props types are a folder's public surface. Every other file there belongs to the owner.
     const shared = [...paths]
-      .filter((path) => isFeature(path) || path.startsWith('/src/pages/'))
+      // A file is never a namespace itself, so the check asks about the folder it belongs to
+      .filter((path) => isFeature(getUnit(path)) || path.startsWith('/src/pages/'))
       .filter((path) => !/(?:\.vue|\/index\.ts|Props\.ts)$/.test(path))
       .filter((path) => !PUBLIC_FEATURE_FILES.has(path))
       .flatMap((path) => {

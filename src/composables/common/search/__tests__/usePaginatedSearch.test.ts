@@ -220,6 +220,15 @@ describe('usePaginatedSearch', () => {
     expect(page.value).toBe(2);
   });
 
+  it('takes a whole list as the only page, counting its items', async () => {
+    list.mockResolvedValue({ data: [{ id: 1 }, { id: 2 }, { id: 3 }] });
+    const { items, totalPages, totalResults } = await setupSearch();
+
+    expect(items.value).toEqual([{ id: 1 }, { id: 2 }, { id: 3 }]);
+    expect(totalPages.value).toBe(1);
+    expect(totalResults.value).toBe(3);
+  });
+
   it('clears the filters but keeps the search term', async () => {
     const { searchInput, filters, clearFilters, activeFilterCount } = await setupSearch();
 

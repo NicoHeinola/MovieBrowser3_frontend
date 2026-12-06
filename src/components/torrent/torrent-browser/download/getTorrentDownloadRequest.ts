@@ -1,4 +1,4 @@
-import type { DownloadableTorrent } from './download-dialog/DownloadableTorrent';
+import type { DownloadableTorrent } from './DownloadableTorrent';
 import type { CreateDownloadRequest } from '@/interfaces/api/requests/CreateDownloadRequest';
 
 /**

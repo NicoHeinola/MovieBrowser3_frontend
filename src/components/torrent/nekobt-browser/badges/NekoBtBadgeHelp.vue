@@ -4,10 +4,10 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { SectionLabel } from '@/components/common/section-label';
+import { TorrentBadge } from '@/components/torrent/torrent-badge';
 import { NekoBtLevel } from '@/enums/torrent/NekoBtLevel';
 import { NekoBtVideoCodec } from '@/enums/torrent/NekoBtVideoCodec';
 import { NekoBtVideoSource } from '@/enums/torrent/NekoBtVideoSource';
-import NekoBtBadge from './NekoBtBadge.vue';
 import { NEKOBT_BADGE_STYLES } from './nekoBtBadgeStyles';
 
 const { t } = useI18n();
@@ -59,7 +59,7 @@ const groups = computed<{ titleKey: string; badges: (NekoBtBadgeStyle & { descri
     <div v-for="group in groups" class="d-flex flex-column ga-2" :key="group.titleKey">
       <p class="text-label-large font-weight-bold">{{ t(group.titleKey) }}</p>
       <div v-for="badge in group.badges" class="d-flex flex-column align-start ga-2" :key="badge.key">
-        <neko-bt-badge :badge="badge" />
+        <torrent-badge :color="badge.color" :text="t(badge.textKey)" />
         <span class="text-body-small text-medium-emphasis">{{ t(badge.descriptionKey) }}</span>
       </div>
     </div>

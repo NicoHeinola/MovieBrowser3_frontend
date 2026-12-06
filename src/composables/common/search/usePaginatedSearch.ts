@@ -1,4 +1,5 @@
 import type { ApiQueryParams } from '@/interfaces/api/requests/ApiQueryParams';
+import type { ListResponse } from '@/interfaces/api/responses/ListResponse';
 import type { PaginatedResponse } from '@/interfaces/api/responses/PaginatedResponse';
 import type { UncountedPaginatedResponse } from '@/interfaces/api/responses/UncountedPaginatedResponse';
 import type { PaginatedSearchRouteQuery } from '@/interfaces/common/search/PaginatedSearchRouteQuery';
@@ -17,8 +18,11 @@ export interface PaginatedSearchOptions<TItem, TFilters> {
    * apart, such as `[TagQueryKey.AdminTags, TagType.Website]`.
    */
   queryKey: string | readonly [string, ...unknown[]];
-  /** Fetches one page of results, with a total count or, for a backend that doesn't count, only a next link. */
-  list: (query: ApiQueryParams) => Promise<PaginatedResponse<TItem> | UncountedPaginatedResponse<TItem>>;
+  /**
+   * Fetches one page of results, with a total count or, for a backend that doesn't count, only a next link. A backend
+   * without pages sends the whole list as the only page.
+   */
+  list: (query: ApiQueryParams) => Promise<SearchResponse<TItem>>;
   /** Creates a filter set that filters nothing. */
   createEmptyFilters: () => TFilters;
   /** Builds the backend `filter` params from the trimmed search term and the filters. */
@@ -34,14 +38,16 @@ export interface PaginatedSearchOptions<TItem, TFilters> {
   routeQuery?: PaginatedSearchRouteQuery<TFilters>;
 }
 
+/** What one search sends: a counted page, an uncounted page, or the whole list. */
+type SearchResponse<TItem> = PaginatedResponse<TItem> | UncountedPaginatedResponse<TItem> | ListResponse<TItem>;
+
 /**
  * Tells a page with a total count from one that only links to the next page.
  * @param response - One page of results.
  * @returns Whether the page carries `last_page` and `total`.
  */
-const isCountedPage = <TItem>(
-  response: PaginatedResponse<TItem> | UncountedPaginatedResponse<TItem>,
-): response is PaginatedResponse<TItem> => 'total' in response.meta;
+const isCountedPage = <TItem>(response: SearchResponse<TItem>): response is PaginatedResponse<TItem> =>
+  'meta' in response && 'total' in response.meta;
 
 /**
  * Debounced, paginated backend search with filters and sorting, shared by the searchable list pages. Changing the
@@ -94,7 +100,7 @@ export const usePaginatedSearch = <TItem, TFilters>(options: PaginatedSearchOpti
     usePaginatedSearchRouteSync(state, setState, options.routeQuery, options.defaultSort);
   }
 
-  const query = useAPIQuery<PaginatedResponse<TItem> | UncountedPaginatedResponse<TItem>>({
+  const query = useAPIQuery<SearchResponse<TItem>>({
     queryKey: [...[options.queryKey].flat(), searchTerm, filters, sort, page],
     queryFn: async () => {
       return await options.list({
@@ -109,7 +115,8 @@ export const usePaginatedSearch = <TItem, TFilters>(options: PaginatedSearchOpti
   const items = computed<TItem[]>(() => query.data.value?.data ?? []);
   const totalPages = computed<number>(() => {
     const response = query.data.value;
-    if (!response) {
+    // A whole list is the only page
+    if (!response || !('meta' in response)) {
       return 1;
     }
 
@@ -118,10 +125,18 @@ export const usePaginatedSearch = <TItem, TFilters>(options: PaginatedSearchOpti
       ? response.meta.last_page
       : response.meta.current_page + (response.links.next ? 1 : 0);
   });
-  /** All results over every page; 0 for a backend that doesn't count them. */
+  /** All results over every page: a whole list counts itself, and a backend that doesn't count gives 0. */
   const totalResults = computed<number>(() => {
     const response = query.data.value;
-    return response && isCountedPage(response) ? response.meta.total : 0;
+    if (!response) {
+      return 0;
+    }
+
+    if (!('meta' in response)) {
+      return response.data.length;
+    }
+
+    return isCountedPage(response) ? response.meta.total : 0;
   });
   const isLoading = computed<boolean>(() => isSearchPending.value || query.isFetching.value);
   const activeFilterCount = computed<number>(() => options.countActiveFilters(filters.value));

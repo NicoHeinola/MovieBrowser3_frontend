@@ -1,5 +1,6 @@
-<script setup lang="ts">
-import type { NekoBtTorrent } from '@/interfaces/api/models/NekoBtTorrent';
+<script setup lang="ts" generic="T extends TorrentTableRow">
+import type { TorrentTableRow } from './TorrentTableRow';
+import type { TorrentCountColumn } from '@/interfaces/torrent/TorrentCountColumn';
 import type { DataTableHeader } from 'vuetify';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -10,12 +11,13 @@ import { useCopyText } from '@/composables/common/clipboard/useCopyText';
 import { useDataTableSort } from '@/composables/common/table/useDataTableSort';
 import { formatFileSize } from '@/utils/common/file/formatFileSize';
 import { formatDateTime } from '@/utils/common/time/formatDateTime';
-import { getNekoBtBadges } from '../badges/getNekoBtBadges';
-import NekoBtBadge from '../badges/NekoBtBadge.vue';
-import NekoBtLanguageFlags from './NekoBtLanguageFlags.vue';
 
 const props = defineProps<{
-  torrents: NekoBtTorrent[];
+  torrents: T[];
+  /** The count columns after the upload date, such as seeders and leechers. */
+  countColumns: TorrentCountColumn<T>[];
+  /** The name of the site whose show pages fill a new show in, such as nekoBT. */
+  mediaSite: string;
   /** Shows a placeholder instead of the table, for the first load. */
   isPending: boolean;
   /** Shows the table's loading bar while another page or sort loads. */
@@ -25,34 +27,29 @@ const props = defineProps<{
 }>();
 
 defineSlots<{
+  /** The site's own details under a torrent's name, such as its badges and uploader. */
+  details: (props: { torrent: T }) => unknown;
   /** Buttons at the start of a row's actions, which the parent wires up, such as downloading the torrent. */
-  'row-actions': (props: { torrent: NekoBtTorrent }) => unknown;
+  'row-actions': (props: { torrent: T }) => unknown;
 }>();
 
 /** Backend sort, such as `-size`; clicking a column header changes it. */
 const sort = defineModel<string>('sort', { required: true });
 
 /** The checked torrents. They stay checked across pages, sorts and searches. */
-const selected = defineModel<NekoBtTorrent[]>('selected', { required: true });
-
-/** The count columns. Each header is an icon with a hint, so the name gets the room their titles took. */
-const COUNT_COLUMNS = [
-  { key: 'seeders', icon: 'mdi-arrow-up-bold', titleKey: 'torrents.seeders' },
-  { key: 'leechers', icon: 'mdi-arrow-down-bold', titleKey: 'torrents.leechers' },
-  { key: 'downloads', icon: 'mdi-check-all', titleKey: 'torrents.downloads' },
-] as const;
+const selected = defineModel<T[]>('selected', { required: true });
 
 const { copyText } = useCopyText();
 /** The menu of a row's other actions, one for every row. */
-const actionMenu = useSharedMenu<NekoBtTorrent>();
+const actionMenu = useSharedMenu<T>();
 const { locale, t } = useI18n();
-// `best` has no column, so no header shows as sorted while it's picked
+// A sort without a column, such as nekoBT's `best`, shows no header as sorted
 const { sortBy } = useDataTableSort(sort, {
   size_bytes: 'size',
   uploaded_at: 'date',
-  seeders: 'seeders',
-  leechers: 'leechers',
-  downloads: 'downloads',
+  ...Object.fromEntries(
+    props.countColumns.flatMap((column) => (column.sortField ? [[column.key, column.sortField]] : [])),
+  ),
 });
 
 const headers = computed<DataTableHeader[]>(() => [
@@ -61,21 +58,28 @@ const headers = computed<DataTableHeader[]>(() => [
   // Wide enough for the title and the sort arrow side by side, with room between neighbors
   { title: t('torrents.size'), key: 'size_bytes', align: 'end', width: 110 },
   { title: t('torrents.uploaded'), key: 'uploaded_at', align: 'end', width: 200 },
-  ...COUNT_COLUMNS.map((column): DataTableHeader => ({
+  ...props.countColumns.map((column): DataTableHeader => ({
     title: t(column.titleKey),
     key: column.key,
     align: 'end',
     width: 80,
+    sortable: column.sortField !== null,
   })),
   { title: '', key: 'actions', align: 'end', sortable: false, width: 150 },
 ]);
+/** Why a torrent without a show page can't fill a new show in. */
+const noMediaPageText = computed<string>(() => t('torrents.noMediaPage', { site: props.mediaSite }));
+/** The count columns other than seeders and leechers, which get their own colors. */
+const plainCountColumns = computed<TorrentCountColumn<T>[]>(() =>
+  props.countColumns.filter((column) => column.key !== 'seeders' && column.key !== 'leechers'),
+);
 
 /**
  * Copies a torrent's magnet link, for a torrent client on another machine.
  * @param torrent - The torrent.
  * @returns Nothing.
  */
-const copyMagnet = async (torrent: NekoBtTorrent): Promise<void> => {
+const copyMagnet = async (torrent: T): Promise<void> => {
   await copyText(torrent.magnet_url, { success: t('torrents.magnetCopied') });
 };
 </script>
@@ -105,7 +109,7 @@ const copyMagnet = async (torrent: NekoBtTorrent): Promise<void> => {
       show-select
     >
       <template
-        v-for="column in COUNT_COLUMNS"
+        v-for="column in props.countColumns"
         :key="column.key"
         #[`header.${column.key}`]="{ column: header, isSorted, getSortIcon }"
       >
@@ -126,28 +130,7 @@ const copyMagnet = async (torrent: NekoBtTorrent): Promise<void> => {
             {{ item.title }}
           </a>
 
-          <div class="d-flex flex-wrap ga-2">
-            <neko-bt-badge v-for="badge in getNekoBtBadges(item)" :badge="badge" :key="badge.key" />
-          </div>
-
-          <div class="d-flex flex-wrap align-center ga-4 text-medium-emphasis text-body-small">
-            <span v-if="item.groups.length > 0">
-              <i class="mdi mdi-account-group" /> {{ item.groups.join(', ') }}
-            </span>
-            <span v-if="item.uploader && !item.groups.includes(item.uploader)">
-              <i class="mdi mdi-account" /> {{ item.uploader }}
-            </span>
-            <neko-bt-language-flags
-              :codes="item.audio_languages"
-              icon="mdi-volume-high"
-              v-if="item.audio_languages.length > 0"
-            />
-            <neko-bt-language-flags
-              :codes="item.subtitle_languages"
-              icon="mdi-subtitles-outline"
-              v-if="item.subtitle_languages.length > 0"
-            />
-          </div>
+          <slot :torrent="item" name="details" />
         </div>
       </template>
 
@@ -167,19 +150,19 @@ const copyMagnet = async (torrent: NekoBtTorrent): Promise<void> => {
         <span :class="value > 0 ? 'text-error' : 'text-medium-emphasis'" class="font-weight-bold">{{ value }}</span>
       </template>
 
-      <template #item.downloads="{ value }">
+      <template v-for="column in plainCountColumns" :key="column.key" #[`item.${column.key}`]="{ value }">
         <span class="text-medium-emphasis">{{ value }}</span>
       </template>
 
-      <!-- What the app does with the torrent stays in the row. The nekoBT page and the raw links for another client are
+      <!-- What the app does with the torrent stays in the row. The show page and the raw links for another client are
            in the shared menu. -->
       <template #item.actions="{ item }">
         <div class="d-flex justify-end ga-2">
           <slot :torrent="item" name="row-actions" />
-          <!-- It needs the show's nekoBT page. Without one it stays in place, disabled, so every row's buttons line up;
+          <!-- It needs the show's page. Without one it stays in place, disabled, so every row's buttons line up;
                the hint sits on a wrapper, since a disabled button gets no hover. -->
-          <span :data-hint="item.media_url ? t('torrents.createShow') : t('torrents.noNekoBtPage')">
-            <!-- The new-show editor fills itself in from the show's nekoBT page -->
+          <span :data-hint="item.media_url ? t('torrents.createShow') : noMediaPageText">
+            <!-- The new-show editor fills itself in from the show's page -->
             <v-btn
               :disabled="!item.media_url"
               :to="item.media_url ? { name: 'admin-show-new', query: { template: item.media_url } } : undefined"
@@ -209,8 +192,8 @@ const copyMagnet = async (torrent: NekoBtTorrent): Promise<void> => {
       <v-list-item
         :disabled="!torrent.media_url"
         :href="torrent.media_url ?? undefined"
-        :subtitle="torrent.media_url ? undefined : t('torrents.noNekoBtPage')"
-        :title="t('torrents.openNekoBtPage')"
+        :subtitle="torrent.media_url ? undefined : noMediaPageText"
+        :title="t('torrents.openMediaPage', { site: props.mediaSite })"
         prepend-icon="mdi-open-in-new"
         rel="noopener"
         target="_blank"
@@ -221,10 +204,12 @@ const copyMagnet = async (torrent: NekoBtTorrent): Promise<void> => {
         prepend-icon="mdi-content-copy"
         @click="void copyMagnet(torrent)"
       />
+      <!-- Not every site has `.torrent` files -->
       <v-list-item
         :href="torrent.torrent_url"
         :title="t('torrents.downloadTorrentFile')"
         prepend-icon="mdi-file-download-outline"
+        v-if="torrent.torrent_url"
       />
     </v-list>
   </shared-menu>

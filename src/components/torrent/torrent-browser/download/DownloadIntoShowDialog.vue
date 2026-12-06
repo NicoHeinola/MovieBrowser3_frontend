@@ -20,7 +20,7 @@ import { ShowQueryKey } from '@/enums/show/showQueryKey';
 import { showService } from '@/services/show/showService';
 import { formatFileSize } from '@/utils/common/file/formatFileSize';
 import { getCategoryNames } from '@/utils/show/getCategoryNames';
-import { getTorrentDownloadRequest } from '../getTorrentDownloadRequest';
+import { getTorrentDownloadRequest } from './getTorrentDownloadRequest';
 
 const props = defineProps<DownloadIntoShowDialogProps>();
 

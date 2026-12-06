@@ -11,6 +11,7 @@ import { SideMenuLayout } from '@/components/common/side-menu-layout';
 import { DownloadManager } from '@/components/download/download-manager';
 import { NekoBtBadgeHelp, NekoBtBrowser } from '@/components/torrent/nekobt-browser';
 import { NyaaSearch } from '@/components/torrent/nyaa-search';
+import { PirateBayBrowser } from '@/components/torrent/piratebay-browser';
 import { TorrentSite, TorrentSiteList } from '@/components/torrent/torrent-site-list';
 import { useAPIQuery } from '@/composables/common/api/useAPIQuery';
 import { useStoredTab } from '@/composables/common/tab/useStoredTab';
@@ -81,6 +82,7 @@ const clearTargetShow = async (): Promise<void> => {
         search carries over when you switch sites.
       -->
       <neko-bt-browser :target-show="targetShow" v-if="site === TorrentSite.NekoBt" />
+      <pirate-bay-browser :target-show="targetShow" v-else-if="site === TorrentSite.PirateBay" />
       <nyaa-search v-else />
 
       <!-- What the badges in nekoBT's results mean. -->

@@ -407,6 +407,7 @@
     "seeders": "Seeders",
     "leechers": "Leechers",
     "downloads": "Downloads",
+    "files": "Files",
     "batch": "Batch",
     "batchHint": "A whole season or series in one torrent",
     "originalTranslation": "OTL",
@@ -489,6 +490,30 @@
       "searchPlaceholder": "Search anime torrents on nekoBT",
       "content": "Anime"
     },
+    "piratebay": {
+      "searchPlaceholder": "Search movies and TV on The Pirate Bay",
+      "content": "Movies and TV",
+      "resultCount": "{count} result. The site sends at most {max}, the most seeded first. | {count} results. The site sends at most {max}, the most seeded first.",
+      "kind": {
+        "movie": "Movie",
+        "tv": "TV",
+        "other_video": "Other video"
+      },
+      "uploaderStatus": {
+        "vip": "VIP",
+        "trusted": "Trusted",
+        "helper": "Helper",
+        "moderator": "Moderator",
+        "supermod": "Super moderator",
+        "admin": "Admin",
+        "member": "Member"
+      },
+      "filters": {
+        "kind": "Kind",
+        "uploader": "Uploader",
+        "trustedOnly": "Trusted uploaders only"
+      }
+    },
     "help": {
       "title": "What do the badges mean?",
       "levels": "Level",
@@ -553,11 +578,11 @@
       "hideHardsubs": "Hide hardsubs"
     },
     "createShow": "Create a show from this",
-    "openNekoBtPage": "Open on nekoBT",
+    "openMediaPage": "Open on {site}",
     "openMagnet": "Open in your torrent client",
     "copyMagnet": "Copy magnet link",
     "downloadTorrentFile": "Download the .torrent file",
-    "noNekoBtPage": "nekoBT has no show page for this torrent",
+    "noMediaPage": "{site} has no show page for this torrent",
     "searchTab": "Search",
     "opensOnSite": "Opens in a new tab",
     "sites": "Torrent sites",

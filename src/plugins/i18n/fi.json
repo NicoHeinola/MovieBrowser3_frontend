@@ -407,6 +407,7 @@
     "seeders": "Jakajat",
     "leechers": "Lataajat",
     "downloads": "Lataukset",
+    "files": "Tiedostot",
     "batch": "Kokoelma",
     "batchHint": "Koko kausi tai sarja yhdessä torrentissa",
     "originalTranslation": "OTL",
@@ -489,6 +490,30 @@
       "searchPlaceholder": "Hae animetorrentteja nekoBT:stä",
       "content": "Animea"
     },
+    "piratebay": {
+      "searchPlaceholder": "Hae elokuvia ja sarjoja The Pirate Baysta",
+      "content": "Elokuvia ja sarjoja",
+      "resultCount": "{count} tulos. Sivusto lähettää enintään {max}, eniten jaetut ensin. | {count} tulosta. Sivusto lähettää enintään {max}, eniten jaetut ensin.",
+      "kind": {
+        "movie": "Elokuva",
+        "tv": "TV",
+        "other_video": "Muu video"
+      },
+      "uploaderStatus": {
+        "vip": "VIP",
+        "trusted": "Luotettu",
+        "helper": "Avustaja",
+        "moderator": "Moderaattori",
+        "supermod": "Supermoderaattori",
+        "admin": "Ylläpitäjä",
+        "member": "Jäsen"
+      },
+      "filters": {
+        "kind": "Laji",
+        "uploader": "Lataaja",
+        "trustedOnly": "Vain luotetut lataajat"
+      }
+    },
     "help": {
       "title": "Mitä merkit tarkoittavat?",
       "levels": "Taso",
@@ -553,11 +578,11 @@
       "hideHardsubs": "Piilota poltetut tekstit"
     },
     "createShow": "Luo sarja tästä",
-    "openNekoBtPage": "Avaa nekoBT:ssä",
+    "openMediaPage": "Avaa sivustolla {site}",
     "openMagnet": "Avaa torrent-ohjelmassa",
     "copyMagnet": "Kopioi magnet-linkki",
     "downloadTorrentFile": "Lataa .torrent-tiedosto",
-    "noNekoBtPage": "nekoBT:ssä ei ole tämän torrentin sarjasivua",
+    "noMediaPage": "Sivustolla {site} ei ole tämän torrentin sarjasivua",
     "searchTab": "Haku",
     "opensOnSite": "Avautuu uuteen välilehteen",
     "sites": "Torrent-sivustot",
