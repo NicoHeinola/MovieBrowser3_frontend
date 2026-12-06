@@ -32,8 +32,15 @@ export default defineConfig(({ mode }) => {
       },
       extensions: ['.js', '.json', '.jsx', '.mjs', '.ts', '.tsx', '.vue'],
     },
+    // Dev server only. The Vuetify plugin adds component imports while it compiles each page. Without this, Vite finds
+    // them one page at a time, bundles them again and reloads the page. Pre-bundle all of Vuetify at startup instead.
+    optimizeDeps: {
+      include: ['vuetify', 'vuetify/components/*', 'vuetify/directives/*'],
+    },
     server: {
       port: env.APP_PORT ? Number(env.APP_PORT) : undefined,
+      // Compile all pages at startup, so Vite finds the other imports before the first page opens.
+      warmup: { clientFiles: ['./src/**/*.vue'] },
     },
     preview: {
       port: env.APP_PORT ? Number(env.APP_PORT) : undefined,
