@@ -19,7 +19,12 @@ export const changelogEntries: ChangelogEntry[] = [
           'Results list in the app, like nekoBT, and download into a show the same way.',
           'Filters pick movies, TV or other video, and can hide uploads of untrusted uploaders.',
           'Without a search term, it lists the most seeded videos.',
+          'A result that names its IMDb page can start a new show, filled in from that page.',
         ],
+      },
+      {
+        type: ChangelogChangeType.Added,
+        text: 'A new show can be filled in from an IMDb title page, such as https://www.imdb.com/title/tt0903747/.',
       },
       {
         type: ChangelogChangeType.Added,

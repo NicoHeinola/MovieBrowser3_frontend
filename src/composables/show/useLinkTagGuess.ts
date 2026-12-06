@@ -21,6 +21,7 @@ const SITE_TAGS: Record<string, SiteTag> = {
   'myanimelist.net': { name: 'MyAnimeList', aliases: ['MAL'] },
   'anilist.co': { name: 'AniList', aliases: [] },
   'tvmaze.com': { name: 'TVmaze', aliases: [] },
+  'imdb.com': { name: 'IMDb', aliases: [] },
   'nekobt.to': { name: 'nekoBT', aliases: [] },
   'youtube.com': { name: 'YouTube', aliases: [] },
   'youtu.be': { name: 'YouTube', aliases: [] },
