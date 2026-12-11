@@ -1,4 +1,4 @@
-import type { RouteTab } from '../useRouteTab';
+import type { RouteTab, RouteTabOptions } from '../useRouteTab';
 
 import { flushPromises, mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
@@ -12,12 +12,12 @@ import { useRouteTab } from '../useRouteTab';
  * @param url - The URL to open.
  * @returns The page's tab and the router.
  */
-const setup = async (url: string) => {
+const setup = async (url: string, options: RouteTabOptions = {}) => {
   let routeTab: RouteTab<string> | undefined;
 
   const page = defineComponent({
     setup: () => {
-      routeTab = useRouteTab();
+      routeTab = useRouteTab(options);
 
       return () => null;
     },
@@ -74,6 +74,15 @@ describe('useRouteTab', () => {
 
     expect(router.currentRoute.value.fullPath).toBe('/page/second?q=frieren');
     expect(tab.value).toBe('second');
+  });
+
+  it('drops the query on a switch when asked to', async () => {
+    const { tab, router } = await setup('/page?q=frieren&view=grid', { clearsQuery: true });
+
+    tab.value = 'second';
+    await flushPromises();
+
+    expect(router.currentRoute.value.fullPath).toBe('/page/second');
   });
 
   it('leaves the default tab out of the URL', async () => {

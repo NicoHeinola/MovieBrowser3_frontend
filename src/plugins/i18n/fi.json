@@ -370,6 +370,37 @@
         "title": "Parhaiksi arvioidut",
         "subtitle": "Kaikkien aikojen parhaat arviot"
       }
+    },
+    "seeAll": "Näytä kaikki",
+    "backToRows": "Takaisin listoihin",
+    "noMatch": "Mikään nimike ei vastaa suodattimia",
+    "none": "Nimikkeitä ei löytynyt",
+    "showResults": "Näytä tulokset",
+    "search": {
+      "anime": "Hae animea...",
+      "series": "Hae sarjoja...",
+      "movie": "Hae elokuvia..."
+    },
+    "sort": {
+      "mostPopular": "Suosituimmat",
+      "mostTrending": "Nousussa",
+      "bestScore": "Paras pistemäärä",
+      "bestRated": "Parhaiksi arvioidut",
+      "newThisYear": "Uutta tänä vuonna"
+    },
+    "filters": {
+      "genre": "Lajityyppi",
+      "genreHint": "{include} näyttääksesi vain animet, joissa ne kaikki ovat, {exclude} piilottaaksesi animet, joissa on jokin niistä.",
+      "allGenres": "Kaikki lajityypit",
+      "season": "Kausi",
+      "seasons": {
+        "any": "Mikä tahansa kausi",
+        "this": "Tämä kausi",
+        "next": "Seuraava kausi"
+      },
+      "startYear": "Alkuvuosi",
+      "fromYear": "Alkaen",
+      "toYear": "Asti"
     }
   },
   "sort": {

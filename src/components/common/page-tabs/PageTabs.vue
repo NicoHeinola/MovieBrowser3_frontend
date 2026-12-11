@@ -6,9 +6,11 @@ import { useRouteTab } from './useRouteTab';
 const props = defineProps<{
   /** Counts to show on some tabs, keyed by the tab's value, such as the active downloads. */
   badges?: Partial<Record<string, number>>;
+  /** Drops the URL query on a switch, for tabs whose searches share no params. By default a search survives a switch. */
+  clearsQuery?: boolean;
 }>();
 
-const { tab, tabs } = useRouteTab();
+const { tab, tabs } = useRouteTab({ clearsQuery: props.clearsQuery });
 const { t } = useI18n();
 </script>
 

@@ -60,8 +60,11 @@ interface RangeFilterDefinition<TKey extends string> extends BaseFilterDefinitio
 /** One value picked from a group of chips; `emptyValue` is the option that filters nothing. */
 interface ChoiceFilterDefinition<TKey extends string> extends BaseFilterDefinition<TKey> {
   type: SearchFilterType.Choice;
-  /** Backend param of the picked value, left out while the empty value is picked. */
-  api: string;
+  /**
+   * Backend param of the picked value, left out while the empty value is picked. A function builds the params of a
+   * value the backend takes in another shape, such as "this season" as a season and a year.
+   */
+  api: string | ((value: string) => Record<string, string>);
   /** The option that filters nothing, such as "All categories", which clearing the filters picks. */
   emptyValue: string;
   /** Composable that provides the chips, the empty value's among them. */

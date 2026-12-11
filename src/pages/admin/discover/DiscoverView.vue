@@ -13,14 +13,16 @@ const { tab } = useRouteTab<'anime' | 'series' | 'movies'>();
   <page-background />
 
   <page-container class="mb-12">
-    <page-tabs />
+    <!-- Each tab's search has its own filters and rows, so a switch starts the next tab on its rows. -->
+    <page-tabs clears-query />
 
     <!--
       Each tab mounts only while it is open, so a tab asks its catalog for its rows only when the admin opens it:
-      AniList allows about 30 requests a minute. The query cache shows a tab again at once.
+      AniList allows about 30 requests a minute. The query cache shows a tab again at once. The keys give Series and
+      Movies a copy each, as each reads its type once.
     -->
     <ani-list-discover v-if="tab === 'anime'" />
-    <cinemeta-discover :type="CinemetaType.Series" v-else-if="tab === 'series'" />
-    <cinemeta-discover :type="CinemetaType.Movie" v-else />
+    <cinemeta-discover :type="CinemetaType.Series" key="series" v-else-if="tab === 'series'" />
+    <cinemeta-discover :type="CinemetaType.Movie" key="movies" v-else />
   </page-container>
 </template>

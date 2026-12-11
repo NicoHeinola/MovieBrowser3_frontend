@@ -88,4 +88,11 @@ describe('getSearchFilterApiParams', () => {
     expect(getSearchFilterApiParams(choice, '1_2')).toEqual({ c: '1_2' });
     expect(getSearchFilterApiParams(choice, 'all')).toEqual({});
   });
+
+  it("builds a choice's params with its function, unless it is the empty value", () => {
+    const season = { ...choice, api: (value: string) => ({ season: value, season_year: '2026' }) };
+
+    expect(getSearchFilterApiParams(season, 'fall')).toEqual({ season: 'fall', season_year: '2026' });
+    expect(getSearchFilterApiParams(season, 'all')).toEqual({});
+  });
 });

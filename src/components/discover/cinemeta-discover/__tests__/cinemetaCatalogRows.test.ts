@@ -4,8 +4,7 @@ import { CINEMETA_CATALOG_ROWS } from '../cinemetaCatalogRows';
 
 describe('CINEMETA_CATALOG_ROWS', () => {
   it('lists each catalog once, each with a heading of its own', () => {
-    const catalogs = CINEMETA_CATALOG_ROWS.map((row) => row.catalog);
-
+    const catalogs = CINEMETA_CATALOG_ROWS.map((row) => row.sort);
     const titleKeys = CINEMETA_CATALOG_ROWS.map((row) => row.titleKey);
 
     expect(new Set(catalogs).size).toBe(catalogs.length);

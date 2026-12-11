@@ -12,6 +12,7 @@ import { showSortOptions } from '@/data/show/showSortOptions';
 import { showService } from '@/services/show/showService';
 import { createSearchFilters } from '@/utils/common/filter/createSearchFilters';
 import { getShowGridLayout } from '@/utils/show/show-grid/getShowGridLayout';
+import { getShowGridStyle } from '@/utils/show/show-grid/getShowGridStyle';
 
 /**
  * Height of the search toolbar, the result count and the row gaps below each, in pixels. These follow the
@@ -62,10 +63,6 @@ export const useShowSearch = <
     ...search,
     shows: items,
     pageSize,
-    gridStyle: {
-      width: `${width}px`,
-      // Room for a scrollbar, which must not wrap the grid, while a window made smaller still wraps the cards.
-      maxWidth: 'calc(100% + 32px)',
-    },
+    gridStyle: getShowGridStyle(width),
   };
 };

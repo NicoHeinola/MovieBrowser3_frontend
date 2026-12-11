@@ -36,6 +36,8 @@ export interface PaginatedSearchOptions<TItem, TFilters> {
   maxPage?: number;
   /** Keeps the search in the URL query when set. Only one search per page may use it. */
   routeQuery?: PaginatedSearchRouteQuery<TFilters>;
+  /** Whether to ask the backend, for a page that shows the results only sometimes. Leave it out to always ask. */
+  enabled?: Ref<boolean>;
 }
 
 /** What one search sends: a counted page, an uncounted page, or the whole list. */
@@ -110,6 +112,7 @@ export const usePaginatedSearch = <TItem, TFilters>(options: PaginatedSearchOpti
       });
     },
     placeholderData: (previousData) => previousData,
+    enabled: options.enabled ?? true,
   });
 
   const items = computed<TItem[]>(() => query.data.value?.data ?? []);

@@ -19,6 +19,8 @@ export const changelogEntries: ChangelogEntry[] = [
           'Anime come from AniList: trending, this season, next season, popular and top rated.',
           'Series and movies come from IMDb: popular now, new this year and top rated.',
           'Hovering a card plays its trailer, and a bookmark marks the titles already in the library.',
+          'Search, genre filters and "See all" on a list open a grid with pages.',
+          'Anime also filter by season and start year.',
         ],
       },
       {

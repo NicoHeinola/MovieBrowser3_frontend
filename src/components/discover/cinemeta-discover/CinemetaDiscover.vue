@@ -1,43 +1,60 @@
 <script setup lang="ts">
 import type { CinemetaType } from '@/enums/discover/CinemetaType';
-import type { DiscoverShow } from '@/interfaces/discover/DiscoverShow';
 
-import { toRef } from 'vue';
-import { DiscoverRows } from '@/components/discover/discover-rows';
-import { useAPIQuery } from '@/composables/common/api/useAPIQuery';
-import { cinemetaMetaService } from '@/services/discover/cinemetaMetaService';
-import { CINEMETA_CATALOG_ROWS } from './cinemetaCatalogRows';
-import { CinemetaDiscoverQueryKey } from './cinemetaDiscoverQueryKey';
-import { getCinemetaDiscoverShow } from './getCinemetaDiscoverShow';
+import { useI18n } from 'vue-i18n';
+import { DiscoverBrowser } from '@/components/discover/discover-browser';
+import { useCinemetaDiscoverSearch } from './useCinemetaDiscoverSearch';
 
 const props = defineProps<{
-  /** Whether the rows list series or movies. */
+  /** Whether the tab lists series or movies. Read once: each tab mounts its own copy. */
   type: CinemetaType;
 }>();
 
-const type = toRef(props, 'type');
-
-// One query for every row, as the home page loads its rows: when Cinemeta is down, that is one error, not one per row
-const rowsQuery = useAPIQuery<DiscoverShow[][]>({
-  queryKey: [CinemetaDiscoverQueryKey.CinemetaDiscoverRows, type],
-  queryFn: async () =>
-    await Promise.all(
-      CINEMETA_CATALOG_ROWS.map(async (row) => {
-        const response = await cinemetaMetaService.list({
-          filter: { type: type.value, catalog: row.catalog },
-          page: { number: 1 },
-        });
-
-        return response.data.map((meta) => getCinemetaDiscoverShow(meta));
-      }),
-    ),
-});
+const {
+  searchInput,
+  filters,
+  activeFilterCount,
+  clearFilters,
+  sort,
+  sortOptions,
+  filterDefinitions,
+  page,
+  shows,
+  pageSize,
+  totalPages,
+  isLoading,
+  gridStyle,
+  isGridShown,
+  openRowGrid,
+  openRows,
+  rows,
+  rowShows,
+  isRowsLoading,
+} = useCinemetaDiscoverSearch(props.type);
+const { t } = useI18n();
 </script>
 
 <template>
-  <discover-rows
-    :loading="rowsQuery.isLoading.value"
-    :rows="CINEMETA_CATALOG_ROWS"
-    :shows="rowsQuery.data.value ?? []"
+  <discover-browser
+    v-model:filters="filters"
+    v-model:page="page"
+    v-model:search="searchInput"
+    v-model:sort="sort"
+    :active-filter-count="activeFilterCount"
+    :filter-definitions="filterDefinitions"
+    :grid-style="gridStyle"
+    :is-grid-shown="isGridShown"
+    :is-loading="isLoading"
+    :is-rows-loading="isRowsLoading"
+    :page-size="pageSize"
+    :row-shows="rowShows"
+    :rows="rows"
+    :search-placeholder="t(`discover.search.${props.type}`)"
+    :shows="shows"
+    :sort-options="sortOptions"
+    :total-pages="totalPages"
+    @clear:filters="clearFilters"
+    @click:back="openRows"
+    @click:see-all="openRowGrid"
   />
 </template>

@@ -1,0 +1,26 @@
+/** Cinemeta's genres of movies and series, as Cinemeta and the backend's `filter[genre]` name them. */
+export enum CinemetaGenre {
+  Action = 'Action',
+  Adventure = 'Adventure',
+  Animation = 'Animation',
+  Biography = 'Biography',
+  Comedy = 'Comedy',
+  Crime = 'Crime',
+  Documentary = 'Documentary',
+  Drama = 'Drama',
+  Family = 'Family',
+  Fantasy = 'Fantasy',
+  History = 'History',
+  Horror = 'Horror',
+  Mystery = 'Mystery',
+  Romance = 'Romance',
+  SciFi = 'Sci-Fi',
+  Sport = 'Sport',
+  Thriller = 'Thriller',
+  War = 'War',
+  Western = 'Western',
+  /** Series only, as are the two after it. */
+  RealityTv = 'Reality-TV',
+  TalkShow = 'Talk-Show',
+  GameShow = 'Game-Show',
+}

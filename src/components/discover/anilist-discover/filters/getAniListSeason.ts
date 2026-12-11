@@ -1,4 +1,4 @@
-import { AniListSeason } from '../AniListSeason';
+import { AniListSeason } from './AniListSeason';
 
 /** AniList's seasons in their order in a year. Each is three months. */
 const SEASONS_IN_YEAR_ORDER = [AniListSeason.Winter, AniListSeason.Spring, AniListSeason.Summer, AniListSeason.Fall];

@@ -370,6 +370,37 @@
         "title": "Top rated",
         "subtitle": "The highest scores of all time"
       }
+    },
+    "seeAll": "See all",
+    "backToRows": "Back to the lists",
+    "noMatch": "No titles match these filters",
+    "none": "No titles found",
+    "showResults": "Show results",
+    "search": {
+      "anime": "Search anime...",
+      "series": "Search series...",
+      "movie": "Search movies..."
+    },
+    "sort": {
+      "mostPopular": "Most popular",
+      "mostTrending": "Most trending",
+      "bestScore": "Best score",
+      "bestRated": "Best rated",
+      "newThisYear": "New this year"
+    },
+    "filters": {
+      "genre": "Genre",
+      "genreHint": "{include} to show only anime with all of them, {exclude} to hide anime with any of them.",
+      "allGenres": "All genres",
+      "season": "Season",
+      "seasons": {
+        "any": "Any season",
+        "this": "This season",
+        "next": "Next season"
+      },
+      "startYear": "Start year",
+      "fromYear": "From",
+      "toYear": "To"
     }
   },
   "sort": {

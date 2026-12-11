@@ -20,7 +20,15 @@ export const getSearchFilterApiParams = (
   }
 
   if (definition.type === SearchFilterType.Choice) {
-    return value === definition.emptyValue ? {} : { [definition.api]: value as string };
+    if (value === definition.emptyValue) {
+      return {};
+    }
+
+    if (typeof definition.api === 'function') {
+      return definition.api(value as string);
+    }
+
+    return { [definition.api]: value as string };
   }
 
   if (definition.type === SearchFilterType.Range) {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { AniListSeason } from '../../AniListSeason';
+import { AniListSeason } from '../AniListSeason';
 import { getAniListSeason } from '../getAniListSeason';
 
 describe('getAniListSeason', () => {

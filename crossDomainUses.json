@@ -1,4 +1,5 @@
 {
+  "discover/discover-browser": ["show/show-grid"],
   "home-banner/home-banner": ["show/show-grid"],
   "setup/setup-wizard": ["download/download-client-form"],
   "show/show-browser": ["mal/mal-search-dialog"],
