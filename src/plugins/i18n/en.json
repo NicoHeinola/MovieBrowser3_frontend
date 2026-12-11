@@ -145,6 +145,8 @@
       "show_template_not_found": "That link points at no show. Check the link and try again.",
       "show_template_unavailable": "The show's site isn't answering right now. Try again in a moment.",
       "mal_unavailable": "MyAnimeList isn't answering right now. Try again in a moment.",
+      "anilist_unavailable": "AniList isn't answering right now. Try again in a moment.",
+      "cinemeta_unavailable": "Cinemeta, the movie and series catalog, isn't answering right now. Try again in a moment.",
       "unsupported_show_template_url": "Paste a link to a nekoBT media page, a MyAnimeList anime page or an IMDb title page, such as https://myanimelist.net/anime/16498.",
       "qbittorrent_unavailable": "qBittorrent can't be used right now. Check that it's running, and its address and login in Settings.",
       "download_client_not_configured": "Downloads are off. Set up qBittorrent and the download folder in Settings first.",
@@ -330,7 +332,45 @@
     "homePage": "Home page",
     "pages": "Pages",
     "adminSearchPlaceholder": "Search shows and pages",
-    "noSearchMatches": "Nothing matches"
+    "noSearchMatches": "Nothing matches",
+    "discover": "Discover"
+  },
+  "discover": {
+    "anime": "Anime",
+    "series": "Series",
+    "movies": "Movies",
+    "inLibrary": "In your library",
+    "emptyRow": "Nothing in this list right now.",
+    "rows": {
+      "trending": {
+        "title": "Trending now",
+        "subtitle": "What people watch this week"
+      },
+      "thisSeason": {
+        "title": "This season",
+        "subtitle": "Airing now, most popular first"
+      },
+      "nextSeason": {
+        "title": "Next season",
+        "subtitle": "Starting in the coming months"
+      },
+      "popular": {
+        "title": "Popular",
+        "subtitle": "The most watched of all time"
+      },
+      "popularNow": {
+        "title": "Popular now",
+        "subtitle": "What people watch right now"
+      },
+      "newThisYear": {
+        "title": "New this year",
+        "subtitle": "Released this year"
+      },
+      "topRated": {
+        "title": "Top rated",
+        "subtitle": "The highest scores of all time"
+      }
+    }
   },
   "sort": {
     "newest": "Newest",

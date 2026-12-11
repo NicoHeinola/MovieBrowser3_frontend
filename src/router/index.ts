@@ -91,6 +91,20 @@ const router = createRouter({
       component: () => import('@/pages/admin/show-edit/ShowEditView.vue'),
     },
     {
+      path: '/admin/discover/:tab(series|movies)?',
+      name: 'admin-discover',
+      meta: {
+        requiresAuth: true,
+        requiresAdmin: true,
+        tabs: [
+          { value: 'anime', titleKey: 'discover.anime', icon: 'mdi-star-four-points-outline' },
+          { value: 'series', titleKey: 'discover.series', icon: 'mdi-television-classic' },
+          { value: 'movies', titleKey: 'discover.movies', icon: 'mdi-movie-open-outline' },
+        ],
+      },
+      component: () => import('@/pages/admin/discover/DiscoverView.vue'),
+    },
+    {
       path: '/admin/home-page/:tab(sections)?',
       name: 'admin-home-page',
       meta: {

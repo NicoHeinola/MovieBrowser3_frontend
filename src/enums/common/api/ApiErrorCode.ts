@@ -108,6 +108,10 @@ export enum ApiErrorCode {
   ShowTemplateUnavailable = 'show_template_unavailable',
   /** MyAnimeList didn't answer the anime search, or answered with an error. */
   MalUnavailable = 'mal_unavailable',
+  /** AniList didn't answer, answered with an error or asked to wait. */
+  AniListUnavailable = 'anilist_unavailable',
+  /** Cinemeta, the catalog of movies and series, didn't answer or answered with an error. */
+  CinemetaUnavailable = 'cinemeta_unavailable',
   /** A show template link is to a page no source can read; it must be a nekoBT media page or a MyAnimeList anime page. */
   UnsupportedShowTemplateUrl = 'unsupported_show_template_url',
   /** The backup folder doesn't exist or can't be written to, such as an external drive that isn't mounted. */

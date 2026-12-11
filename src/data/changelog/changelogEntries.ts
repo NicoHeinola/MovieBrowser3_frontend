@@ -14,6 +14,15 @@ export const changelogEntries: ChangelogEntry[] = [
     changes: [
       {
         type: ChangelogChangeType.Added,
+        text: 'A Discover page for admins advertises anime, series and movies to add to the library.',
+        details: [
+          'Anime come from AniList: trending, this season, next season, popular and top rated.',
+          'Series and movies come from IMDb: popular now, new this year and top rated.',
+          'Hovering a card plays its trailer, and a bookmark marks the titles already in the library.',
+        ],
+      },
+      {
+        type: ChangelogChangeType.Added,
         text: 'The Torrents page can search The Pirate Bay for movies and TV.',
         details: [
           'Results list in the app, like nekoBT, and download into a show the same way.',

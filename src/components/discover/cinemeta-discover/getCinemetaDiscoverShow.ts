@@ -1,0 +1,15 @@
+import type { CinemetaMeta } from '@/interfaces/api/models/CinemetaMeta';
+import type { DiscoverShow } from '@/interfaces/discover/DiscoverShow';
+
+/**
+ * A Cinemeta movie or series in the discover page's shape.
+ * @param meta - The movie or series as the backend sends it.
+ * @returns The movie or series, its poster as the poster.
+ */
+export const getCinemetaDiscoverShow = (meta: CinemetaMeta): DiscoverShow => ({
+  key: `cinemeta-${meta.id}`,
+  name: meta.name,
+  posterUrl: meta.poster_url,
+  trailerUrl: meta.trailer_url,
+  showId: meta.show_id,
+});

@@ -64,6 +64,7 @@ const DOMAIN_FOLDERS = new Set<string>([
   'changelog',
   'cli',
   'dashboard',
+  'discover',
   'download',
   'home-banner',
   'locale',

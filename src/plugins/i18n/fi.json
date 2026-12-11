@@ -145,6 +145,8 @@
       "show_template_not_found": "Linkki ei osoita mihinkään sarjaan. Tarkista linkki ja yritä uudelleen.",
       "show_template_unavailable": "Sarjan sivusto ei vastaa juuri nyt. Yritä hetken päästä uudelleen.",
       "mal_unavailable": "MyAnimeList ei vastaa juuri nyt. Yritä hetken päästä uudelleen.",
+      "anilist_unavailable": "AniList ei vastaa juuri nyt. Yritä hetken päästä uudelleen.",
+      "cinemeta_unavailable": "Elokuva- ja sarjaluettelo Cinemeta ei vastaa juuri nyt. Yritä hetken päästä uudelleen.",
       "unsupported_show_template_url": "Liitä linkki nekoBT-mediasivulle, MyAnimeList-animesivulle tai IMDb-nimikesivulle, esimerkiksi https://myanimelist.net/anime/16498.",
       "qbittorrent_unavailable": "qBittorrentia ei voi nyt käyttää. Tarkista, että se on käynnissä, ja sen osoite ja tunnukset asetuksista.",
       "download_client_not_configured": "Lataukset ovat pois päältä. Määritä ensin qBittorrent ja latauskansio asetuksissa.",
@@ -330,7 +332,45 @@
     "homePage": "Etusivu",
     "pages": "Sivut",
     "adminSearchPlaceholder": "Hae sarjoja ja sivuja",
-    "noSearchMatches": "Ei osumia"
+    "noSearchMatches": "Ei osumia",
+    "discover": "Löydä"
+  },
+  "discover": {
+    "anime": "Anime",
+    "series": "Sarjat",
+    "movies": "Elokuvat",
+    "inLibrary": "Kirjastossasi",
+    "emptyRow": "Tällä listalla ei ole nyt mitään.",
+    "rows": {
+      "trending": {
+        "title": "Nousussa",
+        "subtitle": "Mitä katsotaan tällä viikolla"
+      },
+      "thisSeason": {
+        "title": "Tämä kausi",
+        "subtitle": "Nyt esityksessä, suosituimmat ensin"
+      },
+      "nextSeason": {
+        "title": "Seuraava kausi",
+        "subtitle": "Alkaa tulevina kuukausina"
+      },
+      "popular": {
+        "title": "Suosituimmat",
+        "subtitle": "Kaikkien aikojen katsotuimmat"
+      },
+      "popularNow": {
+        "title": "Nyt suosittua",
+        "subtitle": "Mitä katsotaan juuri nyt"
+      },
+      "newThisYear": {
+        "title": "Uutta tänä vuonna",
+        "subtitle": "Julkaistu tänä vuonna"
+      },
+      "topRated": {
+        "title": "Parhaiksi arvioidut",
+        "subtitle": "Kaikkien aikojen parhaat arviot"
+      }
+    }
   },
   "sort": {
     "newest": "Uusin",

@@ -3,6 +3,7 @@ import type { Show } from '@/interfaces/api/models/Show';
 import type { ClassValue, StyleValue } from 'vue';
 import { DragScrollContainer } from '@/components/common/drag-scroll-container';
 import { ShowCard } from '@/components/show/show-card';
+import { CAROUSEL_CARD_SIZE } from '@/data/common/layout/carouselCardSize';
 
 const props = withDefaults(
   defineProps<{
@@ -17,8 +18,8 @@ const props = withDefaults(
     startingShowId?: number | null;
   }>(),
   {
-    cardWidth: '300px',
-    cardHeight: '200px',
+    cardWidth: CAROUSEL_CARD_SIZE.width,
+    cardHeight: CAROUSEL_CARD_SIZE.height,
     playOnClick: false,
     startingShowId: null,
   },
@@ -49,8 +50,9 @@ const onPlayingVideo = (value: boolean, show: Show | null) => {
 
 <template>
   <div class="w-100 overflow-visible">
+    <!-- The padding leaves room above the cards for the hovered one to rise into -->
     <drag-scroll-container
-      :class="[props.dragClass, 'show-carousel-rail overflow-x-auto overflow-y-hidden d-flex w-100']"
+      :class="[props.dragClass, 'pt-16 mt-n16 overflow-x-auto overflow-y-hidden d-flex w-100']"
       :style="props.dragStyle"
     >
       <show-card
@@ -70,10 +72,3 @@ const onPlayingVideo = (value: boolean, show: Show | null) => {
     </drag-scroll-container>
   </div>
 </template>
-
-<style scoped lang="scss">
-.show-carousel-rail {
-  padding-top: 64px;
-  margin-top: -64px;
-}
-</style>
