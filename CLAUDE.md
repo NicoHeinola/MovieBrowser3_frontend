@@ -8,6 +8,7 @@ Guidance for Claude Code. File-specific rules live in `.claude/rules/` and load 
 - Keep the stack: Vue Router for routing, Pinia for client state, TanStack Vue Query for server-state caching, Vuetify for UI, Vitest for tests.
 - The frontend owns all user-facing text: translations live in `src/plugins/i18n/en.json` and `fi.json`. The backend sends message codes plus params, never sentences.
 - Every `.ts` file that declares a function gets a test: `src/__tests__/unitTestCoverage.test.ts` fails without a `__tests__/<name>.test.ts` next to it. It skips files by name: composables and stores (`use*`), barrels (`index`), props types (`*Props`), injection keys and helpers (`*Key`, `inject*`) and form rules (`*Rules`). Component and composable tests are opt-in: when the task asks for them or the behavior is risky.
+- The backend's `docs/HOW_IT_WORKS.md` lists what protects each risky flow, including the show save (`useShowDraftSave.ts`, `saveItems.ts`, `syncItems.ts`). A change to one of these guarantees updates that page in the same change, in the backend repo.
 
 ## Commands
 

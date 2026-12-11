@@ -29,6 +29,10 @@ npm run test:watch     # run tests in watch mode
 npm run test:coverage  # run tests with coverage
 ```
 
+## How It Works
+
+The backend's [docs/HOW_IT_WORKS.md](https://github.com/NicoHeinola/MovieBrowser3_backend/blob/main/docs/HOW_IT_WORKS.md) lists what can fail halfway in each risky flow, and what protects it. The show save in this repo is one of them.
+
 ## Production
 
 Production runs on your own machine. The backend repo's install script clones this repo, builds it with `npm run build` in a throwaway Node container, and the backend's web server serves the result next to the API on the same address. You don't build or serve it by hand.
