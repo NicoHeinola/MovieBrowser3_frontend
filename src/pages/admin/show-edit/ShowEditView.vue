@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { Download } from '@/interfaces/api/models/Download';
 import type { ShowTemplate } from '@/interfaces/api/models/ShowTemplate';
 import { useEventListener } from '@vueuse/core';
 import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue';
@@ -7,15 +8,22 @@ import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router';
 
 import { PageBackground } from '@/components/common/page-background';
 import { PageContainer } from '@/components/common/page-container';
+import { AddTorrentDialog } from '@/components/download/add-torrent-dialog';
 import { ShowEditor, ShowEditorHero, ShowEditorSaveBar, ShowEditorSkeleton } from '@/components/show/show-editor';
 import { ShowTemplateDialog, useShowTemplate } from '@/components/show/show-template-dialog';
 import { useConfirmDialog } from '@/composables/common/dialog/useConfirmDialog';
 import { useDialog } from '@/composables/common/dialog/useDialog';
 import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
+import { useDownloadCancel } from '@/composables/download/useDownloadCancel';
 import { getQueryString } from '@/utils/common/route/getQueryString';
+import { getPrimaryTitle } from '@/utils/show/getPrimaryTitle';
+import { removeDownloadPicks } from './removeDownloadPicks';
+import { useDownloadLink } from './useDownloadLink';
 import { useShowEditor } from './useShowEditor';
 import { useShowEditorDownloads } from './useShowEditorDownloads';
 import { useShowVideoFileCheck } from './useShowVideoFileCheck';
+import { useTorrentsTab } from './useTorrentsTab';
+import { useUnusedDownloadCancel } from './useUnusedDownloadCancel';
 
 const editor = useTemplateRef<InstanceType<typeof ShowEditor>>('editor');
 
@@ -54,9 +62,15 @@ const {
   reload,
   applyTemplate,
 } = useShowEditor(showId);
-const { downloads, addTorrent, findTorrents, cancelShowDownload, offerUnusedDownloadCancel, refreshAfterSave } =
-  useShowEditorDownloads({ showId, show, hasChanges, reload });
 const { isLoading: isLoadingTemplate, loadTemplate } = useShowTemplate();
+const { linkedIds, addToLink, removeFromLink } = useDownloadLink();
+
+const { downloads, refreshAfterSave } = useShowEditorDownloads(linkedIds, () => show.value?.entries ?? []);
+const { openTorrentsTab } = useTorrentsTab(showId, addToLink);
+const { cancelDownload } = useDownloadCancel();
+const { offerUnusedDownloadCancel } = useUnusedDownloadCancel();
+
+const isNew = computed<boolean>(() => showId.value === null);
 
 const { isChecking: isCheckingVideoFiles, checkShow } = useShowVideoFileCheck();
 
@@ -91,7 +105,7 @@ const saveShow = async (): Promise<void> => {
     return;
   }
 
-  const wasNew = showId.value === null;
+  const wasNew = isNew.value;
   const savedId = await save();
 
   if (savedId === null) {
@@ -102,7 +116,7 @@ const saveShow = async (): Promise<void> => {
 
   // The downloads stay in the URL, so more of their files can still be picked
   if (wasNew) {
-    const query = { download: route.query.download };
+    const query = { download: linkedIds.value.map(String) };
 
     await router.replace({ name: 'admin-show-edit', params: { showId: savedId }, query });
   }
@@ -125,7 +139,64 @@ const discardChanges = async (): Promise<void> => {
   }
 
   discard();
-  await offerUnusedDownloadCancel();
+
+  if (isNew.value) {
+    const { cancelledIds } = await offerUnusedDownloadCancel(downloads.value);
+
+    await forgetCancelledDownloads(cancelledIds);
+  }
+};
+
+/**
+ * Adds a torrent pasted as a magnet link, such as one from nyaa.
+ * @returns Nothing.
+ */
+const addTorrent = async (): Promise<void> => {
+  const addedId = await dialog.showDialog<number>({ component: AddTorrentDialog });
+
+  if (addedId !== undefined) {
+    await addToLink([addedId]);
+  }
+};
+
+/**
+ * Takes cancelled torrents out of the link and brings the draft up to date. A created show loads again, as the cancel
+ * can have removed episodes. A new show keeps its draft, without the torrents' picks, so a save doesn't send them.
+ * @param cancelledIds - The cancelled torrents' download ids.
+ * @returns Nothing.
+ */
+const forgetCancelledDownloads = async (cancelledIds: number[]): Promise<void> => {
+  if (cancelledIds.length === 0) {
+    return;
+  }
+
+  await removeFromLink(cancelledIds);
+
+  if (!isNew.value) {
+    await reload();
+    return;
+  }
+
+  for (const downloadId of cancelledIds) {
+    removeDownloadPicks(show.value?.entries ?? [], downloadId);
+  }
+};
+
+/**
+ * Cancels one of the show's torrents through the cancel dialog, such as one added by mistake. A created show loads
+ * again afterwards, so its unsaved changes must be saved first.
+ * @param download - The torrent.
+ * @returns Nothing.
+ */
+const cancelShowDownload = async (download: Download): Promise<void> => {
+  if (!isNew.value && hasChanges.value) {
+    showWarningSnackbar(t('download.saveBeforeCancel'));
+    return;
+  }
+
+  if (await cancelDownload(download)) {
+    await forgetCancelledDownloads([download.id]);
+  }
 };
 
 /**
@@ -184,9 +255,13 @@ const deleteShow = async (): Promise<void> => {
   }
 };
 
-onBeforeRouteLeave(async () => {
-  // A running save still counts as unsaved: if it fails after the user left, the edits would be gone. A new show's
-  // switch to its edit URL passes, because the save has reloaded the draft by then.
+onBeforeRouteLeave(async (to) => {
+  // A new show's switch to its edit URL after a save passes: the show is saved, and its torrents are its own now
+  if (to.name === 'admin-show-edit' && Number(to.params.showId) === show.value?.id) {
+    return true;
+  }
+
+  // A running save still counts as unsaved: if it fails after the user left, the edits would be gone
   const isLeaving =
     !hasChanges.value ||
     (await confirm({
@@ -197,11 +272,20 @@ onBeforeRouteLeave(async () => {
     }));
 
   // A running save may be about to give the torrents to the show
-  if (!isLeaving || isSaving.value) {
+  if (!isLeaving || isSaving.value || !isNew.value) {
     return isLeaving;
   }
 
-  return await offerUnusedDownloadCancel();
+  const { cancelledIds, hasFailedCancel } = await offerUnusedDownloadCancel(downloads.value);
+
+  // The page stays after a failed cancel, so the cancelled ones leave the link and the draft. On a leave the link stays
+  // as it is: a link change
+  // starts a new navigation, which would cancel the leave.
+  if (hasFailedCancel) {
+    await forgetCancelledDownloads(cancelledIds);
+  }
+
+  return !hasFailedCancel;
 });
 
 // Reloading or closing the tab would lose unsaved changes too, so the browser asks first.
@@ -216,7 +300,7 @@ useEventListener(window, 'beforeunload', (event: BeforeUnloadEvent) => {
 onMounted(async () => {
   const linkedUrl = getQueryString(route.query.template);
 
-  if (showId.value === null && linkedUrl) {
+  if (isNew.value && linkedUrl) {
     templateUrl.value = linkedUrl;
     const template = await loadTemplate(linkedUrl);
 
@@ -265,7 +349,7 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
               class="glass-panel"
               prepend-icon="mdi-cloud-search-outline"
               variant="tonal"
-              @click="findTorrents(show.id)"
+              @click="openTorrentsTab(show.id, getPrimaryTitle(show, ''))"
             >
               {{ t('torrents.findTorrents') }}
             </v-btn>
@@ -334,7 +418,7 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
     :episode-progress="episodeProgress"
     :has-changes="hasChanges"
     :is-deleting="isDeleting"
-    :is-new="showId === null"
+    :is-new="isNew"
     :is-saving="isSaving"
     @discard="void discardChanges()"
     @save="void saveShow()"

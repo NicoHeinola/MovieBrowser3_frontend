@@ -349,6 +349,48 @@ describe('ShowEditView', () => {
       expect(router.currentRoute.value.name).toBe('admin-shows');
     });
 
+    it('moves a created show to its edit URL with its torrents, without offering to cancel them', async () => {
+      editor.save.mockImplementation(async () => {
+        // The save loads the created show into the draft
+        editor.show.value = { id: 42, titles: [], entries: [] } as unknown as Show;
+        editor.hasChanges.value = false;
+        return 42;
+      });
+      confirm.mockResolvedValue(true);
+      const router = await openPage(path);
+
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 's', ctrlKey: true }));
+      await flushPromises();
+
+      expect(confirm).not.toHaveBeenCalled();
+      expect(router.currentRoute.value.fullPath).toBe('/admin/shows/42?download=7&download=8');
+    });
+
+    it('leaves after cancelling the unused ones on leaving', async () => {
+      confirm.mockResolvedValue(true);
+      const router = await openPage(path);
+
+      await router.push({ name: 'admin-shows' });
+      await flushPromises();
+
+      expect(cancelDownloadsWithoutDialog).toHaveBeenCalledWith([7]);
+      expect(router.currentRoute.value.name).toBe('admin-shows');
+    });
+
+    it('stays when one cancel fails on leaving, without the ones that were cancelled', async () => {
+      listDownloads.mockResolvedValue([torrent, { id: 9, show: null, status: 'waiting_for_files' }]);
+      confirm.mockResolvedValue(true);
+      const router = await openPage('/admin/shows/new?download=7&download=9');
+
+      await router.push({ name: 'admin-shows' });
+      await flushPromises();
+
+      expect(cancelDownloadsWithoutDialog).toHaveBeenCalledWith([7, 9]);
+      expect(router.currentRoute.value.name).toBe('admin-show-new');
+      expect(router.currentRoute.value.query.download).toEqual(['9']);
+      expect(editor.show.value?.entries?.[0]?.episodes?.[0]?.download).toBeNull();
+    });
+
     it('stays when a cancel fails on leaving', async () => {
       confirm.mockResolvedValue(true);
       cancelDownloadsWithoutDialog.mockResolvedValue([]);
