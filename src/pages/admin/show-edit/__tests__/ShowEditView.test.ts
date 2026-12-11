@@ -325,6 +325,23 @@ describe('ShowEditView', () => {
       expect(cancelDownload).not.toHaveBeenCalled();
     });
 
+    it("offers to cancel a created show's added ones on a discard without changes, and reloads it", async () => {
+      editor.show.value = { id: 4, titles: [] } as unknown as Show;
+      editor.hasChanges.value = false;
+      confirm.mockResolvedValue(true);
+      const router = await openPage('/admin/shows/4?download=7&download=8');
+
+      document.querySelector<HTMLElement>('.discard')?.click();
+      await flushPromises();
+
+      expect(confirm).toHaveBeenCalledTimes(1);
+      expect(confirm).toHaveBeenCalledWith(expect.objectContaining({ message: 'showEditor.cancelTorrentsConfirm' }));
+      expect(editor.discard).not.toHaveBeenCalled();
+      expect(cancelDownloadsWithoutDialog).toHaveBeenCalledWith([7]);
+      expect(editor.reload).toHaveBeenCalled();
+      expect(router.currentRoute.value.query.download).toEqual(['8']);
+    });
+
     it('offers to cancel the unused ones after a discard', async () => {
       confirm.mockResolvedValue(true);
       const router = await openPage(path);

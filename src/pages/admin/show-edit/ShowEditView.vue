@@ -68,9 +68,12 @@ const { linkedIds, addToLink, removeFromLink } = useDownloadLink();
 const { downloads, refreshAfterSave } = useShowEditorDownloads(linkedIds, () => show.value?.entries ?? []);
 const { openTorrentsTab } = useTorrentsTab(showId, addToLink);
 const { cancelDownload } = useDownloadCancel();
-const { offerUnusedDownloadCancel } = useUnusedDownloadCancel();
+const { hasUnusedDownloads, offerUnusedDownloadCancel } = useUnusedDownloadCancel(downloads);
 
 const isNew = computed<boolean>(() => showId.value === null);
+
+/** Whether a discard has anything to undo: unsaved changes, or added torrents it can cancel. */
+const canDiscard = computed<boolean>(() => hasChanges.value || hasUnusedDownloads.value);
 
 const { isChecking: isCheckingVideoFiles, checkShow } = useShowVideoFileCheck();
 
@@ -123,28 +126,29 @@ const saveShow = async (): Promise<void> => {
 };
 
 /**
- * Throws away unsaved changes after the user confirms.
+ * Throws away unsaved changes after the user confirms, then offers to cancel the torrents no show uses yet, such as
+ * ones added in the editor. A discard with only such torrents goes straight to that offer.
  * @returns Nothing.
  */
 const discardChanges = async (): Promise<void> => {
-  const isConfirmed = await confirm({
-    message: t('showEditor.discardConfirm'),
-    confirmText: t('showEditor.discard'),
-    confirmColor: 'error',
-    cancelText: t('common.cancel'),
-  });
+  if (hasChanges.value) {
+    const isConfirmed = await confirm({
+      message: t('showEditor.discardConfirm'),
+      confirmText: t('showEditor.discard'),
+      confirmColor: 'error',
+      cancelText: t('common.cancel'),
+    });
 
-  if (!isConfirmed) {
-    return;
+    if (!isConfirmed) {
+      return;
+    }
+
+    discard();
   }
 
-  discard();
+  const { cancelledIds } = await offerUnusedDownloadCancel();
 
-  if (isNew.value) {
-    const { cancelledIds } = await offerUnusedDownloadCancel(downloads.value);
-
-    await forgetCancelledDownloads(cancelledIds);
-  }
+  await forgetCancelledDownloads(cancelledIds);
 };
 
 /**
@@ -276,7 +280,7 @@ onBeforeRouteLeave(async (to) => {
     return isLeaving;
   }
 
-  const { cancelledIds, hasFailedCancel } = await offerUnusedDownloadCancel(downloads.value);
+  const { cancelledIds, hasFailedCancel } = await offerUnusedDownloadCancel();
 
   // The page stays after a failed cancel, so the cancelled ones leave the link and the draft. On a leave the link stays
   // as it is: a link change
@@ -415,6 +419,7 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
   </page-container>
 
   <show-editor-save-bar
+    :can-discard="canDiscard"
     :episode-progress="episodeProgress"
     :has-changes="hasChanges"
     :is-deleting="isDeleting"

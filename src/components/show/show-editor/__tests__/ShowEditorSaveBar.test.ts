@@ -22,7 +22,14 @@ vi.mock('vue-i18n', async (importOriginal) => ({
  */
 const mountSaving = (episodeProgress: ShowEditorEpisodeProgress | null) =>
   mount(ShowEditorSaveBar, {
-    props: { isNew: false, hasChanges: true, isSaving: true, isDeleting: false, episodeProgress },
+    props: {
+      isNew: false,
+      hasChanges: true,
+      canDiscard: true,
+      isSaving: true,
+      isDeleting: false,
+      episodeProgress,
+    },
     global: { plugins: [createVuetify()] },
   });
 
@@ -64,5 +71,23 @@ describe('ShowEditorSaveBar', () => {
     vi.advanceTimersByTime(10_000);
     await wrapper.setProps({ episodeProgress: { done: 1, total: 4, bytesTotal: 0, bytesLeft: 0 } });
     expect(wrapper.text()).toContain('~0:30');
+  });
+
+  it('turns on Discard alone when it has something to undo but nothing to save', () => {
+    const wrapper = mount(ShowEditorSaveBar, {
+      props: {
+        isNew: false,
+        hasChanges: false,
+        canDiscard: true,
+        isSaving: false,
+        isDeleting: false,
+        episodeProgress: null,
+      },
+      global: { plugins: [createVuetify()] },
+    });
+    const [discardButton, saveButton] = wrapper.findAll('button');
+
+    expect(discardButton?.attributes('disabled')).toBeUndefined();
+    expect(saveButton?.attributes('disabled')).toBeDefined();
   });
 });

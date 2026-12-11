@@ -37,6 +37,11 @@ export const changelogEntries: ChangelogEntry[] = [
       },
       {
         type: ChangelogChangeType.Added,
+        text: 'Discard in the show editor offers to cancel the torrents added there that no show uses yet.',
+        details: ['Leaving a new show offers it too.'],
+      },
+      {
+        type: ChangelogChangeType.Added,
         text: 'nekoBT torrents can be checked, to act on several at once.',
         details: [
           'The Actions menu downloads the checked torrents into a show.',

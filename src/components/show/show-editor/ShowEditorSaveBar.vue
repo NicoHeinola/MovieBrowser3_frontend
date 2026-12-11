@@ -12,6 +12,8 @@ const props = defineProps<{
   isNew: boolean;
   /** Whether the draft differs from the saved show. */
   hasChanges: boolean;
+  /** Whether a discard has anything to undo, such as unsaved changes. */
+  canDiscard: boolean;
   isSaving: boolean;
   /** Whether the show is being deleted, which blocks saving and discarding. */
   isDeleting: boolean;
@@ -151,7 +153,7 @@ const counters = computed<{ icon: string; label: string; text: string; narrow: b
       </div>
 
       <div class="d-flex align-center ga-2">
-        <v-btn :disabled="!props.hasChanges || isBusy" rounded="pill" variant="text" @click="emit('discard')">
+        <v-btn :disabled="!props.canDiscard || isBusy" rounded="pill" variant="text" @click="emit('discard')">
           {{ t('showEditor.discard') }}
         </v-btn>
         <v-btn
