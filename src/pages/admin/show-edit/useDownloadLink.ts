@@ -1,6 +1,7 @@
 import { computed } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
+import { getQueryNumber } from '@/utils/common/route/getQueryNumber';
 import { getQueryStrings } from '@/utils/common/route/getQueryStrings';
 
 /**
@@ -15,8 +16,9 @@ export const useDownloadLink = () => {
   /** The download ids in the link. */
   const linkedIds = computed<number[]>(() =>
     getQueryStrings(route.query.download)
-      .map(Number)
-      .filter((id) => Number.isInteger(id) && id > 0),
+      .map((value) => getQueryNumber(value))
+      // Download ids start at 1, so 0 is not a download either
+      .filter((id): id is number => id !== null && id !== 0),
   );
 
   /**
