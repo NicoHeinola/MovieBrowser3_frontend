@@ -2,8 +2,8 @@ import type { AniListDiscoverSearchFilters } from './filters/AniListDiscoverSear
 import type { AniListAnime } from '@/interfaces/api/models/AniListAnime';
 
 import { useDiscoverSearch } from '@/composables/discover/useDiscoverSearch';
+import { AniListDiscoverQueryKey } from '@/enums/discover/aniListDiscoverQueryKey';
 import { aniListAnimeService } from '@/services/discover/aniListAnimeService';
-import { AniListDiscoverQueryKey } from './aniListDiscoverQueryKey';
 import { ANILIST_DISCOVER_ROWS } from './aniListDiscoverRows';
 import { aniListSortOptions } from './aniListSortOptions';
 import { aniListDiscoverSearchFilterDefinitions } from './filters/aniListDiscoverSearchFilterDefinitions';

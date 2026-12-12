@@ -467,8 +467,13 @@
     },
     "actions": {
       "findTorrents": "Etsi torrentteja",
-      "addWithoutTorrents": "Lisää ilman torrentteja",
-      "editShow": "Muokkaa sarjaa"
+      "addToNewShow": "Lisää uuteen sarjaan",
+      "editShow": "Muokkaa sarjaa",
+      "addToExistingShow": "Lisää olemassa olevaan sarjaan"
+    },
+    "existingShow": {
+      "title": "Lisää olemassa olevaan sarjaan",
+      "hint": "”{name}” tallennetaan valitsemasi sarjan lisänimeksi. Sen jälkeen voit etsiä sille torrentteja."
     },
     "details": "Tiedot",
     "links": "Avaa toisella sivustolla",

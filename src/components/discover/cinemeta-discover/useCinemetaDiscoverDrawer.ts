@@ -1,8 +1,8 @@
 import type { CinemetaType } from '@/enums/discover/CinemetaType';
 
 import { useDiscoverDrawer } from '@/composables/discover/useDiscoverDrawer';
+import { CinemetaDiscoverQueryKey } from '@/enums/discover/cinemetaDiscoverQueryKey';
 import { cinemetaMetaService } from '@/services/discover/cinemetaMetaService';
-import { CinemetaDiscoverQueryKey } from './cinemetaDiscoverQueryKey';
 import { getCinemetaDiscoverDetails } from './details/getCinemetaDiscoverDetails';
 
 /**

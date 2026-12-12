@@ -467,8 +467,13 @@
     },
     "actions": {
       "findTorrents": "Find torrents",
-      "addWithoutTorrents": "Add without torrents",
-      "editShow": "Edit show"
+      "addToNewShow": "Add to new show",
+      "editShow": "Edit show",
+      "addToExistingShow": "Add to existing show"
+    },
+    "existingShow": {
+      "title": "Add to existing show",
+      "hint": "“{name}” is saved as another title of the show you pick. Then you can find torrents for it."
     },
     "details": "Details",
     "links": "Open on another site",

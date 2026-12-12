@@ -1,69 +1,34 @@
 <script setup lang="ts">
 import type { DownloadIntoShowDialogProps } from './downloadIntoShowDialogProps';
-import type { Show } from '@/interfaces/api/models/Show';
-import type { PaginatedResponse } from '@/interfaces/api/responses/PaginatedResponse';
 
-import { computed, ref, watch } from 'vue';
+import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 
 import { BaseDialog } from '@/components/common/base-dialog';
 import { CoverListItem } from '@/components/common/cover-list-item';
-import { SearchResultList } from '@/components/common/search-result-list';
 import { DownloadCard } from '@/components/download/download-card';
-import { ShowListItem } from '@/components/show/show-list-item';
-import { useAPIQuery } from '@/composables/common/api/useAPIQuery';
-import { useDebouncedSearch } from '@/composables/common/search/useDebouncedSearch';
+import { ShowPicker } from '@/components/show/show-picker';
 import { useDownloadCreate } from '@/composables/download/useDownloadCreate';
-import { showSortOptions } from '@/data/show/showSortOptions';
 import { ShowQueryKey } from '@/enums/show/showQueryKey';
-import { showService } from '@/services/show/showService';
 import { formatFileSize } from '@/utils/common/file/formatFileSize';
-import { getCategoryNames } from '@/utils/show/getCategoryNames';
 import { getTorrentDownloadRequest } from './getTorrentDownloadRequest';
 
 const props = defineProps<DownloadIntoShowDialogProps>();
 
 const isDialogVisible = defineModel<boolean>({ required: true });
 
-/** How many shows the list offers: the newest ones before a name is typed, the best matches after. */
-const SHOW_COUNT = 8;
-
-/** The picked show's id, or `'new'` for a new show; null until one is picked. */
-const target = ref<number | 'new' | null>(null);
+/** The picked target: a show's id, or `'new'` for a new show. Empty until one is picked. */
+const selected = ref<(number | 'new')[]>([]);
 
 const router = useRouter();
-const { search, term, debouncedTerm, isWaiting } = useDebouncedSearch();
 const { createDownloads, isCreating } = useDownloadCreate();
 const { locale, t } = useI18n();
 
-/** The list's selection: at most the one picked target. */
-const selected = computed<(number | 'new')[]>({
-  get: () => (target.value === null ? [] : [target.value]),
-  set: (values) => {
-    target.value = values[0] ?? null;
-  },
-});
-
-const showsQuery = useAPIQuery<PaginatedResponse<Show>>({
-  queryKey: [ShowQueryKey.DownloadTargetShows, debouncedTerm],
-  queryFn: async () =>
-    await showService.list({
-      // A new season usually goes into a show added lately, so those come first until a name is typed
-      filter: debouncedTerm.value ? { search: debouncedTerm.value } : undefined,
-      sort: debouncedTerm.value ? showSortOptions[0].value : '-created_at',
-      page: { number: 1, size: SHOW_COUNT },
-    }),
-  placeholderData: (previousData) => previousData,
-});
-
-const shows = computed<Show[]>(() => showsQuery.data.value?.data ?? []);
 /** The site's page of the show, from the first torrent that has one, which fills a new show in. */
 const mediaUrl = computed<string | null>(
   () => props.torrents.find((torrent) => torrent.media_url !== null)?.media_url ?? null,
 );
-/** Loading while the typed term waits for the debounce too, so the old results don't pass for the new term's. */
-const isLoading = computed<boolean>(() => isWaiting.value || showsQuery.isFetching.value);
 
 /**
  * Hands the torrents to qBittorrent and opens the picked show's editor with them, where their files are picked. When
@@ -71,7 +36,9 @@ const isLoading = computed<boolean>(() => isWaiting.value || showsQuery.isFetchi
  * @returns Nothing.
  */
 const startDownload = async (): Promise<void> => {
-  if (target.value === null || isCreating.value) {
+  const [target] = selected.value;
+
+  if (target === undefined || isCreating.value) {
     return;
   }
 
@@ -84,19 +51,12 @@ const startDownload = async (): Promise<void> => {
   const download = downloadIds.map(String);
 
   // A new show fills itself in from the site's page of the show, when there is one
-  await (target.value === 'new'
+  await (target === 'new'
     ? router.push({ name: 'admin-show-new', query: { template: mediaUrl.value ?? undefined, download } })
-    : router.push({ name: 'admin-show-edit', params: { showId: target.value }, query: { download } }));
+    : router.push({ name: 'admin-show-edit', params: { showId: target }, query: { download } }));
 
   props.close();
 };
-
-// A picked show that drops out of the results can't be seen any more, so it can't stay picked either
-watch(shows, (current) => {
-  if (typeof target.value === 'number' && !current.some((show) => show.id === target.value)) {
-    target.value = null;
-  }
-});
 </script>
 
 <template>
@@ -119,21 +79,7 @@ watch(shows, (current) => {
 
         <span class="text-medium-emphasis text-body-small">{{ t('download.pickShowHint') }}</span>
 
-        <v-text-field
-          v-model="search"
-          :label="t('download.searchShows')"
-          prepend-inner-icon="mdi-magnify"
-          autofocus
-          clearable
-        />
-
-        <search-result-list
-          v-model:selected="selected"
-          :disabled="isCreating"
-          :empty-text="term === '' ? undefined : t('show.noMatchingShows')"
-          :is-empty="shows.length === 0"
-          :loading="isLoading"
-        >
+        <show-picker v-model="selected" :disabled="isCreating" :query-key="ShowQueryKey.DownloadTargetShows">
           <!-- Always first, also while shows load -->
           <template #prepend>
             <cover-list-item
@@ -147,17 +93,7 @@ watch(shows, (current) => {
             />
             <v-divider class="mb-4" />
           </template>
-
-          <show-list-item
-            v-for="show in shows"
-            :show="show"
-            :subtitle="getCategoryNames(show)"
-            :value="show.id"
-            color="primary"
-            rounded="lg"
-            :key="show.id"
-          />
-        </search-result-list>
+        </show-picker>
       </div>
     </template>
 
@@ -165,7 +101,7 @@ watch(shows, (current) => {
       <v-spacer />
       <v-btn :disabled="isCreating" variant="text" @click="props.close()"> {{ t('common.cancel') }} </v-btn>
       <v-btn
-        :disabled="target === null"
+        :disabled="selected.length === 0"
         :loading="isCreating"
         color="primary"
         variant="flat"

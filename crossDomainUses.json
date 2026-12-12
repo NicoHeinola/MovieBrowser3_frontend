@@ -1,5 +1,5 @@
 {
-  "discover/discover-browser": ["video/media-hero"],
+  "discover/discover-browser": ["show/show-picker", "video/media-hero"],
   "home-banner/home-banner": ["show/show-grid"],
   "setup/setup-wizard": ["download/download-client-form"],
   "show/selected-show-drawer": ["video/media-hero"],
@@ -13,6 +13,6 @@
     "tag/tag-autocomplete"
   ],
   "show/show-section-edit-dialog": ["tag/tag-autocomplete"],
-  "torrent/torrent-browser": ["download/download-card", "show/show-list-item"],
+  "torrent/torrent-browser": ["download/download-card", "show/show-picker"],
   "website/website-edit-dialog": ["tag/tag-autocomplete"]
 }

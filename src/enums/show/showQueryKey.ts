@@ -9,6 +9,8 @@ export enum ShowQueryKey {
   ShowAutocomplete = 'showAutocomplete',
   NavigationSearchShows = 'navigationSearchShows',
   DownloadTargetShows = 'downloadTargetShows',
+  /** The shows a discover title can go into. */
+  DiscoverTargetShows = 'discoverTargetShows',
   SurpriseShows = 'surpriseShows',
   SelectedShow = 'selectedShow',
   AdminShowEditor = 'adminShowEditor',

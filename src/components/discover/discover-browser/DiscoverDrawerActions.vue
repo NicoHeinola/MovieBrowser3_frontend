@@ -1,17 +1,32 @@
 <script setup lang="ts">
 import type { DiscoverShow } from '@/interfaces/discover/DiscoverShow';
 
+import { useQueryClient } from '@tanstack/vue-query';
+import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
+import { useDialog } from '@/composables/common/dialog/useDialog';
+import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
 import { TORRENTS_NEW_SHOW_PARAM } from '@/data/torrent/torrentsNewShowParam';
 import { TORRENTS_TARGET_SHOW_PARAM } from '@/data/torrent/torrentsTargetShowParam';
+import { AniListDiscoverQueryKey } from '@/enums/discover/aniListDiscoverQueryKey';
+import { CinemetaDiscoverQueryKey } from '@/enums/discover/cinemetaDiscoverQueryKey';
+import { ShowQueryKey } from '@/enums/show/showQueryKey';
+import { showTitleService } from '@/services/show/showTitleService';
+import { getQueryKeyFilter } from '@/utils/common/query/getQueryKeyFilter';
+import ExistingShowDialog from './ExistingShowDialog.vue';
 
 const props = defineProps<{
   show: DiscoverShow;
 }>();
 
+const dialog = useDialog();
 const router = useRouter();
+const queryClient = useQueryClient();
+const { showAPIErrorSnackbar } = useCommonSnackbar();
 const { t } = useI18n();
+
+const isSaving = ref<boolean>(false);
 
 /**
  * Opens the Torrents page searching for the title. Its downloads go into the library's show of it, or else into a new
@@ -28,10 +43,46 @@ const findTorrents = async (): Promise<void> => {
 };
 
 /**
+ * Asks which show the title goes into, and saves the title on it, so the discover page knows it from then on. Then
+ * opens the Torrents page with that show as the target. A failed save shows in a snackbar, and the page stays.
+ * @returns Nothing.
+ */
+const addToExistingShow = async (): Promise<void> => {
+  // The drawer can switch titles while the dialog is open
+  const { name } = props.show;
+  const showId = await dialog.showDialog<number, { name: string }>({
+    component: ExistingShowDialog,
+    props: { name },
+  });
+
+  if (!showId) {
+    return;
+  }
+
+  isSaving.value = true;
+
+  try {
+    await showTitleService.create(showId, { title: name, is_primary: false });
+
+    // Not awaited: the page changes right away
+    void queryClient.invalidateQueries(
+      getQueryKeyFilter(ShowQueryKey, AniListDiscoverQueryKey, CinemetaDiscoverQueryKey),
+    );
+  } catch (error: unknown) {
+    showAPIErrorSnackbar(error);
+    return;
+  } finally {
+    isSaving.value = false;
+  }
+
+  await router.push({ name: 'admin-torrents', query: { [TORRENTS_TARGET_SHOW_PARAM]: String(showId), q: name } });
+};
+
+/**
  * Opens the new show editor, filled in from the title's page.
  * @returns Nothing.
  */
-const addWithoutTorrents = async (): Promise<void> => {
+const addToNewShow = async (): Promise<void> => {
   await router.push({ name: 'admin-show-new', query: { template: props.show.templateUrl } });
 };
 
@@ -53,8 +104,18 @@ const editShow = async (): Promise<void> => {
     <v-btn prepend-icon="mdi-pencil" variant="tonal" @click="void editShow()" v-if="props.show.showId !== null">
       {{ t('discover.actions.editShow') }}
     </v-btn>
-    <v-btn prepend-icon="mdi-plus" variant="tonal" @click="void addWithoutTorrents()" v-else>
-      {{ t('discover.actions.addWithoutTorrents') }}
-    </v-btn>
+    <template v-else>
+      <v-btn
+        :loading="isSaving"
+        prepend-icon="mdi-folder-plus-outline"
+        variant="tonal"
+        @click="void addToExistingShow()"
+      >
+        {{ t('discover.actions.addToExistingShow') }}
+      </v-btn>
+      <v-btn prepend-icon="mdi-plus" variant="tonal" @click="void addToNewShow()">
+        {{ t('discover.actions.addToNewShow') }}
+      </v-btn>
+    </template>
   </div>
 </template>

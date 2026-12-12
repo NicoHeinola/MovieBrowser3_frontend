@@ -1,6 +1,6 @@
 import { useDiscoverDrawer } from '@/composables/discover/useDiscoverDrawer';
+import { AniListDiscoverQueryKey } from '@/enums/discover/aniListDiscoverQueryKey';
 import { aniListAnimeService } from '@/services/discover/aniListAnimeService';
-import { AniListDiscoverQueryKey } from './aniListDiscoverQueryKey';
 import { getAniListDiscoverDetails } from './details/getAniListDiscoverDetails';
 
 /**

@@ -6,10 +6,10 @@ import type { SortOption } from '@/interfaces/common/search/SortOption';
 import { computed, watch } from 'vue';
 
 import { useDiscoverSearch } from '@/composables/discover/useDiscoverSearch';
+import { CinemetaDiscoverQueryKey } from '@/enums/discover/cinemetaDiscoverQueryKey';
 import { cinemetaMetaService } from '@/services/discover/cinemetaMetaService';
 import { CinemetaCatalog } from './CinemetaCatalog';
 import { CINEMETA_CATALOG_ROWS } from './cinemetaCatalogRows';
-import { CinemetaDiscoverQueryKey } from './cinemetaDiscoverQueryKey';
 import { cinemetaSortOptions } from './cinemetaSortOptions';
 import { CINEMETA_ALL_GENRES } from './filters/cinemetaAllGenres';
 import { getCinemetaSearchFilterDefinitions } from './filters/getCinemetaSearchFilterDefinitions';
