@@ -19,6 +19,7 @@ Guidance for Claude Code. File-specific rules live in `.claude/rules/` and load 
 - `npm test`: Vitest once; `npx vitest run <path>` for a single file
 - After a small change, run the smallest relevant check: usually `npm run check:lint`, `npm test` or `npm run check:types`.
 - `npm run fix` then `npm run check`: full pass before finishing a multi-file change
+- GitHub Actions (`.github/workflows/check.yml`) runs `npm run check` on every push to `main` and every pull request into `main`.
 
 ## Run locally
 
