@@ -12,8 +12,8 @@ import { formatDateTime } from '@/utils/common/time/formatDateTime';
 const props = defineProps<{
   /** The dumps on disk, newest first. */
   backups: Backup[];
-  /** Shows a placeholder instead of the table, for the first load. */
-  isPending: boolean;
+  /** Shows the table's loading bar, for the first load. */
+  loading: boolean;
 }>();
 
 const { copyText } = useCopyText();
@@ -39,8 +39,14 @@ const copyRestoreCommand = async (backup: Backup): Promise<void> => {
 </script>
 
 <template>
-  <v-skeleton-loader type="table-tbody" v-if="props.isPending" />
-  <v-data-table :headers="headers" :items="props.backups" :items-per-page="-1" hide-default-footer hover v-else>
+  <v-data-table
+    :headers="headers"
+    :items="props.backups"
+    :items-per-page="-1"
+    :loading="props.loading"
+    hide-default-footer
+    hover
+  >
     <template #item.created_at="{ value }">
       <span class="text-no-wrap">{{ formatDateTime(value, locale) }}</span>
     </template>

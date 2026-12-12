@@ -18,9 +18,7 @@ const props = defineProps<{
   countColumns: TorrentCountColumn<T>[];
   /** The name of the site whose show pages fill a new show in, such as nekoBT. */
   mediaSite: string;
-  /** Shows a placeholder instead of the table, for the first load. */
-  isPending: boolean;
-  /** Shows the table's loading bar while another page or sort loads. */
+  /** Shows the table's loading bar while the first load or another page or sort loads. */
   loading: boolean;
   /** Whether filters are active, for the empty table's text. */
   isFiltered: boolean;
@@ -85,12 +83,11 @@ const copyMagnet = async (torrent: T): Promise<void> => {
 </script>
 
 <template>
-  <v-skeleton-loader type="table-tbody" v-if="props.isPending" />
   <!--
     Sorted and paged by the backend; the server table only shows the rows it gets. The buttons' hover hints are
     `data-hint` attributes that one shared tooltip shows: a tooltip component per button made every new page slow.
   -->
-  <shared-tooltip v-else>
+  <shared-tooltip>
     <v-data-table-server
       v-model="selected"
       v-model:sort-by="sortBy"

@@ -50,7 +50,7 @@ const backUpNow = async (): Promise<void> => {
     icon="mdi-database-outline"
     icon-color="success"
   >
-    <backup-table :backups="backupQuery.data.value?.data ?? []" :is-pending="backupQuery.isPending.value" />
+    <backup-table :backups="backupQuery.data.value?.data ?? []" :loading="backupQuery.isPending.value" />
 
     <template #append>
       <div class="d-flex flex-1-1 justify-end">

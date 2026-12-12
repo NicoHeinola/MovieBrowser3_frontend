@@ -81,12 +81,7 @@ const openEditUserDialog = async (user?: User): Promise<void> => {
 
   <v-row justify="center">
     <v-col v-bind="NARROW_COLUMN">
-      <user-table
-        :is-loading="isLoading"
-        :is-pending="usersQuery.isPending.value"
-        :users="users"
-        @edit="openEditUserDialog"
-      >
+      <user-table :loading="isLoading" :users="users" @edit="openEditUserDialog">
         <template #no-data>
           <div class="d-flex ga-2 align-center justify-center" v-if="activeFilterCount > 0">
             {{ t('users.noMatch') }}

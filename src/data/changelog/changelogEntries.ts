@@ -13,6 +13,10 @@ export const changelogEntries: ChangelogEntry[] = [
     date: null,
     changes: [
       {
+        type: ChangelogChangeType.Changed,
+        text: 'Tables show a loading bar under their headers instead of placeholder rows.',
+      },
+      {
         type: ChangelogChangeType.Added,
         text: 'A Discover page for admins advertises anime, series and movies to add to the library.',
         details: [

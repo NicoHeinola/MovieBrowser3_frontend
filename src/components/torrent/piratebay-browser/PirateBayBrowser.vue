@@ -18,7 +18,7 @@ const props = defineProps<{
   target: TorrentTarget | null;
 }>();
 
-const { searchInput, filters, activeFilterCount, clearFilters, sort, query, torrents, isLoading } =
+const { searchInput, filters, activeFilterCount, clearFilters, sort, torrents, isLoading } =
   usePirateBayTorrentSearch();
 const { t } = useI18n();
 
@@ -40,7 +40,6 @@ const resultCountText = computed<string>(() => {
     :count-columns="pirateBayCountColumns"
     :filter-definitions="pirateBaySearchFilterDefinitions"
     :is-loading="isLoading"
-    :is-pending="query.isPending.value"
     :result-count="torrents.length"
     :search-placeholder="t('torrents.piratebay.searchPlaceholder')"
     :site-url="PIRATEBAY_URL"

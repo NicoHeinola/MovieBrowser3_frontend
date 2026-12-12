@@ -40,7 +40,7 @@ const dialog = useDialog();
 const queryClient = useQueryClient();
 const { showSuccessSnackbar } = useCommonSnackbar();
 const { t } = useI18n();
-const { searchInput, searchTerm, sort, page, query, tags, totalPages, isLoading } = useTagSearch(type);
+const { searchInput, searchTerm, sort, page, tags, totalPages, isLoading } = useTagSearch(type);
 
 /** Every tag of the type, so a new or renamed tag can't take a name another one has. */
 const allTagsQuery = useAPIQuery<PaginatedResponse<Tag>>({
@@ -134,7 +134,6 @@ const openTagDialog = async (tag?: Tag): Promise<void> => {
         :all-tags="allTags"
         :delete-note="deleteNote"
         :edit="openTagDialog"
-        :is-pending="query.isPending.value"
         :is-searching="isSearching"
         :loading="isLoading"
         :remove="removeTag"

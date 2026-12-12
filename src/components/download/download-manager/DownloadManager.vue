@@ -19,7 +19,7 @@ const downloadsQuery = useDownloadsQuery();
 <template>
   <v-row justify="center">
     <v-col cols="12">
-      <download-table :downloads="downloadsQuery.data.value ?? []" :is-pending="downloadsQuery.isPending.value">
+      <download-table :downloads="downloadsQuery.data.value ?? []" :loading="downloadsQuery.isPending.value">
         <template #actions="{ download }">
           <v-btn
             icon="mdi-refresh"

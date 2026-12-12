@@ -17,7 +17,7 @@ const props = defineProps<{
   target: TorrentTarget | null;
 }>();
 
-const { searchInput, filters, activeFilterCount, clearFilters, sort, page, query, torrents, totalPages, isLoading } =
+const { searchInput, filters, activeFilterCount, clearFilters, sort, page, torrents, totalPages, isLoading } =
   useNekoBtTorrentSearch();
 const { t } = useI18n();
 </script>
@@ -32,7 +32,6 @@ const { t } = useI18n();
     :count-columns="nekoBtCountColumns"
     :filter-definitions="nekoBtSearchFilterDefinitions"
     :is-loading="isLoading"
-    :is-pending="query.isPending.value"
     :result-count="null"
     :search-placeholder="t('torrents.nekobt.searchPlaceholder')"
     :site-url="NEKOBT_URL"

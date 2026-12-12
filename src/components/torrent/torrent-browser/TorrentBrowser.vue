@@ -30,9 +30,7 @@ const props = defineProps<{
   activeFilterCount: number;
   /** How many results the search has, for the filter drawer's button; null for a site that doesn't count them. */
   resultCount: number | null;
-  /** Shows a placeholder instead of the table, for the first load. */
-  isPending: boolean;
-  /** Shows the table's loading bar while another search, sort or page loads. */
+  /** Shows the table's loading bar while the first load or another search, sort or page loads. */
   isLoading: boolean;
 }>();
 
@@ -103,7 +101,6 @@ const { t } = useI18n();
         v-model:sort="sort"
         :count-columns="props.countColumns"
         :is-filtered="props.activeFilterCount > 0"
-        :is-pending="props.isPending"
         :loading="props.isLoading"
         :media-site="props.mediaSite"
         :torrents="props.torrents"

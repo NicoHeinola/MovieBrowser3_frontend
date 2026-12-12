@@ -14,8 +14,8 @@ import { getPrimaryTitle } from '@/utils/show/getPrimaryTitle';
 
 const props = defineProps<{
   downloads: Download[];
-  /** Shows a placeholder instead of the table, for the first load. */
-  isPending: boolean;
+  /** Shows the table's loading bar, for the first load. */
+  loading: boolean;
 }>();
 
 defineSlots<{
@@ -54,15 +54,14 @@ const getTimeLeftText = (download: Download): string => getDownloadRate(download
 </script>
 
 <template>
-  <v-skeleton-loader type="table-tbody" v-if="props.isPending" />
   <v-data-table
     :headers="headers"
     :items="props.downloads"
     :items-per-page="-1"
+    :loading="props.loading"
     class="download-table"
     hide-default-footer
     hover
-    v-else
   >
     <template #item.name="{ item }">
       <div class="d-flex flex-column py-2" style="min-width: 0">

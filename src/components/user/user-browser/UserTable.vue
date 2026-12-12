@@ -9,9 +9,8 @@ import { useAuthStore } from '@/stores/auth/useAuthStore';
 const props = defineProps<{
   /** One page of users, already searched, filtered and sorted on the backend. */
   users: User[];
-  /** Shows a placeholder instead of the table, for the first load. */
-  isPending: boolean;
-  isLoading: boolean;
+  /** Shows the table's loading bar while users load. */
+  loading: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -31,15 +30,13 @@ const headers = computed<DataTableHeader[]>(() => [
 </script>
 
 <template>
-  <v-skeleton-loader type="table-tbody" v-if="props.isPending" />
   <v-data-table
     :headers="headers"
     :items="props.users"
     :items-per-page="-1"
-    :loading="props.isLoading"
+    :loading="props.loading"
     hide-default-footer
     hover
-    v-else
   >
     <template #item.username="{ item }">
       <div class="d-flex ga-2 align-center">

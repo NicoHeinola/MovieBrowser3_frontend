@@ -20,9 +20,7 @@ const props = defineProps<{
   allTags: Tag[];
   /** A sentence the delete confirmation adds, for what else a delete takes away. */
   deleteNote?: string;
-  /** Shows a placeholder instead of the table, for the first load. */
-  isPending: boolean;
-  /** Shows the table's loading bar while another page, sort or search loads. */
+  /** Shows the table's loading bar while the first load or another page, sort or search loads. */
   loading: boolean;
   /** Whether a search term is set, for the empty table's text. */
   isSearching: boolean;
@@ -145,7 +143,6 @@ const confirmDelete = async (tag: Tag): Promise<void> => {
 </script>
 
 <template>
-  <v-skeleton-loader type="table-tbody" v-if="props.isPending" />
   <v-data-table-server
     v-model:sort-by="sortBy"
     :headers="headers"
@@ -157,7 +154,6 @@ const confirmDelete = async (tag: Tag): Promise<void> => {
     hide-default-footer
     hover
     must-sort
-    v-else
   >
     <template #item.icon="{ item }">
       <v-btn

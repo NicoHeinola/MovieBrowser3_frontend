@@ -35,7 +35,7 @@ A new kind of name that the user puts on things (like categories, website tags o
 
 - **Edit dialog**: `components/<domain>/<name>-edit-dialog/` with `<Name>EditDialog.vue`, `<name>EditDialogRules.ts` (`getRules()`) and `index.ts`.
   - Follow the show section dialog: `DialogComponentProps<boolean>`, `base-dialog` slots, `base-form`, `isSaving`, change detection and confirm-on-delete.
-- **Page**: `pages/admin/<names>/<Names>View.vue`. Read the data with `useAPIQuery` and `placeholderData: (prev) => prev`, and use a `v-skeleton-loader` while it fetches.
+- **Page**: `pages/admin/<names>/<Names>View.vue`. Read the data with `useAPIQuery` and `placeholderData: (prev) => prev`, and show loading with the table's `loading` prop, or a `v-skeleton-loader` for other content.
   - Open the dialog with `dialog.showDialog({ component, props: { entity: deepClone(x) } })` and refetch when it returns `true`.
 - If many rows need scanning, use a `*Table.vue` wrapper instead (see the `vuetify-data-table` rule).
 
