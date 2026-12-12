@@ -5,6 +5,9 @@ import type { SnackbarPresetOptions } from '@/interfaces/common/snackbar/Snackba
 import { useSnackbar } from '@/composables/common/snackbar/useSnackbar';
 import { getApiErrorMessage } from '@/utils/common/api/getApiErrorMessage';
 
+/** The API error messages whose toast is still on screen. Every caller shares them. */
+const shownAPIErrorMessages = new Set<string>();
+
 export const useCommonSnackbar = () => {
   const { showSnackbar } = useSnackbar();
 
@@ -32,10 +35,18 @@ export const useCommonSnackbar = () => {
   const showWarningSnackbar = (message: string, overrides?: SnackbarPresetOptions) =>
     showPresetSnackbar('warning', 6000, message, overrides);
 
+  /**
+   * Shows the error of an API call. One failure can reach several callers, so a message shows only once at a time.
+   * @param error - What the call threw.
+   * @returns The message, also when its toast was on screen already.
+   */
   const showAPIErrorSnackbar = (error: unknown): string => {
     const message = getApiErrorMessage(error);
 
-    showErrorSnackbar(message);
+    if (!shownAPIErrorMessages.has(message)) {
+      shownAPIErrorMessages.add(message);
+      void showErrorSnackbar(message).finally(() => shownAPIErrorMessages.delete(message));
+    }
 
     return message;
   };

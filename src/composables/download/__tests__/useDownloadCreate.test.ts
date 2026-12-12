@@ -51,7 +51,7 @@ describe('useDownloadCreate', () => {
 
     await useDownloadCreate().createDownload({ magnet_url: 'magnet:' });
 
-    expect(invalidateQueries).toHaveBeenCalledWith({ queryKey: [DownloadQueryKey.ActiveDownloadCount] });
+    expect(invalidateQueries).toHaveBeenCalledWith({ queryKey: [DownloadQueryKey.Downloads] });
   });
 
   it('checks a torrent again that was added before', async () => {

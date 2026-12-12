@@ -232,6 +232,10 @@ export const changelogEntries: ChangelogEntry[] = [
         type: ChangelogChangeType.Removed,
         text: 'Reading every episode length again. A replaced file is still read again on its own.',
       },
+      {
+        type: ChangelogChangeType.Fixed,
+        text: 'The same error message no longer shows several times at once.',
+      },
     ],
   },
   {

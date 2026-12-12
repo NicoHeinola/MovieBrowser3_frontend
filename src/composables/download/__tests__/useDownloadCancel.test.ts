@@ -37,7 +37,7 @@ describe('useDownloadCancel', () => {
   beforeEach(() => {
     vi.resetAllMocks();
     queryClient = new QueryClient();
-    queryClient.setQueryData([DownloadQueryKey.AdminDownloads], []);
+    queryClient.setQueryData([DownloadQueryKey.Downloads], []);
     queryClient.setQueryData([DownloadQueryKey.ShowEditorDownloads], {});
     queryClient.setQueryData([ShowQueryKey.AdminShowEditor], {});
   });
@@ -49,7 +49,7 @@ describe('useDownloadCancel', () => {
 
     expect(isCancelled).toBe(true);
     expect(snackbar.showSuccessSnackbar).toHaveBeenCalledWith('download.cancelled');
-    expect(isInvalidated(DownloadQueryKey.AdminDownloads)).toBe(true);
+    expect(isInvalidated(DownloadQueryKey.Downloads)).toBe(true);
     expect(isInvalidated(DownloadQueryKey.ShowEditorDownloads)).toBe(false);
     expect(isInvalidated(ShowQueryKey.AdminShowEditor)).toBe(true);
   });
@@ -69,7 +69,7 @@ describe('useDownloadCancel', () => {
 
     expect(isCancelled).toBe(false);
     expect(snackbar.showSuccessSnackbar).not.toHaveBeenCalled();
-    expect(isInvalidated(DownloadQueryKey.AdminDownloads)).toBe(false);
+    expect(isInvalidated(DownloadQueryKey.Downloads)).toBe(false);
   });
 
   it('cancels several without asking, keeps their episodes and carries on past a failure', async () => {
@@ -86,6 +86,6 @@ describe('useDownloadCancel', () => {
     expect(snackbar.showAPIErrorSnackbar).toHaveBeenCalledWith(error);
     expect(snackbar.showSuccessSnackbar).toHaveBeenCalledWith('download.cancelled');
     expect(showDialog).not.toHaveBeenCalled();
-    expect(isInvalidated(DownloadQueryKey.AdminDownloads)).toBe(true);
+    expect(isInvalidated(DownloadQueryKey.Downloads)).toBe(true);
   });
 });

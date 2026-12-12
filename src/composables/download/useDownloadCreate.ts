@@ -49,7 +49,7 @@ export const useDownloadCreate = () => {
       const download = await downloadService.create(request);
 
       // It fetches its file list now, which counts as active
-      void queryClient.invalidateQueries({ queryKey: [DownloadQueryKey.ActiveDownloadCount] });
+      void queryClient.invalidateQueries({ queryKey: [DownloadQueryKey.Downloads] });
 
       return download.id;
     } catch (error: unknown) {

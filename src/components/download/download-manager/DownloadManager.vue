@@ -1,39 +1,19 @@
 <script setup lang="ts">
-import type { Download } from '@/interfaces/api/models/Download';
-
 import { useI18n } from 'vue-i18n';
 
-import { useAPIQuery } from '@/composables/common/api/useAPIQuery';
 import { useDownloadCancel } from '@/composables/download/useDownloadCancel';
 import { useDownloadRetry } from '@/composables/download/useDownloadRetry';
-import { DownloadQueryKey } from '@/enums/download/downloadQueryKey';
+import { useDownloadsQuery } from '@/composables/download/useDownloadsQuery';
 import { DownloadStatus } from '@/enums/download/DownloadStatus';
-import { downloadService } from '@/services/download/downloadService';
-import { getPollInterval } from '@/utils/common/query/getPollInterval';
-import { isDownloadActive } from '@/utils/download/isDownloadActive';
 import { isDownloadCompleted } from '@/utils/download/isDownloadCompleted';
 import DownloadTable from './DownloadTable.vue';
 import { isDownloadRetryable } from './isDownloadRetryable';
-
-/** How often the list is read again while a download moves, so its progress does too. */
-const POLL_INTERVAL_MS = 3000;
 
 const { cancelDownload } = useDownloadCancel();
 const { retryDownload } = useDownloadRetry();
 const { t } = useI18n();
 
-const downloadsQuery = useAPIQuery<Download[]>({
-  queryKey: [DownloadQueryKey.AdminDownloads],
-  queryFn: async () => await downloadService.list(),
-  // Progress lives in qBittorrent: read it again while something moves, and fresh each time the tab opens
-  refetchInterval: (query) =>
-    getPollInterval(
-      query.state,
-      (downloads) => downloads.some((download) => isDownloadActive(download.status)),
-      POLL_INTERVAL_MS,
-    ),
-  staleTime: 0,
-});
+const downloadsQuery = useDownloadsQuery();
 </script>
 
 <template>

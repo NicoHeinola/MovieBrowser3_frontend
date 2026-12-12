@@ -28,8 +28,7 @@ export const useDownloadCancel = () => {
    * @returns Nothing.
    */
   const refreshDownloads = async (): Promise<void> => {
-    await queryClient.invalidateQueries({ queryKey: [DownloadQueryKey.AdminDownloads] });
-    await queryClient.invalidateQueries({ queryKey: [DownloadQueryKey.ActiveDownloadCount] });
+    await queryClient.invalidateQueries({ queryKey: [DownloadQueryKey.Downloads] });
   };
 
   /**
@@ -63,7 +62,7 @@ export const useDownloadCancel = () => {
   };
 
   /**
-   * Cancels downloads without the cancel dialog. Their episodes stay. Each failure shows its own snackbar, and the
+   * Cancels downloads without the cancel dialog. Their episodes stay. A failure shows in a snackbar, and the
    * others still go.
    * @param downloadIds - The downloads.
    * @returns The ids of the cancelled ones.

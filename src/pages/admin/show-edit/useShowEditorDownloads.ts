@@ -69,7 +69,7 @@ export const useShowEditorDownloads = (
     }
 
     void downloadsQuery.refetch();
-    void queryClient.invalidateQueries({ queryKey: [DownloadQueryKey.ActiveDownloadCount] });
+    void queryClient.invalidateQueries({ queryKey: [DownloadQueryKey.Downloads] });
   };
 
   return { downloads, refreshAfterSave };
