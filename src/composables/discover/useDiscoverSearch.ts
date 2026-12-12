@@ -12,9 +12,9 @@ import { useAPIQuery } from '@/composables/common/api/useAPIQuery';
 import { usePaginatedSearch } from '@/composables/common/search/usePaginatedSearch';
 import { PAGE_CONTAINER_PADDING } from '@/data/common/layout/pageContainerPadding';
 import { createSearchFilters } from '@/utils/common/filter/createSearchFilters';
+import { getMediaGridLayout } from '@/utils/common/media-grid/getMediaGridLayout';
+import { getMediaGridStyle } from '@/utils/common/media-grid/getMediaGridStyle';
 import { getPaginatedSearchQuery } from '@/utils/common/search/getPaginatedSearchQuery';
-import { getShowGridLayout } from '@/utils/show/show-grid/getShowGridLayout';
-import { getShowGridStyle } from '@/utils/show/show-grid/getShowGridStyle';
 
 /** The URL query param that opens the grid without a search, for a row that searches the defaults. */
 const GRID_VIEW_PARAM = 'view';
@@ -121,13 +121,13 @@ export const useDiscoverSearch = <TItem, TFilters extends Record<keyof TFilters,
   };
 
   // Read once: the grid only has to fit the screen the page opens on, as the search page's grid does
-  const { width } = getShowGridLayout(window.innerWidth - 2 * PAGE_CONTAINER_PADDING.pixels, 0);
+  const { width } = getMediaGridLayout(window.innerWidth - 2 * PAGE_CONTAINER_PADDING.pixels, 0);
 
   return {
     ...search,
     shows: computed<DiscoverShow[]>(() => items.value.map((item) => options.getDiscoverShow(item))),
     pageSize: options.pageSize,
-    gridStyle: getShowGridStyle(width),
+    gridStyle: getMediaGridStyle(width),
     isGridShown,
     openRowGrid,
     openRows,

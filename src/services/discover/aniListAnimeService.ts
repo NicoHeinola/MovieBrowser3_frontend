@@ -1,4 +1,5 @@
 import type { AniListAnime } from '@/interfaces/api/models/AniListAnime';
+import type { AniListAnimeDetails } from '@/interfaces/api/models/AniListAnimeDetails';
 import type { ApiQueryParams } from '@/interfaces/api/requests/ApiQueryParams';
 import type { UncountedPaginatedResponse } from '@/interfaces/api/responses/UncountedPaginatedResponse';
 
@@ -16,6 +17,18 @@ const list = async (query: ApiQueryParams): Promise<UncountedPaginatedResponse<A
   return response.data;
 };
 
+/**
+ * Gets one AniList anime with its facts, related anime and recommendations through the backend.
+ * @param id - AniList's anime id.
+ * @returns The anime.
+ */
+const get = async (id: number): Promise<AniListAnimeDetails> => {
+  const response = await apiClient.get<AniListAnimeDetails>(`anilist-anime/${id}`);
+
+  return response.data;
+};
+
 export const aniListAnimeService = {
   list,
+  get,
 };

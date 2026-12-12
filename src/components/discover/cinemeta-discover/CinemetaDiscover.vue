@@ -3,6 +3,7 @@ import type { CinemetaType } from '@/enums/discover/CinemetaType';
 
 import { useI18n } from 'vue-i18n';
 import { DiscoverBrowser } from '@/components/discover/discover-browser';
+import { useCinemetaDiscoverDrawer } from './useCinemetaDiscoverDrawer';
 import { useCinemetaDiscoverSearch } from './useCinemetaDiscoverSearch';
 
 const props = defineProps<{
@@ -31,21 +32,26 @@ const {
   rowShows,
   isRowsLoading,
 } = useCinemetaDiscoverSearch(props.type);
+const { isDrawerShown, shownShow, details, isSwitchingShow, openShow } = useCinemetaDiscoverDrawer(props.type);
 const { t } = useI18n();
 </script>
 
 <template>
   <discover-browser
+    v-model:drawer-shown="isDrawerShown"
     v-model:filters="filters"
     v-model:page="page"
     v-model:search="searchInput"
     v-model:sort="sort"
     :active-filter-count="activeFilterCount"
+    :details="details"
+    :drawer-show="shownShow"
     :filter-definitions="filterDefinitions"
     :grid-style="gridStyle"
     :is-grid-shown="isGridShown"
     :is-loading="isLoading"
     :is-rows-loading="isRowsLoading"
+    :is-switching-show="isSwitchingShow"
     :page-size="pageSize"
     :row-shows="rowShows"
     :rows="rows"
@@ -56,5 +62,6 @@ const { t } = useI18n();
     @clear:filters="clearFilters"
     @click:back="openRows"
     @click:see-all="openRowGrid"
+    @click:show="openShow"
   />
 </template>

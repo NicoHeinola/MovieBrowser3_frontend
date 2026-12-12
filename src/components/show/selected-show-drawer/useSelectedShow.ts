@@ -1,9 +1,8 @@
 import type { Show } from '@/interfaces/api/models/Show';
 import type { Ref } from 'vue';
-import { keepPreviousData, useQueryClient } from '@tanstack/vue-query';
-import { computed, watch } from 'vue';
+import { useQueryClient } from '@tanstack/vue-query';
 
-import { useAPIQuery } from '@/composables/common/api/useAPIQuery';
+import { useDrawerItem } from '@/composables/common/drawer/useDrawerItem';
 import { ShowQueryKey } from '@/enums/show/showQueryKey';
 import { showService } from '@/services/show/showService';
 import { getQueryKeyFilter } from '@/utils/common/query/getQueryKeyFilter';
@@ -18,9 +17,6 @@ import { findShow } from './findShow';
  * @returns The shown show and whether a newly picked show is still loading.
  */
 export const useSelectedShow = (showId: Ref<number | null>, isShown: Readonly<Ref<boolean>>) => {
-  /** The id of the last show that loaded, so a failed switch can return to it. */
-  let loadedShowId: number | null = null;
-
   const queryClient = useQueryClient();
 
   /**
@@ -42,38 +38,15 @@ export const useSelectedShow = (showId: Ref<number | null>, isShown: Readonly<Re
     return undefined;
   };
 
-  const showQuery = useAPIQuery<Show>({
-    queryKey: computed<[ShowQueryKey, number | null]>(() => [ShowQueryKey.SelectedShow, showId.value]),
-    queryFn: () => showService.get(showId.value as number),
-    enabled: computed<boolean>(() => isShown.value && showId.value !== null),
+  const { item: show, isSwitching: isSwitchingShow } = useDrawerItem<number, Show>({
+    id: showId,
+    isShown,
+    getQueryKey: (id) => [ShowQueryKey.SelectedShow, id],
+    fetch: async (id) => await showService.get(id),
     initialData: () => findCachedShow()?.show,
-    // The copy is as old as the list it came from, so it refetches once that list would.
+    // The copy is as old as the list it came from, so it refetches once that list would
     initialDataUpdatedAt: () => findCachedShow()?.updatedAt,
-    placeholderData: keepPreviousData,
   });
-
-  const show = computed<Show | null>(() => (showId.value === null ? null : (showQuery.data.value ?? null)));
-  const isSwitchingShow = computed<boolean>(() => showQuery.isPlaceholderData.value);
-
-  watch(
-    show,
-    () => {
-      if (show.value && !isSwitchingShow.value) {
-        loadedShowId = show.value.id;
-      }
-    },
-    { immediate: true },
-  );
-
-  watch(
-    () => showQuery.isError.value,
-    (isError) => {
-      // The previous show is kept only while loading, so after an error the drawer would otherwise go blank.
-      if (isError && loadedShowId !== null && loadedShowId !== showId.value) {
-        showId.value = loadedShowId;
-      }
-    },
-  );
 
   return {
     isSwitchingShow,

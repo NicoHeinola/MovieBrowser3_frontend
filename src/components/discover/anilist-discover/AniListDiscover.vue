@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { DiscoverBrowser } from '@/components/discover/discover-browser';
 import { aniListSortOptions } from './aniListSortOptions';
 import { aniListDiscoverSearchFilterDefinitions } from './filters/aniListDiscoverSearchFilterDefinitions';
+import { useAniListDiscoverDrawer } from './useAniListDiscoverDrawer';
 import { useAniListDiscoverSearch } from './useAniListDiscoverSearch';
 
 const {
@@ -24,21 +25,26 @@ const {
   rowShows,
   isRowsLoading,
 } = useAniListDiscoverSearch();
+const { isDrawerShown, shownShow, details, isSwitchingShow, openShow } = useAniListDiscoverDrawer();
 const { t } = useI18n();
 </script>
 
 <template>
   <discover-browser
+    v-model:drawer-shown="isDrawerShown"
     v-model:filters="filters"
     v-model:page="page"
     v-model:search="searchInput"
     v-model:sort="sort"
     :active-filter-count="activeFilterCount"
+    :details="details"
+    :drawer-show="shownShow"
     :filter-definitions="aniListDiscoverSearchFilterDefinitions"
     :grid-style="gridStyle"
     :is-grid-shown="isGridShown"
     :is-loading="isLoading"
     :is-rows-loading="isRowsLoading"
+    :is-switching-show="isSwitchingShow"
     :page-size="pageSize"
     :row-shows="rowShows"
     :rows="rows"
@@ -49,5 +55,6 @@ const { t } = useI18n();
     @clear:filters="clearFilters"
     @click:back="openRows"
     @click:see-all="openRowGrid"
+    @click:show="openShow"
   />
 </template>

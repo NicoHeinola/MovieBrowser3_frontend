@@ -1,7 +1,8 @@
 {
-  "discover/discover-browser": ["show/show-grid"],
+  "discover/discover-browser": ["video/media-hero"],
   "home-banner/home-banner": ["show/show-grid"],
   "setup/setup-wizard": ["download/download-client-form"],
+  "show/selected-show-drawer": ["video/media-hero"],
   "show/show-browser": ["mal/mal-search-dialog"],
   "show/show-editor": [
     "download/download-card",

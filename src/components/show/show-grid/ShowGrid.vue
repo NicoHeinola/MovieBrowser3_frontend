@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import type { Show } from '@/interfaces/api/models/Show';
 import { computed } from 'vue';
+import { MediaGrid } from '@/components/common/media-grid';
 import { ShowCard } from '@/components/show/show-card';
 import { parseCssNumeric } from '@/utils/common/css/parseCssNumeric';
-import { SHOW_GRID_GAP } from '@/utils/show/show-grid/showGridGap';
 
 const props = withDefaults(
   defineProps<{
@@ -51,8 +51,8 @@ const bannerCardContainerWidth = computed<string>(() => {
 
 <template>
   <div :style="{ maxWidth: `max(${bannerCardContainerWidth}, 100%)` }">
-    <v-row :gap="SHOW_GRID_GAP" class="w-100">
-      <v-col v-for="show in showsToShow" cols="auto" :key="show.id">
+    <media-grid :item-key="(show: Show) => show.id" :items="showsToShow">
+      <template #default="{ item: show }">
         <show-card
           :height="cardHeight"
           :show="show"
@@ -62,7 +62,7 @@ const bannerCardContainerWidth = computed<string>(() => {
           @hover="(isHovered: boolean) => emit('hover:show', isHovered)"
           @mouseenter="selectedShow = show"
         />
-      </v-col>
-    </v-row>
+      </template>
+    </media-grid>
   </div>
 </template>

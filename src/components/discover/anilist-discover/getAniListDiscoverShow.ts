@@ -8,6 +8,7 @@ import type { DiscoverShow } from '@/interfaces/discover/DiscoverShow';
  */
 export const getAniListDiscoverShow = (anime: AniListAnime): DiscoverShow => ({
   key: `anilist-${anime.id}`,
+  sourceId: String(anime.id),
   name: anime.title,
   posterUrl: anime.cover_url,
   trailerUrl: anime.trailer_url,

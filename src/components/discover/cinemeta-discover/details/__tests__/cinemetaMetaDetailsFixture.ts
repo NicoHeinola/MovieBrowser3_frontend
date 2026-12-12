@@ -1,0 +1,45 @@
+import type { CinemetaMetaDetails } from '@/interfaces/api/models/CinemetaMetaDetails';
+import { CinemetaType } from '@/enums/discover/CinemetaType';
+
+/** Breaking Bad with every detail and one popular crime series. */
+export const CINEMETA_META_DETAILS: CinemetaMetaDetails = {
+  id: 'tt0903747',
+  type: CinemetaType.Series,
+  name: 'Breaking Bad',
+  description: 'A teacher turns to crime.',
+  poster_url: 'https://images.metahub.space/poster.jpg',
+  background_url: 'https://images.metahub.space/background.jpg',
+  logo_url: null,
+  trailer_url: 'https://www.youtube.com/watch?v=VFkjBy2b50Q',
+  genres: ['Crime', 'Drama'],
+  imdb_rating: '9.5',
+  release_info: '2008–2013',
+  template_url: 'https://www.imdb.com/title/tt0903747/',
+  show_id: 7,
+  runtime: '49 min',
+  status: 'Ended',
+  cast: ['Bryan Cranston', 'Aaron Paul'],
+  directors: [],
+  writers: ['Vince Gilligan'],
+  country: 'United States',
+  awards: 'Won 16 Primetime Emmys',
+  season_count: 5,
+  episode_count: 62,
+  related: [
+    {
+      id: 'tt4574334',
+      type: CinemetaType.Series,
+      name: 'Ozark',
+      description: null,
+      poster_url: null,
+      background_url: null,
+      logo_url: null,
+      trailer_url: null,
+      genres: ['Crime'],
+      imdb_rating: null,
+      release_info: null,
+      template_url: 'https://www.imdb.com/title/tt4574334/',
+      show_id: null,
+    },
+  ],
+};

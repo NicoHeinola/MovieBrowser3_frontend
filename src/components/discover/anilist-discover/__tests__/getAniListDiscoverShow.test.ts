@@ -23,6 +23,7 @@ describe('getAniListDiscoverShow', () => {
   it('uses the cover as the poster', () => {
     expect(getAniListDiscoverShow(anime)).toEqual({
       key: 'anilist-195539',
+      sourceId: '195539',
       name: 'Cyberpunk: Edgerunners 2',
       posterUrl: 'https://s4.anilist.co/cover.png',
       trailerUrl: 'https://www.youtube.com/watch?v=AtJMSUpG9GQ',

@@ -2,6 +2,8 @@
 export interface DiscoverShow {
   /** Unique among the shows of every catalog, such as `anilist-195539` or `cinemeta-tt0903747`. */
   key: string;
+  /** The id in its catalog, which the catalog's details are asked for by: the AniList id or the IMDb id. */
+  sourceId: string;
   name: string;
   /** A tall poster or cover. */
   posterUrl: string | null;

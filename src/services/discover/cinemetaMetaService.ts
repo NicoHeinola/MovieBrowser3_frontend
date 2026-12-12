@@ -1,4 +1,6 @@
+import type { CinemetaType } from '@/enums/discover/CinemetaType';
 import type { CinemetaMeta } from '@/interfaces/api/models/CinemetaMeta';
+import type { CinemetaMetaDetails } from '@/interfaces/api/models/CinemetaMetaDetails';
 import type { ApiQueryParams } from '@/interfaces/api/requests/ApiQueryParams';
 import type { UncountedPaginatedResponse } from '@/interfaces/api/responses/UncountedPaginatedResponse';
 
@@ -19,6 +21,19 @@ const list = async (query: ApiQueryParams): Promise<UncountedPaginatedResponse<C
   return response.data;
 };
 
+/**
+ * Gets one Cinemeta movie or series with its cast, crew and titles like it through the backend.
+ * @param type - Whether it is a series or a movie: Cinemeta needs to know.
+ * @param id - The IMDb id, such as `tt0903747`.
+ * @returns The movie or series.
+ */
+const get = async (type: CinemetaType, id: string): Promise<CinemetaMetaDetails> => {
+  const response = await apiClient.get<CinemetaMetaDetails>(`cinemeta-metas/${id}`, { params: { type } });
+
+  return response.data;
+};
+
 export const cinemetaMetaService = {
   list,
+  get,
 };

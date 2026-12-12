@@ -4,17 +4,18 @@ import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { SearchFilterDrawer } from '@/components/common/filter-drawer';
 import { FloatingPagination } from '@/components/common/floating-pagination';
+import { MediaGridSkeleton } from '@/components/common/media-grid';
 import { PageBackground } from '@/components/common/page-background';
 import { PageContainer } from '@/components/common/page-container';
 import { ResultCount } from '@/components/common/result-count';
 import { SearchToolbar } from '@/components/common/search-toolbar';
-import { ShowGrid, ShowGridSkeleton } from '@/components/show/show-grid';
+import { ShowGrid } from '@/components/show/show-grid';
 import { useShowSearch } from '@/composables/show/useShowSearch';
 import { showSearchFilterDefinitions } from '@/data/show/showSearchFilterDefinitions';
 import { showSortOptions } from '@/data/show/showSortOptions';
 import { ShowQueryKey } from '@/enums/show/showQueryKey';
 import { useShowDrawerStore } from '@/stores/show/useShowDrawerStore';
-import { SHOW_GRID_CARD_SIZE } from '@/utils/show/show-grid/showGridCardSize';
+import { MEDIA_GRID_CARD_SIZE } from '@/utils/common/media-grid/mediaGridCardSize';
 import { WATCHED_SHOW_STATUSES } from '@/utils/show/watch-status/watchedShowStatuses';
 
 const { t } = useI18n();
@@ -53,14 +54,14 @@ const {
 
     <result-count :count="totalResults" :loading="isLoading" v-if="isLoading || shows.length > 0" />
 
-    <show-grid-skeleton :count="pageSize" :grid-style="gridStyle" v-if="isLoading" />
+    <media-grid-skeleton :count="pageSize" :grid-style="gridStyle" v-if="isLoading" />
 
     <template v-else>
       <v-row justify="center" v-if="shows.length > 0">
         <v-col class="d-flex justify-center" cols="12">
           <show-grid
-            :card-height="SHOW_GRID_CARD_SIZE.height"
-            :card-width="SHOW_GRID_CARD_SIZE.width"
+            :card-height="MEDIA_GRID_CARD_SIZE.height"
+            :card-width="MEDIA_GRID_CARD_SIZE.width"
             :shows="shows"
             :style="gridStyle"
             class="d-flex justify-center flex-0-0"

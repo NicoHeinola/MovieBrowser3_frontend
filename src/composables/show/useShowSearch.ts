@@ -11,8 +11,8 @@ import { showSearchFilterDefinitions } from '@/data/show/showSearchFilterDefinit
 import { showSortOptions } from '@/data/show/showSortOptions';
 import { showService } from '@/services/show/showService';
 import { createSearchFilters } from '@/utils/common/filter/createSearchFilters';
-import { getShowGridLayout } from '@/utils/show/show-grid/getShowGridLayout';
-import { getShowGridStyle } from '@/utils/show/show-grid/getShowGridStyle';
+import { getMediaGridLayout } from '@/utils/common/media-grid/getMediaGridLayout';
+import { getMediaGridStyle } from '@/utils/common/media-grid/getMediaGridStyle';
 
 /**
  * Height of the search toolbar, the result count and the row gaps below each, in pixels. These follow the
@@ -45,7 +45,7 @@ export const useShowSearch = <
   // The floating pagination is left out: it only covers the bottom of the page, and the page can scroll past it.
   const gridTopOffset = TOP_NAVIGATION_HEIGHT + PAGE_CONTAINER_PADDING.pixels + SEARCH_HEADER_HEIGHT;
   const gridAvailableHeight = window.innerHeight - gridTopOffset;
-  const { pageSize, width } = getShowGridLayout(gridAvailableWidth, gridAvailableHeight);
+  const { pageSize, width } = getMediaGridLayout(gridAvailableWidth, gridAvailableHeight);
 
   const { items, ...search } = usePaginatedSearch<Show, TFilters>({
     queryKey,
@@ -63,6 +63,6 @@ export const useShowSearch = <
     ...search,
     shows: items,
     pageSize,
-    gridStyle: getShowGridStyle(width),
+    gridStyle: getMediaGridStyle(width),
   };
 };

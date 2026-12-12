@@ -18,6 +18,7 @@ const props = defineProps<{
 const emit = defineEmits<{
   /** "See all" on a row: opens the row as a grid with pages. */
   'click:see-all': [row: DiscoverRow<TFilters>];
+  'click:show': [show: DiscoverShow];
 }>();
 
 const { t } = useI18n();
@@ -50,6 +51,8 @@ const { t } = useI18n();
               :discover-show="discoverShow"
               :height="CAROUSEL_CARD_SIZE.height"
               :width="CAROUSEL_CARD_SIZE.width"
+              class="cursor-pointer"
+              @click="emit('click:show', discoverShow)"
               :key="discoverShow.key"
             />
           </drag-scroll-container>

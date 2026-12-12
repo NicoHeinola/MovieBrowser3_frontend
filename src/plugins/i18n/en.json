@@ -155,7 +155,8 @@
       "file_index_invalid": "A picked file isn't in the torrent.",
       "episode_not_in_show": "A picked episode belongs to another show.",
       "not_enough_disk_space": "This needs {needed_bytes}, with some space left over, but the disk has only {free_bytes} free.",
-      "file_already_picked": "A picked file already belongs to an episode of another show."
+      "file_already_picked": "A picked file already belongs to an episode of another show.",
+      "discover_title_not_found": "AniList or Cinemeta no longer has this title."
     }
   },
   "rules": {
@@ -391,16 +392,70 @@
     "filters": {
       "genre": "Genre",
       "genreHint": "{include} to show only anime with all of them, {exclude} to hide anime with any of them.",
-      "allGenres": "All genres",
       "season": "Season",
       "seasons": {
-        "any": "Any season",
         "this": "This season",
         "next": "Next season"
       },
       "startYear": "Start year",
       "fromYear": "From",
       "toYear": "To"
+    },
+    "anilist": {
+      "formats": {
+        "tv": "TV",
+        "tv_short": "TV short",
+        "movie": "Movie",
+        "special": "Special",
+        "ova": "OVA",
+        "ona": "ONA",
+        "music": "Music video"
+      },
+      "statuses": {
+        "finished": "Finished",
+        "releasing": "Airing",
+        "not_yet_released": "Not yet aired",
+        "cancelled": "Cancelled",
+        "hiatus": "On a break"
+      },
+      "seasons": {
+        "winter": "Winter {year}",
+        "spring": "Spring {year}",
+        "summer": "Summer {year}",
+        "fall": "Fall {year}"
+      },
+      "relations": {
+        "adaptation": "Adaptation",
+        "prequel": "Prequel",
+        "sequel": "Sequel",
+        "parent": "Main story",
+        "side_story": "Side story",
+        "character": "Same characters",
+        "summary": "Summary",
+        "alternative": "Alternative version",
+        "spin_off": "Spin-off",
+        "other": "Other",
+        "source": "Source",
+        "compilation": "Compilation",
+        "contains": "Contains"
+      }
+    },
+    "facts": {
+      "episodes": "Episodes: {count}",
+      "seasons": "Seasons: {count}",
+      "minutesPerEpisode": "{minutes} min per episode",
+      "score": "Score {score}/100",
+      "imdbRating": "IMDb {rating}"
+    },
+    "credits": {
+      "cast": "Cast",
+      "directors": "Directors",
+      "writers": "Writers"
+    },
+    "related": {
+      "related": "Related anime",
+      "recommended": "Recommended",
+      "moreLikeThis": "Popular in the same genre"
     }
   },
   "sort": {

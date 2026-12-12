@@ -24,6 +24,7 @@ describe('getCinemetaDiscoverShow', () => {
   it('uses the poster', () => {
     expect(getCinemetaDiscoverShow(meta)).toEqual({
       key: 'cinemeta-tt31038430',
+      sourceId: 'tt31038430',
       name: 'The Hunting Wives',
       posterUrl: 'https://images.metahub.space/poster/small/tt31038430/img',
       trailerUrl: 'https://www.youtube.com/watch?v=uZvZfqiAhdQ',

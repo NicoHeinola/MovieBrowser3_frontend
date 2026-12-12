@@ -8,6 +8,7 @@ import type { DiscoverShow } from '@/interfaces/discover/DiscoverShow';
  */
 export const getCinemetaDiscoverShow = (meta: CinemetaMeta): DiscoverShow => ({
   key: `cinemeta-${meta.id}`,
+  sourceId: meta.id,
   name: meta.name,
   posterUrl: meta.poster_url,
   trailerUrl: meta.trailer_url,

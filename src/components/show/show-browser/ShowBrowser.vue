@@ -9,6 +9,7 @@ import { SearchFilterDrawer } from '@/components/common/filter-drawer';
 import { FloatingActionButton } from '@/components/common/floating-action-button';
 import { FloatingContainer } from '@/components/common/floating-container';
 import { FloatingPagination } from '@/components/common/floating-pagination';
+import { MediaGridSkeleton } from '@/components/common/media-grid';
 import { ResultCount } from '@/components/common/result-count';
 import { SearchToolbar } from '@/components/common/search-toolbar';
 import { MalSearchDialog } from '@/components/mal/mal-search-dialog';
@@ -17,8 +18,8 @@ import { useShowSearch } from '@/composables/show/useShowSearch';
 import { adminShowSearchFilterDefinitions } from '@/data/show/adminShowSearchFilterDefinitions';
 import { showSortOptions } from '@/data/show/showSortOptions';
 import { ShowQueryKey } from '@/enums/show/showQueryKey';
-import { SHOW_GRID_CARD_SIZE } from '@/utils/show/show-grid/showGridCardSize';
-import { ShowGrid, ShowGridSkeleton } from '../show-grid';
+import { MEDIA_GRID_CARD_SIZE } from '@/utils/common/media-grid/mediaGridCardSize';
+import { ShowGrid } from '../show-grid';
 
 const isFilterDrawerVisible = ref<boolean>(false);
 
@@ -75,14 +76,14 @@ const addShowFromMal = async (): Promise<void> => {
 
   <result-count :count="totalResults" :loading="isLoading" v-if="isLoading || shows.length > 0" />
 
-  <show-grid-skeleton :count="pageSize" :grid-style="gridStyle" v-if="isLoading" />
+  <media-grid-skeleton :count="pageSize" :grid-style="gridStyle" v-if="isLoading" />
 
   <template v-else>
     <v-row justify="center" v-if="shows.length > 0">
       <v-col class="d-flex justify-center" cols="12">
         <show-grid
-          :card-height="SHOW_GRID_CARD_SIZE.height"
-          :card-width="SHOW_GRID_CARD_SIZE.width"
+          :card-height="MEDIA_GRID_CARD_SIZE.height"
+          :card-width="MEDIA_GRID_CARD_SIZE.width"
           :shows="shows"
           :style="gridStyle"
           class="d-flex justify-center flex-0-0"

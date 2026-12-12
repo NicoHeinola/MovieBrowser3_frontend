@@ -21,6 +21,7 @@ export const changelogEntries: ChangelogEntry[] = [
           'Hovering a card plays its trailer, and a bookmark marks the titles already in the library.',
           'Search, genre filters and "See all" on a list open a grid with pages.',
           'Anime also filter by season and start year.',
+          'Clicking a title opens its details: trailer, facts, cast, links to its pages and related titles.',
         ],
       },
       {

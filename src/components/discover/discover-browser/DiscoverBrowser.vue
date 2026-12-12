@@ -2,6 +2,7 @@
 import type { SearchFilterDefinition } from '@/interfaces/common/search/SearchFilterDefinition';
 import type { SearchFilterValue } from '@/interfaces/common/search/SearchFilterValue';
 import type { SortOption } from '@/interfaces/common/search/SortOption';
+import type { DiscoverDetails } from '@/interfaces/discover/DiscoverDetails';
 import type { DiscoverRow } from '@/interfaces/discover/DiscoverRow';
 import type { DiscoverShow } from '@/interfaces/discover/DiscoverShow';
 import type { StyleValue } from 'vue';
@@ -10,9 +11,11 @@ import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { SearchFilterDrawer } from '@/components/common/filter-drawer';
 import { FloatingPagination } from '@/components/common/floating-pagination';
+import { MediaGrid, MediaGridSkeleton } from '@/components/common/media-grid';
 import { SearchToolbar } from '@/components/common/search-toolbar';
-import { ShowGridSkeleton } from '@/components/show/show-grid';
-import DiscoverGrid from './DiscoverGrid.vue';
+import { MEDIA_GRID_CARD_SIZE } from '@/utils/common/media-grid/mediaGridCardSize';
+import DiscoverCard from './DiscoverCard.vue';
+import DiscoverDrawer from './DiscoverDrawer.vue';
 import DiscoverRows from './DiscoverRows.vue';
 
 const props = withDefaults(
@@ -38,6 +41,12 @@ const props = withDefaults(
     pageSize: number;
     /** Size of the grid, which its skeleton shares. */
     gridStyle: StyleValue;
+    /** The title in the drawer. */
+    drawerShow: DiscoverShow | null;
+    /** The drawer title's details, or null until the first title loads. */
+    details: DiscoverDetails | null;
+    /** Whether a newly picked title loads while the previous one stays in the drawer. */
+    isSwitchingShow: boolean;
   }>(),
   {
     sortOptions: undefined,
@@ -51,12 +60,15 @@ const emit = defineEmits<{
   'click:see-all': [row: DiscoverRow<TFilters>];
   /** The grid's "back" button: shows the rows again. */
   'click:back': [];
+  /** A title's card, or a related title in the drawer: opens it in the drawer. */
+  'click:show': [show: DiscoverShow];
 }>();
 
 const searchInput = defineModel<string>('search', { required: true });
 const filters = defineModel<TFilters>('filters', { required: true });
 const sort = defineModel<string>('sort', { required: true });
 const page = defineModel<number>('page', { required: true });
+const isDrawerShown = defineModel<boolean>('drawerShown', { required: true });
 
 const isFilterDrawerVisible = ref<boolean>(false);
 
@@ -84,12 +96,22 @@ const { t } = useI18n();
       </v-col>
     </v-row>
 
-    <show-grid-skeleton :count="props.pageSize" :grid-style="props.gridStyle" v-if="props.isLoading" />
+    <media-grid-skeleton :count="props.pageSize" :grid-style="props.gridStyle" v-if="props.isLoading" />
 
     <v-row justify="center" v-else-if="props.shows.length > 0">
       <v-col class="d-flex justify-center" cols="12">
         <div :style="props.gridStyle" class="d-flex justify-center flex-0-0">
-          <discover-grid :shows="props.shows" />
+          <media-grid :item-key="(show: DiscoverShow) => show.key" :items="props.shows">
+            <template #default="{ item: show }">
+              <discover-card
+                :discover-show="show"
+                :height="MEDIA_GRID_CARD_SIZE.height"
+                :width="MEDIA_GRID_CARD_SIZE.width"
+                class="cursor-pointer"
+                @click="emit('click:show', show)"
+              />
+            </template>
+          </media-grid>
         </div>
       </v-col>
     </v-row>
@@ -116,6 +138,7 @@ const { t } = useI18n();
     :rows="props.rows"
     :shows="props.rowShows"
     @click:see-all="(row: DiscoverRow<TFilters>) => emit('click:see-all', row)"
+    @click:show="(show: DiscoverShow) => emit('click:show', show)"
     v-else
   />
 
@@ -129,5 +152,13 @@ const { t } = useI18n();
     :is-loading="props.isLoading"
     :total-results="0"
     @clear="emit('clear:filters')"
+  />
+
+  <discover-drawer
+    v-model:is-shown="isDrawerShown"
+    :details="props.details"
+    :is-switching-show="props.isSwitchingShow"
+    :show="props.drawerShow"
+    @click:show="(show: DiscoverShow) => emit('click:show', show)"
   />
 </template>

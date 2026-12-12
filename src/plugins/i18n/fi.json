@@ -155,7 +155,8 @@
       "file_index_invalid": "Valittu tiedosto ei ole torrentissa.",
       "episode_not_in_show": "Valittu jakso kuuluu toiseen sarjaan.",
       "not_enough_disk_space": "Tähän tarvitaan {needed_bytes}, kun tilaa jätetään hieman yli, mutta levyllä on vapaana vain {free_bytes}.",
-      "file_already_picked": "Valittu tiedosto kuuluu jo toisen sarjan jaksolle."
+      "file_already_picked": "Valittu tiedosto kuuluu jo toisen sarjan jaksolle.",
+      "discover_title_not_found": "AniListillä tai Cinemetalla ei enää ole tätä nimikettä."
     }
   },
   "rules": {
@@ -391,16 +392,70 @@
     "filters": {
       "genre": "Lajityyppi",
       "genreHint": "{include} näyttääksesi vain animet, joissa ne kaikki ovat, {exclude} piilottaaksesi animet, joissa on jokin niistä.",
-      "allGenres": "Kaikki lajityypit",
       "season": "Kausi",
       "seasons": {
-        "any": "Mikä tahansa kausi",
         "this": "Tämä kausi",
         "next": "Seuraava kausi"
       },
       "startYear": "Alkuvuosi",
       "fromYear": "Alkaen",
       "toYear": "Asti"
+    },
+    "anilist": {
+      "formats": {
+        "tv": "TV",
+        "tv_short": "Lyhyt TV-sarja",
+        "movie": "Elokuva",
+        "special": "Erikoisjakso",
+        "ova": "OVA",
+        "ona": "ONA",
+        "music": "Musiikkivideo"
+      },
+      "statuses": {
+        "finished": "Päättynyt",
+        "releasing": "Esityksessä",
+        "not_yet_released": "Ei vielä esitetty",
+        "cancelled": "Peruttu",
+        "hiatus": "Tauolla"
+      },
+      "seasons": {
+        "winter": "Talvi {year}",
+        "spring": "Kevät {year}",
+        "summer": "Kesä {year}",
+        "fall": "Syksy {year}"
+      },
+      "relations": {
+        "adaptation": "Sovitus",
+        "prequel": "Esiosa",
+        "sequel": "Jatko-osa",
+        "parent": "Pääosa",
+        "side_story": "Sivutarina",
+        "character": "Samat hahmot",
+        "summary": "Yhteenveto",
+        "alternative": "Vaihtoehtoinen versio",
+        "spin_off": "Spin-off",
+        "other": "Muu",
+        "source": "Lähde",
+        "compilation": "Kooste",
+        "contains": "Sisältää"
+      }
+    },
+    "facts": {
+      "episodes": "Jaksoja: {count}",
+      "seasons": "Kausia: {count}",
+      "minutesPerEpisode": "{minutes} min / jakso",
+      "score": "Pisteet {score}/100",
+      "imdbRating": "IMDb {rating}"
+    },
+    "credits": {
+      "cast": "Näyttelijät",
+      "directors": "Ohjaajat",
+      "writers": "Käsikirjoittajat"
+    },
+    "related": {
+      "related": "Liittyvät animet",
+      "recommended": "Suositellut",
+      "moreLikeThis": "Suosittua samassa lajityypissä"
     }
   },
   "sort": {
