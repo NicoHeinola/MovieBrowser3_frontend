@@ -114,7 +114,7 @@ export enum ApiErrorCode {
   CinemetaUnavailable = 'cinemeta_unavailable',
   /** AniList or Cinemeta has no title with that id, such as one it removed. */
   DiscoverTitleNotFound = 'discover_title_not_found',
-  /** A show template link is to a page no source can read; it must be a nekoBT media page or a MyAnimeList anime page. */
+  /** A show template link is to a page no source can read; it must be a nekoBT media page, an AniList or MyAnimeList anime page or an IMDb title page. */
   UnsupportedShowTemplateUrl = 'unsupported_show_template_url',
   /** The backup folder doesn't exist or can't be written to, such as an external drive that isn't mounted. */
   BackupDirUnavailable = 'backup_dir_unavailable',

@@ -147,7 +147,7 @@
       "mal_unavailable": "MyAnimeList isn't answering right now. Try again in a moment.",
       "anilist_unavailable": "AniList isn't answering right now. Try again in a moment.",
       "cinemeta_unavailable": "Cinemeta, the movie and series catalog, isn't answering right now. Try again in a moment.",
-      "unsupported_show_template_url": "Paste a link to a nekoBT media page, a MyAnimeList anime page or an IMDb title page, such as https://myanimelist.net/anime/16498.",
+      "unsupported_show_template_url": "Paste a link to a nekoBT media page, an AniList or MyAnimeList anime page or an IMDb title page, such as https://myanimelist.net/anime/16498.",
       "qbittorrent_unavailable": "qBittorrent can't be used right now. Check that it's running, and its address and login in Settings.",
       "download_client_not_configured": "Downloads are off. Set up qBittorrent and the download folder in Settings first.",
       "download_exists": "This torrent is already downloading.",
@@ -747,9 +747,21 @@
     },
     "addToNewShow": "Add to a new show of {show}"
   },
+  "anilist": {
+    "shortName": "AniList",
+    "searchTitle": "Search AniList",
+    "noMatch": "No anime on AniList matches.",
+    "open": "Open on AniList",
+    "episodes": "Episodes: {count}",
+    "score": "Score {score}%",
+    "addShow": "Add a show from AniList"
+  },
+  "animeSearch": {
+    "searchLabel": "Anime name"
+  },
   "mal": {
+    "shortName": "MAL",
     "searchTitle": "Search MyAnimeList",
-    "searchLabel": "Anime name",
     "noMatch": "No anime on MyAnimeList matches.",
     "open": "Open on MyAnimeList",
     "score": "Score {score}",
@@ -793,7 +805,7 @@
     "entryName": "Entry name",
     "entryType": "Entry type",
     "entryLinks": "Links",
-    "entryLinksHint": "Pages about this season or movie, such as its MyAnimeList page or a trailer. At most {max} links.",
+    "entryLinksHint": "Pages about this season or movie, such as its AniList or MyAnimeList page or a trailer. At most {max} links.",
     "entryLinkTag": "Tag",
     "entryLinkTags": "Entry link tags",
     "entryLinkUrl": "Link",
@@ -894,7 +906,7 @@
       "autofill": "Fill from a link",
       "dialogTitle": "Fill the show from a link",
       "linkLabel": "Link to the show's page",
-      "linkHint": "A nekoBT media page, a MyAnimeList anime page or an IMDb title page, such as https://myanimelist.net/anime/16498",
+      "linkHint": "A nekoBT media page, an AniList or MyAnimeList anime page or an IMDb title page, such as https://myanimelist.net/anime/16498",
       "fill": "Fill in",
       "replaceConfirm": "Replace what you have filled in so far with the show from the link?",
       "replace": "Replace",

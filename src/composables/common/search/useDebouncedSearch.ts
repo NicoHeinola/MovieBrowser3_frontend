@@ -18,7 +18,7 @@ export interface DebouncedSearch {
 }
 
 /**
- * The search field of a search-as-you-type list (the navigation search, the show and MyAnimeList pickers).
+ * The search field of a search-as-you-type list (the navigation search, the show and anime pickers).
  * @param initialSearch - Text to start with, such as a show's title.
  * @returns The field's text, its trimmed and debounced terms, and whether a typed term is still waiting.
  */

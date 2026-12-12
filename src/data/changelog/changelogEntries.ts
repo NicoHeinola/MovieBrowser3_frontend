@@ -18,6 +18,10 @@ export const changelogEntries: ChangelogEntry[] = [
       },
       {
         type: ChangelogChangeType.Added,
+        text: 'Anime can be searched on AniList to add a show, or to add a link to a season or movie.',
+      },
+      {
+        type: ChangelogChangeType.Added,
         text: 'A Discover page for admins advertises anime, series and movies to add to the library.',
         details: [
           'Anime come from AniList: trending, this season, next season, popular and top rated.',

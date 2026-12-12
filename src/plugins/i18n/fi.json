@@ -147,7 +147,7 @@
       "mal_unavailable": "MyAnimeList ei vastaa juuri nyt. Yritä hetken päästä uudelleen.",
       "anilist_unavailable": "AniList ei vastaa juuri nyt. Yritä hetken päästä uudelleen.",
       "cinemeta_unavailable": "Elokuva- ja sarjaluettelo Cinemeta ei vastaa juuri nyt. Yritä hetken päästä uudelleen.",
-      "unsupported_show_template_url": "Liitä linkki nekoBT-mediasivulle, MyAnimeList-animesivulle tai IMDb-nimikesivulle, esimerkiksi https://myanimelist.net/anime/16498.",
+      "unsupported_show_template_url": "Liitä linkki nekoBT-mediasivulle, AniList- tai MyAnimeList-animesivulle tai IMDb-nimikesivulle, esimerkiksi https://myanimelist.net/anime/16498.",
       "qbittorrent_unavailable": "qBittorrentia ei voi nyt käyttää. Tarkista, että se on käynnissä, ja sen osoite ja tunnukset asetuksista.",
       "download_client_not_configured": "Lataukset ovat pois päältä. Määritä ensin qBittorrent ja latauskansio asetuksissa.",
       "download_exists": "Tämä torrent latautuu jo.",
@@ -747,9 +747,21 @@
     },
     "addToNewShow": "Lisää uuteen sarjaan {show}"
   },
+  "anilist": {
+    "shortName": "AniList",
+    "searchTitle": "Hae AniListista",
+    "noMatch": "AniListista ei löytynyt vastaavaa animea.",
+    "open": "Avaa AniListissa",
+    "episodes": "Jaksoja: {count}",
+    "score": "Pisteet {score} %",
+    "addShow": "Lisää sarja AniListista"
+  },
+  "animeSearch": {
+    "searchLabel": "Animen nimi"
+  },
   "mal": {
+    "shortName": "MAL",
     "searchTitle": "Hae MyAnimeLististä",
-    "searchLabel": "Animen nimi",
     "noMatch": "MyAnimeLististä ei löytynyt vastaavaa animea.",
     "open": "Avaa MyAnimeListissä",
     "score": "Pisteet {score}",
@@ -793,7 +805,7 @@
     "entryName": "Osan nimi",
     "entryType": "Osan tyyppi",
     "entryLinks": "Linkit",
-    "entryLinksHint": "Sivuja tästä kaudesta tai elokuvasta, kuten sen MyAnimeList-sivu tai traileri. Enintään {max} linkkiä.",
+    "entryLinksHint": "Sivuja tästä kaudesta tai elokuvasta, kuten sen AniList- tai MyAnimeList-sivu tai traileri. Enintään {max} linkkiä.",
     "entryLinkTag": "Tunniste",
     "entryLinkTags": "Osien linkkien tunnisteet",
     "entryLinkUrl": "Linkki",
@@ -894,7 +906,7 @@
       "autofill": "Täytä linkistä",
       "dialogTitle": "Täytä sarja linkistä",
       "linkLabel": "Linkki sarjan sivulle",
-      "linkHint": "nekoBT-mediasivu, MyAnimeList-animesivu tai IMDb-nimikesivu, esimerkiksi https://myanimelist.net/anime/16498",
+      "linkHint": "nekoBT-mediasivu, AniList- tai MyAnimeList-animesivu tai IMDb-nimikesivu, esimerkiksi https://myanimelist.net/anime/16498",
       "fill": "Täytä",
       "replaceConfirm": "Korvataanko tähän asti täytetty linkin sarjalla?",
       "replace": "Korvaa",

@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import type { MalAnime } from '@/interfaces/api/models/MalAnime';
+import type { AnimeSearchDialogProps } from '@/components/anime/anime-search-dialog';
+import type { AnimeSearchResult } from '@/interfaces/anime/AnimeSearchResult';
 import type { Show } from '@/interfaces/api/models/Show';
 import type { AdminShowSearchFilters } from '@/interfaces/show/AdminShowSearchFilters';
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
+import { AnimeSearchDialog } from '@/components/anime/anime-search-dialog';
 import { SearchFilterDrawer } from '@/components/common/filter-drawer';
 import { FloatingActionButton } from '@/components/common/floating-action-button';
 import { FloatingContainer } from '@/components/common/floating-container';
@@ -12,11 +14,11 @@ import { FloatingPagination } from '@/components/common/floating-pagination';
 import { MediaGridSkeleton } from '@/components/common/media-grid';
 import { ResultCount } from '@/components/common/result-count';
 import { SearchToolbar } from '@/components/common/search-toolbar';
-import { MalSearchDialog } from '@/components/mal/mal-search-dialog';
 import { useDialog } from '@/composables/common/dialog/useDialog';
 import { useShowSearch } from '@/composables/show/useShowSearch';
 import { adminShowSearchFilterDefinitions } from '@/data/show/adminShowSearchFilterDefinitions';
 import { showSortOptions } from '@/data/show/showSortOptions';
+import { AnimeSearchSource } from '@/enums/anime/AnimeSearchSource';
 import { ShowQueryKey } from '@/enums/show/showQueryKey';
 import { MEDIA_GRID_CARD_SIZE } from '@/utils/common/media-grid/mediaGridCardSize';
 import { ShowGrid } from '../show-grid';
@@ -52,11 +54,15 @@ const editShow = async (show?: Show | null): Promise<void> => {
 };
 
 /**
- * Searches MyAnimeList and opens the show editor on a new show filled in from the picked anime's page.
+ * Searches an anime site and opens the show editor on a new show filled in from the picked anime's page.
+ * @param source - The site.
  * @returns Nothing.
  */
-const addShowFromMal = async (): Promise<void> => {
-  const anime = await dialog.showDialog<MalAnime>({ component: MalSearchDialog });
+const addShowFromSearch = async (source: AnimeSearchSource): Promise<void> => {
+  const anime = await dialog.showDialog<AnimeSearchResult, Pick<AnimeSearchDialogProps, 'source'>>({
+    component: AnimeSearchDialog,
+    props: { source },
+  });
 
   if (anime) {
     await router.push({ name: 'admin-show-new', query: { template: anime.url } });
@@ -108,12 +114,14 @@ const addShowFromMal = async (): Promise<void> => {
   <floating-pagination v-model:page="page" :length="totalPages" class="mb-6" />
   <floating-container>
     <floating-action-button
+      v-for="source in Object.values(AnimeSearchSource)"
+      :text="t(`${source}.shortName`)"
       height="56"
       prepend-icon="mdi-plus"
       rounded="pill"
-      text="MAL"
-      @click="void addShowFromMal()"
-      v-tooltip:top="t('mal.addShow')"
+      @click="void addShowFromSearch(source)"
+      :key="source"
+      v-tooltip:top="t(`${source}.addShow`)"
     />
     <floating-action-button icon="mdi-plus" @click="void editShow()" />
   </floating-container>

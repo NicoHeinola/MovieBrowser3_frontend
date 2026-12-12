@@ -19,7 +19,7 @@ const expanded = defineModel<boolean>('expanded', { default: false });
 const { moveTargets = [], showTitle = '' } = defineProps<{
   /** The show's other entries, which an episode can move to. */
   moveTargets?: ShowEntryFormData[];
-  /** The show's primary title, which the entry's MyAnimeList search starts from. */
+  /** The show's primary title, which the entry's anime searches start from. */
   showTitle?: string;
 }>();
 

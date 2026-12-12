@@ -1,15 +1,16 @@
 <script setup lang="ts">
 import type { ShowEntryFormData } from './ShowEntryFormData';
 import type { ShowEntryLinkFormData } from './ShowEntryLinkFormData';
-import type { MalSearchDialogProps } from '@/components/mal/mal-search-dialog';
-import type { MalAnime } from '@/interfaces/api/models/MalAnime';
+import type { AnimeSearchDialogProps } from '@/components/anime/anime-search-dialog';
+import type { AnimeSearchResult } from '@/interfaces/anime/AnimeSearchResult';
 import type { Tag } from '@/interfaces/api/models/Tag';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { MalSearchDialog } from '@/components/mal/mal-search-dialog';
+import { AnimeSearchDialog } from '@/components/anime/anime-search-dialog';
 import { TagAutocomplete } from '@/components/tag/tag-autocomplete';
 import { useDialog } from '@/composables/common/dialog/useDialog';
 import { useLinkTagGuess } from '@/composables/show/useLinkTagGuess';
+import { AnimeSearchSource } from '@/enums/anime/AnimeSearchSource';
 import { ShowEntryType } from '@/enums/show/ShowEntryType';
 import { TagType } from '@/enums/tag/TagType';
 import { SHOW_ENTRY_REQUEST_LIMITS } from '@/interfaces/api/requests/showEntryRequestLimits';
@@ -20,7 +21,7 @@ import FormItemList from '../FormItemList.vue';
 import { getRules } from './showEntriesFormRules';
 
 const { showTitle = '' } = defineProps<{
-  /** The show's primary title, which the MyAnimeList search starts from. */
+  /** The show's primary title, which the anime searches start from. */
   showTitle?: string;
 }>();
 
@@ -87,14 +88,15 @@ const removeLink = (index: number): void => {
 };
 
 /**
- * Searches MyAnimeList, starting from the show's title, and adds the picked anime's page as a link with the
- * MyAnimeList tag. The entry's name stays out: MAL names seasons its own way, so "Season 2" often finds nothing.
+ * Searches an anime site, starting from the show's title, and adds the picked anime's page as a link with the site's
+ * tag. The entry's name stays out: the sites name seasons their own way, so "Season 2" often finds nothing.
+ * @param source - The site.
  * @returns Nothing.
  */
-const searchMal = async (): Promise<void> => {
-  const anime = await dialog.showDialog<MalAnime, Pick<MalSearchDialogProps, 'initialSearch'>>({
-    component: MalSearchDialog,
-    props: { initialSearch: showTitle },
+const addLinkFromSearch = async (source: AnimeSearchSource): Promise<void> => {
+  const anime = await dialog.showDialog<AnimeSearchResult, Pick<AnimeSearchDialogProps, 'source' | 'initialSearch'>>({
+    component: AnimeSearchDialog,
+    props: { source, initialSearch: showTitle },
   });
 
   if (anime) {
@@ -179,13 +181,15 @@ const openUrl = (url: string): void => {
             {{ t('show.addEntryLink') }}
           </v-btn>
           <v-btn
+            v-for="source in Object.values(AnimeSearchSource)"
             :disabled="isLinkLimitReached"
             prepend-icon="mdi-magnify"
             size="small"
             variant="text"
-            @click="void searchMal()"
+            @click="void addLinkFromSearch(source)"
+            :key="source"
           >
-            {{ t('mal.searchTitle') }}
+            {{ t(`${source}.searchTitle`) }}
           </v-btn>
         </template>
       </form-item-list>
