@@ -468,7 +468,7 @@
     "actions": {
       "findTorrents": "Find torrents",
       "addWithoutTorrents": "Add without torrents",
-      "openShow": "Open show"
+      "editShow": "Edit show"
     },
     "details": "Details",
     "links": "Open on another site",

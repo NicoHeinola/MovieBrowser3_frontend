@@ -23,7 +23,7 @@ export const changelogEntries: ChangelogEntry[] = [
           'Anime also filter by season and start year.',
           'Clicking a title opens its details: trailer, facts, cast, links to its pages and related titles.',
           '"Find torrents" searches the Torrents page for the title and downloads into a new show of it.',
-          'A title already in the library downloads into its show, and "Open show" opens that show.',
+          'A title already in the library downloads into its show, and "Edit show" opens its editor.',
           '"Add without torrents" opens a new show filled in from the title.',
         ],
       },

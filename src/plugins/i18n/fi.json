@@ -468,7 +468,7 @@
     "actions": {
       "findTorrents": "Etsi torrentteja",
       "addWithoutTorrents": "Lisää ilman torrentteja",
-      "openShow": "Avaa sarja"
+      "editShow": "Muokkaa sarjaa"
     },
     "details": "Tiedot",
     "links": "Avaa toisella sivustolla",

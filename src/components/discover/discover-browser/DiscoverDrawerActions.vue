@@ -5,19 +5,12 @@ import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import { TORRENTS_NEW_SHOW_PARAM } from '@/data/torrent/torrentsNewShowParam';
 import { TORRENTS_TARGET_SHOW_PARAM } from '@/data/torrent/torrentsTargetShowParam';
-import { useShowDrawerStore } from '@/stores/show/useShowDrawerStore';
 
 const props = defineProps<{
   show: DiscoverShow;
 }>();
 
-const emit = defineEmits<{
-  /** "Open show" swapped this drawer for the show drawer, so this one closes. The other actions leave the page. */
-  close: [];
-}>();
-
 const router = useRouter();
-const showDrawerStore = useShowDrawerStore();
 const { t } = useI18n();
 
 /**
@@ -43,27 +36,22 @@ const addWithoutTorrents = async (): Promise<void> => {
 };
 
 /**
- * Swaps this drawer for the library's show drawer of the title.
+ * Opens the editor of the library's show of the title.
  * @returns Nothing.
  */
-const openShow = (): void => {
-  if (props.show.showId === null) {
-    return;
-  }
-
-  emit('close');
-  showDrawerStore.open(props.show.showId);
+const editShow = async (): Promise<void> => {
+  await router.push({ name: 'admin-show-edit', params: { showId: props.show.showId } });
 };
 </script>
 
 <template>
-  <!-- What to do with the title: find torrents for it, and add it to the library or open it there. -->
+  <!-- What to do with the title: find torrents for it, and add it to the library or edit its show there. -->
   <div class="d-flex flex-wrap ga-2">
     <v-btn color="primary" prepend-icon="mdi-magnify" @click="void findTorrents()">
       {{ t('discover.actions.findTorrents') }}
     </v-btn>
-    <v-btn prepend-icon="mdi-television-play" variant="tonal" @click="openShow" v-if="props.show.showId !== null">
-      {{ t('discover.actions.openShow') }}
+    <v-btn prepend-icon="mdi-pencil" variant="tonal" @click="void editShow()" v-if="props.show.showId !== null">
+      {{ t('discover.actions.editShow') }}
     </v-btn>
     <v-btn prepend-icon="mdi-plus" variant="tonal" @click="void addWithoutTorrents()" v-else>
       {{ t('discover.actions.addWithoutTorrents') }}

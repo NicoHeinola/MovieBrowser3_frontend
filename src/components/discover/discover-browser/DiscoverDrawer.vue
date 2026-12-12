@@ -95,7 +95,7 @@ useForegroundVideo(isShown);
     <section-container class="pt-0">
       <v-row v-if="props.show">
         <v-col cols="12">
-          <discover-drawer-actions :show="props.show" @close="isShown = false" />
+          <discover-drawer-actions :show="props.show" />
         </v-col>
       </v-row>
 
