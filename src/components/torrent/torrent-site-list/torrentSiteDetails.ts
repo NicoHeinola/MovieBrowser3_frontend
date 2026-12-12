@@ -1,4 +1,4 @@
-import { TorrentSite } from './TorrentSite';
+import { TorrentSite } from '@/enums/torrent/TorrentSite';
 
 /** How the site list shows a torrent site. */
 export interface TorrentSiteDetails {

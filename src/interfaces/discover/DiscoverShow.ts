@@ -1,3 +1,5 @@
+import type { TorrentSite } from '@/enums/torrent/TorrentSite';
+
 /** A movie, series or anime of an outside catalog (AniList, Cinemeta), in the one shape the discover page shows. */
 export interface DiscoverShow {
   /** Unique among the shows of every catalog, such as `anilist-195539` or `cinemeta-tt0903747`. */
@@ -13,4 +15,6 @@ export interface DiscoverShow {
   templateUrl: string;
   /** The library's show of this one, or null when it isn't in the library. */
   showId: number | null;
+  /** The torrent site that suits this title. The drawer's links to the Torrents page open it. */
+  torrentSite: TorrentSite;
 }

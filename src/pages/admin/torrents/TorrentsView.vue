@@ -9,18 +9,19 @@ import { DownloadManager } from '@/components/download/download-manager';
 import { NekoBtBadgeHelp, NekoBtBrowser } from '@/components/torrent/nekobt-browser';
 import { NyaaSearch } from '@/components/torrent/nyaa-search';
 import { PirateBayBrowser } from '@/components/torrent/piratebay-browser';
-import { TorrentSite, TorrentSiteList } from '@/components/torrent/torrent-site-list';
-import { useStoredTab } from '@/composables/common/tab/useStoredTab';
+import { TorrentSiteList } from '@/components/torrent/torrent-site-list';
 import { useActiveDownloadCount } from '@/composables/download/useActiveDownloadCount';
+import { TorrentSite } from '@/enums/torrent/TorrentSite';
 import TargetShowBanner from './TargetShowBanner.vue';
+import { useTorrentsSite } from './useTorrentsSite';
 import { useTorrentsTarget } from './useTorrentsTarget';
 
 const { tab } = useRouteTab<'search' | 'downloads'>();
 const { t } = useI18n();
 const activeDownloadCount = useActiveDownloadCount();
 
-/** The searched site. The last one used opens next time. */
-const site = useStoredTab<TorrentSite>('torrentSite', Object.values(TorrentSite) as [TorrentSite, ...TorrentSite[]]);
+/** The searched site. A link can name it, else the last picked one opens. */
+const site = useTorrentsSite();
 
 const { target, clearTarget } = useTorrentsTarget();
 </script>

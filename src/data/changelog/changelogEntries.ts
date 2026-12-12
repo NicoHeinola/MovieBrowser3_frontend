@@ -22,7 +22,7 @@ export const changelogEntries: ChangelogEntry[] = [
           'Search, genre filters and "See all" on a list open a grid with pages.',
           'Anime also filter by season and start year.',
           'Clicking a title opens its details: trailer, facts, cast, links to its pages and related titles.',
-          '"Find torrents" searches the Torrents page for the title and downloads into a new show of it.',
+          '"Find torrents" searches nekoBT for anime, else The Pirate Bay, and downloads into a new show of the title.',
           'A title already in the library downloads into its show, and "Edit show" opens its editor.',
           '"Add to new show" opens a new show filled in from the title.',
           '"Add to existing show" downloads a new season into a show you have, and remembers its title.',

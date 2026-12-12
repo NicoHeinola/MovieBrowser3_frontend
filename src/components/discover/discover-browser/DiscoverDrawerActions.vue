@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { DiscoverShow } from '@/interfaces/discover/DiscoverShow';
+import type { LocationQueryRaw } from 'vue-router';
 
 import { useQueryClient } from '@tanstack/vue-query';
 import { ref } from 'vue';
@@ -8,6 +9,7 @@ import { useRouter } from 'vue-router';
 import { useDialog } from '@/composables/common/dialog/useDialog';
 import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
 import { TORRENTS_NEW_SHOW_PARAM } from '@/data/torrent/torrentsNewShowParam';
+import { TORRENTS_SITE_PARAM } from '@/data/torrent/torrentsSiteParam';
 import { TORRENTS_TARGET_SHOW_PARAM } from '@/data/torrent/torrentsTargetShowParam';
 import { AniListDiscoverQueryKey } from '@/enums/discover/aniListDiscoverQueryKey';
 import { CinemetaDiscoverQueryKey } from '@/enums/discover/cinemetaDiscoverQueryKey';
@@ -29,6 +31,17 @@ const { t } = useI18n();
 const isSaving = ref<boolean>(false);
 
 /**
+ * Opens the Torrents page, searching the title's site for its name.
+ * @param target - The query params that say where the downloads go.
+ * @param show - The title. A caller that waits first passes its own copy, as the drawer can switch titles.
+ * @returns Nothing.
+ */
+const openTorrents = async (target: LocationQueryRaw, show: DiscoverShow): Promise<void> => {
+  const query = { ...target, q: show.name, [TORRENTS_SITE_PARAM]: show.torrentSite };
+  await router.push({ name: 'admin-torrents', query });
+};
+
+/**
  * Opens the Torrents page searching for the title. Its downloads go into the library's show of it, or else into a new
  * show filled in from the title's page.
  * @returns Nothing.
@@ -39,7 +52,7 @@ const findTorrents = async (): Promise<void> => {
       ? { [TORRENTS_NEW_SHOW_PARAM]: props.show.templateUrl }
       : { [TORRENTS_TARGET_SHOW_PARAM]: String(props.show.showId) };
 
-  await router.push({ name: 'admin-torrents', query: { ...target, q: props.show.name } });
+  await openTorrents(target, props.show);
 };
 
 /**
@@ -49,7 +62,8 @@ const findTorrents = async (): Promise<void> => {
  */
 const addToExistingShow = async (): Promise<void> => {
   // The drawer can switch titles while the dialog is open
-  const { name } = props.show;
+  const { show } = props;
+  const { name } = show;
   const showId = await dialog.showDialog<number, { name: string }>({
     component: ExistingShowDialog,
     props: { name },
@@ -75,7 +89,7 @@ const addToExistingShow = async (): Promise<void> => {
     isSaving.value = false;
   }
 
-  await router.push({ name: 'admin-torrents', query: { [TORRENTS_TARGET_SHOW_PARAM]: String(showId), q: name } });
+  await openTorrents({ [TORRENTS_TARGET_SHOW_PARAM]: String(showId) }, show);
 };
 
 /**

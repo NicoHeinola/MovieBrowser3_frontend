@@ -30,6 +30,7 @@ describe('getCinemetaDiscoverShow', () => {
       trailerUrl: 'https://www.youtube.com/watch?v=uZvZfqiAhdQ',
       templateUrl: 'https://www.imdb.com/title/tt31038430/',
       showId: null,
+      torrentSite: 'piratebay',
     });
   });
 

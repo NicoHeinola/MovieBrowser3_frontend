@@ -1,5 +1,6 @@
 import type { CinemetaMeta } from '@/interfaces/api/models/CinemetaMeta';
 import type { DiscoverShow } from '@/interfaces/discover/DiscoverShow';
+import { TorrentSite } from '@/enums/torrent/TorrentSite';
 
 /**
  * A Cinemeta movie or series in the discover page's shape.
@@ -14,4 +15,5 @@ export const getCinemetaDiscoverShow = (meta: CinemetaMeta): DiscoverShow => ({
   trailerUrl: meta.trailer_url,
   templateUrl: meta.template_url,
   showId: meta.show_id,
+  torrentSite: TorrentSite.PirateBay,
 });

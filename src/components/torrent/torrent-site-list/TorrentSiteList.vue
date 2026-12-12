@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
 
-import { TorrentSite } from './TorrentSite';
+import { TorrentSite } from '@/enums/torrent/TorrentSite';
 import { TORRENT_SITE_DETAILS } from './torrentSiteDetails';
 
 /** The picked site. */

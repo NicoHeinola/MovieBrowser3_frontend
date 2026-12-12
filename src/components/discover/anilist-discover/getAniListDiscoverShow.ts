@@ -1,5 +1,6 @@
 import type { AniListAnime } from '@/interfaces/api/models/AniListAnime';
 import type { DiscoverShow } from '@/interfaces/discover/DiscoverShow';
+import { TorrentSite } from '@/enums/torrent/TorrentSite';
 
 /**
  * An AniList anime in the discover page's shape.
@@ -14,4 +15,5 @@ export const getAniListDiscoverShow = (anime: AniListAnime): DiscoverShow => ({
   trailerUrl: anime.trailer_url,
   templateUrl: anime.template_url,
   showId: anime.show_id,
+  torrentSite: TorrentSite.NekoBt,
 });
