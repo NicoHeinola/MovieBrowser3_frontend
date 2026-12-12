@@ -5,7 +5,7 @@ import { useI18n } from 'vue-i18n';
 import { AniListSeasonFilter } from './AniListSeasonFilter';
 
 /**
- * Provides the season filter's chips: every season, this season and the next one.
+ * Provides the season filter's chips: this season and the next one. No chip picked means every season.
  * @returns The options.
  */
 export const useAniListSeasonOptions = () => {
@@ -13,7 +13,7 @@ export const useAniListSeasonOptions = () => {
 
   return {
     options: computed<SearchFilterOption[]>(() =>
-      Object.values(AniListSeasonFilter).map((season) => ({
+      [AniListSeasonFilter.ThisSeason, AniListSeasonFilter.NextSeason].map((season) => ({
         value: season,
         text: t(`discover.filters.seasons.${season}`),
       })),

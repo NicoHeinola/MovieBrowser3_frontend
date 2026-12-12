@@ -57,7 +57,10 @@ interface RangeFilterDefinition<TKey extends string> extends BaseFilterDefinitio
   maxLabel: string;
 }
 
-/** One value picked from a group of chips; `emptyValue` is the option that filters nothing. */
+/**
+ * One value picked from a group of chips. Clicking the picked chip again unpicks it, which picks `emptyValue`, the
+ * value that filters nothing. The empty value may have a chip of its own, such as "Everything", or none.
+ */
 interface ChoiceFilterDefinition<TKey extends string> extends BaseFilterDefinition<TKey> {
   type: SearchFilterType.Choice;
   /**
@@ -65,9 +68,9 @@ interface ChoiceFilterDefinition<TKey extends string> extends BaseFilterDefiniti
    * value the backend takes in another shape, such as "this season" as a season and a year.
    */
   api: string | ((value: string) => Record<string, string>);
-  /** The option that filters nothing, such as "All categories", which clearing the filters picks. */
+  /** The value that filters nothing, which clearing the filters and unpicking a chip pick. */
   emptyValue: string;
-  /** Composable that provides the chips, the empty value's among them. */
+  /** Composable that provides the chips. */
   useOptions: () => {
     options: ComputedRef<SearchFilterOption[]>;
   };
