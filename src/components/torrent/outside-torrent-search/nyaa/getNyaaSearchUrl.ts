@@ -1,19 +1,21 @@
 /**
  * Builds the address of a search on a nyaa mirror.
  * @param mirrorUrl - The mirror to search on, such as `https://nyaa.si`.
- * @param params - nyaa's `q`, `c` and `f` params, as the nyaa filters build them; a missing one searches everything.
+ * @param term - The trimmed search term, or an empty string for none.
+ * @param filters - The picked `category` and `trust` values; a missing one searches everything.
  * @param sort - nyaa sort field, with a leading `-` for descending, such as `-size`.
  * @returns The search address.
  */
 export const getNyaaSearchUrl = (
   mirrorUrl: string,
-  params: Record<string, string | string[]> | undefined,
+  term: string,
+  filters: Record<string, string>,
   sort: string,
 ): string => {
   const query = new URLSearchParams({
-    f: String(params?.f ?? '0'),
-    c: String(params?.c ?? '0_0'),
-    q: String(params?.q ?? ''),
+    f: filters.trust ?? '0',
+    c: filters.category ?? '0_0',
+    q: term,
     s: sort.replace(/^-/, ''),
     o: sort.startsWith('-') ? 'desc' : 'asc',
   });

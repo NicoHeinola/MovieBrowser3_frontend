@@ -1,22 +1,26 @@
+import type { OutsideTorrentSite } from '../OutsideTorrentSite';
 import type { EffectScope } from 'vue';
 import type { Router } from 'vue-router';
-
 import { flushPromises } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, effectScope } from 'vue';
 import { createMemoryHistory, createRouter } from 'vue-router';
 
-import { nyaaMirrors } from '../nyaaMirrors';
-import { useNyaaSearch } from '../useNyaaSearch';
+import { nyaaSite } from '../nyaa/nyaaSite';
+import { useOutsideTorrentSearch } from '../useOutsideTorrentSearch';
+import { x1337Site } from '../x1337/x1337Site';
 
 const scopes: EffectScope[] = [];
 
+const nyaaMirrors = nyaaSite.mirrors;
+
 /**
- * Runs the nyaa search on a memory router opened at the given URL.
+ * Runs a site's search on a memory router opened at the given URL.
  * @param url - The URL the router starts at.
+ * @param site - The site to search, nyaa unless given.
  * @returns The search and the router.
  */
-const setupSearch = async (url = '/admin/torrents') => {
+const setupSearch = async (url = '/admin/torrents', site: OutsideTorrentSite = nyaaSite) => {
   const router: Router = createRouter({
     history: createMemoryHistory(),
     routes: [{ path: '/admin/torrents', component: { template: '<div />' } }],
@@ -29,12 +33,12 @@ const setupSearch = async (url = '/admin/torrents') => {
   const scope = effectScope();
   scopes.push(scope);
 
-  const search = app.runWithContext(() => scope.run(() => useNyaaSearch()))!;
+  const search = app.runWithContext(() => scope.run(() => useOutsideTorrentSearch(site)))!;
 
   return { search, router };
 };
 
-describe('useNyaaSearch', () => {
+describe('useOutsideTorrentSearch', () => {
   const open = vi.fn();
 
   beforeEach(() => {
@@ -126,6 +130,26 @@ describe('useNyaaSearch', () => {
       filters: { category: '1_2', trust: '2' },
     });
     expect(search.mirror.value).toEqual(nyaaMirrors[0]);
+  });
+
+  it("keeps each site's settings apart and opens 1337x's own address", async () => {
+    const nyaa = await setupSearch();
+    nyaa.search.settings.value.sort = 'id';
+    await flushPromises();
+
+    const x1337 = await setupSearch('/admin/torrents?q=dune', x1337Site);
+    x1337.search.settings.value.filters = { category: 'Movies' };
+
+    expect(x1337.search.settings.value.sort).toBe('-seeders');
+    expect(x1337.search.activeFilterCount.value).toBe(1);
+
+    x1337.search.openSearch();
+
+    expect(open).toHaveBeenCalledWith(
+      `${x1337Site.mirrors[0].url}/sort-category-search/dune/Movies/seeders/desc/1/`,
+      '_blank',
+      'noopener',
+    );
   });
 
   it("opens a mirror's home page", async () => {

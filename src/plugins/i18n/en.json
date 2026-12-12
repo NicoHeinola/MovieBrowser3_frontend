@@ -607,10 +607,7 @@
       "mostComments": "Most comments"
     },
     "nyaa": {
-      "category": "Category",
       "filter": "Filter",
-      "mirror": "Mirror",
-      "open": "Search on {host}",
       "categories": {
         "animeEnglish": "Anime, English-translated",
         "anime": "Anime, all",
@@ -628,9 +625,14 @@
         "noRemakes": "No remakes",
         "trustedOnly": "Trusted only"
       },
-      "searchPlaceholder": "Search on {host}, press Enter to open it",
-      "explanation": "Results open on nyaa, in a new tab.",
       "content": "Anime, music and more"
+    },
+    "outside": {
+      "category": "Category",
+      "mirror": "Mirror",
+      "open": "Search on {host}",
+      "searchPlaceholder": "Search on {host}, press Enter to open it",
+      "explanation": "Results open on {site}, in a new tab."
     },
     "openSite": "Open {site}",
     "nekobt": {
@@ -659,6 +661,16 @@
         "kind": "Kind",
         "uploader": "Uploader",
         "trustedOnly": "Trusted uploaders only"
+      }
+    },
+    "x1337": {
+      "content": "Movies, TV and more",
+      "categories": {
+        "all": "All categories",
+        "movies": "Movies",
+        "tv": "TV",
+        "anime": "Anime",
+        "documentaries": "Documentaries"
       }
     },
     "help": {

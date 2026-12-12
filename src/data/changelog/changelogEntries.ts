@@ -13,6 +13,10 @@ export const changelogEntries: ChangelogEntry[] = [
     date: null,
     changes: [
       {
+        type: ChangelogChangeType.Added,
+        text: 'The Torrents page can search 1337x for movies and TV. The results open on 1337x, in a new tab.',
+      },
+      {
         type: ChangelogChangeType.Changed,
         text: 'Tables show a loading bar under their headers instead of placeholder rows.',
       },

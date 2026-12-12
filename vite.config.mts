@@ -56,8 +56,8 @@ export default defineConfig(({ mode }) => {
       pool: 'vmThreads',
       // Half the cores beats one worker per core: past that, starting more workers and jsdoms costs more than it saves.
       maxWorkers: '50%',
-      // Tests run with the production nyaa mirrors, so they pass whatever a local .env lists
-      env: loadEnv('production', process.cwd(), 'VITE_NYAA_'),
+      // Tests run with the production mirrors, so they pass whatever a local .env lists
+      env: loadEnv('production', process.cwd(), ['VITE_NYAA_', 'VITE_1337X_']),
       server: {
         deps: {
           inline: ['vuetify'],

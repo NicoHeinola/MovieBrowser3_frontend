@@ -7,7 +7,7 @@ import { PageTabs, useRouteTab } from '@/components/common/page-tabs';
 import { SideMenuLayout } from '@/components/common/side-menu-layout';
 import { DownloadManager } from '@/components/download/download-manager';
 import { NekoBtBadgeHelp, NekoBtBrowser } from '@/components/torrent/nekobt-browser';
-import { NyaaSearch } from '@/components/torrent/nyaa-search';
+import { OutsideTorrentSearch } from '@/components/torrent/outside-torrent-search';
 import { PirateBayBrowser } from '@/components/torrent/piratebay-browser';
 import { TorrentSiteList } from '@/components/torrent/torrent-site-list';
 import { useActiveDownloadCount } from '@/composables/download/useActiveDownloadCount';
@@ -46,7 +46,8 @@ const { target, clearTarget } = useTorrentsTarget();
       -->
       <neko-bt-browser :target="target" v-if="site === TorrentSite.NekoBt" />
       <pirate-bay-browser :target="target" v-else-if="site === TorrentSite.PirateBay" />
-      <nyaa-search v-else />
+      <!-- Keyed by site: each site keeps its own mirror, sort and filters. -->
+      <outside-torrent-search :site="site" :key="site" v-else />
 
       <!-- What the badges in nekoBT's results mean. -->
       <template #aside v-if="site === TorrentSite.NekoBt">

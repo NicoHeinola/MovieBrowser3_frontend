@@ -607,10 +607,7 @@
       "mostComments": "Eniten kommentteja"
     },
     "nyaa": {
-      "category": "Kategoria",
       "filter": "Suodatin",
-      "mirror": "Peilisivusto",
-      "open": "Hae sivustolta {host}",
       "categories": {
         "animeEnglish": "Anime, englanniksi käännetty",
         "anime": "Anime, kaikki",
@@ -628,9 +625,14 @@
         "noRemakes": "Ei uusintajulkaisuja",
         "trustedOnly": "Vain luotetut"
       },
-      "searchPlaceholder": "Hae sivustolta {host}, avaa Enterillä",
-      "explanation": "Tulokset aukeavat nyaassa, uudessa välilehdessä.",
       "content": "Animea, musiikkia ja muuta"
+    },
+    "outside": {
+      "category": "Kategoria",
+      "mirror": "Peilisivusto",
+      "open": "Hae sivustolta {host}",
+      "searchPlaceholder": "Hae sivustolta {host}, avaa Enterillä",
+      "explanation": "Tulokset aukeavat sivustolla {site}, uudessa välilehdessä."
     },
     "openSite": "Avaa {site}",
     "nekobt": {
@@ -659,6 +661,16 @@
         "kind": "Laji",
         "uploader": "Lataaja",
         "trustedOnly": "Vain luotetut lataajat"
+      }
+    },
+    "x1337": {
+      "content": "Elokuvia, TV-sarjoja ja muuta",
+      "categories": {
+        "all": "Kaikki kategoriat",
+        "movies": "Elokuvat",
+        "tv": "TV",
+        "anime": "Anime",
+        "documentaries": "Dokumentit"
       }
     },
     "help": {

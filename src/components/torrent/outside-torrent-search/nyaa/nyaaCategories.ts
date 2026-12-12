@@ -1,7 +1,7 @@
-import type { NyaaOption } from './NyaaOption';
+import type { OutsideTorrentSiteOption } from '../OutsideTorrentSiteOption';
 
 /** The nyaa categories a show can come from, English-translated anime first, as nyaa's `c` codes. */
-export const nyaaCategories: NyaaOption[] = [
+export const nyaaCategories: OutsideTorrentSiteOption[] = [
   { value: '1_2', titleKey: 'torrents.nyaa.categories.animeEnglish', icon: 'mdi-translate' },
   { value: '1_0', titleKey: 'torrents.nyaa.categories.anime', icon: 'mdi-television-classic' },
   { value: '1_3', titleKey: 'torrents.nyaa.categories.animeNonEnglish', icon: 'mdi-earth' },
