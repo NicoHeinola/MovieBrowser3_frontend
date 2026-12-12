@@ -28,6 +28,7 @@ describe('getCinemetaDiscoverShow', () => {
       name: 'The Hunting Wives',
       posterUrl: 'https://images.metahub.space/poster/small/tt31038430/img',
       trailerUrl: 'https://www.youtube.com/watch?v=uZvZfqiAhdQ',
+      templateUrl: 'https://www.imdb.com/title/tt31038430/',
       showId: null,
     });
   });

@@ -9,6 +9,8 @@ export interface DiscoverShow {
   posterUrl: string | null;
   /** A YouTube link. */
   trailerUrl: string | null;
+  /** The source's page of this one, which a new show is filled in from. */
+  templateUrl: string;
   /** The library's show of this one, or null when it isn't in the library. */
   showId: number | null;
 }

@@ -1,9 +1,9 @@
 <script setup lang="ts" generic="T extends TorrentTableRow, TFilters extends Record<keyof TFilters, SearchFilterValue>">
 import type { TorrentTableRow } from './TorrentTableRow';
-import type { Show } from '@/interfaces/api/models/Show';
 import type { SearchFilterDefinition } from '@/interfaces/common/search/SearchFilterDefinition';
 import type { SearchFilterValue } from '@/interfaces/common/search/SearchFilterValue';
 import type { TorrentCountColumn } from '@/interfaces/torrent/TorrentCountColumn';
+import type { TorrentTarget } from '@/interfaces/torrent/TorrentTarget';
 import type { Ref } from 'vue';
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -22,8 +22,8 @@ const props = defineProps<{
   /** The name of the site whose show pages fill a new show in, such as nekoBT. */
   mediaSite: string;
   searchPlaceholder: string;
-  /** The show torrents go into straight away, without the show picker; null to pick one each time. */
-  targetShow: Show | null;
+  /** Where torrents go straight away, without the show picker; null to pick a show each time. */
+  target: TorrentTarget | null;
   torrents: T[];
   countColumns: TorrentCountColumn<T>[];
   filterDefinitions: SearchFilterDefinition<keyof TFilters & string>[];
@@ -57,7 +57,7 @@ const isFilterDrawerVisible = ref<boolean>(false);
 /** The checked torrents, which the Actions menu acts on. */
 const selected = ref<T[]>([]) as Ref<T[]>;
 
-const { isCreating, downloadHint, pickShow, addToTargetShow, download } = useTorrentDownload(() => props.targetShow);
+const { isCreating, downloadHint, pickShow, addToTarget, download } = useTorrentDownload(() => props.target);
 const { t } = useI18n();
 </script>
 
@@ -88,11 +88,11 @@ const { t } = useI18n();
         <v-list-item
           :title="downloadHint"
           prepend-icon="mdi-download-box-outline"
-          @click="void addToTargetShow(selected)"
-          v-if="props.targetShow"
+          @click="void addToTarget(selected)"
+          v-if="props.target"
         />
         <v-list-item
-          :title="props.targetShow ? t('torrents.addToOtherShow') : t('download.addToShow')"
+          :title="props.target ? t('torrents.addToOtherShow') : t('download.addToShow')"
           prepend-icon="mdi-movie-search-outline"
           @click="void pickShow(selected)"
         />

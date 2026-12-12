@@ -441,13 +441,21 @@
       }
     },
     "facts": {
-      "episodes": "Episodes: {count}",
-      "seasons": "Seasons: {count}",
-      "minutesPerEpisode": "{minutes} min per episode",
-      "score": "Score {score}/100",
-      "imdbRating": "IMDb {rating}"
-    },
-    "credits": {
+      "format": "Format",
+      "status": "Status",
+      "season": "Season",
+      "year": "Year",
+      "episodes": "Episodes",
+      "episodeLength": "Episode length",
+      "minutes": "{minutes} min",
+      "score": "Score",
+      "studios": "Studios",
+      "released": "Released",
+      "seasons": "Seasons",
+      "runtime": "Runtime",
+      "imdbRating": "IMDb rating",
+      "country": "Country",
+      "awards": "Awards",
       "cast": "Cast",
       "directors": "Directors",
       "writers": "Writers"
@@ -456,7 +464,15 @@
       "related": "Related anime",
       "recommended": "Recommended",
       "moreLikeThis": "Popular in the same genre"
-    }
+    },
+    "actions": {
+      "findTorrents": "Find torrents",
+      "addWithoutTorrents": "Add without torrents",
+      "openShow": "Open show"
+    },
+    "details": "Details",
+    "links": "Open on another site",
+    "openOn": "Open on {site}"
   },
   "sort": {
     "newest": "Newest",
@@ -719,9 +735,12 @@
     "addToOtherShow": "Download into another show",
     "target": {
       "title": "Adding torrents to {show}",
-      "hint": "Download buttons add straight to this show. Afterwards this tab closes, and the show editor has the torrents.",
-      "clear": "Stop adding to this show"
-    }
+      "hint": "Download buttons add straight to this show, and open its editor with the torrents.",
+      "clear": "Stop adding to this show",
+      "newShowTitle": "Adding torrents to a new show of {show}",
+      "newShowHint": "Download buttons start a new show from this title, and open its editor with the torrents."
+    },
+    "addToNewShow": "Add to a new show of {show}"
   },
   "mal": {
     "searchTitle": "Search MyAnimeList",

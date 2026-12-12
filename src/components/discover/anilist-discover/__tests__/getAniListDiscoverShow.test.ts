@@ -27,6 +27,7 @@ describe('getAniListDiscoverShow', () => {
       name: 'Cyberpunk: Edgerunners 2',
       posterUrl: 'https://s4.anilist.co/cover.png',
       trailerUrl: 'https://www.youtube.com/watch?v=AtJMSUpG9GQ',
+      templateUrl: 'https://anilist.co/anime/195539',
       showId: 12,
     });
   });

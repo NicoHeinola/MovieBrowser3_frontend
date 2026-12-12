@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Show } from '@/interfaces/api/models/Show';
+import type { TorrentTarget } from '@/interfaces/torrent/TorrentTarget';
 import { useI18n } from 'vue-i18n';
 
 import { FloatingPagination } from '@/components/common/floating-pagination';
@@ -13,8 +13,8 @@ import { NEKOBT_URL } from './nekoBtUrl';
 import { useNekoBtTorrentSearch } from './useNekoBtTorrentSearch';
 
 const props = defineProps<{
-  /** The show torrents go into straight away, without the show picker; null to pick one each time. */
-  targetShow: Show | null;
+  /** Where torrents go straight away, without the show picker; null to pick a show each time. */
+  target: TorrentTarget | null;
 }>();
 
 const { searchInput, filters, activeFilterCount, clearFilters, sort, page, query, torrents, totalPages, isLoading } =
@@ -36,7 +36,7 @@ const { t } = useI18n();
     :result-count="null"
     :search-placeholder="t('torrents.nekobt.searchPlaceholder')"
     :site-url="NEKOBT_URL"
-    :target-show="props.targetShow"
+    :target="props.target"
     :torrents="torrents"
     media-site="nekoBT"
     site-name="nekoBT"

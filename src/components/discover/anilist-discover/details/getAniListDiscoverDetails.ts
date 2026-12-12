@@ -35,7 +35,6 @@ export const getAniListDiscoverDetails = (anime: AniListAnimeDetails): DiscoverD
     bannerUrl: anime.banner_url ?? anime.cover_url,
     genres: anime.genres,
     facts: getAniListDiscoverFacts(anime),
-    credits: [],
     links,
     relatedGroups: relatedGroups.filter((group) => group.shows.length > 0),
   };

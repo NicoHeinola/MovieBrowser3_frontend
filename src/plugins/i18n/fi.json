@@ -441,13 +441,21 @@
       }
     },
     "facts": {
-      "episodes": "Jaksoja: {count}",
-      "seasons": "Kausia: {count}",
-      "minutesPerEpisode": "{minutes} min / jakso",
-      "score": "Pisteet {score}/100",
-      "imdbRating": "IMDb {rating}"
-    },
-    "credits": {
+      "format": "Muoto",
+      "status": "Tila",
+      "season": "Kausi",
+      "year": "Vuosi",
+      "episodes": "Jaksot",
+      "episodeLength": "Jakson pituus",
+      "minutes": "{minutes} min",
+      "score": "Pisteet",
+      "studios": "Studiot",
+      "released": "Julkaistu",
+      "seasons": "Tuotantokaudet",
+      "runtime": "Kesto",
+      "imdbRating": "IMDb-arvio",
+      "country": "Maa",
+      "awards": "Palkinnot",
       "cast": "Näyttelijät",
       "directors": "Ohjaajat",
       "writers": "Käsikirjoittajat"
@@ -456,7 +464,15 @@
       "related": "Liittyvät animet",
       "recommended": "Suositellut",
       "moreLikeThis": "Suosittua samassa lajityypissä"
-    }
+    },
+    "actions": {
+      "findTorrents": "Etsi torrentteja",
+      "addWithoutTorrents": "Lisää ilman torrentteja",
+      "openShow": "Avaa sarja"
+    },
+    "details": "Tiedot",
+    "links": "Avaa toisella sivustolla",
+    "openOn": "Avaa sivustolla {site}"
   },
   "sort": {
     "newest": "Uusin",
@@ -719,9 +735,12 @@
     "addToOtherShow": "Lataa toiseen sarjaan",
     "target": {
       "title": "Lisätään torrentteja sarjaan {show}",
-      "hint": "Latauspainikkeet lisäävät suoraan tähän sarjaan. Sen jälkeen tämä välilehti sulkeutuu, ja torrentit ovat sarjan muokkauksessa.",
-      "clear": "Lopeta tähän sarjaan lisääminen"
-    }
+      "hint": "Latauspainikkeet lisäävät suoraan tähän sarjaan ja avaavat sen muokkaimen torrenttien kanssa.",
+      "clear": "Lopeta tähän sarjaan lisääminen",
+      "newShowTitle": "Lisätään torrentteja uuteen sarjaan {show}",
+      "newShowHint": "Latauspainikkeet aloittavat uuden sarjan tästä nimikkeestä ja avaavat sen muokkaimen torrenttien kanssa."
+    },
+    "addToNewShow": "Lisää uuteen sarjaan {show}"
   },
   "mal": {
     "searchTitle": "Hae MyAnimeLististä",

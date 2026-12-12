@@ -118,7 +118,7 @@ watch(
 
     <div class="position-absolute w-100 h-100 top-0 left-0">
       <section-container class="d-flex flex-column justify-end h-100">
-        <div class="d-flex ga-2">
+        <div class="d-flex flex-wrap ga-2">
           <slot name="badges" />
         </div>
 

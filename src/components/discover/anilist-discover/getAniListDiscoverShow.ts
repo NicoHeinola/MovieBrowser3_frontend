@@ -12,5 +12,6 @@ export const getAniListDiscoverShow = (anime: AniListAnime): DiscoverShow => ({
   name: anime.title,
   posterUrl: anime.cover_url,
   trailerUrl: anime.trailer_url,
+  templateUrl: anime.template_url,
   showId: anime.show_id,
 });

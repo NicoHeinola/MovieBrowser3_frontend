@@ -1,15 +1,16 @@
 import type { DiscoverShow } from './DiscoverShow';
 
-/** One fact about a title, shown as a chip: either the source's own text or a translated text. */
-export type DiscoverFact =
-  { icon: string; text: string } | { icon: string; textKey: string; params?: Record<string, string | number> };
-
-/** A line of names, such as the cast. */
-export interface DiscoverCredit {
-  /** The i18n key of the line's label. */
+/** What one fact shows besides its value. */
+interface DiscoverFactLabel {
+  /** The i18n key of the label above the value, such as "Episodes". */
   labelKey: string;
-  names: string[];
+  /** Whether the fact takes a full row, for long values such as the cast. */
+  isWide?: boolean;
 }
+
+/** One fact about a title, shown as a label over a value: the source's own text or a translated text. */
+export type DiscoverFact = DiscoverFactLabel &
+  ({ text: string } | { textKey: string; params?: Record<string, string | number> });
 
 /** A link to the title's page on another site. */
 export interface DiscoverLink {
@@ -40,7 +41,6 @@ export interface DiscoverDetails {
   bannerUrl: string | null;
   genres: string[];
   facts: DiscoverFact[];
-  credits: DiscoverCredit[];
   links: DiscoverLink[];
   relatedGroups: DiscoverRelatedGroup[];
 }

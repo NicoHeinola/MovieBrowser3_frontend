@@ -10,36 +10,36 @@ export const getAniListDiscoverFacts = (anime: AniListAnimeDetails): DiscoverFac
   const facts: DiscoverFact[] = [];
 
   if (anime.format) {
-    facts.push({ icon: 'mdi-television-classic', textKey: `discover.anilist.formats.${anime.format}` });
+    facts.push({ labelKey: 'discover.facts.format', textKey: `discover.anilist.formats.${anime.format}` });
   }
 
   if (anime.status) {
-    facts.push({ icon: 'mdi-broadcast', textKey: `discover.anilist.statuses.${anime.status}` });
+    facts.push({ labelKey: 'discover.facts.status', textKey: `discover.anilist.statuses.${anime.status}` });
   }
 
   // The season is one of its year, so it shows only with one
   if (anime.season && anime.season_year) {
-    const season = { year: anime.season_year };
-    facts.push({ icon: 'mdi-calendar', textKey: `discover.anilist.seasons.${anime.season}`, params: season });
+    const seasonKey = `discover.anilist.seasons.${anime.season}`;
+    facts.push({ labelKey: 'discover.facts.season', textKey: seasonKey, params: { year: anime.season_year } });
   } else if (anime.season_year) {
-    facts.push({ icon: 'mdi-calendar', text: String(anime.season_year) });
+    facts.push({ labelKey: 'discover.facts.year', text: String(anime.season_year) });
   }
 
   if (anime.episodes) {
-    facts.push({ icon: 'mdi-filmstrip', textKey: 'discover.facts.episodes', params: { count: anime.episodes } });
+    facts.push({ labelKey: 'discover.facts.episodes', text: String(anime.episodes) });
   }
 
   if (anime.duration) {
     const duration = { minutes: anime.duration };
-    facts.push({ icon: 'mdi-clock-outline', textKey: 'discover.facts.minutesPerEpisode', params: duration });
+    facts.push({ labelKey: 'discover.facts.episodeLength', textKey: 'discover.facts.minutes', params: duration });
   }
 
   if (anime.average_score !== null) {
-    facts.push({ icon: 'mdi-star', textKey: 'discover.facts.score', params: { score: anime.average_score } });
+    facts.push({ labelKey: 'discover.facts.score', text: `${anime.average_score}/100` });
   }
 
   if (anime.studios.length > 0) {
-    facts.push({ icon: 'mdi-domain', text: anime.studios.join(', ') });
+    facts.push({ labelKey: 'discover.facts.studios', text: anime.studios.join(', ') });
   }
 
   return facts;

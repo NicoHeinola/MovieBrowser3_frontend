@@ -5,13 +5,13 @@ import { ANILIST_ANIME_DETAILS } from './aniListAnimeDetailsFixture';
 describe('getAniListDiscoverFacts', () => {
   it('lists every fact AniList knows, in drawer order', () => {
     expect(getAniListDiscoverFacts(ANILIST_ANIME_DETAILS)).toEqual([
-      { icon: 'mdi-television-classic', textKey: 'discover.anilist.formats.tv' },
-      { icon: 'mdi-broadcast', textKey: 'discover.anilist.statuses.finished' },
-      { icon: 'mdi-calendar', textKey: 'discover.anilist.seasons.spring', params: { year: 2013 } },
-      { icon: 'mdi-filmstrip', textKey: 'discover.facts.episodes', params: { count: 25 } },
-      { icon: 'mdi-clock-outline', textKey: 'discover.facts.minutesPerEpisode', params: { minutes: 24 } },
-      { icon: 'mdi-star', textKey: 'discover.facts.score', params: { score: 85 } },
-      { icon: 'mdi-domain', text: 'WIT STUDIO' },
+      { labelKey: 'discover.facts.format', textKey: 'discover.anilist.formats.tv' },
+      { labelKey: 'discover.facts.status', textKey: 'discover.anilist.statuses.finished' },
+      { labelKey: 'discover.facts.season', textKey: 'discover.anilist.seasons.spring', params: { year: 2013 } },
+      { labelKey: 'discover.facts.episodes', text: '25' },
+      { labelKey: 'discover.facts.episodeLength', textKey: 'discover.facts.minutes', params: { minutes: 24 } },
+      { labelKey: 'discover.facts.score', text: '85/100' },
+      { labelKey: 'discover.facts.studios', text: 'WIT STUDIO' },
     ]);
   });
 
@@ -27,6 +27,6 @@ describe('getAniListDiscoverFacts', () => {
       studios: [],
     };
 
-    expect(getAniListDiscoverFacts(anime)).toEqual([{ icon: 'mdi-calendar', text: '2013' }]);
+    expect(getAniListDiscoverFacts(anime)).toEqual([{ labelKey: 'discover.facts.year', text: '2013' }]);
   });
 });

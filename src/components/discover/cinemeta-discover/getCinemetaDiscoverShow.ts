@@ -12,5 +12,6 @@ export const getCinemetaDiscoverShow = (meta: CinemetaMeta): DiscoverShow => ({
   name: meta.name,
   posterUrl: meta.poster_url,
   trailerUrl: meta.trailer_url,
+  templateUrl: meta.template_url,
   showId: meta.show_id,
 });

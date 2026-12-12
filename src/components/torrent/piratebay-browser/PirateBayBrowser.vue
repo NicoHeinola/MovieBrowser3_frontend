@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Show } from '@/interfaces/api/models/Show';
+import type { TorrentTarget } from '@/interfaces/torrent/TorrentTarget';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
@@ -14,8 +14,8 @@ import { PIRATEBAY_URL } from './pirateBayUrl';
 import { usePirateBayTorrentSearch } from './usePirateBayTorrentSearch';
 
 const props = defineProps<{
-  /** The show torrents go into straight away, without the show picker; null to pick one each time. */
-  targetShow: Show | null;
+  /** Where torrents go straight away, without the show picker; null to pick a show each time. */
+  target: TorrentTarget | null;
 }>();
 
 const { searchInput, filters, activeFilterCount, clearFilters, sort, query, torrents, isLoading } =
@@ -44,7 +44,7 @@ const resultCountText = computed<string>(() => {
     :result-count="torrents.length"
     :search-placeholder="t('torrents.piratebay.searchPlaceholder')"
     :site-url="PIRATEBAY_URL"
-    :target-show="props.targetShow"
+    :target="props.target"
     :torrents="torrents"
     media-site="IMDb"
     site-name="The Pirate Bay"
