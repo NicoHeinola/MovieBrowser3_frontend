@@ -27,6 +27,14 @@ describe('appVersionService', () => {
     vi.mocked(apiClient.get).mockResolvedValue(createResponse(appVersion));
 
     await expect(appVersionService.get()).resolves.toEqual(appVersion);
-    expect(apiClient.get).toHaveBeenCalledWith('app-version');
+    expect(apiClient.get).toHaveBeenCalledWith('app-version', { params: {} });
+  });
+
+  it('asks for a fresh check', async () => {
+    vi.mocked(apiClient.get).mockResolvedValue({ data: {} });
+
+    await appVersionService.get(true);
+
+    expect(apiClient.get).toHaveBeenCalledWith('app-version', { params: { refresh: 1 } });
   });
 });

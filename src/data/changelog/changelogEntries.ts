@@ -14,6 +14,10 @@ export const changelogEntries: ChangelogEntry[] = [
     changes: [
       {
         type: ChangelogChangeType.Added,
+        text: 'Admins can check for updates from the changelog page.',
+      },
+      {
+        type: ChangelogChangeType.Added,
         text: 'The Torrents page can search 1337x for movies and TV. The results open on 1337x, in a new tab.',
       },
       {

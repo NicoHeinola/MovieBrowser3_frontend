@@ -1126,6 +1126,9 @@
     "updateAvailable": "MovieBrowser3:n päivitys on valmis asennettavaksi.",
     "runCommand": "Suorita tämä koneella, jolla MovieBrowser3 toimii:",
     "backendRelease": "Taustapalvelun julkaisutiedot",
-    "frontendRelease": "Käyttöliittymän julkaisutiedot"
+    "frontendRelease": "Käyttöliittymän julkaisutiedot",
+    "check": "Tarkista päivitykset",
+    "upToDate": "MovieBrowser3 on ajan tasalla.",
+    "checkFailed": "Päivityksiä ei voitu tarkistaa. Yritä myöhemmin uudelleen."
   }
 }

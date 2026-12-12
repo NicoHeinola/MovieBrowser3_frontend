@@ -1126,6 +1126,9 @@
     "updateAvailable": "A MovieBrowser3 update is ready to install.",
     "runCommand": "Run this on the machine that hosts MovieBrowser3:",
     "backendRelease": "Backend release notes",
-    "frontendRelease": "Frontend release notes"
+    "frontendRelease": "Frontend release notes",
+    "check": "Check for updates",
+    "upToDate": "MovieBrowser3 is up to date.",
+    "checkFailed": "Could not check for updates. Try again later."
   }
 }
