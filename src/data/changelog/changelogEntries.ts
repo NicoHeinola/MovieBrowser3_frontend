@@ -13,28 +13,8 @@ export const changelogEntries: ChangelogEntry[] = [
     date: null,
     changes: [
       {
-        type: ChangelogChangeType.Removed,
-        text: 'The "+ MAL" button on the Shows page is gone. Add new titles from the Discover page.',
-      },
-      {
         type: ChangelogChangeType.Added,
-        text: 'Admins can check for updates from the changelog page.',
-      },
-      {
-        type: ChangelogChangeType.Added,
-        text: 'The Torrents page can search 1337x for movies and TV. The results open on 1337x, in a new tab.',
-      },
-      {
-        type: ChangelogChangeType.Changed,
-        text: 'Tables show a loading bar under their headers instead of placeholder rows.',
-      },
-      {
-        type: ChangelogChangeType.Added,
-        text: 'Anime can be searched on AniList to add a link to a season or movie.',
-      },
-      {
-        type: ChangelogChangeType.Added,
-        text: 'A Discover page for admins advertises anime, series and movies to add to the library.',
+        text: 'A Discover page for admins suggests anime, series and movies to add to the library.',
         details: [
           'Anime come from AniList: trending, this season, next season, popular and top rated.',
           'Series and movies come from IMDb: popular now, new this year and top rated.',
@@ -42,7 +22,7 @@ export const changelogEntries: ChangelogEntry[] = [
           'Search, genre filters and "See all" on a list open a grid with pages.',
           'Anime also filter by season and start year.',
           'Clicking a title opens its details: trailer, facts, cast, links to its pages and related titles.',
-          '"Find torrents" searches nekoBT for anime, else The Pirate Bay, and downloads into a new show of the title.',
+          '"Find torrents" searches nekoBT for anime and The Pirate Bay for the rest, and downloads into a new show.',
           'A title already in the library downloads into its show, and "Edit show" opens its editor.',
           '"Add to new show" opens a new show filled in from the title.',
           '"Add to existing show" downloads a new season into a show you have, and remembers its title.',
@@ -50,25 +30,42 @@ export const changelogEntries: ChangelogEntry[] = [
       },
       {
         type: ChangelogChangeType.Added,
-        text: 'The Torrents page can search The Pirate Bay for movies and TV.',
+        text: 'The Torrents page can search for movies and TV too.',
         details: [
-          'Results list in the app, like nekoBT, and download into a show the same way.',
-          'Filters pick movies, TV or other video, and can hide uploads of untrusted uploaders.',
+          'The Pirate Bay results list in the app, like nekoBT, and download into a show the same way.',
+          'The Pirate Bay filters pick movies, TV or other video, and can hide untrusted uploaders.',
           'Without a search term, it lists the most seeded videos.',
           'A result that names its IMDb page can start a new show, filled in from that page.',
+          '1337x is there too. Its searches open on the 1337x site, in a new tab.',
         ],
-      },
-      {
-        type: ChangelogChangeType.Added,
-        text: 'A new show can be filled in from an IMDb title page, such as https://www.imdb.com/title/tt0903747/.',
       },
       {
         type: ChangelogChangeType.Added,
         text: 'The show editor has a "Find torrents" button, which opens the Torrents page for that show.',
         details: [
-          'The Torrents page opens in a new tab, so unsaved changes in the editor stay.',
+          'The page opens in a new tab, so unsaved changes in the editor stay.',
           "It searches for the show's title, and a banner names the show the torrents go into.",
-          'Download buttons add to that show without asking which one. The tab then closes, and the editor has them.',
+          'Download buttons add to that show without asking. The tab then closes, and the editor has the torrents.',
+        ],
+      },
+      {
+        type: ChangelogChangeType.Added,
+        text: 'Several torrents can be checked in the nekoBT and The Pirate Bay results, to download them at once.',
+        details: [
+          'The Actions menu downloads the checked torrents into a show.',
+          'Torrents stay checked across pages and searches.',
+        ],
+      },
+      {
+        type: ChangelogChangeType.Added,
+        text: 'Downloads are easier to follow and repair.',
+        details: [
+          'The show editor shows how far its torrents have downloaded, with their speed and time left.',
+          'Importing downloads show how many of their files are in place.',
+          'The Torrents link shows a dot while downloads are moving, and its Downloads tab shows how many.',
+          'A button in the Downloads tab checks which files are really there, and starts what is missing.',
+          'Adding a torrent that was added before does the same, instead of only opening it.',
+          'A download can be cancelled while its files are imported.',
         ],
       },
       {
@@ -78,84 +75,58 @@ export const changelogEntries: ChangelogEntry[] = [
       },
       {
         type: ChangelogChangeType.Added,
-        text: 'nekoBT torrents can be checked, to act on several at once.',
+        text: 'AniList and IMDb work as sources for shows.',
         details: [
-          'The Actions menu downloads the checked torrents into a show.',
-          'Torrents stay checked across pages and searches.',
+          'A new show can be filled in from an AniList anime page or an IMDb title page.',
+          'Anime can be searched on AniList to add a link to a season or movie.',
         ],
       },
       {
         type: ChangelogChangeType.Added,
         text: 'Seasons and movies can have several links, each with a tag such as "Trailer".',
         details: [
-          'The show editor has an "Add link" button on each season or movie.',
-          'Each link has a tag. A new link guesses it from its site, such as "MyAnimeList" for a myanimelist.net page.',
-          'Links share their tags, like websites do: pick one, or type a new one.',
-          'The Shows page has an "Entry link tags" tab to add, rename and delete them, like the Websites page.',
-          'The Shows page filters can include or leave out shows by their link tags, such as shows without a MAL link.',
-          'A click on the use count of a tag in the "Entry link tags" tab lists the shows with that tag.',
+          'The show editor has an "Add link" button on each season or movie, for up to 20 links.',
+          'A new link guesses its tag from its site, such as "MyAnimeList" for a myanimelist.net page.',
+          'You can also pick another tag, or type a new one.',
           'The show drawer has a button for each link of the selected season or movie.',
-          'A season or movie can have up to 20 links.',
+          'The Shows page has an "Entry link tags" tab to add, rename and delete the tags.',
+          'A click on the use count of a tag there lists the shows with that tag.',
+          'The Shows page filters can include or leave out shows by link tag, such as shows without a MAL link.',
         ],
       },
       {
         type: ChangelogChangeType.Added,
-        text: 'Downloads can be checked again at any time.',
+        text: 'Categories work like the other tags now, and every tag can have an icon.',
         details: [
-          'A button in the Downloads tab checks which files are really there, and starts what is missing.',
-          'Adding a torrent that was added before does the same, instead of only opening it.',
+          'A new tag typed in a tag field opens a small dialog for its name and icon.',
+          "The tags tabs show each tag's icon. A click on it changes the tag's name and icon.",
+          "Website cards and the show drawer's link buttons show the icons.",
+          'The show editor and the Home section dialog can make a new category.',
+          'The Categories tab has search, use counts and renaming. A click on a use count lists its shows.',
+          'The category filter shows how many shows have each category.',
         ],
       },
       {
         type: ChangelogChangeType.Added,
-        text: 'Importing downloads show how many of their files are in place.',
+        text: 'The admin area is quicker to get around.',
+        details: [
+          "Hovering a link in the top bar lists its page's tabs, to open one straight away.",
+          'The admin area has the search field too, with Ctrl+K. A show opens in its editor.',
+          'Enter lists the matching shows on the Shows page.',
+          'The search also finds admin pages and tabs by name: "backups" opens the Backups tab of Settings.',
+        ],
       },
       {
         type: ChangelogChangeType.Added,
-        text: 'The show editor shows how far its torrents have downloaded, with their speed and time left.',
+        text: 'Admins can check for updates from the changelog page.',
       },
       {
         type: ChangelogChangeType.Added,
         text: 'The show editor shows when a title, name or web address is too long, before you save.',
       },
       {
-        type: ChangelogChangeType.Added,
-        text: 'Tags can have an icon: categories, website tags and link tags.',
-        details: [
-          'A new tag typed in a tag field opens a small dialog for its name and icon.',
-          "The tags tabs show each tag's icon. A click on it changes the tag's name and icon.",
-          "Website cards and the show drawer's link buttons show the icons.",
-        ],
-      },
-      {
-        type: ChangelogChangeType.Added,
-        text: 'Categories work like the other tags.',
-        details: [
-          'The show editor and the Home section dialog can make a new category.',
-          'The Categories tab of the Shows page lists them like other tags, with search, use counts and renaming.',
-          'A click on the use count of a category lists its shows.',
-          'The category filter shows how many shows have each category.',
-        ],
-      },
-      {
-        type: ChangelogChangeType.Added,
-        text: "Hovering a link in the admin area lists its page's tabs, to open one straight away.",
-      },
-      {
-        type: ChangelogChangeType.Added,
-        text: 'The admin area has the search field too, with Ctrl+K.',
-        details: [
-          'A show opens in its editor, and Enter lists the matching shows on the Shows page.',
-          'It also finds the admin pages and their tabs by name: "backups" opens the Backups tab of Settings.',
-        ],
-      },
-      {
-        type: ChangelogChangeType.Added,
-        text: 'The Torrents link shows a dot while downloads are moving, and its Downloads tab shows how many.',
-      },
-      {
         type: ChangelogChangeType.Changed,
-        text: 'The admin area has 6 links instead of 8, and each page holds one subject.',
+        text: 'The admin area has 7 links instead of 8, and each page holds one subject.',
         details: [
           'Categories are a tab of the Shows page.',
           'The new Home page holds the default banner media and the Home sections.',
@@ -167,21 +138,12 @@ export const changelogEntries: ChangelogEntry[] = [
       },
       {
         type: ChangelogChangeType.Changed,
-        text: "The dashboard's note about having no favorite websites has no Websites button of its own.",
-      },
-      {
-        type: ChangelogChangeType.Changed,
         text: 'The nekoBT results give the torrent names more room.',
         details: [
           'Seeders, leechers and downloads have icons as column titles, with the name in a hint.',
-          'Each row shows "Download into a show" and "Create a show from this", the rest is under "More options".',
+          'Each row shows "Download into a show" and "Create a show from this". The rest is under "More options".',
           'What the badges mean is a list beside the results, instead of a section above them.',
         ],
-      },
-      {
-        type: ChangelogChangeType.Changed,
-        text: 'Search links name categories by a number now.',
-        details: ['A bookmarked search from before no longer filters by its categories.'],
       },
       {
         type: ChangelogChangeType.Changed,
@@ -189,28 +151,30 @@ export const changelogEntries: ChangelogEntry[] = [
       },
       {
         type: ChangelogChangeType.Changed,
-        text: 'Moving the video base folder to another drive is much faster.',
-      },
-      {
-        type: ChangelogChangeType.Changed,
         text: 'The folder that holds all videos is now called the video base folder.',
+        details: ['Moving it to another drive is much faster.'],
       },
       {
         type: ChangelogChangeType.Changed,
-        text: 'A download can be cancelled while its files are imported.',
+        text: 'A bookmarked search from before no longer filters by its categories.',
       },
       {
         type: ChangelogChangeType.Changed,
-        text: 'The video file check also reads missing episode lengths, so there is no scan of its own for them.',
+        text: 'The video file check now reads missing episode lengths too, so the separate length scan is gone.',
         details: [
+          'The video file scan is now called a check everywhere.',
           'Lengths are kept while a drive is away, instead of being forgotten.',
           'The show editor checks the video files of one show and says what it found.',
-          'It is called a check everywhere now, instead of a scan.',
+          'There is no button to read all lengths again. A replaced file is still read again on its own.',
         ],
       },
       {
         type: ChangelogChangeType.Changed,
         text: 'The website, user and show template dialogs explain fields with a help icon, like the settings page.',
+      },
+      {
+        type: ChangelogChangeType.Changed,
+        text: 'Tables show a loading bar under their headers instead of placeholder rows.',
       },
       {
         type: ChangelogChangeType.Changed,
@@ -222,7 +186,12 @@ export const changelogEntries: ChangelogEntry[] = [
       },
       {
         type: ChangelogChangeType.Fixed,
-        text: 'Importing many downloads no longer holds up watch progress, new downloads and checks.',
+        text: 'Importing downloads is more reliable.',
+        details: [
+          'Many imports no longer hold up watch progress, new downloads and checks.',
+          'An import cut off by a restart starts over, instead of failing every time after.',
+          'One file that fails to import no longer holds back the other files of its torrent.',
+        ],
       },
       {
         type: ChangelogChangeType.Fixed,
@@ -230,11 +199,7 @@ export const changelogEntries: ChangelogEntry[] = [
       },
       {
         type: ChangelogChangeType.Fixed,
-        text: 'An import cut off by a restart starts over, instead of failing every time after.',
-      },
-      {
-        type: ChangelogChangeType.Fixed,
-        text: 'One file that fails to import no longer holds back the other files of its torrent.',
+        text: 'The same error message no longer shows several times at once.',
       },
       {
         type: ChangelogChangeType.Fixed,
@@ -242,20 +207,16 @@ export const changelogEntries: ChangelogEntry[] = [
       },
       {
         type: ChangelogChangeType.Removed,
-        text: 'The import of shows from MovieBrowser2.',
+        text: 'The "+ MAL" button on the Shows page. Add new titles from the Discover page.',
       },
       {
         type: ChangelogChangeType.Removed,
         text: 'The "Value" field of categories.',
-        details: ['A show from a MAL or nekoBT page gets the categories that have the names of its genres.'],
+        details: ['A show from a MAL or nekoBT page now gets the categories named like its genres.'],
       },
       {
         type: ChangelogChangeType.Removed,
-        text: 'Reading every episode length again. A replaced file is still read again on its own.',
-      },
-      {
-        type: ChangelogChangeType.Fixed,
-        text: 'The same error message no longer shows several times at once.',
+        text: 'The command that imported shows from MovieBrowser2.',
       },
     ],
   },
