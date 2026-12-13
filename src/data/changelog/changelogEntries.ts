@@ -10,7 +10,7 @@ import { ChangelogChangeType } from '@/enums/changelog/ChangelogChangeType';
 export const changelogEntries: ChangelogEntry[] = [
   {
     version: '3.0.0',
-    date: null,
+    date: '2026-12-13',
     changes: [
       {
         type: ChangelogChangeType.Added,
