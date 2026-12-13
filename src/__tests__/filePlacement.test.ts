@@ -58,7 +58,6 @@ const COMMON_FOLDER = 'common';
  * them that only one owner uses moves to that owner: a component folder or a page.
  */
 const DOMAIN_FOLDERS = new Set<string>([
-  'anime',
   'app',
   'auth',
   'backup',

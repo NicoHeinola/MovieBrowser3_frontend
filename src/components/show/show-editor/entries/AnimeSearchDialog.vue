@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { AnimeSearchDialogProps } from './animeSearchDialogProps';
-import type { AnimeSearchResult } from '@/interfaces/anime/AnimeSearchResult';
+import type { AnimeSearchResult } from './AnimeSearchResult';
 
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';

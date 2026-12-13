@@ -765,8 +765,7 @@
     "noMatch": "No anime on AniList matches.",
     "open": "Open on AniList",
     "episodes": "Episodes: {count}",
-    "score": "Score {score}%",
-    "addShow": "Add a show from AniList"
+    "score": "Score {score}%"
   },
   "animeSearch": {
     "searchLabel": "Anime name"
@@ -776,8 +775,7 @@
     "searchTitle": "Search MyAnimeList",
     "noMatch": "No anime on MyAnimeList matches.",
     "open": "Open on MyAnimeList",
-    "score": "Score {score}",
-    "addShow": "Add a show from MyAnimeList"
+    "score": "Score {score}"
   },
   "show": {
     "category": "Category",

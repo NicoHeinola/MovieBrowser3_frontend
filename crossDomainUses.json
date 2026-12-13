@@ -3,9 +3,7 @@
   "home-banner/home-banner": ["show/show-grid"],
   "setup/setup-wizard": ["download/download-client-form"],
   "show/selected-show-drawer": ["video/media-hero"],
-  "show/show-browser": ["anime/anime-search-dialog"],
   "show/show-editor": [
-    "anime/anime-search-dialog",
     "download/download-card",
     "download/download-progress",
     "download/download-status-chip",

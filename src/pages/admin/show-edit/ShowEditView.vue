@@ -299,7 +299,7 @@ useEventListener(window, 'beforeunload', (event: BeforeUnloadEvent) => {
   }
 });
 
-// A new show opened from a link elsewhere (a torrent's "Create a show", "+ MAL" on the shows page) starts from that
+// A new show opened from a link elsewhere (a torrent's "Create a show", Discover's "Add to new show") starts from that
 // link's template
 onMounted(async () => {
   const linkedUrl = getQueryString(route.query.template);

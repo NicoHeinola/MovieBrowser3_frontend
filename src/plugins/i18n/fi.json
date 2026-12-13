@@ -765,8 +765,7 @@
     "noMatch": "AniListista ei löytynyt vastaavaa animea.",
     "open": "Avaa AniListissa",
     "episodes": "Jaksoja: {count}",
-    "score": "Pisteet {score} %",
-    "addShow": "Lisää sarja AniListista"
+    "score": "Pisteet {score} %"
   },
   "animeSearch": {
     "searchLabel": "Animen nimi"
@@ -776,8 +775,7 @@
     "searchTitle": "Hae MyAnimeLististä",
     "noMatch": "MyAnimeLististä ei löytynyt vastaavaa animea.",
     "open": "Avaa MyAnimeListissä",
-    "score": "Pisteet {score}",
-    "addShow": "Lisää sarja MyAnimeLististä"
+    "score": "Pisteet {score}"
   },
   "show": {
     "category": "Kategoria",

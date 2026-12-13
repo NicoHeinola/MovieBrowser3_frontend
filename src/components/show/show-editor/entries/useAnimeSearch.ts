@@ -1,10 +1,10 @@
-import type { AnimeSearchResult } from '@/interfaces/anime/AnimeSearchResult';
+import type { AnimeSearchResult } from './AnimeSearchResult';
 
 import { useI18n } from 'vue-i18n';
-import { AnimeSearchSource } from '@/enums/anime/AnimeSearchSource';
 import { ANILIST_ANIME_REQUEST_LIMITS } from '@/interfaces/api/requests/aniListAnimeRequestLimits';
 import { aniListAnimeService } from '@/services/discover/aniListAnimeService';
 import { malAnimeService } from '@/services/mal/malAnimeService';
+import { AnimeSearchSource } from './AnimeSearchSource';
 
 /** Translates a text of the app, as vue-i18n's `t` does. */
 type Translate = (key: string, named: Record<string, unknown>) => string;

@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { AnimeSearchSource } from '@/enums/anime/AnimeSearchSource';
 import { aniListAnimeService } from '@/services/discover/aniListAnimeService';
 import { malAnimeService } from '@/services/mal/malAnimeService';
+import { AnimeSearchSource } from '../AnimeSearchSource';
 import { useAnimeSearch } from '../useAnimeSearch';
 
 vi.mock('@/services/discover/aniListAnimeService', () => ({ aniListAnimeService: { list: vi.fn() } }));

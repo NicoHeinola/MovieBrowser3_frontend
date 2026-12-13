@@ -1,16 +1,14 @@
 <script setup lang="ts">
+import type { AnimeSearchDialogProps } from './animeSearchDialogProps';
+import type { AnimeSearchResult } from './AnimeSearchResult';
 import type { ShowEntryFormData } from './ShowEntryFormData';
 import type { ShowEntryLinkFormData } from './ShowEntryLinkFormData';
-import type { AnimeSearchDialogProps } from '@/components/anime/anime-search-dialog';
-import type { AnimeSearchResult } from '@/interfaces/anime/AnimeSearchResult';
 import type { Tag } from '@/interfaces/api/models/Tag';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { AnimeSearchDialog } from '@/components/anime/anime-search-dialog';
 import { TagAutocomplete } from '@/components/tag/tag-autocomplete';
 import { useDialog } from '@/composables/common/dialog/useDialog';
 import { useLinkTagGuess } from '@/composables/show/useLinkTagGuess';
-import { AnimeSearchSource } from '@/enums/anime/AnimeSearchSource';
 import { ShowEntryType } from '@/enums/show/ShowEntryType';
 import { TagType } from '@/enums/tag/TagType';
 import { SHOW_ENTRY_REQUEST_LIMITS } from '@/interfaces/api/requests/showEntryRequestLimits';
@@ -18,6 +16,8 @@ import { urlRule } from '@/rules/urlRule';
 import { getUnsavedRowKey } from '@/utils/common/sortable/getUnsavedRowKey';
 import { getWebsiteHostname } from '@/utils/website/getWebsiteHostname';
 import FormItemList from '../FormItemList.vue';
+import AnimeSearchDialog from './AnimeSearchDialog.vue';
+import { AnimeSearchSource } from './AnimeSearchSource';
 import { getRules } from './showEntriesFormRules';
 
 const { showTitle = '' } = defineProps<{

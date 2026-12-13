@@ -13,6 +13,10 @@ export const changelogEntries: ChangelogEntry[] = [
     date: null,
     changes: [
       {
+        type: ChangelogChangeType.Removed,
+        text: 'The "+ MAL" button on the Shows page is gone. Add new titles from the Discover page.',
+      },
+      {
         type: ChangelogChangeType.Added,
         text: 'Admins can check for updates from the changelog page.',
       },
@@ -26,7 +30,7 @@ export const changelogEntries: ChangelogEntry[] = [
       },
       {
         type: ChangelogChangeType.Added,
-        text: 'Anime can be searched on AniList to add a show, or to add a link to a season or movie.',
+        text: 'Anime can be searched on AniList to add a link to a season or movie.',
       },
       {
         type: ChangelogChangeType.Added,
