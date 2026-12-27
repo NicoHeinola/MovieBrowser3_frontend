@@ -72,6 +72,23 @@ describe('DownloadFilePickerDialog', () => {
     expect(close).toHaveBeenCalledWith({ download: second.download, files: [second.availableFiles[0]] });
   });
 
+  it('lets files be picked in the other torrent when both have a folder', async () => {
+    const close = vi.fn();
+    const packs = ['One', 'Two'].map((name, index) => ({
+      download: { id: index + 1, name } as Download,
+      availableFiles: [file(0, `${name}/1.mkv`), file(1, `${name}/2.mkv`)],
+    }));
+    const wrapper = mountDialog(close, packs);
+    await vi.waitFor(() => expect(wrapper.findAll('.v-treeview input')).toHaveLength(3));
+
+    wrapper.findComponent(VSelect).vm.$emit('update:modelValue', 2);
+    await vi.waitFor(() => expect(wrapper.find('.v-treeview').text()).toContain('Two'));
+    await wrapper.findAll('.v-treeview input')[1]!.setValue(false);
+    await confirm(wrapper);
+
+    expect(close).toHaveBeenCalledWith({ download: packs[1]!.download, files: [packs[1]!.availableFiles[1]] });
+  });
+
   it('shows no torrent switch for one torrent', () => {
     const wrapper = mountDialog(vi.fn(), [first]);
 

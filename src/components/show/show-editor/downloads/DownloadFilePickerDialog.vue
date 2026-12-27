@@ -113,6 +113,10 @@ const pickedSummary = computed<string>(() => {
           {{ t('download.noFilesLeft') }}
         </v-alert>
 
+        <!--
+          Vuetify reads the folders from the items, not from the rendered rows. Torrents reuse the same file indexes.
+          Read from the rows, a file kept the previous torrent's folder after a switch, and picking it failed.
+        -->
         <v-treeview
           v-model:selected="pickedIndexes"
           :items="tree"
@@ -120,6 +124,7 @@ const pickedSummary = computed<string>(() => {
           density="compact"
           item-title="title"
           item-value="id"
+          items-registration="props"
           open-all
           selectable
           v-else
