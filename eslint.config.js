@@ -206,6 +206,20 @@ export default [
     },
     rules: {
       'antfu/top-level-function': 'off',
+      // The TypeScript twin of `no-restricted-imports`: the layer rules replace that rule's options, not this one's.
+      '@typescript-eslint/no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: 'pinia',
+              importNames: ['storeToRefs'],
+              message:
+                "Read and write through the store object. A composable that needs a ref gets toRef(store, 'key').",
+            },
+          ],
+        },
+      ],
       '@typescript-eslint/no-explicit-any': 'error',
       'no-restricted-properties': [
         'error',

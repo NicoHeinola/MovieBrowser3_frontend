@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { storeToRefs } from 'pinia';
-import { onBeforeUnmount, ref } from 'vue';
+import { onBeforeUnmount, ref, toRef } from 'vue';
 import { useDisplay } from 'vuetify';
 import { SectionContainer } from '@/components/common/section-container';
 import { useForegroundVideo } from '@/composables/video/useForegroundVideo';
@@ -14,7 +13,8 @@ const isPreviewAutoMuted = ref<boolean>(false);
 
 const { xlAndUp } = useDisplay();
 const showDrawerStore = useShowDrawerStore();
-const { action, isShown, showId } = storeToRefs(showDrawerStore);
+const isShown = toRef(showDrawerStore, 'isShown');
+const showId = toRef(showDrawerStore, 'showId');
 const { isSwitchingShow, show } = useSelectedShow(showId, isShown);
 
 useForegroundVideo(isShown);
@@ -41,8 +41,8 @@ onBeforeUnmount(() => {
       :show="show"
       @close="showDrawerStore.close()"
     >
-      <template #actions v-if="action">
-        <component :is="action" />
+      <template #actions v-if="showDrawerStore.action">
+        <component :is="showDrawerStore.action" />
       </template>
     </selected-show-hero>
 
