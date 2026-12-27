@@ -203,9 +203,10 @@ describe('usePaginatedSearch', () => {
       links: { prev: null, next: '/items?page%5Bnumber%5D=2' },
       meta: { current_page: 1, per_page: 10, from: 1, to: 10 },
     });
-    const { page, totalPages, totalResults } = await setupSearch();
+    const { page, totalPages, totalResults, mayHaveMorePages } = await setupSearch();
 
     expect(totalPages.value).toBe(2);
+    expect(mayHaveMorePages.value).toBe(true);
     expect(totalResults.value).toBe(0);
 
     list.mockResolvedValue({
@@ -217,7 +218,92 @@ describe('usePaginatedSearch', () => {
     await flushPromises();
 
     expect(totalPages.value).toBe(2);
+    expect(mayHaveMorePages.value).toBe(false);
     expect(page.value).toBe(2);
+  });
+
+  describe('for a backend without totals', () => {
+    /** One uncounted page of one item. */
+    const getPage = (page: number, hasNext: boolean) => ({
+      data: [{ id: page }],
+      links: { prev: null, next: hasNext ? `/items?page%5Bnumber%5D=${page + 1}` : null },
+      meta: { current_page: page, per_page: 10, from: 1, to: 1 },
+    });
+
+    /** Answers every page up to `lastPage`, which alone has no next link. */
+    const serve = (lastPage: number) => {
+      list.mockImplementation(async (query) => getPage(query.page!.number, query.page!.number < lastPage));
+    };
+
+    /** Goes to the pages one by one, waiting for each. */
+    const visit = async (search: Awaited<ReturnType<typeof setupSearch>>, ...pages: number[]) => {
+      for (const page of pages) {
+        search.page.value = page;
+        await flushPromises();
+      }
+    };
+
+    it('keeps the highest known page when going back', async () => {
+      serve(9);
+      const search = await setupSearch();
+
+      await visit(search, 2, 3, 4, 1);
+
+      expect(search.totalPages.value).toBe(5);
+      expect(search.mayHaveMorePages.value).toBe(true);
+    });
+
+    it('shows the real total on every page once the last one was seen', async () => {
+      serve(3);
+      const search = await setupSearch();
+
+      await visit(search, 2, 3, 1);
+
+      expect(search.totalPages.value).toBe(3);
+      expect(search.mayHaveMorePages.value).toBe(false);
+    });
+
+    it('trusts a newer answer with fewer or more pages', async () => {
+      serve(9);
+      const search = await setupSearch();
+      await visit(search, 2, 3);
+
+      serve(2);
+      await visit(search, 2);
+      await search.query.refetch();
+      await flushPromises();
+      expect(search.totalPages.value).toBe(2);
+      expect(search.mayHaveMorePages.value).toBe(false);
+
+      serve(9);
+      await search.query.refetch();
+      await flushPromises();
+      expect(search.totalPages.value).toBe(3);
+      expect(search.mayHaveMorePages.value).toBe(true);
+    });
+
+    it('forgets the pages on a new search, filter or sort, ignoring the previous results meanwhile', async () => {
+      vi.useFakeTimers();
+      serve(9);
+      const search = await setupSearch();
+
+      for (const change of [
+        () => (search.filters.value = { colors: ['red'] }),
+        () => (search.sort.value = 'title'),
+        () => (search.searchInput.value = 'car'),
+      ]) {
+        // Ends on a later page, so the previous results would show if they were counted for the new search
+        await visit(search, 2, 3);
+        expect(search.totalPages.value).toBe(4);
+
+        change();
+        await flushPromises();
+        vi.advanceTimersByTime(300);
+        await flushPromises();
+
+        expect(search.totalPages.value).toBe(2);
+      }
+    });
   });
 
   it('takes a whole list as the only page, counting its items', async () => {

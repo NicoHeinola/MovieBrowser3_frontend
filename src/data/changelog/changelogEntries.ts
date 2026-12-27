@@ -32,6 +32,10 @@ export const changelogEntries: ChangelogEntry[] = [
         type: ChangelogChangeType.Changed,
         text: 'The volume button on the home page banner now sits next to the Latest heading.',
       },
+      {
+        type: ChangelogChangeType.Fixed,
+        text: 'AniList, Cinemeta and nekoBT pagers show a "?" for more pages and keep the ones you have seen.',
+      },
     ],
   },
   {

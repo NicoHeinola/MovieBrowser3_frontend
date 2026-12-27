@@ -47,6 +47,7 @@
     "dialogSubtitle": "Voit vaihtaa sen myöhemmin."
   },
   "common": {
+    "morePagesMayFollow": "Sivuja voi olla enemmän",
     "moreOptions": "Lisää vaihtoehtoja",
     "cancel": "Peruuta",
     "confirm": "Vahvista",

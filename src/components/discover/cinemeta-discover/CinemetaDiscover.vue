@@ -23,6 +23,7 @@ const {
   shows,
   pageSize,
   totalPages,
+  mayHaveMorePages,
   isLoading,
   gridStyle,
   isGridShown,
@@ -52,6 +53,7 @@ const { t } = useI18n();
     :is-loading="isLoading"
     :is-rows-loading="isRowsLoading"
     :is-switching-show="isSwitchingShow"
+    :may-have-more-pages="mayHaveMorePages"
     :page-size="pageSize"
     :row-shows="rowShows"
     :rows="rows"

@@ -54,7 +54,8 @@ const isCountedPage = <TItem>(response: SearchResponse<TItem>): response is Pagi
 /**
  * Debounced, paginated backend search with filters and sorting, shared by the searchable list pages. Changing the
  * search, filters or sort goes back to the first page, and a page past the last one steps back to the last. With
- * `routeQuery` set, the search is kept in the URL query (see `usePaginatedSearchRouteSync`).
+ * `routeQuery` set, the search is kept in the URL query (see `usePaginatedSearchRouteSync`). A backend that doesn't
+ * count has its highest known page remembered until the search, filters or sort change.
  *
  * @param options - The domain's query key, list call, filters and paging.
  * @returns The search input, filter, sort and page refs, the query, and the derived results.
@@ -116,6 +117,14 @@ export const usePaginatedSearch = <TItem, TFilters>(options: PaginatedSearchOpti
   });
 
   const items = computed<TItem[]>(() => query.data.value?.data ?? []);
+
+  /** The highest page known to exist, for a backend that doesn't count. */
+  const highestKnownPage = ref<number>(1);
+  /** Whether pages past `totalPages` may exist, which only a backend that doesn't count leaves open. */
+  const mayHaveMorePages = ref<boolean>(false);
+  /** The search, filters and sort that the highest known page belongs to. */
+  let knownPagesScope = '';
+
   const totalPages = computed<number>(() => {
     const response = query.data.value;
     // A whole list is the only page
@@ -123,10 +132,7 @@ export const usePaginatedSearch = <TItem, TFilters>(options: PaginatedSearchOpti
       return 1;
     }
 
-    // Without a count, the pages known so far run up to the next one, when there is one.
-    return isCountedPage(response)
-      ? response.meta.last_page
-      : response.meta.current_page + (response.links.next ? 1 : 0);
+    return isCountedPage(response) ? response.meta.last_page : highestKnownPage.value;
   });
   /** All results over every page: a whole list counts itself, and a backend that doesn't count gives 0. */
   const totalResults = computed<number>(() => {
@@ -175,6 +181,29 @@ export const usePaginatedSearch = <TItem, TFilters>(options: PaginatedSearchOpti
     },
   );
 
+  // Runs only when a page has loaded: until then the data stays the previous page's
+  watch(
+    query.data,
+    (response) => {
+      if (!response || !('meta' in response) || isCountedPage(response)) {
+        return;
+      }
+
+      const scope = JSON.stringify([searchTerm.value, filters.value, sort.value]);
+      const isNewSearch = scope !== knownPagesScope;
+      const hasNextPage = response.links.next !== null;
+      const lastPage = response.meta.current_page + (hasNextPage ? 1 : 0);
+      knownPagesScope = scope;
+
+      // An earlier page's next link says nothing new about the pages after it
+      if (isNewSearch || !hasNextPage || lastPage > highestKnownPage.value) {
+        highestKnownPage.value = lastPage;
+        mayHaveMorePages.value = hasNextPage;
+      }
+    },
+    { immediate: true },
+  );
+
   watch(totalPages, (lastPage) => {
     // Step back when removing the last item of the last page leaves it past the end.
     if (page.value > lastPage) {
@@ -208,6 +237,7 @@ export const usePaginatedSearch = <TItem, TFilters>(options: PaginatedSearchOpti
     query,
     items,
     totalPages,
+    mayHaveMorePages,
     totalResults,
     isLoading,
   };

@@ -17,8 +17,18 @@ const props = defineProps<{
   target: TorrentTarget | null;
 }>();
 
-const { searchInput, filters, activeFilterCount, clearFilters, sort, page, torrents, totalPages, isLoading } =
-  useNekoBtTorrentSearch();
+const {
+  searchInput,
+  filters,
+  activeFilterCount,
+  clearFilters,
+  sort,
+  page,
+  torrents,
+  totalPages,
+  mayHaveMorePages,
+  isLoading,
+} = useNekoBtTorrentSearch();
 const { t } = useI18n();
 </script>
 
@@ -73,5 +83,5 @@ const { t } = useI18n();
     </template>
   </torrent-browser>
 
-  <floating-pagination v-model:page="page" :length="totalPages" class="mb-6" />
+  <floating-pagination v-model:page="page" :has-more="mayHaveMorePages" :length="totalPages" class="mb-6" />
 </template>

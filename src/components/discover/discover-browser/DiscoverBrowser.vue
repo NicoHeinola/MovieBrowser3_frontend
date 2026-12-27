@@ -37,6 +37,8 @@ const props = withDefaults(
     isLoading: boolean;
     /** The pages known so far: the source doesn't count its titles. */
     totalPages: number;
+    /** Whether pages past `totalPages` may exist. */
+    mayHaveMorePages: boolean;
     /** How many shows a page holds, for the skeleton. */
     pageSize: number;
     /** Size of the grid, which its skeleton shares. */
@@ -130,7 +132,12 @@ const { t } = useI18n();
       </v-col>
     </v-row>
 
-    <floating-pagination v-model:page="page" :length="props.totalPages" class="mb-6" />
+    <floating-pagination
+      v-model:page="page"
+      :has-more="props.mayHaveMorePages"
+      :length="props.totalPages"
+      class="mb-6"
+    />
   </template>
 
   <discover-rows

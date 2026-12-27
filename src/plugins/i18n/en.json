@@ -47,6 +47,7 @@
     "dialogSubtitle": "You can change it later."
   },
   "common": {
+    "morePagesMayFollow": "More pages may follow",
     "moreOptions": "More options",
     "cancel": "Cancel",
     "confirm": "Confirm",
