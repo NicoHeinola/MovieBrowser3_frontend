@@ -8,6 +8,7 @@ import { ChangelogChangeType } from '@/enums/changelog/ChangelogChangeType';
  * version get the "What's new" popup on their next visit.
  */
 export const changelogEntries: ChangelogEntry[] = [
+  { version: '3.1.1', date: null, changes: [] },
   {
     version: '3.1.0',
     date: '2026-12-27',
