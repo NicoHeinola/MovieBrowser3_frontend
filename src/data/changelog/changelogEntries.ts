@@ -13,6 +13,10 @@ export const changelogEntries: ChangelogEntry[] = [
     date: null,
     changes: [
       {
+        type: ChangelogChangeType.Changed,
+        text: 'Filling in a new show from a link now adds its missing categories, which are created when you save.',
+      },
+      {
         type: ChangelogChangeType.Fixed,
         text: 'Files can be picked again after switching to another torrent in the file picker for episodes.',
       },

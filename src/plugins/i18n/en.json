@@ -920,8 +920,7 @@
       "fill": "Fill in",
       "replaceConfirm": "Replace what you have filled in so far with the show from the link?",
       "replace": "Replace",
-      "filled": "Filled in from the link.",
-      "unmatchedGenres": "No category for: {genres}."
+      "filled": "Filled in from the link."
     }
   },
   "filter": {

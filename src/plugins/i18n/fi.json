@@ -920,8 +920,7 @@
       "fill": "Täytä",
       "replaceConfirm": "Korvataanko tähän asti täytetty linkin sarjalla?",
       "replace": "Korvaa",
-      "filled": "Täytetty linkistä.",
-      "unmatchedGenres": "Ei kategoriaa: {genres}."
+      "filled": "Täytetty linkistä."
     }
   },
   "filter": {

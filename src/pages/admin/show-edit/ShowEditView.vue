@@ -204,8 +204,7 @@ const cancelShowDownload = async (download: Download): Promise<void> => {
 };
 
 /**
- * Fills the new show in from a template, after the user agrees to replace what they've typed so far, and says which
- * genres had no category to pick.
+ * Fills the new show in from a template, after the user agrees to replace what they've typed so far.
  * @param template - The template.
  * @returns Nothing.
  */
@@ -227,11 +226,6 @@ const fillFromTemplate = async (template: ShowTemplate): Promise<void> => {
   templateUrl.value = template.source_url;
 
   showSuccessSnackbar(t('showEditor.template.filled'));
-
-  // Genres no category matches are left out of the show, so they get their own warning to act on
-  if (template.unmatched_genres.length > 0) {
-    showWarningSnackbar(t('showEditor.template.unmatchedGenres', { genres: template.unmatched_genres.join(', ') }));
-  }
 };
 
 /**

@@ -46,6 +46,16 @@ describe('getShowFromTemplate', () => {
     expect(show.incoming_links).toEqual([]);
   });
 
+  it('adds a pending category for each genre without one, with its first letter in uppercase', () => {
+    const show = getShowFromTemplate(createTemplate({ unmatched_genres: ['military', 'CGI'] }));
+
+    expect(show.tags).toEqual([
+      { id: 1, name: 'Action', icon: null },
+      { id: -1, name: 'Military', icon: null },
+      { id: -2, name: 'CGI', icon: null },
+    ]);
+  });
+
   it('leaves seasons and episodes to the user: one empty season, named like the ones the editor adds', () => {
     i18n.global.locale.value = AppLocale.Finnish;
 

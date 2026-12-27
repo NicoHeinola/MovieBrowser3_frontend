@@ -7,6 +7,7 @@ import { TagQueryKey } from '@/enums/tag/tagQueryKey';
 import { TagType } from '@/enums/tag/TagType';
 import { urlRule } from '@/rules/urlRule';
 import { tagService } from '@/services/tag/tagService';
+import { capitalizeFirstLetter } from '@/utils/common/string/capitalizeFirstLetter';
 import { createPendingTag } from '@/utils/tag/createPendingTag';
 import { isPendingTag } from '@/utils/tag/isPendingTag';
 
@@ -52,7 +53,7 @@ const getSiteTag = (url: string): SiteTag | null => {
   const labels = hostname.split('.');
   const siteLabel = labels.at(-2) ?? labels[0] ?? hostname;
 
-  return SITE_TAGS[hostname] ?? { name: siteLabel.charAt(0).toUpperCase() + siteLabel.slice(1), aliases: [] };
+  return SITE_TAGS[hostname] ?? { name: capitalizeFirstLetter(siteLabel), aliases: [] };
 };
 
 /**

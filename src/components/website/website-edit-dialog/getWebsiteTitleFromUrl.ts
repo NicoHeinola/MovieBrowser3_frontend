@@ -1,3 +1,5 @@
+import { capitalizeFirstLetter } from '@/utils/common/string/capitalizeFirstLetter';
+
 /** Domain endings sites tend to use as part of their name, such as tetr.io, so they stay in the title. */
 const NAME_LIKE_ENDINGS = new Set(['io', 'ai', 'gg', 'tv', 'fm']);
 
@@ -15,7 +17,7 @@ const NOISE_SUBDOMAINS = new Set(['www', 'm']);
 const toWords = (label: string): string => {
   const words = label.replaceAll('-', ' ');
 
-  return words.charAt(0).toUpperCase() + words.slice(1);
+  return capitalizeFirstLetter(words);
 };
 
 /**
