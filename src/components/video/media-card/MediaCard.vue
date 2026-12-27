@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, ref } from 'vue';
 
 import { YouTubePlayer } from '@/components/common/youtube-player';
+import { useVideoAudioStore } from '@/stores/video/useVideoAudioStore';
 import { getYouTubeVideoId } from '@/utils/common/youtube/getYouTubeVideoId';
 
 const props = withDefaults(
@@ -40,6 +41,8 @@ defineSlots<{
 const isHovered = ref<boolean>(false);
 const showVideo = ref<boolean>(false);
 let hoverTimeout: ReturnType<typeof setTimeout> | null = null;
+
+const videoAudioStore = useVideoAudioStore();
 
 const videoId = computed<string | null>(() => {
   if (!showVideo.value) return null;
@@ -102,7 +105,14 @@ onBeforeUnmount(() => {
         v-if="!videoId"
       ></v-img>
       <div class="position-absolute top-0 left-0 h-100 w-100" style="pointer-events: none; overflow: hidden" v-else>
-        <you-tube-player :video-id="videoId" class="h-100 w-100" style="transform: scale(1.2)" />
+        <!-- A preview in front of the page, such as in the show drawer, keeps the sound to itself. -->
+        <you-tube-player
+          :muted="videoAudioStore.hasForegroundPreview"
+          :video-id="videoId"
+          :volume="videoAudioStore.volume"
+          class="h-100 w-100"
+          style="transform: scale(1.2)"
+        />
       </div>
     </v-lazy>
     <div class="card-shadow position-absolute bottom-0 left-0 w-100" style="height: 20%" />

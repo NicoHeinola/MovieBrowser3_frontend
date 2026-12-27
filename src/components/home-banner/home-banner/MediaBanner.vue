@@ -9,8 +9,6 @@ const props = withDefaults(
     imageSrc?: string | null;
     disableVideoPlayback?: boolean;
     videoSrc?: string | null;
-    /** Whether the video plays without sound. */
-    muted?: boolean;
     /** The video's volume from 0 to 100. */
     volume?: number;
   }>(),
@@ -18,13 +16,11 @@ const props = withDefaults(
     imageSrc: null,
     disableVideoPlayback: false,
     videoSrc: null,
-    muted: true,
     volume: 20,
   },
 );
 
-/** Whether the video plays. The banner sets it; the page only reads it. */
-const isVideoPlaying = defineModel<boolean>('playing', { default: false });
+const isVideoPlaying = ref<boolean>(false);
 
 const isVideoError = ref<boolean>(false);
 
@@ -66,7 +62,7 @@ watch([() => props.videoSrc, () => props.disableVideoPlayback], () => {
         v-if="canPlayYouTubeVideo"
       >
         <you-tube-player
-          :muted="props.muted"
+          :muted="false"
           :video-id="activeVideoId"
           :volume="props.volume"
           @error="handleVideoError"

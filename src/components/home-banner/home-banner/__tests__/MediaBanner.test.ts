@@ -50,27 +50,25 @@ describe('MediaBanner', () => {
     expect(wrapper.find('.v-img').exists()).toBe(true);
   });
 
-  it('shows the image again and reports no playing video when the video fails', async () => {
+  it('shows the image again when the video fails', async () => {
     const wrapper = await mountPlaying();
 
     wrapper.findComponent(YouTubePlayer).vm.$emit('error');
     await wrapper.vm.$nextTick();
 
     expect(wrapper.find('.v-img').exists()).toBe(true);
-    expect(wrapper.emitted('update:playing')).toEqual([[true], [false]]);
   });
 
-  it('reports no playing video once playback is turned off', async () => {
+  it('removes the player once playback is turned off', async () => {
     const wrapper = await mountPlaying();
 
     await wrapper.setProps({ disableVideoPlayback: true });
 
     expect(wrapper.findComponent(YouTubePlayer).exists()).toBe(false);
-    expect(wrapper.emitted('update:playing')).toEqual([[true], [false]]);
   });
 
-  it('plays with the given sound', async () => {
-    const wrapper = await mountPlaying({ muted: false, volume: 65 });
+  it('plays unmuted at the given volume', async () => {
+    const wrapper = await mountPlaying({ volume: 65 });
 
     expect(wrapper.findComponent(YouTubePlayer).props()).toMatchObject({ muted: false, volume: 65 });
   });

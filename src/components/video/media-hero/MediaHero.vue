@@ -1,13 +1,11 @@
 <script setup lang="ts">
-import { storeToRefs } from 'pinia';
 import { computed, ref, watch } from 'vue';
 import { ExpandableText } from '@/components/common/expandable-text';
 import { SectionContainer } from '@/components/common/section-container';
-import { VolumeControl } from '@/components/common/volume-control';
 import { YouTubePlayer } from '@/components/common/youtube-player';
 import { useVideoAudioStore } from '@/stores/video/useVideoAudioStore';
-import { canAutoplaySound } from '@/utils/common/media/canAutoplaySound';
 import { getYouTubeVideoId } from '@/utils/common/youtube/getYouTubeVideoId';
+import VolumeControl from './VolumeControl.vue';
 
 const props = defineProps<{
   /** Whether the drawer around the hero is open. The video plays only while it is. */
@@ -37,19 +35,16 @@ const isDescriptionExpanded = ref<boolean>(false);
 const isVideoPlaying = ref<boolean>(false);
 const isVideoError = ref<boolean>(false);
 /**
- * Mute applied by the app, such as when playback starts or while the browser blocks sound. It is dropped on the next
- * show or open.
+ * Mute applied by the app, such as when playback starts. It is dropped on the next show or open.
  */
 const isAutoMuted = defineModel<boolean>('autoMuted', { default: false });
 
-/** The user's own volume and mute choice, remembered in this browser and never changed by the automatic mute. */
-const { isMuted: isUserMuted, volume } = storeToRefs(useVideoAudioStore());
-
+const videoAudioStore = useVideoAudioStore();
 /** What the player and volume control use: muted by the user or the app. Setting it is always the user's choice. */
 const isMuted = computed<boolean>({
-  get: () => isAutoMuted.value || isUserMuted.value,
+  get: () => isAutoMuted.value || videoAudioStore.isMuted,
   set: (muted) => {
-    isUserMuted.value = muted;
+    videoAudioStore.isMuted = muted;
     isAutoMuted.value = false;
   },
 });
@@ -64,8 +59,8 @@ const activeVideoId = computed<string>(() => videoId.value ?? 'drawer-video');
 watch([() => props.mediaKey, () => props.isShown], () => {
   isVideoPlaying.value = false;
   isVideoError.value = false;
-  // Discard the automatic mute so the user's own choice applies again, unless the browser would block the sound.
-  isAutoMuted.value = !canAutoplaySound();
+  // Discard the automatic mute so the user's own choice applies again.
+  isAutoMuted.value = false;
 });
 
 watch(
@@ -99,7 +94,7 @@ watch(
           <you-tube-player
             :muted="isMuted"
             :video-id="activeVideoId"
-            :volume="volume"
+            :volume="videoAudioStore.volume"
             @error="isVideoError = true"
             @playing="isVideoPlaying = true"
           />
@@ -135,7 +130,7 @@ watch(
     <v-fade-transition>
       <volume-control
         v-model:muted="isMuted"
-        v-model:volume="volume"
+        v-model:volume="videoAudioStore.volume"
         class="position-absolute left-0 top-0 ma-4"
         v-if="isVideoPlaying"
       />

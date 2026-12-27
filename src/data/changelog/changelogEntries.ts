@@ -17,6 +17,14 @@ export const changelogEntries: ChangelogEntry[] = [
         text: 'Categories and tags can be merged, to clear up typos and duplicates.',
       },
       {
+        type: ChangelogChangeType.Added,
+        text: 'Videos on show and Discover cards play with sound.',
+      },
+      {
+        type: ChangelogChangeType.Changed,
+        text: 'The home page banner video always plays with sound.',
+      },
+      {
         type: ChangelogChangeType.Changed,
         text: 'Filling in a new show from a link now adds its missing categories, which are created when you save.',
       },
@@ -29,8 +37,8 @@ export const changelogEntries: ChangelogEntry[] = [
         text: 'The home page banner video stops when you scroll past it.',
       },
       {
-        type: ChangelogChangeType.Changed,
-        text: 'The volume button on the home page banner now sits next to the Latest heading.',
+        type: ChangelogChangeType.Removed,
+        text: "The volume button on the home page banner. Set the volume in a show's drawer instead.",
       },
       {
         type: ChangelogChangeType.Fixed,

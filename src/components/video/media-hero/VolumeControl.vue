@@ -1,11 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 
-const props = defineProps<{
-  /** Drops the glass pill, for a control that already sits on a panel. */
-  plain?: boolean;
-}>();
-
 const muted = defineModel<boolean>('muted', {
   default: true,
 });
@@ -61,11 +56,7 @@ watch(
 
 <template>
   <div class="d-inline-flex" data-testid="volume-control" @mouseenter="expand" @mouseleave="collapse">
-    <v-sheet
-      :class="['d-inline-flex align-center ga-2 overflow-hidden', { 'glass-panel border pa-2': !props.plain }]"
-      :color="props.plain ? 'transparent' : undefined"
-      rounded="pill"
-    >
+    <v-sheet class="glass-panel d-inline-flex align-center ga-2 overflow-hidden border pa-2" rounded="pill">
       <v-btn :icon="volumeIcon" color="default" size="small" variant="text" @click="toggleMuted" />
 
       <v-expand-x-transition>

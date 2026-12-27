@@ -1,5 +1,6 @@
 import type { Show } from '@/interfaces/api/models/Show';
 import { mount } from '@vue/test-utils';
+import { createPinia } from 'pinia';
 import { describe, expect, it } from 'vitest';
 import { createVuetify } from 'vuetify';
 
@@ -19,7 +20,7 @@ describe('ShowCarousel', () => {
   it('shows the loader only on the starting show', () => {
     const wrapper = mount(ShowCarousel, {
       props: { shows: [createShow(1), createShow(2)], startingShowId: 2 },
-      global: { plugins: [createVuetify()] },
+      global: { plugins: [createPinia(), createVuetify()] },
     });
 
     const loadingStates = wrapper.findAllComponents(ShowCard).map((card) => card.props('loading'));

@@ -1,6 +1,7 @@
 import type { Show } from '@/interfaces/api/models/Show';
 
 import { mount } from '@vue/test-utils';
+import { createPinia } from 'pinia';
 import { describe, expect, it, vi } from 'vitest';
 import { createVuetify } from 'vuetify';
 import * as components from 'vuetify/components';
@@ -25,7 +26,7 @@ const mountCard = (loading = false) => {
   const onHover = vi.fn();
   const wrapper = mount(ShowCard, {
     props: { show, loading, onHover },
-    global: { plugins: [createVuetify({ components })], stubs: { YouTubePlayer: true } },
+    global: { plugins: [createPinia(), createVuetify({ components })], stubs: { YouTubePlayer: true } },
   });
 
   return { onHover, wrapper };

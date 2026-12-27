@@ -2,7 +2,7 @@
 import type { DiscoverShow } from '@/interfaces/discover/DiscoverShow';
 
 import { useI18n } from 'vue-i18n';
-import { MediaCard } from '@/components/common/media-card';
+import { MediaCard } from '@/components/video/media-card';
 
 const props = defineProps<{
   discoverShow: DiscoverShow;

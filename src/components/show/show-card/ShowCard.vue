@@ -2,7 +2,7 @@
 import type { Show } from '@/interfaces/api/models/Show';
 import { computed } from 'vue';
 
-import { MediaCard } from '@/components/common/media-card';
+import { MediaCard } from '@/components/video/media-card';
 import { useLongPress } from '@/composables/common/pointer/useLongPress';
 import { getPrimaryTitle } from '@/utils/show/getPrimaryTitle';
 import { getShowWatchStatusColor } from './getShowWatchStatusColor';
