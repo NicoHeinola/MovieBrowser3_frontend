@@ -32,6 +32,11 @@ const selectedShow = defineModel<Show | null>('selectedShow', {
   default: null,
 });
 
+defineSlots<{
+  /** Sits right after the panel's title. */
+  'title-append': () => unknown;
+}>();
+
 const { xxl, xlAndUp, lgAndUp, smAndUp } = useDisplay();
 const { t } = useI18n();
 
@@ -48,7 +53,11 @@ const maxCols = computed<number>(() => {
   <v-row align="center" style="max-width: 90%">
     <v-sheet border="sm" class="position-relative glass-panel" rounded="xl">
       <section-container>
-        <titled-section :title="t('home.latest')" icon="mdi-clock-outline" icon-color="warning"> </titled-section>
+        <titled-section :title="t('home.latest')" icon="mdi-clock-outline" icon-color="warning">
+          <template #append>
+            <slot name="title-append" />
+          </template>
+        </titled-section>
         <template v-if="props.loading">
           <div class="d-flex ga-8">
             <v-skeleton-loader v-for="i in maxCols" type="image@2, paragraph" width="300" :key="i" />

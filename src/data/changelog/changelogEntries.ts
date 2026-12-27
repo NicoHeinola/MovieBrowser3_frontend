@@ -24,6 +24,14 @@ export const changelogEntries: ChangelogEntry[] = [
         type: ChangelogChangeType.Fixed,
         text: 'Files can be picked again after switching to another torrent in the file picker for episodes.',
       },
+      {
+        type: ChangelogChangeType.Fixed,
+        text: 'The home page banner video stops when you scroll past it.',
+      },
+      {
+        type: ChangelogChangeType.Changed,
+        text: 'The volume button on the home page banner now sits next to the Latest heading.',
+      },
     ],
   },
   {

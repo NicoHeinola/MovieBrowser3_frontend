@@ -1,9 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 
-import { VolumeControl } from '@/components/common/volume-control';
 import { YouTubePlayer } from '@/components/common/youtube-player';
-import { canAutoplaySound } from '@/utils/common/media/canAutoplaySound';
 import { getYouTubeVideoId } from '@/utils/common/youtube/getYouTubeVideoId';
 
 const props = withDefaults(
@@ -11,27 +9,24 @@ const props = withDefaults(
     imageSrc?: string | null;
     disableVideoPlayback?: boolean;
     videoSrc?: string | null;
-    /** Shows a volume control while the video plays. Without it the video stays muted. */
-    showVolumeControl?: boolean;
+    /** Whether the video plays without sound. */
+    muted?: boolean;
+    /** The video's volume from 0 to 100. */
+    volume?: number;
   }>(),
   {
     imageSrc: null,
     disableVideoPlayback: false,
     videoSrc: null,
-    showVolumeControl: false,
+    muted: true,
+    volume: 20,
   },
 );
 
-/** Whether the video's sound is off. Only the volume control changes it. */
-const muted = defineModel<boolean>('muted', { default: true });
+/** Whether the video plays. The banner sets it; the page only reads it. */
+const isVideoPlaying = defineModel<boolean>('playing', { default: false });
 
-/** The video's volume from 0 to 100. */
-const volume = defineModel<number>('volume', { default: 20 });
-
-const isVideoPlaying = ref<boolean>(false);
 const isVideoError = ref<boolean>(false);
-/** Mute the browser forces on a video started before the user interacted with the page. The volume control lifts it. */
-const isSoundBlocked = ref<boolean>(!canAutoplaySound());
 
 const videoId = computed<string | null>(() => getYouTubeVideoId(props.videoSrc ?? undefined));
 
@@ -45,21 +40,19 @@ const shouldShowImage = computed<boolean>(
 
 const activeVideoId = computed<string>(() => videoId.value ?? '');
 
-/** What the player and volume control use. Setting it is the user's choice, which also lifts the forced mute. */
-const isPlayerMuted = computed<boolean>({
-  get: () => !props.showVolumeControl || isSoundBlocked.value || muted.value,
-  set: (isMuted) => {
-    muted.value = isMuted;
-    isSoundBlocked.value = false;
-  },
-});
+/**
+ * Falls back to the image when the video can't play.
+ * @returns void
+ */
+const handleVideoError = (): void => {
+  isVideoPlaying.value = false;
+  isVideoError.value = true;
+};
 
 // An image change must not reset this: a running player never reports `playing` again, so the image would stay on top.
 watch([() => props.videoSrc, () => props.disableVideoPlayback], () => {
   isVideoPlaying.value = false;
   isVideoError.value = false;
-  // A new player starts, so check again whether it may start with sound.
-  isSoundBlocked.value = !canAutoplaySound();
 });
 </script>
 
@@ -73,10 +66,10 @@ watch([() => props.videoSrc, () => props.disableVideoPlayback], () => {
         v-if="canPlayYouTubeVideo"
       >
         <you-tube-player
-          :muted="isPlayerMuted"
+          :muted="props.muted"
           :video-id="activeVideoId"
-          :volume="volume"
-          @error="isVideoError = true"
+          :volume="props.volume"
+          @error="handleVideoError"
           @playing="isVideoPlaying = true"
         />
       </div>
@@ -96,15 +89,6 @@ watch([() => props.videoSrc, () => props.disableVideoPlayback], () => {
     <div class="position-absolute w-100 h-100 d-flex flex-column align-center justify-center top-0">
       <slot />
     </div>
-
-    <v-fade-transition>
-      <volume-control
-        v-model:muted="isPlayerMuted"
-        v-model:volume="volume"
-        class="position-absolute right-0 bottom-0 ma-4"
-        v-if="props.showVolumeControl && canPlayYouTubeVideo && isVideoPlaying"
-      />
-    </v-fade-transition>
   </div>
 </template>
 
