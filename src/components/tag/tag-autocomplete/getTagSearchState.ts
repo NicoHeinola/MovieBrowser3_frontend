@@ -8,8 +8,6 @@ export interface TagSearchState<T extends Tag> {
   exactMatch: T | undefined;
   /** Whether a new tag can be made from the name. */
   canCreate: boolean;
-  /** Whether the list still shows a tag that matches. */
-  hasVisibleMatches: boolean;
 }
 
 /**
@@ -17,24 +15,16 @@ export interface TagSearchState<T extends Tag> {
  * like the backend's unique tag names.
  * @param search - The typed search text.
  * @param tags - Every tag the autocomplete lists, saved and pending.
- * @param selectedIds - Ids of the selected tags, which the list hides.
- * @returns The trimmed name, the tag with exactly that name, whether a new tag can be made from it, and whether the
- * list still shows any matching tag.
+ * @returns The trimmed name, the tag with exactly that name, and whether a new tag can be made from it.
  */
-export const getTagSearchState = <T extends Tag>(
-  search: string | null | undefined,
-  tags: T[],
-  selectedIds: number[],
-): TagSearchState<T> => {
+export const getTagSearchState = <T extends Tag>(search: string | null | undefined, tags: T[]): TagSearchState<T> => {
   const name = (search ?? '').trim();
   const key = name.toLowerCase();
   const exactMatch = key ? tags.find((tag) => tag.name.toLowerCase() === key) : undefined;
-  const hasVisibleMatches = tags.some((tag) => !selectedIds.includes(tag.id) && tag.name.toLowerCase().includes(key));
 
   return {
     name,
     exactMatch,
     canCreate: key !== '' && !exactMatch,
-    hasVisibleMatches,
   };
 };

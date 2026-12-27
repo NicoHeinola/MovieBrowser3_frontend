@@ -36,7 +36,7 @@ const {
   disabledIds?: number[];
   /** Tags left out of the list, such as the tag that a merge takes away. */
   excludedIds?: number[];
-  /** Whether a new name can be typed in as a new tag. */
+  /** Whether the field can create tags: from the add item under the list, or a typed new name. */
   isCreatable?: boolean;
 }>();
 
@@ -96,16 +96,16 @@ const items = computed<Tag[]>(() =>
   ),
 );
 
-const searchState = computed<TagSearchState<Tag>>(() =>
-  getTagSearchState(
-    search.value,
-    items.value,
-    tags.value.map((tag) => tag.id),
-  ),
-);
+const searchState = computed<TagSearchState<Tag>>(() => getTagSearchState(search.value, items.value));
 
 /** Whether the typed name can become a new tag. */
 const canCreate = computed<boolean>(() => isCreatable && searchState.value.canCreate);
+
+/** The text of the add item: it names the typed tag when that name can become a new one. */
+const addItemTitle = computed<string>(() => {
+  if (canCreate.value) return t(getTagTextKey(type, 'create'), { name: searchState.value.name });
+  return t(getTagTextKey(type, 'add'));
+});
 
 /** What the field shows: the list of tags, or only the one tag. */
 const selection = computed<Tag[] | Tag | null>({
@@ -147,15 +147,13 @@ const pickTag = async (tag: Tag): Promise<void> => {
 };
 
 /**
- * Opens the tag dialog for the typed name, so the new tag gets its icon too. Its save picks the tag as pending.
+ * Opens the tag dialog for a new tag, so it gets its icon too. Its save picks the tag as pending.
+ * The dialog starts with the typed name when that name can become a new tag, and empty otherwise.
  * @returns Nothing.
  */
 const pickPendingTag = async (): Promise<void> => {
-  if (!canCreate.value) {
-    return;
-  }
-
-  const pendingTag = createPendingTag(searchState.value.name, tags.value.filter(isPendingTag));
+  const name = canCreate.value ? searchState.value.name : '';
+  const pendingTag = createPendingTag(name, tags.value.filter(isPendingTag));
   isMenuOpen.value = false;
 
   await dialog.showDialog<boolean, TagEditDialogOpenProps>({
@@ -198,7 +196,9 @@ const onEnter = async (): Promise<void> => {
     return;
   }
 
-  await pickPendingTag();
+  if (canCreate.value) {
+    await pickPendingTag();
+  }
 };
 </script>
 
@@ -251,22 +251,20 @@ const onEnter = async (): Promise<void> => {
     </template>
 
     <template #no-data>
-      <v-list-item
-        :title="t(getTagTextKey(type, 'create'), { name: searchState.name })"
-        base-color="primary"
-        prepend-icon="mdi-plus"
-        @click="void pickPendingTag()"
-        v-if="canCreate"
-      />
-      <v-alert class="flex-0-1" type="info" v-else>{{ noDataText }}</v-alert>
+      <v-alert class="flex-0-1" type="info" v-if="!canCreate">{{ noDataText }}</v-alert>
     </template>
 
-    <template #append-item v-if="canCreate && searchState.hasVisibleMatches">
+    <!-- Under the list, not at its end, so a long list shows it as soon as it opens. -->
+    <template #menu-footer v-if="isCreatable">
+      <v-divider />
+      <!-- A mousedown keeps the focus in the input, as it does in the list. -->
       <v-list-item
-        :title="t(getTagTextKey(type, 'create'), { name: searchState.name })"
+        :title="addItemTitle"
         base-color="primary"
+        class="my-2"
         prepend-icon="mdi-plus"
         @click="void pickPendingTag()"
+        @mousedown.prevent
       />
     </template>
   </v-autocomplete>
