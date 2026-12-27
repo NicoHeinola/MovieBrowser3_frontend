@@ -43,10 +43,23 @@ const remove = async (tagId: number): Promise<void> => {
   await apiClient.delete<void>(`tags/${tagId}`);
 };
 
+/**
+ * Gives everything with a tag another tag of the same type, and deletes the tag.
+ * @param tagId - The tag that goes away.
+ * @param intoTagId - The tag that takes its place.
+ * @returns The tag that stays.
+ */
+const merge = async (tagId: number, intoTagId: number): Promise<Tag> => {
+  const response = await apiClient.post<Tag>(`tags/${tagId}/merge`, { into_tag_id: intoTagId });
+
+  return response.data;
+};
+
 export const tagService = {
   list,
   get,
   create,
   update,
+  merge,
   remove,
 };

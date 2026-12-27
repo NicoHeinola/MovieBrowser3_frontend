@@ -9,9 +9,13 @@ import { ChangelogChangeType } from '@/enums/changelog/ChangelogChangeType';
  */
 export const changelogEntries: ChangelogEntry[] = [
   {
-    version: '3.0.1',
+    version: '3.1.0',
     date: null,
     changes: [
+      {
+        type: ChangelogChangeType.Added,
+        text: 'Categories and tags can be merged, to clear up typos and duplicates.',
+      },
       {
         type: ChangelogChangeType.Changed,
         text: 'Filling in a new show from a link now adds its missing categories, which are created when you save.',

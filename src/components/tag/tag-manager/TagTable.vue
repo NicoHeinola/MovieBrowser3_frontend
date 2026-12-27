@@ -28,6 +28,8 @@ const props = defineProps<{
   rename: (tagId: number, name: string) => Promise<void>;
   /** Opens the tag dialog, which changes the name and icon of a tag. */
   edit: (tag: Tag) => Promise<void>;
+  /** Opens the merge dialog, which moves everything with a tag to another one. */
+  merge: (tag: Tag) => Promise<void>;
   /** Deletes a tag, and reloads what shows it. */
   remove: (tagId: number) => Promise<void>;
 }>();
@@ -53,7 +55,7 @@ const headers = computed<DataTableHeader[]>(() => [
   { title: t('tag.colIcon'), key: 'icon', sortable: false, width: 72 },
   { title: t('tag.colName'), key: 'name' },
   { title: t('tag.colUses'), key: 'taggables_count', align: 'end', sortable: false, width: 140 },
-  { title: '', key: 'actions', align: 'end', sortable: false, width: 72 },
+  { title: '', key: 'actions', align: 'end', sortable: false, width: 112 },
 ]);
 
 /**
@@ -193,6 +195,14 @@ const confirmDelete = async (tag: Tag): Promise<void> => {
     </template>
 
     <template #item.actions="{ item }">
+      <v-btn
+        :disabled="busyTagId !== null || props.allTags.length < 2"
+        icon="mdi-call-merge"
+        size="small"
+        variant="text"
+        @click="void props.merge(item)"
+        v-tooltip:bottom="t(getTagTextKey(props.type, 'merge'))"
+      />
       <v-btn
         :disabled="busyTagId !== null"
         color="error"

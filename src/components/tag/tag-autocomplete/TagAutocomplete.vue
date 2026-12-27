@@ -25,6 +25,8 @@ const {
   type,
   multiple = false,
   disabledIds = [],
+  excludedIds = [],
+  isCreatable = true,
 } = defineProps<{
   /** Which tags to list and create. */
   type: TagType;
@@ -32,6 +34,10 @@ const {
   multiple?: boolean;
   /** Tags shown but not pickable, such as categories that already have a Home section. */
   disabledIds?: number[];
+  /** Tags left out of the list, such as the tag that a merge takes away. */
+  excludedIds?: number[];
+  /** Whether a new name can be typed in as a new tag. */
+  isCreatable?: boolean;
 }>();
 
 /**
@@ -84,7 +90,11 @@ const setTags = (pickedTags: Tag[]): void => {
 };
 
 /** The saved tags, plus the picked pending ones, so the field can show them. */
-const items = computed<Tag[]>(() => [...(tagsQuery.data.value?.data ?? []), ...tags.value.filter(isPendingTag)]);
+const items = computed<Tag[]>(() =>
+  [...(tagsQuery.data.value?.data ?? []), ...tags.value.filter(isPendingTag)].filter(
+    (tag) => !excludedIds.includes(tag.id),
+  ),
+);
 
 const searchState = computed<TagSearchState<Tag>>(() =>
   getTagSearchState(
@@ -93,6 +103,9 @@ const searchState = computed<TagSearchState<Tag>>(() =>
     tags.value.map((tag) => tag.id),
   ),
 );
+
+/** Whether the typed name can become a new tag. */
+const canCreate = computed<boolean>(() => isCreatable && searchState.value.canCreate);
 
 /** What the field shows: the list of tags, or only the one tag. */
 const selection = computed<Tag[] | Tag | null>({
@@ -108,6 +121,7 @@ const selection = computed<Tag[] | Tag | null>({
 });
 
 const noDataText = computed<string>(() => {
+  if (!isCreatable) return t(getTagTextKey(type, 'noneMatch'));
   if (searchState.value.exactMatch) return t('tag.alreadyAdded', { name: searchState.value.exactMatch.name });
   if (items.value.length > 0) return t(getTagTextKey(type, 'allAdded'));
   return t(getTagTextKey(type, 'noneType'));
@@ -137,7 +151,7 @@ const pickTag = async (tag: Tag): Promise<void> => {
  * @returns Nothing.
  */
 const pickPendingTag = async (): Promise<void> => {
-  if (!searchState.value.canCreate) {
+  if (!canCreate.value) {
     return;
   }
 
@@ -242,12 +256,12 @@ const onEnter = async (): Promise<void> => {
         base-color="primary"
         prepend-icon="mdi-plus"
         @click="void pickPendingTag()"
-        v-if="searchState.canCreate"
+        v-if="canCreate"
       />
       <v-alert class="flex-0-1" type="info" v-else>{{ noDataText }}</v-alert>
     </template>
 
-    <template #append-item v-if="searchState.canCreate && searchState.hasVisibleMatches">
+    <template #append-item v-if="canCreate && searchState.hasVisibleMatches">
       <v-list-item
         :title="t(getTagTextKey(type, 'create'), { name: searchState.name })"
         base-color="primary"

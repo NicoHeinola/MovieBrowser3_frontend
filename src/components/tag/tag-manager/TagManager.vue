@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { TagMergeDialogOpenProps } from './tagMergeDialogProps';
 import type { TagEditDialogOpenProps } from '@/components/tag/tag-edit-dialog';
 import type { TagType } from '@/enums/tag/TagType';
 import type { Tag } from '@/interfaces/api/models/Tag';
@@ -20,6 +21,7 @@ import { TagQueryKey } from '@/enums/tag/tagQueryKey';
 import { tagService } from '@/services/tag/tagService';
 import { getQueryKeyFilter } from '@/utils/common/query/getQueryKeyFilter';
 import { getTagTextKey } from '@/utils/tag/getTagTextKey';
+import TagMergeDialog from './TagMergeDialog.vue';
 import TagTable from './TagTable.vue';
 import { TAG_TYPE_RELATED_QUERY_KEYS } from './tagTypeRelatedQueryKeys';
 import { useTagSearch } from './useTagSearch';
@@ -75,6 +77,26 @@ const invalidateTagLists = async (): Promise<void> => {
 const renameTag = async (tagId: number, name: string): Promise<void> => {
   await tagService.update(tagId, { name });
   await invalidateTagLists();
+};
+
+/**
+ * Opens the merge dialog, to move everything with a tag to another one and delete the tag.
+ * @param tag - The tag that goes away.
+ * @returns Nothing.
+ */
+const openMergeDialog = async (tag: Tag): Promise<void> => {
+  await dialog.showDialog<boolean, TagMergeDialogOpenProps>({
+    component: TagMergeDialog,
+    props: {
+      type,
+      tag,
+      merge: async (intoTag: Tag) => {
+        await tagService.merge(tag.id, intoTag.id);
+        showSuccessSnackbar(t(getTagTextKey(type, 'merged'), { name: tag.name, into: intoTag.name }));
+        await invalidateTagLists();
+      },
+    },
+  });
 };
 
 /**
@@ -136,6 +158,7 @@ const openTagDialog = async (tag?: Tag): Promise<void> => {
         :edit="openTagDialog"
         :is-searching="isSearching"
         :loading="isLoading"
+        :merge="openMergeDialog"
         :remove="removeTag"
         :rename="renameTag"
         :tags="tags"

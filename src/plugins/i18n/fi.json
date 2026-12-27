@@ -489,6 +489,10 @@
     "adminsFirst": "Ylläpitäjät ensin"
   },
   "category": {
+    "merge": "Yhdistä kategoria",
+    "mergeHint": "Kaikki kategoriassa “{name}” siirtyy valitsemaasi kategoriaan, ja “{name}” poistetaan. Kategorian “{name}” etusivun osio vaihtuu näyttämään valittua kategoriaa, tai se poistetaan, jos valitulla on jo oma osio.",
+    "mergeInto": "Yhdistä kategoriaan",
+    "merged": "Kategoria “{name}” yhdistetty kategoriaan “{into}”.",
     "add": "Lisää kategoria",
     "added": "Kategoria “{name}” lisätty.",
     "allAdded": "Kaikki kategoriat on jo lisätty. Kirjoita nimi luodaksesi uuden.",
@@ -942,6 +946,11 @@
     "editUser": "Muokkaa käyttäjää"
   },
   "tag": {
+    "merge": "Yhdistä tunniste",
+    "mergeHint": "Kaikki, millä on tunniste “{name}”, saa valitsemasi tunnisteen, ja “{name}” poistetaan.",
+    "mergeInto": "Yhdistä tunnisteeseen",
+    "merged": "Tunniste “{name}” yhdistetty tunnisteeseen “{into}”.",
+    "mergeConfirm": "Yhdistä",
     "colIcon": "Kuvake",
     "saved": "Tunniste “{name}” tallennettu.",
     "edit": "Muokkaa tunnistetta",

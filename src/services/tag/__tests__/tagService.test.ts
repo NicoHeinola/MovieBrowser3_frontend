@@ -67,6 +67,14 @@ describe('tagService', () => {
     expect(apiClient.patch).toHaveBeenCalledWith('tags/6', { name: 'design' });
   });
 
+  it('merges a tag into another one', async () => {
+    vi.mocked(apiClient.post).mockResolvedValue(createResponse({ id: 7, name: 'design' }));
+
+    await expect(tagService.merge(6, 7)).resolves.toEqual({ id: 7, name: 'design' });
+
+    expect(apiClient.post).toHaveBeenCalledWith('tags/6/merge', { into_tag_id: 7 });
+  });
+
   it('deletes tags', async () => {
     vi.mocked(apiClient.delete).mockResolvedValue(createResponse(undefined));
 

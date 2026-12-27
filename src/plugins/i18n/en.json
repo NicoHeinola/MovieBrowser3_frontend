@@ -489,6 +489,10 @@
     "adminsFirst": "Admins first"
   },
   "category": {
+    "merge": "Merge category",
+    "mergeHint": "Everything in “{name}” moves to the category you pick, and “{name}” is deleted. A Home page section for “{name}” switches to the picked category, or is removed if that one already has a section.",
+    "mergeInto": "Merge into",
+    "merged": "Category “{name}” merged into “{into}”.",
     "add": "Add Category",
     "added": "Category “{name}” added.",
     "allAdded": "Every category is already added. Type a name to create one.",
@@ -942,6 +946,11 @@
     "editUser": "Edit user"
   },
   "tag": {
+    "merge": "Merge tag",
+    "mergeHint": "Everything with “{name}” gets the tag you pick, and “{name}” is deleted.",
+    "mergeInto": "Merge into",
+    "merged": "Tag “{name}” merged into “{into}”.",
+    "mergeConfirm": "Merge",
     "colIcon": "Icon",
     "saved": "Tag “{name}” saved.",
     "edit": "Edit tag",
