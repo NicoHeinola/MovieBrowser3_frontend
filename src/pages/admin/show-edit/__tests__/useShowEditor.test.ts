@@ -150,6 +150,28 @@ describe('useShowEditor', () => {
     expect(JSON.stringify(existingShow.show.value)).toBe(before);
   });
 
+  it('counts a filled-in show as changed by the user only once they change it', async () => {
+    const newShow = await setupEditor(null);
+    await newShow.applyTemplate({
+      source_url: 'https://nekobt.to/media/m134',
+      titles: ['Frieren'],
+      description: null,
+      banner_url: null,
+      card_image_url: null,
+      preview_url: null,
+      tags: [],
+      unmatched_genres: [],
+    });
+    expect(newShow.hasChanges.value).toBe(true);
+    expect(newShow.hasUserChanges.value).toBe(false);
+
+    newShow.show.value!.description = 'An elf';
+    expect(newShow.hasUserChanges.value).toBe(true);
+
+    newShow.show.value!.description = '';
+    expect(newShow.hasUserChanges.value).toBe(false);
+  });
+
   it("gives the first season's link the MAL tag when the template comes from MyAnimeList", async () => {
     vi.mocked(tagService.list).mockResolvedValue({
       data: [{ id: 3, name: 'MAL' }],

@@ -19,6 +19,7 @@ import { getDownloadRate } from '@/utils/download/getDownloadRate';
 import { hasDownloadProgress } from '@/utils/download/hasDownloadProgress';
 import { isDownloadCompleted } from '@/utils/download/isDownloadCompleted';
 import { getPickedDownloadFileIndexes } from './downloads/getPickedDownloadFileIndexes';
+import PickFilesButton from './downloads/PickFilesButton.vue';
 import { showEditorDownloadsKey } from './downloads/showEditorDownloadsKey';
 import ShowEntriesFormPart from './entries/ShowEntriesFormPart.vue';
 import ShowGeneralFormPart from './general/ShowGeneralFormPart.vue';
@@ -100,16 +101,18 @@ const sections = computed<ShowEditorSection[]>(() => [
  */
 const editorDownloads = computed<ShowEditorDownloads>(() => {
   const torrents = downloads.map((download): ShowEditorTorrent => {
+    const pickedIndexes = getPickedDownloadFileIndexes(show.value.entries ?? [], download.id);
+    const pickedCount = pickedIndexes.size;
+
     if (isDownloadCompleted(download.status)) {
-      return { download, canPick: false, availableFiles: [] };
+      return { download, canPick: false, pickedCount, availableFiles: [] };
     }
 
-    const pickedIndexes = getPickedDownloadFileIndexes(show.value.entries ?? [], download.id);
     const availableFiles = (download.files ?? []).filter(
       (file) => !pickedIndexes.has(file.index) && (file.show_id === null || file.show_id === show.value.id),
     );
 
-    return { download, canPick: true, availableFiles };
+    return { download, canPick: true, pickedCount, availableFiles };
   });
 
   // A magnet's file list comes from peers first, so it has nothing to pick until then
@@ -153,12 +156,17 @@ const validate = async (): Promise<boolean> => {
 };
 
 /**
- * The line under a torrent's name while it downloads, like the speed and time left columns of the Downloads tab.
- * @param download - The torrent.
- * @returns Such as "2.0 MB/s, 5:00 left", only the speed while qBittorrent can't tell the time, or nothing while it
- * doesn't download.
+ * The line under a torrent's name. One that waits says whether its files are picked, since nothing downloads until they
+ * are, and the show is saved. One that downloads shows the speed and time left, like the Downloads tab.
+ * @param torrent - The torrent.
+ * @returns Such as "2.0 MB/s, 5:00 left", only the speed while qBittorrent can't tell the time, or nothing in any other
+ * status.
  */
-const getTorrentDetails = (download: Download): string | undefined => {
+const getTorrentDetails = ({ download, pickedCount }: ShowEditorTorrent): string | undefined => {
+  if (download.status === DownloadStatus.WaitingForFiles) {
+    return t('download.pickedOnSave', { count: pickedCount }, pickedCount);
+  }
+
   const rate = getDownloadRate(download);
 
   if (!rate?.timeLeft) {
@@ -219,28 +227,26 @@ provide(showEditorDownloadsKey, editorDownloads);
         id="show-editor-entries"
       >
         <!-- The torrents still in use, like the settings page's status cards, with their progress like the Downloads
-               tab. The icon outside says how to pick their files, or why one failed. -->
-        <div v-for="{ download } in openTorrents" class="d-flex align-center ga-4 mb-4" :key="download.id">
+               tab. The icon outside says why one failed. -->
+        <div v-for="torrent in openTorrents" class="d-flex align-center ga-4 mb-4" :key="torrent.download.id">
           <v-icon
-            :icon="download.status === DownloadStatus.Failed ? 'mdi-alert-circle' : 'mdi-help-circle'"
-            v-tooltip:bottom="
-              download.status === DownloadStatus.Failed
-                ? t(`download.errorCodes.${download.error_code}`)
-                : t('download.pickFilesHint')
-            "
+            icon="mdi-alert-circle"
+            v-tooltip:bottom="t(`download.errorCodes.${torrent.download.error_code}`)"
+            v-if="torrent.download.status === DownloadStatus.Failed"
           />
           <download-card
-            :details="getTorrentDetails(download)"
-            :name="download.name"
-            :status="download.status"
+            :details="getTorrentDetails(torrent)"
+            :name="torrent.download.name"
+            :status="torrent.download.status"
             class="flex-1-1"
             is-one-line
           >
-            <template #actions v-if="$slots['torrent-actions']">
-              <slot :download="download" name="torrent-actions" />
+            <template #actions>
+              <pick-files-button :entries="show.entries ?? []" :source="torrent" />
+              <slot :download="torrent.download" name="torrent-actions" />
             </template>
 
-            <download-progress :download="download" v-if="hasDownloadProgress(download)" />
+            <download-progress :download="torrent.download" v-if="hasDownloadProgress(torrent.download)" />
           </download-card>
         </div>
 

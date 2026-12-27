@@ -16,7 +16,7 @@ const props = defineProps<{
   torrents: T[];
   /** The count columns after the upload date, such as seeders and leechers. */
   countColumns: TorrentCountColumn<T>[];
-  /** The name of the site whose show pages fill a new show in, such as nekoBT. */
+  /** The name of the site whose show pages the torrents link to, such as nekoBT. */
   mediaSite: string;
   /** Shows the table's loading bar while the first load or another page or sort loads. */
   loading: boolean;
@@ -63,9 +63,9 @@ const headers = computed<DataTableHeader[]>(() => [
     width: 80,
     sortable: column.sortField !== null,
   })),
-  { title: '', key: 'actions', align: 'end', sortable: false, width: 150 },
+  { title: '', key: 'actions', align: 'end', sortable: false, width: 110 },
 ]);
-/** Why a torrent without a show page can't fill a new show in. */
+/** Why a torrent has no show page to open. */
 const noMediaPageText = computed<string>(() => t('torrents.noMediaPage', { site: props.mediaSite }));
 /** The count columns other than seeders and leechers, which get their own colors. */
 const plainCountColumns = computed<TorrentCountColumn<T>[]>(() =>
@@ -156,18 +156,6 @@ const copyMagnet = async (torrent: T): Promise<void> => {
       <template #item.actions="{ item }">
         <div class="d-flex justify-end ga-2">
           <slot :torrent="item" name="row-actions" />
-          <!-- It needs the show's page. Without one it stays in place, disabled, so every row's buttons line up;
-               the hint sits on a wrapper, since a disabled button gets no hover. -->
-          <span :data-hint="item.media_url ? t('torrents.createShow') : noMediaPageText">
-            <!-- The new-show editor fills itself in from the show's page -->
-            <v-btn
-              :disabled="!item.media_url"
-              :to="item.media_url ? { name: 'admin-show-new', query: { template: item.media_url } } : undefined"
-              icon="mdi-movie-plus-outline"
-              size="small"
-              variant="text"
-            />
-          </span>
           <v-btn
             :data-hint="t('common.moreOptions')"
             icon="mdi-dots-vertical"

@@ -7,6 +7,8 @@ export interface ShowEditorTorrent extends DownloadFilePickerSource {
    * drops it once seeded, so nothing more downloads from it. `availableFiles` is empty unless it can.
    */
   canPick: boolean;
+  /** How many of its files this show's episodes wait for, saved or not. */
+  pickedCount: number;
 }
 
 /** The torrents the show editor follows, which its entries' and episodes' parts read and pick files from. */

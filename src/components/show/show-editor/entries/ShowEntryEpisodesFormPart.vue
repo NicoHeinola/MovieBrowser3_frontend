@@ -1,19 +1,16 @@
 <script setup lang="ts">
-import type { DownloadFilePickerInput, PickedDownloadFiles } from '../downloads/downloadFilePickerDialogProps';
 import type { EpisodeFormData } from './EpisodeFormData';
 import type { ShowEntryFormData } from './ShowEntryFormData';
 import { computed, ref, useTemplateRef } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { SortableItem } from '@/components/common/sortable-item';
 import { useConfirmDialog } from '@/composables/common/dialog/useConfirmDialog';
-import { useDialog } from '@/composables/common/dialog/useDialog';
 import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
 import { useSortableItems } from '@/composables/common/sortable/useSortableItems';
 import { getUnsavedRowKey } from '@/utils/common/sortable/getUnsavedRowKey';
 import { renumberItems } from '@/utils/common/sortable/renumberItems';
-import DownloadFilePickerDialog from '../downloads/DownloadFilePickerDialog.vue';
-import { getDownloadFileName } from '../downloads/getDownloadFileName';
 import { injectShowEditorDownloads } from '../downloads/injectShowEditorDownloads';
+import { useDownloadEpisodes } from '../downloads/useDownloadEpisodes';
 import FormItemList from '../FormItemList.vue';
 import { episodeVideoFileExtensions } from '../video-files/episodeVideoFileExtensions';
 import { getEpisodeNameFromFilename } from '../video-files/getEpisodeNameFromFilename';
@@ -39,8 +36,8 @@ const episodeZoneRef = useTemplateRef<HTMLElement>('episodeZone');
  */
 const expandedEpisodeKeys = ref<string[]>([]);
 
-const dialog = useDialog();
 const editorDownloads = injectShowEditorDownloads();
+const { addDownloadEpisodes } = useDownloadEpisodes();
 const { confirm } = useConfirmDialog();
 const { showSuccessSnackbar, showWarningSnackbar } = useCommonSnackbar();
 const { t } = useI18n();
@@ -168,30 +165,14 @@ const addEpisodesFromFiles = async (): Promise<void> => {
 };
 
 /**
- * Lets the user pick torrent files and adds an episode for each, in the order the picker shows them. They download
- * into their episodes once the show is saved.
+ * Adds episodes for torrent files the user picks, and opens them.
  * @returns Nothing.
  */
 const addEpisodesFromDownload = async (): Promise<void> => {
-  const picked = await dialog.showDialog<PickedDownloadFiles, DownloadFilePickerInput>({
-    component: DownloadFilePickerDialog,
-    props: { sources: editorDownloads.value.pickable, targetName: entry.value.name },
-  });
+  const torrents = editorDownloads.value.pickable;
+  const newEpisodes = await addDownloadEpisodes(entry.value, torrents);
 
-  if (!picked?.files.length) {
-    return;
-  }
-
-  const episodes = (entry.value.episodes ??= []);
-  const nextEpisodes: EpisodeFormData[] = picked.files.map((file, index) => ({
-    name: getEpisodeNameFromFilename(getDownloadFileName(file.path)),
-    download: { id: picked.download.id, file_index: file.index, path: file.path },
-    sequence_number: episodes.length + index,
-  }));
-
-  episodes.push(...nextEpisodes);
-  setEpisodesExpanded(nextEpisodes, true);
-  showSuccessSnackbar(t('show.episodesAdded', { count: nextEpisodes.length }));
+  setEpisodesExpanded(newEpisodes, true);
 };
 
 const removeEpisode = async (index: number): Promise<void> => {

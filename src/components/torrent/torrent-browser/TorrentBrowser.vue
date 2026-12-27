@@ -5,13 +5,12 @@ import type { SearchFilterValue } from '@/interfaces/common/search/SearchFilterV
 import type { TorrentCountColumn } from '@/interfaces/torrent/TorrentCountColumn';
 import type { TorrentTarget } from '@/interfaces/torrent/TorrentTarget';
 import type { Ref } from 'vue';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { SearchFilterDrawer } from '@/components/common/filter-drawer';
 import { SearchToolbar } from '@/components/common/search-toolbar';
 import { useTorrentDownload } from './download/useTorrentDownload';
-import TorrentSelectionActions from './TorrentSelectionActions.vue';
 import TorrentTable from './TorrentTable.vue';
 
 const props = defineProps<{
@@ -19,7 +18,7 @@ const props = defineProps<{
   siteName: string;
   /** The site's home page, for the link next to the search. */
   siteUrl: string;
-  /** The name of the site whose show pages fill a new show in, such as nekoBT. */
+  /** The name of the site whose show pages the torrents link to, such as nekoBT. */
   mediaSite: string;
   searchPlaceholder: string;
   /** Where torrents go straight away, without the show picker; null to pick a show each time. */
@@ -52,11 +51,30 @@ const filters = defineModel<TFilters>('filters', { required: true });
 const sort = defineModel<string>('sort', { required: true });
 
 const isFilterDrawerVisible = ref<boolean>(false);
-/** The checked torrents, which the Actions menu acts on. */
+/** The checked torrents, which the buttons above the table add. */
 const selected = ref<T[]>([]) as Ref<T[]>;
 
-const { isCreating, downloadHint, pickShow, addToTarget, download } = useTorrentDownload(() => props.target);
+const { isCreating, downloadHint, pickShow, download } = useTorrentDownload(() => props.target);
 const { t } = useI18n();
+
+/** The main button above the table, which adds every checked torrent. */
+const addSelectedText = computed<string>(() => {
+  const count = selected.value.length;
+
+  return props.target
+    ? t('torrents.addSelectedToShow', { count, show: props.target.name }, count)
+    : t('torrents.addSelected', { count }, count);
+});
+
+/**
+ * The hint of a row's download button. The button adds only its own torrent, so it is off while torrents are checked,
+ * and the hint says how to turn it on again.
+ */
+const rowHint = computed<string>(() => {
+  const count = selected.value.length;
+
+  return count > 0 ? t('torrents.clearSelectionHint', { count }, count) : downloadHint.value;
+});
 </script>
 
 <template>
@@ -82,19 +100,32 @@ const { t } = useI18n();
 
   <v-row>
     <v-col cols="12">
-      <torrent-selection-actions v-model:selected="selected" :loading="isCreating" class="mb-4">
-        <v-list-item
-          :title="downloadHint"
-          prepend-icon="mdi-download-box-outline"
-          @click="void addToTarget(selected)"
-          v-if="props.target"
-        />
-        <v-list-item
-          :title="props.target ? t('torrents.addToOtherShow') : t('download.addToShow')"
+      <!-- Always there, so the table doesn't jump when the first torrent is checked -->
+      <div class="d-flex align-center justify-end ga-2 mb-4">
+        <v-btn prepend-icon="mdi-close" variant="text" @click="selected = []" v-if="selected.length > 0">
+          {{ t('torrents.clearSelection') }}
+        </v-btn>
+        <v-btn
+          :disabled="selected.length === 0 || isCreating"
           prepend-icon="mdi-movie-search-outline"
+          variant="tonal"
           @click="void pickShow(selected)"
-        />
-      </torrent-selection-actions>
+          v-if="props.target"
+        >
+          {{ t('torrents.addToOtherShow') }}
+        </v-btn>
+        <v-btn
+          :disabled="selected.length === 0"
+          :loading="isCreating"
+          color="primary"
+          prepend-icon="mdi-download-box-outline"
+          variant="tonal"
+          @click="void download(selected)"
+        >
+          <!-- A show's name can be long -->
+          <span class="d-inline-block text-truncate" style="max-width: 480px">{{ addSelectedText }}</span>
+        </v-btn>
+      </div>
 
       <torrent-table
         v-model:selected="selected"
@@ -110,14 +141,16 @@ const { t } = useI18n();
         </template>
 
         <template #row-actions="{ torrent }">
-          <v-btn
-            :data-hint="downloadHint"
-            :disabled="isCreating"
-            icon="mdi-download-box-outline"
-            size="small"
-            variant="text"
-            @click="void download([torrent])"
-          />
+          <!-- The hint sits on a wrapper, since a disabled button gets no hover -->
+          <span :data-hint="rowHint">
+            <v-btn
+              :disabled="isCreating || selected.length > 0"
+              icon="mdi-download-box-outline"
+              size="small"
+              variant="text"
+              @click="void download([torrent])"
+            />
+          </span>
         </template>
       </torrent-table>
 

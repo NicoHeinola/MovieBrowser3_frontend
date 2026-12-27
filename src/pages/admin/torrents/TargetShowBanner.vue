@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { TorrentTarget } from '@/interfaces/torrent/TorrentTarget';
 
-import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { CoverImage } from '@/components/common/cover-image';
 
@@ -16,13 +15,6 @@ const emit = defineEmits<{
 }>();
 
 const { t } = useI18n();
-
-/** The i18n keys of the banner's title and hint: a new show's, or a library show's. */
-const textKeys = computed<{ title: string; hint: string }>(() =>
-  props.target.isNewShow
-    ? { title: 'torrents.target.newShowTitle', hint: 'torrents.target.newShowHint' }
-    : { title: 'torrents.target.title', hint: 'torrents.target.hint' },
-);
 </script>
 
 <template>
@@ -32,14 +24,14 @@ const textKeys = computed<{ title: string; hint: string }>(() =>
 
     <div class="d-flex flex-column flex-1-1">
       <span>
-        <i18n-t :keypath="textKeys.title" scope="global">
+        <i18n-t keypath="torrents.target.title" scope="global">
           <template #show>
             <span class="font-weight-bold">{{ props.target.name }}</span>
           </template>
         </i18n-t>
       </span>
       <span class="text-body-small text-medium-emphasis">
-        {{ t(textKeys.hint) }}
+        {{ t('torrents.target.hint') }}
       </span>
     </div>
 

@@ -16,7 +16,7 @@ import { useDialog } from '@/composables/common/dialog/useDialog';
 import { useCommonSnackbar } from '@/composables/common/snackbar/useCommonSnackbar';
 import { useDownloadCancel } from '@/composables/download/useDownloadCancel';
 import { getQueryString } from '@/utils/common/route/getQueryString';
-import { getPrimaryTitle } from '@/utils/show/getPrimaryTitle';
+import { getUnpickedDownloads } from './getUnpickedDownloads';
 import { removeDownloadPicks } from './removeDownloadPicks';
 import { useDownloadLink } from './useDownloadLink';
 import { useShowEditor } from './useShowEditor';
@@ -55,6 +55,7 @@ const {
   isSaving,
   isDeleting,
   hasChanges,
+  hasUserChanges,
   episodeProgress,
   save,
   remove,
@@ -93,6 +94,25 @@ const goBack = async (): Promise<void> => {
 };
 
 /**
+ * Asks before a new show is created with torrents that would download nothing, because none of their files are picked.
+ * @returns Whether to create the show.
+ */
+const confirmUnpickedDownloads = async (): Promise<boolean> => {
+  const count = getUnpickedDownloads(downloads.value, show.value?.entries ?? []).length;
+
+  if (count === 0) {
+    return true;
+  }
+
+  return await confirm({
+    message: t('showEditor.unpickedConfirm', { count }, count),
+    confirmText: t('showEditor.createAnyway'),
+    confirmColor: 'warning',
+    cancelText: t('showEditor.pickFilesFirst'),
+  });
+};
+
+/**
  * Validates and saves the show. A new show moves to its own edit URL, so a reload opens it again.
  * @returns Nothing.
  */
@@ -109,6 +129,11 @@ const saveShow = async (): Promise<void> => {
   }
 
   const wasNew = isNew.value;
+
+  if (wasNew && !(await confirmUnpickedDownloads())) {
+    return;
+  }
+
   const savedId = await save();
 
   if (savedId === null) {
@@ -204,13 +229,13 @@ const cancelShowDownload = async (download: Download): Promise<void> => {
 };
 
 /**
- * Fills the new show in from a template, after the user agrees to replace what they've typed so far.
+ * Fills the new show in from a template, after the user agrees to replace what they've changed so far.
  * @param template - The template.
  * @returns Nothing.
  */
 const fillFromTemplate = async (template: ShowTemplate): Promise<void> => {
   const isReplacing =
-    !hasChanges.value ||
+    !hasUserChanges.value ||
     (await confirm({
       message: t('showEditor.template.replaceConfirm'),
       confirmText: t('showEditor.template.replace'),
@@ -261,7 +286,7 @@ onBeforeRouteLeave(async (to) => {
 
   // A running save still counts as unsaved: if it fails after the user left, the edits would be gone
   const isLeaving =
-    !hasChanges.value ||
+    !hasUserChanges.value ||
     (await confirm({
       message: t('showEditor.leaveConfirm'),
       confirmText: t('showEditor.leave'),
@@ -288,13 +313,12 @@ onBeforeRouteLeave(async (to) => {
 
 // Reloading or closing the tab would lose unsaved changes too, so the browser asks first.
 useEventListener(window, 'beforeunload', (event: BeforeUnloadEvent) => {
-  if (hasChanges.value) {
+  if (hasUserChanges.value) {
     event.preventDefault();
   }
 });
 
-// A new show opened from a link elsewhere (a torrent's "Create a show", Discover's "Add to new show") starts from that
-// link's template
+// A new show opened from a link elsewhere (such as Discover's "Add to library") starts from that link's template
 onMounted(async () => {
   const linkedUrl = getQueryString(route.query.template);
 
@@ -341,13 +365,13 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
 
       <template v-else>
         <show-editor-hero :show="show">
-          <template #actions v-if="show.id">
+          <template #actions>
             <v-btn
               :disabled="isSaving || isDeleting"
               class="glass-panel"
               prepend-icon="mdi-cloud-search-outline"
               variant="tonal"
-              @click="openTorrentsTab(show.id, getPrimaryTitle(show, ''))"
+              @click="openTorrentsTab(show, templateUrl)"
             >
               {{ t('torrents.findTorrents') }}
             </v-btn>
@@ -360,37 +384,36 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
             >
               {{ t('download.addTorrent') }}
             </v-btn>
+            <template v-if="show.id">
+              <v-btn
+                :disabled="isSaving || isDeleting"
+                :loading="isCheckingVideoFiles"
+                class="glass-panel"
+                prepend-icon="mdi-file-search-outline"
+                variant="tonal"
+                @click="void checkShow(show.id)"
+              >
+                {{ t('showEditor.checkVideoFiles') }}
+              </v-btn>
+              <v-btn
+                :disabled="isSaving || isDeleting"
+                :loading="isDeleting"
+                class="glass-panel"
+                color="error"
+                prepend-icon="mdi-trash-can-outline"
+                variant="tonal"
+                @click="void deleteShow()"
+              >
+                {{ t('showEditor.deleteShow') }}
+              </v-btn>
+            </template>
             <v-btn
               :disabled="isSaving || isDeleting"
-              :loading="isCheckingVideoFiles"
-              class="glass-panel"
-              prepend-icon="mdi-file-search-outline"
-              variant="tonal"
-              @click="void checkShow(show.id)"
-            >
-              {{ t('showEditor.checkVideoFiles') }}
-            </v-btn>
-            <v-btn
-              :disabled="isSaving || isDeleting"
-              :loading="isDeleting"
-              class="glass-panel"
-              color="error"
-              prepend-icon="mdi-trash-can-outline"
-              variant="tonal"
-              @click="void deleteShow()"
-            >
-              {{ t('showEditor.deleteShow') }}
-            </v-btn>
-          </template>
-          <template #actions v-else>
-            <v-btn class="glass-panel" prepend-icon="mdi-magnet" variant="tonal" @click="void addTorrent()">
-              {{ t('download.addTorrent') }}
-            </v-btn>
-            <v-btn
               class="glass-panel"
               prepend-icon="mdi-link-variant"
               variant="tonal"
               @click="void openTemplateDialog()"
+              v-else
             >
               {{ t('showEditor.template.autofill') }}
             </v-btn>

@@ -25,7 +25,7 @@ export const useTorrentDownload = (target: MaybeRefOrGetter<TorrentTarget | null
     const currentTarget = toValue(target);
 
     if (currentTarget) {
-      return t(currentTarget.isNewShow ? 'torrents.addToNewShow' : 'torrents.addToShow', { show: currentTarget.name });
+      return t('torrents.addToShow', { show: currentTarget.name });
     }
 
     return t('download.addToShow');
@@ -44,14 +44,19 @@ export const useTorrentDownload = (target: MaybeRefOrGetter<TorrentTarget | null
   };
 
   /**
-   * Hands the torrents to qBittorrent and gives the new downloads to the target.
+   * Downloads the torrents: straight into the target, or through the show picker without one.
    * @param torrents - The torrents.
    * @returns Nothing.
    */
-  const addToTarget = async (torrents: DownloadableTorrent[]): Promise<void> => {
+  const download = async (torrents: DownloadableTorrent[]): Promise<void> => {
     const currentTarget = toValue(target);
 
-    if (!currentTarget || isCreating.value) {
+    if (!currentTarget) {
+      await pickShow(torrents);
+      return;
+    }
+
+    if (isCreating.value) {
       return;
     }
 
@@ -65,14 +70,5 @@ export const useTorrentDownload = (target: MaybeRefOrGetter<TorrentTarget | null
     await currentTarget.add(downloadIds);
   };
 
-  /**
-   * Downloads the torrents: straight into the target, or through the show picker.
-   * @param torrents - The torrents.
-   * @returns Nothing.
-   */
-  const download = async (torrents: DownloadableTorrent[]): Promise<void> => {
-    await (toValue(target) ? addToTarget(torrents) : pickShow(torrents));
-  };
-
-  return { isCreating, downloadHint, pickShow, addToTarget, download };
+  return { isCreating, downloadHint, pickShow, download };
 };

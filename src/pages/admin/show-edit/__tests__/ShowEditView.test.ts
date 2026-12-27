@@ -28,6 +28,7 @@ const editor = {
   isSaving: ref<boolean>(false),
   isDeleting: ref<boolean>(false),
   hasChanges: ref<boolean>(false),
+  hasUserChanges: ref<boolean>(false),
   episodeProgress: ref(null),
   save: vi.fn(),
   remove: vi.fn(),
@@ -128,6 +129,7 @@ describe('ShowEditView', () => {
     editor.show.value = { id: 4, titles: [] } as unknown as Show;
     editor.isSaving.value = false;
     editor.hasChanges.value = false;
+    editor.hasUserChanges.value = false;
     validate.mockResolvedValue(true);
   });
 
@@ -150,6 +152,7 @@ describe('ShowEditView', () => {
   it('asks before leaving unsaved changes, also while a save is running, and stays when the user says so', async () => {
     const router = await openPage('/admin/shows/4');
     editor.hasChanges.value = true;
+    editor.hasUserChanges.value = true;
     editor.isSaving.value = true;
     confirm.mockResolvedValue(false);
 
@@ -157,6 +160,16 @@ describe('ShowEditView', () => {
 
     expect(confirm).toHaveBeenCalledWith(expect.objectContaining({ message: 'showEditor.leaveConfirm' }));
     expect(router.currentRoute.value.name).toBe('admin-show-edit');
+  });
+
+  it('leaves without asking when only a template filled the show in', async () => {
+    const router = await openPage('/admin/shows/new');
+    editor.hasChanges.value = true;
+
+    await router.push({ name: 'admin-shows' });
+
+    expect(confirm).not.toHaveBeenCalled();
+    expect(router.currentRoute.value.name).toBe('admin-shows');
   });
 
   it('saves on Ctrl+S once every section passes, and not before', async () => {
@@ -253,7 +266,7 @@ describe('ShowEditView', () => {
 
     it('fills a new show in from a link pasted in the dialog, asking before replacing unsaved work', async () => {
       await openPage('/admin/shows/new');
-      editor.hasChanges.value = true;
+      editor.hasUserChanges.value = true;
       showDialog.mockResolvedValue(template);
       confirm.mockResolvedValueOnce(false).mockResolvedValueOnce(true);
 
@@ -380,6 +393,22 @@ describe('ShowEditView', () => {
 
       expect(confirm).not.toHaveBeenCalled();
       expect(router.currentRoute.value.fullPath).toBe('/admin/shows/42?download=7&download=8');
+    });
+
+    it('asks before creating a show whose torrent has no picked files, and only then', async () => {
+      editor.show.value = { titles: [], entries: [{ episodes: [] }] } as unknown as Show;
+      confirm.mockResolvedValueOnce(false).mockResolvedValueOnce(true);
+      editor.save.mockResolvedValue(null);
+      await openPage(path);
+
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 's', ctrlKey: true }));
+      await flushPromises();
+      expect(confirm).toHaveBeenCalledWith(expect.objectContaining({ message: 'showEditor.unpickedConfirm' }));
+      expect(editor.save).not.toHaveBeenCalled();
+
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 's', ctrlKey: true }));
+      await flushPromises();
+      expect(editor.save).toHaveBeenCalledTimes(1);
     });
 
     it('leaves after cancelling the unused ones on leaving', async () => {

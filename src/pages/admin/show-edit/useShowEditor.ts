@@ -63,6 +63,8 @@ export const useShowEditor = (showId: Readonly<Ref<number | null>>) => {
   const show = ref<ShowDraft | null>(showId.value === null ? createEmptyShow() : null);
   /** The draft as it was loaded or last saved, for change detection and discarding. */
   const pristineShow = ref<ShowDraft | null>(show.value ? deepClone(show.value) : null);
+  /** The draft as a template filled it in, or null for a draft that no template made. */
+  const filledShow = ref<ShowDraft | null>(null);
   /** What the backend holds, for the sync plan. Null for a show not created yet, so every item is created. */
   const savedShow = ref<ShowDraft | null>(null);
 
@@ -86,6 +88,17 @@ export const useShowEditor = (showId: Readonly<Ref<number | null>>) => {
     }
 
     return getChangedObject(pristineShow.value, show.value) !== undefined;
+  });
+
+  /**
+   * Whether the user changed the draft. One that only a template filled in counts as a change to save, but throwing it
+   * away loses no work.
+   */
+  const hasUserChanges = computed<boolean>(() => {
+    const isUntouchedTemplate =
+      filledShow.value !== null && getChangedObject(filledShow.value, show.value) === undefined;
+
+    return hasChanges.value && !isUntouchedTemplate;
   });
 
   const isLoading = computed<boolean>(() => show.value === null && showQuery.isLoading.value);
@@ -264,6 +277,7 @@ export const useShowEditor = (showId: Readonly<Ref<number | null>>) => {
     }
 
     show.value = draft;
+    filledShow.value = deepClone(draft);
   };
 
   return {
@@ -273,6 +287,7 @@ export const useShowEditor = (showId: Readonly<Ref<number | null>>) => {
     isSaving,
     isDeleting,
     hasChanges,
+    hasUserChanges,
     episodeProgress,
     save,
     remove,

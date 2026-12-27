@@ -13,6 +13,39 @@ export const changelogEntries: ChangelogEntry[] = [
     date: null,
     changes: [
       {
+        type: ChangelogChangeType.Added,
+        text: '"Find torrents" works on a new show before it is saved. The torrents come back to the open show.',
+      },
+      {
+        type: ChangelogChangeType.Changed,
+        text: '"Find torrents" in the show editor picks the site that suits the show, not the last used one.',
+        details: ['Anime open nekoBT, and shows with an IMDb link open The Pirate Bay.'],
+      },
+      {
+        type: ChangelogChangeType.Added,
+        text: 'Torrents in the show editor have a "Pick files" button, and say whether their files are picked.',
+        details: ['Creating a show warns when an added torrent has no picked files, as nothing would download.'],
+      },
+      {
+        type: ChangelogChangeType.Changed,
+        text: 'Discover adds new shows through the show editor, where you find torrents for them.',
+        details: [
+          '"Add to library" replaces "Add to new show", and "Find torrents" for titles not in the library.',
+          '"Add to existing show" is now called "Add to a show I have".',
+          'A new show that you only filled in from a link closes without asking about unsaved changes.',
+        ],
+      },
+      {
+        type: ChangelogChangeType.Changed,
+        text: 'Checked torrents have their own buttons above the list, which replace the Actions menu.',
+        details: ['While torrents are checked, the download buttons on the rows are off, so you add the checked ones.'],
+      },
+      {
+        type: ChangelogChangeType.Removed,
+        text: 'The "Create a show from this" button on torrents, which left the torrent out of the new show.',
+        details: ['Use "Download into a show" and pick "New show" instead.'],
+      },
+      {
         type: ChangelogChangeType.Changed,
         text: 'Discover details show scores out of 10, such as 7.4/10, instead of out of 100.',
       },

@@ -473,13 +473,12 @@
       "moreLikeThis": "Popular in the same genre"
     },
     "actions": {
-      "findTorrents": "Find torrents",
-      "addToNewShow": "Add to new show",
-      "editShow": "Edit show",
-      "addToExistingShow": "Add to existing show"
+      "addToLibrary": "Add to library",
+      "addToExistingShow": "Add to a show I have",
+      "editShow": "Edit show"
     },
     "existingShow": {
-      "title": "Add to existing show",
+      "title": "Add to a show I have",
       "hint": "“{name}” is saved as another title of the show you pick. Then you can find torrents for it."
     },
     "details": "Details",
@@ -747,7 +746,6 @@
       "hideMachineTranslations": "Hide machine translations",
       "hideHardsubs": "Hide hardsubs"
     },
-    "createShow": "Create a show from this",
     "openMediaPage": "Open on {site}",
     "openMagnet": "Open in your torrent client",
     "copyMagnet": "Copy magnet link",
@@ -757,18 +755,17 @@
     "opensOnSite": "Opens in a new tab",
     "sites": "Torrent sites",
     "findTorrents": "Find torrents",
-    "actions": "Actions",
-    "selectedCount": "{count} torrent selected | {count} torrents selected",
+    "addSelected": "Download into a show | Download {count} torrent into a show | Download {count} torrents into a show",
+    "addSelectedToShow": "Add to {show} | Add {count} torrent to {show} | Add {count} torrents to {show}",
+    "clearSelection": "Clear selection",
+    "clearSelectionHint": "{count} torrent is checked. Clear the selection to use this button. | {count} torrents are checked. Clear the selection to use this button.",
     "addToShow": "Add to {show}",
-    "addToOtherShow": "Download into another show",
+    "addToOtherShow": "Another show",
     "target": {
       "title": "Adding torrents to {show}",
       "hint": "Download buttons add straight to this show, and open its editor with the torrents.",
-      "clear": "Stop adding to this show",
-      "newShowTitle": "Adding torrents to a new show of {show}",
-      "newShowHint": "Download buttons start a new show from this title, and open its editor with the torrents."
-    },
-    "addToNewShow": "Add to a new show of {show}"
+      "clear": "Stop adding to this show"
+    }
   },
   "anilist": {
     "shortName": "AniList",
@@ -915,6 +912,9 @@
     "cancelTorrentsConfirm": "Cancel the torrent added for this show? What it downloaded is deleted. | Cancel the {count} torrents added for this show? What they downloaded is deleted.",
     "cancelTorrents": "Cancel torrent | Cancel torrents",
     "keepTorrents": "Keep it | Keep them",
+    "unpickedConfirm": "The added torrent has no files picked, so nothing downloads from it. Create the show anyway? | {count} added torrents have no files picked, so nothing downloads from them. Create the show anyway?",
+    "createAnyway": "Create anyway",
+    "pickFilesFirst": "Pick files first",
     "deleteShow": "Delete show",
     "leaveConfirm": "You have unsaved changes. Leave without saving?",
     "leave": "Leave",
@@ -1069,7 +1069,9 @@
     "newShowFilled": "The new show is filled in from the show's page that the torrent links to.",
     "newShowEmpty": "You fill the new show in yourself.",
     "continue": "Continue",
-    "pickFilesHint": "Open a season's Episodes tab and click Add from torrent. The picked files download once you save.",
+    "pickFiles": "Pick files",
+    "pickFilesFor": "Add the episodes to",
+    "pickedOnSave": "Nothing downloads until you pick files | {count} file picked, downloads when you save | {count} files picked, download when you save",
     "addFromTorrent": "Add from torrent",
     "pickFilesTitle": "Pick files for {target}",
     "noFilesLeft": "Every file of this torrent is already picked.",
