@@ -13,6 +13,10 @@ export const changelogEntries: ChangelogEntry[] = [
     date: null,
     changes: [
       {
+        type: ChangelogChangeType.Changed,
+        text: 'Discover details show scores out of 10, such as 7.4/10.',
+      },
+      {
         type: ChangelogChangeType.Added,
         text: 'Categories and tags can be merged, to clear up typos and duplicates.',
       },

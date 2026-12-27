@@ -10,7 +10,7 @@ describe('getCinemetaDiscoverFacts', () => {
       { labelKey: 'discover.facts.seasons', text: '5' },
       { labelKey: 'discover.facts.episodes', text: '62' },
       { labelKey: 'discover.facts.runtime', text: '49 min' },
-      { labelKey: 'discover.facts.imdbRating', text: '9.5' },
+      { labelKey: 'discover.facts.imdbRating', text: '9.5/10' },
       { labelKey: 'discover.facts.country', text: 'United States' },
       { labelKey: 'discover.facts.awards', text: 'Won 16 Primetime Emmys', isWide: true },
       { labelKey: 'discover.facts.cast', text: 'Bryan Cranston, Aaron Paul', isWide: true },

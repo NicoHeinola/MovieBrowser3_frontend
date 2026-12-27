@@ -10,7 +10,7 @@ describe('getAniListDiscoverFacts', () => {
       { labelKey: 'discover.facts.season', textKey: 'discover.anilist.seasons.spring', params: { year: 2013 } },
       { labelKey: 'discover.facts.episodes', text: '25' },
       { labelKey: 'discover.facts.episodeLength', textKey: 'discover.facts.minutes', params: { minutes: 24 } },
-      { labelKey: 'discover.facts.score', text: '85/100' },
+      { labelKey: 'discover.facts.score', text: '8.5/10' },
       { labelKey: 'discover.facts.studios', text: 'WIT STUDIO' },
     ]);
   });

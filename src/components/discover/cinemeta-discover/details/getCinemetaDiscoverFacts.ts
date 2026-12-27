@@ -31,7 +31,7 @@ export const getCinemetaDiscoverFacts = (meta: CinemetaMetaDetails): DiscoverFac
   }
 
   if (meta.imdb_rating) {
-    facts.push({ labelKey: 'discover.facts.imdbRating', text: meta.imdb_rating });
+    facts.push({ labelKey: 'discover.facts.imdbRating', text: `${meta.imdb_rating}/10` });
   }
 
   if (meta.country) {

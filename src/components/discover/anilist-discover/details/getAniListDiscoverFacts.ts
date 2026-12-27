@@ -35,7 +35,7 @@ export const getAniListDiscoverFacts = (anime: AniListAnimeDetails): DiscoverFac
   }
 
   if (anime.average_score !== null) {
-    facts.push({ labelKey: 'discover.facts.score', text: `${anime.average_score}/100` });
+    facts.push({ labelKey: 'discover.facts.score', text: `${(anime.average_score / 10).toFixed(1)}/10` });
   }
 
   if (anime.studios.length > 0) {
