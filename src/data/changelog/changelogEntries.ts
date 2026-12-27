@@ -14,7 +14,7 @@ export const changelogEntries: ChangelogEntry[] = [
     changes: [
       {
         type: ChangelogChangeType.Changed,
-        text: 'Discover details show scores out of 10, such as 7.4/10.',
+        text: 'Discover details show scores out of 10, such as 7.4/10, instead of out of 100.',
       },
       {
         type: ChangelogChangeType.Added,
@@ -26,7 +26,7 @@ export const changelogEntries: ChangelogEntry[] = [
       },
       {
         type: ChangelogChangeType.Changed,
-        text: 'The home page banner video always plays with sound.',
+        text: 'The home page banner video always plays with sound, instead of starting muted with a volume button.',
       },
       {
         type: ChangelogChangeType.Added,
@@ -38,7 +38,7 @@ export const changelogEntries: ChangelogEntry[] = [
       },
       {
         type: ChangelogChangeType.Changed,
-        text: 'Filling in a new show from a link now adds its missing categories, which are created when you save.',
+        text: 'A new show from a link now adds its missing categories on save, instead of only listing them.',
       },
       {
         type: ChangelogChangeType.Fixed,
@@ -194,18 +194,18 @@ export const changelogEntries: ChangelogEntry[] = [
         type: ChangelogChangeType.Changed,
         text: 'The nekoBT results give the torrent names more room.',
         details: [
-          'Seeders, leechers and downloads have icons as column titles, with the name in a hint.',
-          'Each row shows "Download into a show" and "Create a show from this". The rest is under "More options".',
+          'Seeders, leechers and downloads have icons as column titles instead of words, with the name in a hint.',
+          'Rows show "Download into a show", "Create a show from this" and "More options", not six buttons.',
           'What the badges mean is a list beside the results, instead of a section above them.',
         ],
       },
       {
         type: ChangelogChangeType.Changed,
-        text: 'Downloaded files reach their episodes much faster, and at once when both folders are on the same drive.',
+        text: 'Downloads reach episodes much faster, at once on the same drive, instead of always being copied.',
       },
       {
         type: ChangelogChangeType.Changed,
-        text: 'The folder that holds all videos is now called the video base folder.',
+        text: 'The folder that holds all videos is now called the video base folder, instead of the video folder.',
         details: ['Moving it to another drive is much faster.'],
       },
       {
@@ -216,7 +216,7 @@ export const changelogEntries: ChangelogEntry[] = [
         type: ChangelogChangeType.Changed,
         text: 'The video file check now reads missing episode lengths too, so the separate length scan is gone.',
         details: [
-          'The video file scan is now called a check everywhere.',
+          'The video file scan is now called a check everywhere, instead of a scan.',
           'Lengths are kept while a drive is away, instead of being forgotten.',
           'The show editor checks the video files of one show and says what it found.',
           'There is no button to read all lengths again. A replaced file is still read again on its own.',
@@ -224,7 +224,7 @@ export const changelogEntries: ChangelogEntry[] = [
       },
       {
         type: ChangelogChangeType.Changed,
-        text: 'The website, user and show template dialogs explain fields with a help icon, like the settings page.',
+        text: 'Website, user and show template dialogs explain fields with a help icon, not text under the field.',
       },
       {
         type: ChangelogChangeType.Changed,
@@ -232,7 +232,7 @@ export const changelogEntries: ChangelogEntry[] = [
       },
       {
         type: ChangelogChangeType.Changed,
-        text: '"Preview on home" shows the real home banner, with its volume control.',
+        text: '"Preview on home" shows the real home banner, with its volume control, instead of a silent copy of it.',
       },
       {
         type: ChangelogChangeType.Fixed,
