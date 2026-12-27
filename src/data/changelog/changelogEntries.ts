@@ -36,6 +36,10 @@ export const changelogEntries: ChangelogEntry[] = [
         type: ChangelogChangeType.Fixed,
         text: 'AniList, Cinemeta and nekoBT pagers show a "?" for more pages and keep the ones you have seen.',
       },
+      {
+        type: ChangelogChangeType.Fixed,
+        text: "Admin pages no longer complain that qBittorrent can't be used when they don't need it.",
+      },
     ],
   },
   {

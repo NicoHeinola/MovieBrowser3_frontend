@@ -1,10 +1,12 @@
 <script setup lang="ts">
+import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useDownloadCancel } from '@/composables/download/useDownloadCancel';
 import { useDownloadRetry } from '@/composables/download/useDownloadRetry';
 import { useDownloadsQuery } from '@/composables/download/useDownloadsQuery';
 import { DownloadStatus } from '@/enums/download/DownloadStatus';
+import { getApiErrorMessage } from '@/utils/common/api/getApiErrorMessage';
 import { isDownloadCompleted } from '@/utils/download/isDownloadCompleted';
 import DownloadTable from './DownloadTable.vue';
 import { isDownloadRetryable } from './isDownloadRetryable';
@@ -14,6 +16,17 @@ const { retryDownload } = useDownloadRetry();
 const { t } = useI18n();
 
 const downloadsQuery = useDownloadsQuery();
+
+/** What the empty table says: why the list could not be read, or that there are no downloads. */
+const emptyText = computed<string>(() => {
+  const error = downloadsQuery.error.value;
+
+  if (error) {
+    return getApiErrorMessage(error);
+  }
+
+  return t('download.none');
+});
 </script>
 
 <template>
@@ -40,7 +53,7 @@ const downloadsQuery = useDownloadsQuery();
         </template>
 
         <template #no-data>
-          {{ t('download.none') }}
+          {{ emptyText }}
         </template>
       </download-table>
     </v-col>

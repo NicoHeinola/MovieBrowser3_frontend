@@ -7,7 +7,7 @@ import { UpdateCheckResult } from '../UpdateCheckResult';
 import { useUpdateNotice } from '../useUpdateNotice';
 
 const data: Ref<AppVersion | undefined> = ref<AppVersion | undefined>(undefined);
-const useQuery = vi.fn(() => ({ data }));
+const useQuery = vi.fn(() => ({ data, error: ref(null) }));
 
 const queryClient = { cancelQueries: vi.fn(), setQueryData: vi.fn() };
 const get = vi.fn();
@@ -15,6 +15,10 @@ const get = vi.fn();
 vi.mock('@tanstack/vue-query', () => ({
   useQuery: (options: unknown) => useQuery(options),
   useQueryClient: () => queryClient,
+}));
+
+vi.mock('@/composables/common/snackbar/useCommonSnackbar', () => ({
+  useCommonSnackbar: () => ({ showAPIErrorSnackbar: vi.fn() }),
 }));
 
 vi.mock('@/services/version/appVersionService', () => ({

@@ -29,6 +29,7 @@ export enum TagQueryKey {
 ## Reading Data
 
 - Use `useAPIQuery` from `src/composables/common/api/` as the shared `useQuery` wrapper. It adds centralized error handling through the snackbar provider.
+- A read the user didn't ask for, such as a badge's count, passes `{ isSilent: true }`. Callers that share its query still report the failure themselves.
 - Call `useAPIQuery` directly in pages and components with inline query options. Do not create per-domain query composables unless the same query configuration is reused across multiple call sites.
 - Return the full query result object rather than cherry-picking; let callers destructure what they need.
 - List calls take `ApiQueryParams`: `sort: '-name'`, `filter`, `page: { number, size }`. `page: { number: 0, size: 0 }` fetches everything. Paginated endpoints return `PaginatedResponse<T>`.
