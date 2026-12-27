@@ -28,6 +28,13 @@ export const ANILIST_DISCOVER_ROWS: DiscoverRow<AniListDiscoverSearchFilters>[] 
   },
   {
     sort: AniListAnimeSort.MostPopular,
+    filters: { season: AniListSeasonFilter.LastSeason },
+    titleKey: 'discover.rows.lastSeason.title',
+    subtitleKey: 'discover.rows.lastSeason.subtitle',
+    icon: 'mdi-history',
+  },
+  {
+    sort: AniListAnimeSort.MostPopular,
     filters: {},
     titleKey: 'discover.rows.popular.title',
     subtitleKey: 'discover.rows.popular.subtitle',

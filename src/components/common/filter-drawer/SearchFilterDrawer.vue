@@ -12,6 +12,7 @@ import FilterDrawer from './FilterDrawer.vue';
 import FilterDrawerSection from './FilterDrawerSection.vue';
 import SearchFilterChips from './SearchFilterChips.vue';
 import SearchFilterChoice from './SearchFilterChoice.vue';
+import SearchFilterChoiceList from './SearchFilterChoiceList.vue';
 import SearchFilterRange from './SearchFilterRange.vue';
 
 const props = withDefaults(
@@ -96,6 +97,12 @@ const setFilter = (key: keyof TFilters, value: SearchFilterValue): void => {
         :model-value="filters[definition.key] as RangeFilterValue"
         @update:model-value="setFilter(definition.key, $event)"
         v-else-if="definition.type === SearchFilterType.Range"
+      />
+      <search-filter-choice-list
+        :definition="definition"
+        :model-value="filters[definition.key] as string"
+        @update:model-value="setFilter(definition.key, $event)"
+        v-else-if="definition.type === SearchFilterType.Choice && definition.list"
       />
       <search-filter-choice
         :definition="definition"

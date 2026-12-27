@@ -356,6 +356,10 @@
         "title": "Next season",
         "subtitle": "Starting in the coming months"
       },
+      "lastSeason": {
+        "title": "Last season",
+        "subtitle": "Just finished, most popular first"
+      },
       "popular": {
         "title": "Popular",
         "subtitle": "The most watched of all time"
@@ -395,9 +399,11 @@
       "genreHint": "{include} to show only anime with all of them, {exclude} to hide anime with any of them.",
       "season": "Season",
       "seasons": {
+        "last": "Last season",
         "this": "This season",
         "next": "Next season"
       },
+      "anySeason": "Any season",
       "startYear": "Start year",
       "fromYear": "From",
       "toYear": "To"
@@ -929,6 +935,7 @@
     }
   },
   "filter": {
+    "noMatch": "No options match",
     "any": "any",
     "every": "every",
     "none": "none",

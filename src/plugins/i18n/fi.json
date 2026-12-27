@@ -356,6 +356,10 @@
         "title": "Seuraava kausi",
         "subtitle": "Alkaa tulevina kuukausina"
       },
+      "lastSeason": {
+        "title": "Viime kausi",
+        "subtitle": "Juuri päättyneet, suosituimmat ensin"
+      },
       "popular": {
         "title": "Suosituimmat",
         "subtitle": "Kaikkien aikojen katsotuimmat"
@@ -395,9 +399,11 @@
       "genreHint": "{include} näyttääksesi vain animet, joissa ne kaikki ovat, {exclude} piilottaaksesi animet, joissa on jokin niistä.",
       "season": "Kausi",
       "seasons": {
+        "last": "Viime kausi",
         "this": "Tämä kausi",
         "next": "Seuraava kausi"
       },
+      "anySeason": "Mikä tahansa kausi",
       "startYear": "Alkuvuosi",
       "fromYear": "Alkaen",
       "toYear": "Asti"
@@ -929,6 +935,7 @@
     }
   },
   "filter": {
+    "noMatch": "Ei osumia",
     "any": "mihin tahansa",
     "every": "jokaiseen",
     "none": "ei yhteenkään",

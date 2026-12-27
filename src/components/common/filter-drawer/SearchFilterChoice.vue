@@ -2,7 +2,7 @@
 import type { SearchFilterType } from '@/enums/common/search/SearchFilterType';
 import type { SearchFilterDefinition } from '@/interfaces/common/search/SearchFilterDefinition';
 
-import { watch } from 'vue';
+import { useDropUnknownChoice } from './useDropUnknownChoice';
 
 const props = defineProps<{
   definition: Extract<SearchFilterDefinition, { type: SearchFilterType.Choice }>;
@@ -13,18 +13,7 @@ const value = defineModel<string>({ required: true });
 
 const { options } = props.definition.useOptions();
 
-// A value no option offers (from an old URL or a removed option) would filter with no chip picked, so it falls back
-// to the empty value, as chips drop values without a chip. The empty value may have no chip of its own
-watch(
-  options,
-  (currentOptions) => {
-    const isKnown = currentOptions.some((option) => option.value === value.value);
-    if (currentOptions.length > 0 && !isKnown && value.value !== props.definition.emptyValue) {
-      value.value = props.definition.emptyValue;
-    }
-  },
-  { immediate: true },
-);
+useDropUnknownChoice(value, options, props.definition.emptyValue);
 
 /**
  * Picks an option, or unpicks it when it is already picked, which goes back to the empty value.

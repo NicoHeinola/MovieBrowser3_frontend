@@ -58,8 +58,9 @@ interface RangeFilterDefinition<TKey extends string> extends BaseFilterDefinitio
 }
 
 /**
- * One value picked from a group of chips. Clicking the picked chip again unpicks it, which picks `emptyValue`, the
- * value that filters nothing. The empty value may have a chip of its own, such as "Everything", or none.
+ * One value picked from a group of chips, or from a searchable list. Clicking the picked chip again or clearing the list
+ * unpicks it, which picks `emptyValue`, the value that filters nothing. The empty value may have an option of its own,
+ * such as "Everything", or none.
  */
 interface ChoiceFilterDefinition<TKey extends string> extends BaseFilterDefinition<TKey> {
   type: SearchFilterType.Choice;
@@ -68,11 +69,16 @@ interface ChoiceFilterDefinition<TKey extends string> extends BaseFilterDefiniti
    * value the backend takes in another shape, such as "this season" as a season and a year.
    */
   api: string | ((value: string) => Record<string, string>);
-  /** The value that filters nothing, which clearing the filters and unpicking a chip pick. */
+  /** The value that filters nothing, which clearing the filters and unpicking an option pick. */
   emptyValue: string;
-  /** Composable that provides the chips. */
+  /** Composable that provides the options. */
   useOptions: () => {
     options: ComputedRef<SearchFilterOption[]>;
+  };
+  /** Shows the options in a searchable list instead of chips, for more options than chips can show. */
+  list?: {
+    /** i18n key of the text shown while nothing is picked. */
+    placeholder: string;
   };
 }
 

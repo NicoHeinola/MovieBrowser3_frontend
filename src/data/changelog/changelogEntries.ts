@@ -29,6 +29,10 @@ export const changelogEntries: ChangelogEntry[] = [
         text: 'Category and tag fields always show a button to add a new one.',
       },
       {
+        type: ChangelogChangeType.Added,
+        text: "Discover shows last season's anime in a new row, and can list any earlier season.",
+      },
+      {
         type: ChangelogChangeType.Changed,
         text: 'Filling in a new show from a link now adds its missing categories, which are created when you save.',
       },

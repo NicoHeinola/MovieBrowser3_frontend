@@ -26,6 +26,7 @@ export const aniListDiscoverSearchFilterDefinitions: SearchFilterDefinition<keyo
     api: getAniListSeasonParams,
     emptyValue: AniListSeasonFilter.Any,
     useOptions: useAniListSeasonOptions,
+    list: { placeholder: 'discover.filters.anySeason' },
   },
   {
     key: 'startYear',

@@ -1,4 +1,3 @@
-import type { AniListSeasonFilter } from './AniListSeasonFilter';
 import type { ChipsFilterValue } from '@/interfaces/common/search/ChipsFilterValue';
 import type { RangeFilterValue } from '@/interfaces/common/search/RangeFilterValue';
 
@@ -6,7 +5,8 @@ import type { RangeFilterValue } from '@/interfaces/common/search/RangeFilterVal
 export interface AniListDiscoverSearchFilters {
   /** Genres the anime must all have, and genres it must have none of. */
   genres: ChipsFilterValue;
-  season: AniListSeasonFilter;
+  /** An `AniListSeasonFilter`, or a named season such as `2025-fall`. */
+  season: string;
   /** The years the anime started in. */
   startYear: RangeFilterValue;
 }
